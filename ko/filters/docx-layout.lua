@@ -19,7 +19,7 @@ local function cover_image()
     pandoc.Image(
       {},
       "images/cover.png",
-      "Sa2web Quickstart and Practical Guide",
+      "Sa2web 빠른 시작 및 실전 가이드",
       pandoc.Attr("", {}, { width = "6.5in" })
     )
   })

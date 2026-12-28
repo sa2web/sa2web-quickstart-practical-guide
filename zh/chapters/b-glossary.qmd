@@ -1,18 +1,28 @@
-# 常用术语
+# 术语表
 
-| 术语 | 含义 |
-|---|---|
-| Browser Runtime | 执行网页 JavaScript、Cookie、Session 和网络请求的浏览器运行环境 |
-| Machine | 承载远程浏览器运行环境的节点 |
-| Browser | Sa2web 浏览器实例 |
-| SaaS Site | 用户前端访问的外部业务站点 |
-| Inner Site | 企业内部业务系统入口 |
-| Workspace | 固定站点账号、Browser 环境和配置的业务入口 |
-| Group | 批量组合用户、站点、Workspace、权限和网络的授权单元 |
-| Collaboration Link | 协作或临时用户的受控访问链接 |
-| Encrypted URL | 隐藏用户前端展示源站地址的能力 |
-| Replay | 远程浏览访问的录制与回放 |
-| MCP | Model Context Protocol |
-| `@sa2web/mcp` | Sa2web MCP / CLI npm 包 |
-| `sa2` | Sa2web 推荐远程浏览器 CLI |
-| Passkey | 基于 WebAuthn 等标准的无密码认证方式 |
+## 登录和资源
+
+| 名称 | 在手册中的含义 |
+| --- | --- |
+| 平台账号 | 登录用户前端的身份。管理员在管理后台按角色获得菜单权限 |
+| 站点浏览器账号 | 关联站点、帐户分类和浏览器实例的业务账号记录 |
+| 站点分类 / 帐户分类 | 前者整理站点，后者区分同一站点下可分配的业务账号。「帐户分类」沿用界面字段名 |
+| 浏览器实例 / 窗口 | 实例提供运行环境，一个实例可有多个窗口。关闭窗口与删除实例的影响不同 |
+| 工作空间 | 绑定指定浏览器环境的业务入口，见[工作空间管理](05-multi-account.qmd) |
+| 协作内容 / 协作链接 | 内容决定可访问的项目，链接提供访客入口和访问控制 |
+
+## 网络与访问
+
+| 名称 | 在哪里选择 |
+| --- | --- |
+| 浏览器系统 | 用户通过本机浏览器操作 Sa2web，系统在受控环境中运行浏览器实例并访问业务网站。「浏览器系统菜单」指业务页面上方工具栏中的菜单 |
+| 云浏览 | 在首页自行输入网址或关键词的入口 |
+| 云浏览代理 | 用户在首页选择的普通代理节点 |
+| 站点代理 | 管理员通过[站点配置](12-sites-inner-sites-config.qmd)指定的访问方式 |
+| 隔离网络 / 中转代理 | 前者使用实例的独立网络环境，后者用于连接目标出口，详见[网络路径](16-network.qmd) |
+
+## 内容与任务
+
+- [收藏](https://www.sa2web.com/docs/zh/user/favorites)保存链接或内容。[文库与媒体库](https://www.sa2web.com/docs/zh/user/library)按文件来源和复用方式区分。[知识库](21-knowledge.qmd)对资料建立索引，供检索和问答。
+- [工作流](19-workflow.qmd)记录和编辑操作步骤。[自动化](19-workflow.qmd)编排执行顺序、输入和计划。
+- [AI 智能体](20-agent.qmd)接受用户任务。[WebAgents](22-webagents.qmd)围绕一个目标协调多个智能体。[智能体用户](https://www.sa2web.com/docs/zh/admin/users#agent)是外部智能体连接平台使用的账号类型。

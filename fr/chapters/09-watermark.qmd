@@ -1,0 +1,23 @@
+# Configurer et vérifier les filigranes
+
+Les paramètres de marque d'eau diffèrent entre le système de commande et la navigation dans le cloud. Testez d'abord une méthode d'accès, puis répétez le contrôle avec l'autre.
+
+## Configurer le texte vérifiable
+
+Entrez la configuration de base des paramètres du système, remplissez `$UID · $DATETIME` dans le texte du filigrane et enregistrez-le. Le premier indique le numéro d'utilisateur, le second indique la date et l'heure. Évitez d'ajouter un numéro de téléphone portable ou un mot de passe d'entreprise dans la marque d'eau.
+
+![Textes de marque d'eau et boutons d'enregistrement dans la configuration de base](/images/system-settings-watermark.png)
+
+## Vérifiez les deux entrées séparément
+
+1. Ouvrez la configuration cible dans la liste des sites ou la liste interne des sites, et activez le point d'eau clair, le point d'air sombre et enregistrez-le selon les paramètres de base.
+2. Laissez les deux utilisateurs autorisés rouvrir respectivement la page de commande. Vérifiez que le numéro de marque d'eau correspond au visiteur actuel, même s'il partage un compte d'entreprise.
+3. Consultez les options de navigation dans le cloud et de marque d'eau dans "Gestion distribuée → Liste distribuée → Authentification". Utilisez le même utilisateur pour entrer le test URL depuis la page d'accueil pour vérifier l'affichage dans les navigateurs en nuage.
+
+![Marque d'eau du site](/images/site-with-watermark.png)
+
+![Vérifiez les entrées de navigation dans le cloud pour afficher les résultats](/images/cloud-browser-watermark.png)
+
+## Résultats et restrictions de vérification
+
+L'inspection oculaire ne peut vérifier que la marque d'eau visible. Si l'option manque, vérifiez d'abord la licence et les autorisations de l'administrateur. Le signe d'eau permet de tracer la source de l'image et ne peut pas arrêter la photo. Si vous voulez vérifier les sorties de copie, collage ou fichier, continuez à lire [DLP pratique](17-dlp.qmd).

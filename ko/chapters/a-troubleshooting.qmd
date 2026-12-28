@@ -1,35 +1,127 @@
-# FAQ 및 문제 해결
+# 문제 해결
 
-## 관리자 콘솔 열리지 않음
+접속 시간, 입국, 사용자, 사례 및 마지막 성공적인 동작을 기록합니다. 로그 수집을 위해 로그인 링크, 칩 및 비즈니스 데이터를 제거합니다.
+
+## 목표
+
+배포 후 자주 사용되는 운용 유지 관리 명령, 건강 검진 방법 및 전형적인 문제 처방 경로를 제공합니다.
+
+## 자주 사용하는 명령
+
+실제 배포 목록에 들어가기 위해 다음과 같은 예는 Linux 및 WSL2의 기본 설치에 해당하며, macOS에서는 첫 줄을 `cd ~/sa || exit 1`로 변경합니다.
 
 ```bash
-docker compose ps
-docker compose logs --tail 200
+cd /opt/sa || exit 1
+docker compose ps -a
+docker compose logs --tail 200 sa-app
 ```
 
-도메인, 포트 80/443, 인증서, 애플리케이션 로그 확인.
+[일기를 계속 확인하고, 도시 데이터베이스를 업데이트하고, 정지 상태를 유지합니다.](https://www.sa2web.com/docs/en/operations/maintenance)  ·  [데이터 카테고리](https://www.sa2web.com/docs/en/operations/storage)  ·  [복원된 백업](23-operations.qmd)
 
-## 사용자 SaaS 사이트 못 봄
+## 건강검진
 
-순서대로 확인: 사이트 상태 -> 사용자 그룹 -> SaaS 사이트 승인 -> 계정 유형.
+| 검사 대상 | 명령이나 입구 | 정규 결과 |
+| --- | --- | --- |
+| 컨테이너 상태 | `docker compose ps` | 핵심 서비스: Run/up |
+| 건강의 적용 | `https://<APP_DOMAIN>/status/health` | `{"status":1,"msg":"ok"}`로 돌아가서 [분자 검사](23-operations.qmd)로 돌아가서 |
+| 제어장치 관리 | `/admin/login` | 로그인 페이지가 열 수 있습니다 |
+| 사용자 프론트 | `/app/login` | 로그인 페이지가 열 수 있습니다 |
+| HTTPS | 브라우저 주소 | 인증서는 유효하거나 로컬네트 자체 비지 정책에 부합합니다 |
+| 리포트 재생 | `/__replay__/...` | 기업용 자료를 로드할 수 있는 |
 
-## 사용자 워크스페이스 못 봄
+## 전형적인 문제
 
-그룹 내 워크스페이스 승인 확인.
+| 현상 | 가능한 이유 | 제안에 대한 |
+| --- | --- | --- |
+| 구식 미디어나 첨부파일을 찾을 수 없습니다 | 저장 방식 또는 설치 방식의 변경 | [문서의 위치](https://www.sa2web.com/docs/en/operations/storage) 및 [이전 버전의 마이그레이션](https://www.sa2web.com/docs/en/operations/upgrade#legacy)를 확인합니다 |
+| 로그인 후 기능이 빠진 | 버전, 역할 또는 그룹이 일치하지 않습니다 | [기능과 버전](https://www.sa2web.com/docs/en/features) 및 [권유의 원천](07-users-permissions.qmd)의 대응 |
+| 페이지가 열 수 없습니다 | 도메인 이름 풀리지 않고, 포트가 열리지 않고, 캐디가 시작되지 않았습니다 | DNS, 80/443, 방화벽 및 용기 일기를 확인합니다 |
+| 로컬 접속 , 화면 느린 또는 여러 창을 동시에 카튼 | frp 터널, 공중망 출구, 지하역역량 부족 | [분자 확인 frp 및 공개 네트워크 TCP 전송](https://www.sa2web.com/docs/en/operations/troubleshooting#tcp-tuning) |
+| 관리자가 로그인할 수 없습니다 | 암호 오류, 초기화 완료되지 않은 상태, 브라우저 캐시 | 현재 관리자 인증을 확인하고, 처음 로그인할 때 설치 정보를 확인하고, 애플리케이션 로그를 확인합니다. |
+| 사용자들은 사이트를 볼 수 없습니다. | 무단분열, 사이트 중단, 분류, 사이트 없는 | 그룹 SaaS 사이트의 권한 및 사이트 상태를 확인합니다 |
+| 사용자들이 workspace를 볼 수 없습니다 | 사용자 그룹 허가되지 않은 workspace | 사용자 그룹 작업 공간 관리에서 권한 추가 |
+| 클라우드 브라우징에서 분리 사례는 찾을 수 없습니다 | 클라우드 브라우징 권한 또는 사례 권한이 없습니다 | [분산 권한과 사용자 접근](https://www.sa2web.com/docs/en/admin/isolated-network#access) 확인 |
+| WebAgents 입력이 사용되지 않습니다. 페이지 단계들은 줄을 서거나 목표가 중단됩니다. | 인공지능 게이트웨이 사용 중지, 권한 부족, 브라우저 준비가 되지 않은 상태, 크기가 부족하거나 예산이 부족 | [WebAgents 검진 단계](https://www.sa2web.com/docs/en/ai/webagents#troubleshooting)에 대한 확인 |
+| 격리 사례가 시작되지 않아서 도메인 이름이 파서되지 않거나 출산되지 않습니다 | TUN 준비되지 않은, DNS 접속 불가능한, 프록시 인증 실패 또는 타격 직결 규칙 | [네트워크 격리 조치를](https://www.sa2web.com/docs/en/admin/isolated-network#troubleshooting)에 따라 인터넷 카드, 로우트 및 2급 프록시 일기를 확인합니다. |
+| 사이트 로그인 이상 | 계정 분류, 스크립트, 목표 사이트 전략 변경 | 사이트 구성, 계정 분류 구성 및 스크립트 일치 URL를 확인합니다 |
+| 자동 인증서가 실패 | 도메인 이름은 공중 네트워크 IP 또는 항구에 대한 지적이 없습니다 | 도메인 이름 분해 및 80/443 입국 규칙을 확인 |
+| 리플레이는 사용할 수 없습니다 | 녹음, 회의 지표 또는 문서화 자료가 열리지 않은 상태 | [등록 범위 및 방문 날짜](10-record-replay.qmd)을 확인하고, ClickHouse의 `packet_info`, 차고 객체 저장소 및 `/__replay__/` 요청이 성공했는지 확인합니다. |
 
-## 내부 사이트 열리지 않음
+## 웹소켓 카튼 또는 웹소켓 카톤
 
-1. 타겟 URL이 Sa2web 브라우저 노드 있는 네트워크에서 도달 가능한지 먼저 확인, 그 후 DNS, 라우트, 방화벽, ACL 확인.
-2. 그룹 내 내부 사이트 승인 확인.
+[지역 배포](https://www.sa2web.com/docs/en/install/topologies#local-stack)을 실행할 때 페이지 데이터는 로컬 frpc에서 공중 네트워크 frps로 전송되고, 공중 네트워크 입구에서 브라우저로 전송된다. 먼저 토컬 전송 대역이 충분히 사용되었는지 확인한다. 이 두 가지 최적화는 라인의 대역의 최대치를 높일 수 없다.
 
-## MCP 연결 안 됨
+같은 네트워크에서 두 개의 창을 열고, 하나는 큰 페이지를 로드하고, 다른 하나는 계속 클릭, 스크롤합니다. 화면 상표가 언제 출현하는지, 다른 창의 응답 지연과 WebSocket의 재회수를 기록합니다. 각 조정은 하나만이며, 동일한 캐시 조건에서 3번 반복하여 시간 소모 중위와 재회 연계 수를 비교한다.
 
-Node.js, `@sa2web/mcp`, Playwright, `SA2_LOGIN_URL`, clientId/clientSecret, 에이전트 권한, HTTPS 확인.
+### 여러 창이 동시에 카튼을 하면 frp를 닫는 TCP 멀티로드 복제 테스트를 수행합니다.
 
-## 패스키 실패
+frpc TCP를 통해 frps를 연결할 때, 여러 프록시 연결이 TCP 연결을 공유할 수 있도록 기본 설정합니다. 이 경우, 다른 연결이 함께 기다릴 수 있습니다. 복사 사용을 종료하면 이러한 영향을 줄일 수 있지만 연결 비용과 파일 설명자 사용량을 증가시킬 수 있으며, 단일 웹소켓은 하나의 연결을 사용한다.
 
-타겟 도메인, HTTPS 신뢰, 브라우저 오리진, 패스키 바인딩 상태, 타겟 사이트 호환성 먼저 확인.
+오프라인 서버의 `frps.toml` 및 연결된 모든 `frpc.toml`를 미리 백업하십시오. [서비스 단말기](https://gofrp.org/zh-cn/docs/reference/server-configures/)과 [고객](https://gofrp.org/zh-cn/docs/reference/client-configures/)는 일치해야 합니다. 각 문서의 첫 표 (예: `[[proxies]]`) 에 앞서 이 행을 추가하거나 수정한다.
 
-공식 문서:
+```toml
+transport.tcpMux = false
+```
 
-- https://www.sa2web.com/docs/en/operations/troubleshooting
+이미 `[transport]` 테이블이 있는 경우, 테이블 내에서 직접 `tcpMux = false`를 설정하여 반복 정의를 피합니다.
+
+```bash
+# 공중 인터넷 서버
+./frps verify -c frps.toml
+
+# 모든 고객
+./frpc verify -c frpc.toml
+```
+
+재부팅은 기존 채널을 끊는다. 유지보수 기간 동안 frps를 먼저 재부팅하고, 모든 frpc를 재부팅하여, 프록시를 재부팅하고 재부팅을 확인한다. 연결이 실패하거나 상승이 지연되면, 양쪽의 백업을 복구하고 같은 순서로 재부팅한다.
+
+### 공중 인터넷 서버가 브라우저로 데이터를 전송하는 데 느린 경우 BBR+fq 테스트
+
+**퍼블릭 린크스 주주**에서 동작하여 브라우저로 직접 TCP 데이터를 전송합니다. 카디가 인프라를 운영하는 카디의 호스트를 선택하면 카디가 인퍼런스 프록시를 통해 접속 링크를 열 수 있습니다. [BBR](https://github.com/google/bbr/blob/master/Documentation/bbr-quick-start.md) 방탄폭과 역 시간으로 전송 속도를 조정하고, [fq](https://man7.org/linux/man-pages/man8/tc-fq.8.html)는 흐름으로 전송을 조정합니다. 이 시스템 기본값은 다른 서비스에도 영향을 미칠 수 있습니다. Mac에서 실행할 필요가 없습니다.
+
+현재 값과 수출 행렬을 기록하기 전에 예시 `eth0`에서 실제 공중 네트워크 수출 카드로 교환해 주십시오.
+
+```bash
+sysctl net.ipv4.tcp_congestion_control net.core.default_qdisc
+sysctl net.ipv4.tcp_available_congestion_control
+tc qdisc show dev eth0
+```
+
+사용 가능한 목록에서 `bbr`이 없는 경우 `sudo modprobe tcp_bbr`를 실행할 수 있습니다. 아직 사용되지 않은 경우 이 항목을 건너뛰십시오.
+
+```bash
+sudo sysctl -w net.core.default_qdisc=fq
+sudo sysctl -w net.ipv4.tcp_congestion_control=bbr
+```
+
+페이지를 다시 열고 전송 중 실제 연결과 열선을 확인합니다. HTTPS 포트 변경 사항은 `443`를 교체하십시오.
+
+```bash
+ss -tin '( sport = :443 )'
+tc qdisc show dev eth0
+```
+
+- [TCP 압축 제어](https://docs.kernel.org/networking/ip-sysctl.html)의 기본값은 새로운 연결을 위해 사용된다. 대응 연결이 `bbr`를 표시하는지 확인한다. 연결된 또는 다른 알고리즘을 지정한 감시 서킷은 여전히 원형 알고리즘을 사용할 수 있다.
+- [기본 순서](https://docs.kernel.org/admin-guide/sysctl/net.html#default-qdisc)의 변경은 현재 사용되고 있는 행렬을 대체하지 않습니다. `qdisc fq`을 표시하는지 확인하려면, `mq` 아래의 하위 계열을 참조하십시오. `fq_codel`과 `fq`는 다르죠. 만약 행렬이 변하지 않는다면, BBR의 효과를 일시적으로 평가할 수 있다. 열을 전환할 때, 유지보수 기간 동안 유지보수 후 호스트를 재시작하여 기존의 사용자 정의 제한 속도 규칙을 유지하도록 설정할 수 있습니다.
+
+**지속가능성** 。 저장할 수 있는 설정은 `/etc/sysctl.d/99-sa2web-network.conf`로 작성되며, 문서의 사전 백업이 있습니다. `sudo sysctl -p /etc/sysctl.d/99-sa2web-network.conf` 로딩 결과를 확인합니다.
+
+```ini
+net.core.default_qdisc = fq
+net.ipv4.tcp_congestion_control = bbr
+```
+
+**물러나**..이번 입력된 구성을 취소하고, 상위 두 가지 `sysctl -w` 명령어에서 값을 기록된 원본값으로 바꾸고 실행한다. 연결을 재설치하고 출력열을 검사한다. 네트워크 카드열이 변경된 경우, 유지보수 기간 동안 원본열을 복구하고 복원한다.
+
+## 역내 대화 문제
+
+- [채팅 버블이나 사용자 입구 검색이 없습니다](https://www.sa2web.com/docs/en/chat/admin#permissions)
+- [대화가 반복되고 연결되고, 접속이 실패하고, 전화가 연결되지 않습니다.](https://www.sa2web.com/docs/en/chat/notifications#troubleshooting)
+- [잠금 화면이 알림을 받지 못하거나 웹 푸시를 열 수 없습니다](https://www.sa2web.com/docs/en/chat/notifications#deploy)
+
+## 변화 제안
+
+- 웹 사이트 스크립트, 플러그인, 프록시 또는 작업 공간을 변경하기 전에 이전 구성을 기록하십시오.
+- 대 버전 업그레이드 이전 백업 `$INSTALL_PATH/volumes`, `$INSTALL_PATH/logs` 및 데이터베이스 데이터.
+- 외부 분배 협동 링크를 사용하기 전에 무권 테스트 사용자들을 완전히 열기 전에
+- 제작 사이트의 스크립트를 활성화한 후, 비즈니스 직원이 로그인 및 중요한 페이지 결과를 확인하도록 구성해야합니다.

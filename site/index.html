@@ -10,7 +10,7 @@
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sa2web Quickstart and Practical Guide">
-  <meta property="og:description" content="A multilingual practical guide to Sa2web: from private deployment to enterprise remote browser access governance.">
+  <meta property="og:description" content="Learn to deploy Sa2web, manage access to an order system and automate searches. Second edition in 11 languages.">
   <meta property="og:url" content="https://quickstart.sa2web.com/">
   <meta property="og:image" content="en/images/cover.png">
   <meta property="og:locale" content="en_US">
@@ -19,6 +19,11 @@
   <meta property="og:locale:alternate" content="vi_VN">
   <meta property="og:locale:alternate" content="ko_KR">
   <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="pt_PT">
+  <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sa2web Quickstart and Practical Guide">
   <meta name="twitter:description" content="Deploy Sa2web and build controlled, auditable enterprise browser access for SaaS, inner sites, workspaces, and AI Agents.">
@@ -29,6 +34,11 @@
   <link rel="alternate" hreflang="vi" href="vi/">
   <link rel="alternate" hreflang="ko" href="ko/">
   <link rel="alternate" hreflang="ja" href="ja/">
+  <link rel="alternate" hreflang="es" href="es/">
+  <link rel="alternate" hreflang="fr" href="fr/">
+  <link rel="alternate" hreflang="de" href="de/">
+  <link rel="alternate" hreflang="pt-PT" href="pt/">
+  <link rel="alternate" hreflang="ru" href="ru/">
   <link rel="alternate" hreflang="x-default" href="en/">
   <link rel="canonical" href="https://quickstart.sa2web.com/">
   <link rel="icon" href="en/images/favicon.svg" type="image/svg+xml">
@@ -100,6 +110,7 @@
     }
 
     .brand {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -483,6 +494,7 @@
     {
       "@context": "https://schema.org",
       "@type": "Book",
+      "bookEdition": "2",
       "name": "Sa2web Quickstart and Practical Guide",
       "url": "https://quickstart.sa2web.com/",
       "alternateName": "Sa2web 快速入门与实战指南",
@@ -490,8 +502,8 @@
         "@type": "Person",
         "name": "Alex Mercer"
       },
-      "inLanguage": ["zh-CN", "en", "hi", "vi", "ko", "ja"],
-      "description": "A multilingual practical guide to deploying Sa2web and building enterprise remote browser access governance.",
+      "inLanguage": ["zh-CN", "en", "hi", "vi", "ko", "ja", "es", "fr", "de", "pt-PT", "ru"],
+      "description": "A practical guide to deploying a self-hosted browser system and managing access for staff, guests and AI agents.",
       "sameAs": [
         "https://github.com/sa2web/sa2web-quickstart-practical-guide",
         "https://www.sa2web.com/"
@@ -521,6 +533,11 @@
         <a href="vi/">Tiếng Việt</a>
         <a href="ko/">한국어</a>
         <a href="ja/">日本語</a>
+        <a lang="es" href="es/">Español</a>
+        <a lang="fr" href="fr/">Français</a>
+        <a lang="de" href="de/">Deutsch</a>
+        <a lang="pt-PT" href="pt/">Português</a>
+        <a lang="ru" href="ru/">Русский</a>
         <a href="https://github.com/sa2web/sa2web-quickstart-practical-guide" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.sa2web.com/" target="_blank" rel="noopener noreferrer">Sa2web Official</a>
       </nav>
@@ -529,10 +546,10 @@
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div>
-          <span class="eyebrow">Enterprise Remote Browser Guide</span>
+          <span class="eyebrow">Second edition · 11 languages</span>
           <h1 id="hero-title">Sa2web<br> Quickstart and Practical Guide</h1>
           <p class="subtitle">
-            A multilingual hands-on book for enterprise remote browsers, cloud browser governance, SaaS access control, inner site access, audit replay, and MCP / AI Agent browser workflows.
+            Set up a self-hosted browser system, control access to an order site and automate searches with AI agents. Follow 23 chapters and try the exercises in your language.
           </p>
           <div class="actions" aria-label="Primary reading actions">
             <a class="button primary" href="en/">
@@ -544,6 +561,11 @@
             <a class="button" href="vi/">Đọc tiếng Việt</a>
             <a class="button" href="ko/">한국어로 읽기</a>
             <a class="button" href="ja/">日本語で読む</a>
+            <a class="button" lang="es" href="es/">Leer en español</a>
+            <a class="button" lang="fr" href="fr/">Lire en français</a>
+            <a class="button" lang="de" href="de/">Auf Deutsch lesen</a>
+            <a class="button" lang="pt-PT" href="pt/">Ler em português</a>
+            <a class="button" lang="ru" href="ru/">Читать на русском</a>
           </div>
         </div>
         <div class="cover" aria-hidden="true">
@@ -595,7 +617,7 @@
           <p>Users still open pages from their own browsers, but the real target sites are accessed by remote browsers running in a controlled server environment.</p>
         </div>
         <div class="features">
-          <div class="feature"><strong>Remote Browser Runtime</strong><span>Machines and browser instances run the actual site access in a managed Linux x86_64 environment.</span></div>
+          <div class="feature"><strong>Browser runtime</strong><span>Browser instances on managed hosts access business sites on behalf of authorized users.</span></div>
           <div class="feature"><strong>Unified Entries</strong><span>Cloud browsers, SaaS sites, inner sites, and workspaces become controlled access points.</span></div>
           <div class="feature"><strong>Central Authorization</strong><span>Users, roles, groups, and permissions define who can use each resource and feature.</span></div>
           <div class="feature"><strong>Session Isolation</strong><span>Workspaces keep accounts, browser profiles, and site environments stable and separated.</span></div>
@@ -668,6 +690,41 @@
             </div>
             <a href="ja/" aria-label="Open Japanese Sa2web guide">日本語版を開く &rarr;</a>
           </article>
+          <article class="language-card" lang="es">
+            <div>
+              <h3>Español</h3>
+              <p>Aprenda a instalar Sa2web, controlar el acceso a pedidos y automatizar consultas con agentes de IA.</p>
+            </div>
+            <a href="es/">Leer en español &rarr;</a>
+          </article>
+          <article class="language-card" lang="fr">
+            <div>
+              <h3>Français</h3>
+              <p>Installez Sa2web, gérez les accès aux commandes et automatisez les recherches avec des agents IA.</p>
+            </div>
+            <a href="fr/">Lire en français &rarr;</a>
+          </article>
+          <article class="language-card" lang="de">
+            <div>
+              <h3>Deutsch</h3>
+              <p>Installieren Sie Sa2web, verwalten Sie den Zugriff auf Bestellungen und automatisieren Sie Abfragen mit KI-Agenten.</p>
+            </div>
+            <a href="de/">Auf Deutsch lesen &rarr;</a>
+          </article>
+          <article class="language-card" lang="pt-PT">
+            <div>
+              <h3>Português</h3>
+              <p>Instale o Sa2web, controle o acesso às encomendas e automatize as pesquisas com agentes de IA.</p>
+            </div>
+            <a href="pt/">Ler em português &rarr;</a>
+          </article>
+          <article class="language-card" lang="ru">
+            <div>
+              <h3>Русский</h3>
+              <p>Установите Sa2web, настройте доступ к заказам и автоматизируйте поиск с помощью ИИ-агентов.</p>
+            </div>
+            <a href="ru/">Читать на русском &rarr;</a>
+          </article>
         </div>
       </section>
     </main>
@@ -675,7 +732,7 @@
     <footer>
       <p>
         This site is generated from a Quarto Book project. Source entry files:
-        <a href="en/">English book</a>, <a href="zh/">Chinese book</a>, <a href="hi/">Hindi book</a>, <a href="vi/">Vietnamese book</a>, <a href="ko/">Korean book</a>, and <a href="ja/">Japanese book</a>.
+        <a href="en/">English book</a>, <a href="zh/">Chinese book</a>, <a href="hi/">Hindi book</a>, <a href="vi/">Vietnamese book</a>, <a href="ko/">Korean book</a>, <a href="ja/">Japanese book</a>, <a href="es/">Spanish book</a>, <a href="fr/">French book</a>, <a href="de/">German book</a>, <a href="pt/">Portuguese book</a>, <a href="ru/">Russian book</a>.
         View the source on <a href="https://github.com/sa2web/sa2web-quickstart-practical-guide" target="_blank" rel="noopener noreferrer">GitHub</a>
         or visit the <a href="https://www.sa2web.com/" target="_blank" rel="noopener noreferrer">Sa2web official website</a>.
       </p>

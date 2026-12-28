@@ -1,0 +1,188 @@
+# Comparer les annonces de deux sites avec WebAgents
+
+Avant de commencer, choisissez un annonce clairement datée de chacun des deux sites de test. Gardez les titres originaux, les dates et les liens vers la source. Lorsque la tâche est terminée, vérifiez chaque colonne avec vos notes. Attention aux annonces avec le même titre attribué au mauvais site.
+
+WebAgents fonctionne selon vos objectifs, votre champ d'accès et vos exigences d'acceptation. L'agent directeur est responsable de la planification, de l'allocation et de la décision de la prochaine étape. Lorsqu'une page Web est nécessaire pour être exploitée, le système ouvre les sites Web et les sessions autorisés de manière étape par étape, exécutée par un agent Web temporaire. Chaque étape est un processus de conversion, d'avancement et d'accès aux enregistrements des résultats qui ont été préservés pour le même objectif.
+
+| Ce que je veux faire | Sélectionner |
+| --- | --- |
+| Lire ou utiliser les pages Web distantes actuelles | [AI est un agent AI](20-agent.qmd) |
+| Exécuter la même tâche à partir d'une page spécifiée à la fois, ou l'exécuter dans un processus fixe | [Les tâches et les flux de travail en temps opportun](https://www.sa2web.com/docs/fr/ai/tasks#schedule) |
+| Compte tenu d'un objectif de résultat, le système coordonne, exécute et examine plusieurs sites Web selon les besoins | WebAgents |
+
+## Comment plusieurs agents AI atteignent le même objectif ?
+
+La dernière annonce pour les deux sites est une comparaison des deux. Il vous suffit de créer une cible, de spécifier deux sites Web auxquels vous avez accès et d'écrire le contenu que le formulaire final contiendra.
+
+| Étapes | Qui va le faire ? | Que vérifier dans ce cas |
+| --- | --- | --- |
+| Planification | Agente de la direction | Identifier les deux sources dans le cadre autorisé des travaux de démarcation ciblés |
+| Lire la page web | Agents Web temporaires | Chaque utilisateur utilise une session sur le site Web désigné pour lire le titre, la date et la source de l'annonce |
+| Résumé | Agente directeur Réglez le suivi | Générer des tableaux, conserver les sources et marquer les champs manquants dans les résultats enregistrés |
+| Acceptation | Les résultats des contrôles du système par objectifs et normes d'acceptation | Les deux sites ont des enregistrements, des titres et des dates correspondant à la page d'origine |
+
+Un objectif peut être exécuté en plusieurs tours, et chaque tour peut contenir plusieurs tâches. Les deux sites peuvent être utilisés pour faire avancer leurs tâches de lecture, et les résultats sont prêts pour les besoins des deux sites. L'ordre d'exécution réel est également influencé par les instances, les sessions et les listes de partage et de partage disponibles.
+
+## Ouvrez et trouvez l'entrée
+
+1. L'administrateur sélectionne **Accès aux services AI** (interface **Activer le AI** ) à **Gestion de AI → configuration de passerelle AI** et enregistre. Prépare un modèle générateur pour un agent AI pouvant être utilisé, conformément aux informations de vérification [Instructions de configuration de la passerelle](20-agent.qmd) et à l'autorisation de modèle.
+2. En **Gestion des groupes d'utilisateurs → Liste des groupes d' utilisateurs → Authentification**, **AI est un agent AI** et **L'utilisation est autorisée WebAgents** sont accordés simultanément au groupe d'utilisateurs cibles. Confirmation supplémentaire des sites Web ciblés, des espaces de travail, des autorisations de navigation dans le cloud et de chat.
+3. Il a été sauvé en **AI Gestion → WebAgents Gestion → Configuration de l'agent directeur** **Liste partagée et partagée**. Lorsque vous devez effectuer les étapes de la page Web, confirmez qu'il existe des navigateurs qui peuvent ouvrir le site Web cible en ligne. Les exemples déployés sont basés sur des enregistrements et des sessions existants.
+4. Une fois que l'utilisateur est connecté, le menu de titre est inséré depuis le coin inférieur gauche de la page d'accueil **WebAgents**. L' adresse de la page est `/app/agent-goals`.
+
+Après la désactivation du service AI, l'interface de gestion **WebAgents Gestion** sera grise et affichée comme une demande désactivée. La page d'accueil de l'utilisateur cache l'entrée, et l'accès direct à l'adresse originale reviendra à la page d'accès. Après la réactivation, l'entrée est restaurée comme autorisé actuellement.
+
+## Fixez- vous un objectif
+
+### Sélectionner les sites Web et les comptes
+
+Cliquez sur **Nouveau but**. Tapez `{{` dans le champ d'entrée ou cliquez sur l'icône **Insérer le site** en bas à gauche. Continuez à taper pour filtrer par nom. Pour cet exercice, sélectionnez d'abord l'espace de travail **Salle d'information A**, puis le site SaaS **Tableau d'avis B**. Remplacez vos propres sites de test.
+
+![Insérer l'espace de travail, les sites SaaS, les sites internes et la navigation dans le cloud dans le menu du site Web](/images/v2/webagents-picker-en.png)
+
+Les sites Web insérés par un sélecteur sont automatiquement ajoutés à la portée d'accès de cette cible. Passer directement le nom du site ou d'autres objectifs de l'interrogatoire ne permettra pas d'accorder l'autorisation. Si vous avez plusieurs comptes sur le même site, veuillez vérifier les noms et les comptes de l'espace de travail. Après avoir supprimé la dernière balise d'un site Web, le système supprime les autorisations qui sont automatiquement ajoutées à la balise.
+
+::: {.callout-warning}
+**Enregistrer et exécuter**
+
+Les agents Web peuvent soumettre des opérations Web directement à la cible. La première pratique recommande d'utiliser uniquement des comptes de test en lecture pour noter clairement les opérations non autorisées. Ne saisissez pas de mots de passe, de codes de validation ou de jetons dans le prompt.
+:::
+
+### Essayez de faire une mise en route à travers la station.
+
+Commencez par des cibles de lecture uniquement sur le site de test. Utilisez un sélecteur pour insérer deux balises Web, puis ajustez les instructions suivantes selon le répertoire réel du site Web.
+
+```text
+Ouvrez [test Workspace A] et [test SaaS site B] respectivement pour voir leurs annuaires d'annonces respectifs.
+Le titre de la dernière annonce pour chaque disque. La page est enregistrée telle qu'elle était lorsque l'heure a été montrée.
+Le site est une collection de formulaires internes indiquant de quel site chaque enregistrement provient.
+S'il n'y a pas d'annonce ou de délai, veuillez noter dans le résumé. Seuls les résultats internes sont enregistrés.
+```
+
+Dans le diagramme ci-dessous, les deux balises rouges représentent les sites sélectionnés, et l'icône du curseur à côté **2** indique que deux ressources cibles ont été autorisées. La première pratique conserve le **Courez une fois.** et le modèle cible et l'intensité de pensée sont utilisés par défaut. Le modèle sélectionnable dépend de [Autorisation du modèle d'agent AI utilisé](https://www.sa2web.com/docs/fr/ai/platform) et l'intensité de la pensée dépend de la capacité du modèle.
+
+![La cible de l'annonce intersite a été insérée dans deux balises de site Web, et la méthode d'exécution est Exécuter une fois](/images/v2/webagents-compose-en.png)
+
+### Remplissez les critères d'acceptation et commencez
+
+Cliquez sur l'icône du curseur située en dessous de la case d'entrée pour ouvrir **Autorisation, normes et budget** (Accès, critères et budget).
+
+1. Vérifiez que les deux sites d'essai ont été sélectionnés. Les sites cités par l'interrogatoire ne peuvent pas annuler directement la sélection en supprimant d'abord la balise correspondante.
+2. En **Normes d'acceptation**, écrivez une exigence vérifiable pour chaque lettre. Lorsqu'il est laissé vide, le système utilise les 4000 premiers caractères du texte cible comme norme par défaut. Les objectifs plus longs suggèrent que les critères clés soient énumérés séparément.
+3. Il est également disponible en anglais et en français. **Cycle de vérification** Laissez vide et cliquez après vérification du budget cumulé. **Gardez les objectifs**. Si vous ne voulez exécuter qu'une seule fois, confirmez que la case d'entrée ci-dessous ne montre toujours qu'une seule course.
+
+Dans ce cas, les trois critères d'acceptation suivants peuvent être utilisés.
+
+```text
+Les deux sites sont dans la même rangée, chacun avec une page source.
+Le titre et la date de la page sont conservés, et la date du message n'est pas affichée.
+Écrivez clairement sans préavis, écrivez clairement quand vous n'êtes pas accessible et ne devinez pas le contenu.
+```
+
+![Deux sites Web ont été sélectionnés, chacun remplissant une série de normes de résultats de vérification, le cycle de vérification étant laissé vide, le bas étant le budget cumulé.](/images/v2/webagents-options-en.png)
+
+Après avoir enregistré, recherchez par nom ou numéro dans **Mon but** (e.g. `GOAL-000001` ). Lorsque des informations doivent être ajoutées, réexaminées ou restaurées à l'objectif suspendu, elles peuvent être réduites à **À traiter** : La première étape consiste à vérifier les résultats de l'essai dans l'ordre [Exécution et acceptation](https://www.sa2web.com/docs/fr/ai/webagents#activity) et à décider si le cycle de contrôle doit être activé.
+
+### Règles de navigation dans le cloud
+
+Lors du choix d'un navigateur cloud, sélectionnez une connexion directe depuis le sélecteur de site Web, une instance d'un serveur proxy de navigateur cloud disponible ou un navigateur web isolé autorisé, et remplissez l'adresse de départ HTTP ou HTTPS complète. Dans **Autorisation, normes et budget**, au moins une entrée **Règles de navigation dans le cloud** est remplie, une pour chaque ligne. Les règles utilisent le dénominateur commun.
+
+| Exemple de règles | Département de correspondance |
+| --- | --- |
+| `https://docs.example.com/notices/*` | Indique la voie commençant par `/notices/` sous l'hôte |
+| `https://*.example.com/news/*` | Parallèle des sous-domaines et des chemins spécifiés. Ajoutez un article séparé pour visiter `example.com` en personne |
+| `*` | Permet la validation par le système de toutes les adresses HTTP ou HTTPS. La règle doit être remplie en une seule ligne |
+
+Les règles de navigation en nuage s'appliquent aux itinéraires de navigation en cloud choisis. L'espace de travail, les sauts dans les sites Web SaaS et les sites internes le long des configurations du site et l'accès aux sessions en cours.
+
+Par exemple, la page de départ est `https://docs.example.com/notices/index.html` et la page de détails est `https://docs.example.com/notices/18.html` et une règle du graphique suivant peut couvrir les deux pages. Si vous cliquez sur l' annonce pour passer au même hôte `/articles/18.html` puis ajoutez-le séparément `https://docs.example.com/articles/*`. Remplissez le lien dans le **Règles du Cloud URL** et l'adresse de départ remplira toujours l'adresse spécifique.
+
+![Les règles de navigation dans le cloud ne permettent que les pistes de notification sous docs.example.com](/images/v2/webagents-cloud-en.png)
+
+32 règles peuvent être remplies au maximum. Ne pas inclure des chaînes de requête ou des points dans les règles. Lorsque le saut est rejeté, vérifiez les protocoles, les hôtes, les ports et les chemins de la page de destination réelle, puis ajoutez la plage requise.
+
+### Définir des cycles et des budgets
+
+Pour vérifier l'annonce une fois par heure, cliquez sur le bouton de l'horloge et remplissez le numéro **Cycle de vérification** `60` pour confirmer que le mode d'exécution change toutes les 60 minutes. Lorsque de nouvelles cibles sont construites, le mot prompt est utilisé toutes les 60 minutes: le début du tour identifie également le cycle. Il est recommandé d'ajouter uniquement les annonces nouvellement ajoutées après l'assemblage de la roue, sans marquer la nouvelle addition du cylindre inchangé et indiquer si une nouvelle notification est nécessaire.
+
+| Titres budgétaires | Comment comprendre | Vérifiez d'abord quand le volume est élevé |
+| --- | --- | --- |
+| Runs | Le nombre de fois qu'une tâche est exécutée. Une ronde peut inclure plusieurs pages Web de planification, de lecture et de révision | Re-test répété, demande de vérifier plusieurs sites Web une fois |
+| Appels de modèle | Plusieurs modèles demandés peuvent être exécutés simultanément | La page recherche le champ d'application, les conditions de jugement et les conditions de fin |
+| Les jetons | Partage de la part du gestionnaire et de l'agent Web pour enregistrer le nombre réel d'appels retournés | Qu'il s'agisse d'une page complète, d'un long papier ou d'une grande quantité d'histoire |
+
+**Le budget cumulé** Le premier est l'utilisation de la roue. **Un budget supplémentaire pour chaque tour** Le nombre de tours peut être limité au maximum des limites cumulatives respectives. Les chiffres ci-dessous ne constituent qu'un exemple, la valeur initiale réelle étant attribuée par l'administrateur.
+
+![Le maximum cumulé est de 32 exécutions, 128 appels modèles et 256000 jetons, chaque tour étant limité à 8, 24 et 48000 respectivement](/images/v2/webagents-budget-en.png)
+
+Par exemple, 32 exécutions cumulatives autorisées ont été utilisées 29 fois. Même si la nouvelle ronde est jusqu'à 8 fois, il ne reste que 3 fois. La demande de modèle émise peut entraîner une utilisation réelle des jetons dépassant la limite. Les objectifs du cycle sont de reproduire les résultats des travaux toujours valides et de compléter les travaux qui ont expiré ou qui manquent au besoin.
+
+### Envoi de notifications et de demandes de réexamen
+
+Entrez `[[` dans le message cible ou complément, recherchez le destinataire par nom d'utilisateur, surnom ou nom de groupe, et sélectionnez **Envoyer des notifications** ou **Demande de réexamen**. Le message est clairement écrit dans le message et s'il est nécessaire d'attendre l'examen. L'utilisateur peut également sélectionner l'opération en premier et ensuite rechercher le destinataire.
+
+- **Envoyer des notifications** La prochaine étape est d'envoyer un message de chat normal et de continuer.
+- **Demande de réexamen** Une carte d'examen sera générée au cours de la session. Selon les étapes de l'examen, les résultats seront attendus et le contenu adopté par l'examen sera utilisé après approbation. Lorsque le refus, le délai ou les autorisations changent, la carte et la page d'exécution seront vérifiées.
+
+Veuillez utiliser les personnes ou groupes autorisés à recevoir ce contenu. Pour plus d' informations sur les autorisations de session et les notifications mises en place, voir [Chat en ligne](18-chat.qmd) et [Alertes de messages et dépannage](18-chat.qmd).
+
+## Afficher l'exécution et l'acceptation
+
+Ouvrez la cible nouvellement sauvegardée et consultez **Plan et éléments de travail** (Plan et travail). Le présent document est un exemple de mise en œuvre. La planification et la lecture de l'espace de travail A ont été achevées et le site Web B est toujours en cours de fonctionnement. Le côté droit montre la première roue, qui a été utilisée dans trois exécutions et sept appels de modèle.
+
+![La page d'exécution montre deux des trois tâches terminées, le site Web B est en cours d'exécution, et le côté droit montre les tours et l'utilisation cumulée](/images/v2/webagents-exec-en.png)
+
+**Vérifiez la source et voyez le résumé lors de la réception.** La première étape consiste à lancer deux pages Web, qui sont le site de contrôle, l'original et la date de l'annonce. Si le site B revient à la page de connexion, le compte sera réinitialisé. L'utilisateur ne peut pas lire le journal et l'interface utilisateur sans avis et doit enregistrer les journaux séparément pour éviter de juger mal le log-in comme ne pas être mis à jour.
+
+- **Plan et éléments de travail** La première phase du projet sera la planification, les opérations en ligne, le traitement interne et l'examen. Les étapes sont de voir les outils qui ont été enregistrés, de retourner et de recevoir des informations. Lorsque le modèle fournit un contenu de pensée qui peut être affiché, il peut être consulté dans l'appel de modèle correspondant. Cliquez sur **Attention !** pour sélectionner les étapes à traiter.
+- Lorsque les étapes de la page Web sont exécutées, une vue d'avance en temps réel apparaît si un élément de travail a été créé qui peut être partagé. Dragage de l'ajustement de bord, cliquez sur prévisualisation pour ouvrir une page partagée sur la nouvelle page de balise. Envoyez uniquement des liens à des personnes qui ont le droit de consulter la page actuelle.
+- **Les résultats et les preuves** Source et résultat vérifiables. Les champs qui nécessitent des preuves sur le Web doivent être conservés sur la page d'origine. Pour rédiger un résumé, réécrire ou formater une conversion en une demande de livraison ultérieure, le système peut conserver les éléments de preuve originaux et traiter ensuite le résultat.
+- Lorsque vous écrivez une page Web qui est explicitement demandée, vérifiez la réponse du site Web pour cette étape. Si vous avez besoin de publier un avis, veuillez noter quelles pages visiter, quels champs vérifier et comment terminer quand ils ne sont pas disponibles. Lorsque vous rencontrez une incertitude de retour ou une panne de fenêtre, vérifiez l'état réel du site cible et décidez si vous voulez le faire à nouveau. Le contenu qui a été envoyé, publié ou soumis est enregistré sur le site internet cible. Si vous êtes invité à vous retirer, veuillez le traiter sur le site cible.
+
+Après la fermeture de la page de balise utilisateur, l'interface d'administration peut continuer à être réglée. Les pages Web fonctionnent en utilisant des instances de navigateur et des sessions efficaces. Lorsque l'instance est hors ligne ou redémarrée, le système recycle les ressources en fonction de l'état d'exploitation et réorganise les travaux rétablies en fonction des conditions de récupération. Retournez à la cible pour voir les dossiers et les suivis.
+
+## Ajouter des demandes, faire une pause et arrêter
+
+| Action | Comment utiliser |
+| --- | --- |
+| **Après la prochaine ronde** (suite) | Dans la course, le message est envoyé sous forme de supplément, qui est trié par défaut après la ronde courante et affiché au-dessus de la case d'entrée. Une fois le but unique terminé, des exigences supplémentaires peuvent être introduites dans le but initial, combinant les résultats du tour précédent pour commencer le tour suivant. La séquence des exigences complémentaires pour les objectifs du cycle est traitée lors de la planification ultérieure |
+| **Ajustez la roue de courant** (Steer) | Cliquez sur le message à traiter à côté du message complémentaire **Ajustez la roue de courant**. Après le retrait de l'élément de travail actuel et la publication de la liste, le système réorganise les travaux non achevés en fonction de nouvelles exigences, en citant des résultats vérifiés. |
+| **Re-exécution selon les conditions prévues à l'origine** | Une fois atteint l'objectif unique, un nouveau tour est ouvert comme indiqué sur la page des détails. Les documents historiques conservés, ainsi que le budget cumulé restant |
+| **- Il est en train de courir instantanément.** | La cible cyclique peut être activée à l'avance à partir de la page de détails en attendant la prochaine vérification |
+| **Suspendue / restaurée** | Après la suspension, arrêtez de continuer à planifier. Une fois l'autorisation, le budget ou les informations complétés, il peut se poursuivre dans un état de récupération autorisé |
+| **Arrêtez la tâche d' un agent web AI** | En **Plan et éléments de travail**, arrêtez d'exécuter une tâche Web. D'autres étapes indépendantes encore ouvertes |
+| **Arrêtez l'objectif** | Cesser le calendrier de suivi de l'objectif et demander un retrait en cours de route. Une copie peut être créée à l'aide de **Copiez le but.** lorsqu'une tâche doit être réinitialisée selon la même demande |
+
+### Comment choisir la prochaine étape
+
+- **Comparer les dates après la fin de ce tour**. Les annonces récemment publiées indiquent quelle mise à jour est envoyée sur le site. Gardez la vapeur dans le prochain tour, et laissez la roue terminer la collection en premier.
+- **Found the wrong round of the exam**. Envoyez un message pour voir l'annonce du système, sautez le lien de la campagne marketing et cliquez sur le lien à côté du message de la file d'attente pour ajuster le contour actuel. Les opérations de page Web terminées ne seront pas révoquées en conséquence.
+- **Adding a third site**. Les messages supplémentaires ne peuvent se référer qu'aux sites Web autorisés par la cible actuelle. Lors de l'expansion, utilisez le modèle pour modifier le modèle ou copiez le modèle cible pour vérifier à nouveau le site Web, le cycle et le budget. La copie est réalisée de manière indépendante et nécessite une réaffirmation de l'autorisation, sans hériter des résultats des objectifs originaux.
+- **On peut continuer plus tard.**. La première pause et attendre la fin de l'opération. La cible ne peut pas être restaurée après son arrêt.
+
+Le mot cible est de 12 000 caractères ou plus, tandis que le supplément nécessite 4 000 caractères ou moins.
+
+## Gestion et suivi
+
+Entrez l' interface de l' administrateur **AI gestion → WebAgents gestion**. Chaque bloc utilise des autorisations de rôle d'administrateur indépendantes.
+
+| Les blocs | Autorisations de rôle | Opérations de gestion exécutables |
+| --- | --- | --- |
+| **Liste des objectifs** | WebAgents Gestion | Sélectionnez par l'utilisateur ID et le statut. Accéder à des éléments de travail détaillés, exécuter des enregistrements d'historique et de gestion, suspendre ou arrêter les objectifs au besoin |
+| **Configuration de l'agent de gestion** | Configuration de l'agent de gestion | Définir le budget par défaut pour les nouveaux objectifs, le nombre de propositions pour chaque plan, le nombre maximum d'échecs pour chaque poste de travail et ajouter des instructions supplémentaires pour chaque étape. La nouvelle acquisition utilise la dernière stratégie après la sortie |
+| **Liste partagée et partagée** | Paramètres d' exécution de l' agent | Modifié en haut de **Configuration de l'agent de gestion**. Les noms et les noms sont partagés avec l'agent portable, l'agent du flux de travail et les missions en temps opportun. Après la réduction du quota, la libération progressive de l'occupation est mise en œuvre. |
+| **Agents effectuant la surveillance** | Agents effectuant la surveillance | Voir le nombre d'occupations et d'activations, le travail à obtenir, le nombre total d'instances en ligne, les sauvegardes et **Exécuter et restaurer les enregistrements**. Surveillance des mises à jour des pages actuelles environ toutes les 15 secondes |
+
+La liste cible, les détails cibles et les enregistrements d'exécution et de récupération peuvent être changés à 10, 20 ou 50 éléments par page. Lors de l'affichage de l'enregistrement, le numéro cible, le numéro de l'élément de travail et le numéro d'exécution sont utilisés pour voir les étapes que l'utilisateur voit.
+
+## Questions fréquemment posées
+
+| Symptome | Que vérifier d'abord |
+| --- | --- |
+| Je ne trouve pas de menu WebAgents ou gérer la page grise | La passerelle AI est activée ? Les utilisateurs doivent avoir à la fois les autorisations AI agent et WebAgents. |
+| Les sites Web ne peuvent pas être sélectionnés, les étapes de page ne peuvent pas être alignées ou connectées | Vérifiez l'autorisation du groupe d'utilisateurs, les serveurs proxy ou les routes d'isolement sélectionnés, les instances de navigateur en ligne, les noms partagés et l'état de connexion des comptes du site Web |
+| Exiger que les règles d'adresse de navigation dans le cloud soient vides ou non correspondantes | Les nouvelles règles, protocoles, hôtes, ports et chemins sont vérifiés. Utilisez un sélecteur de site Web pour confirmer l'itinéraire réel et l'adresse de départ |
+| Ne pas soumettre ou accepter les résultats | L'étape d'échec consiste à vérifier les champs ou les preuves manquants. Le format des champs à citer, l'origine de la page et les dates, les devises, les unités, etc. Rationalisez les champs inutiles et réduisez la portée de recherche |
+| Un indice de budget cumulé ou épuisé | Dans l'aperçu de l'exécution, regardez l'utilisation cumulée et la roue actuelle, confirmez l'expiration des temps d'exécution, appelez le modèle ou le jeton et ajustez le **Définitions budgétaires**. L'utilisation modèle de l'agent directeur et les étapes web sont toutes les deux incluses dans le budget cible |
+| Rapidement atteindre la limite d'appel de modèle à une seule course | La limite actuelle est de 128 appels par tour. Tout d'abord, restreignez la plage de tâches de la même étape, écrivez l'emplacement et les conditions d'arrêt, puis reprenez l'exécution |
+| Temporaire, aucune progression ou risque de réexpédition après le redémarrage de l'affaire | Les opérations antérieures et ultérieures du même poste de travail au **Exécuter et restaurer les enregistrements** sont contrôlées. L'examen du site et le contenu réel de l'action écrite sont vérifiés avant de décider de restaurer ou de restaurer le site. |

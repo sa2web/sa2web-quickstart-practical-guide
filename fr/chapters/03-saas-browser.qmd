@@ -1,0 +1,249 @@
+# Donner accès aux commandes au service client
+
+Donnez à `alice` l'accès au service à la clientèle → commandes du portail utilisateur et demandez-lui de rechercher une commande spécifique. Alors connectez-vous comme `bob`, qui n'a pas de permission, et vérifiez s'il peut voir la même entrée. Laissez les auto-renouvellements, les proxies et les espaces de travail non configurés pour le moment.
+
+## Découvrez qui s'est inscrit et où.
+
+Les administrateurs allouent des ressources au panneau de contrôle. Les employés utilisent le `alice` Log dans le Sa2web. Le site Web de commande identifie le compte d'entreprise en fonction de la session de connexion enregistrée dans le système de navigateur. Pour faciliter la comparaison, le présent chapitre nomme le compte d'entreprise et ses registres de contrôle de gestion `support01`, sans mot de passe associé.
+
+| Objets | Exemple | Le but |
+| --- | --- | --- |
+| Classification du site | Service à la clientèle | Aider les utilisateurs à trouver le système de commande à l' avant-première |
+| Site de la réception | Les commandes | Enregistrer l'adresse d'entreprise `https://orders.example.com/` et le même site Web ne nécessite que [Enregistrez-vous une fois.](https://www.sa2web.com/docs/fr/admin/sites) |
+| Classification des comptes | Nom `support`, balise "Service à la clientèle" | Décide quels liens d'accès sont fournis aux utilisateurs pour le groupe de comptes et quels objets sont sélectionnés lors de l'autorisation du groupe d'utilisateurs |
+| Compte de navigateur Web | `support01` | Sites Web connexes, classification des comptes et exemples de navigateurs. Les administrateurs se connectent à partir de cet enregistrement sur le site Web de l'entreprise et remplissent l'enregistrement |
+| Exemples de navigateur | `orders01` | Exécution du système de commande et maintien du statut de connexion dans l'environnement |
+| Groupe d'utilisateurs | Le premier est le "Support" | Décider quelles plateformes les utilisateurs peuvent utiliser la passerelle de service à la clientèle |
+
+## Préparation de deux membres du personnel et d'un navigateur
+
+1. Dans " Gestion du navigateur → Liste du navigateur ", confirmez que `orders01` est en cours d'exécution. Si aucune instance disponible n'existe, complétez l'exercice de démarrage pour [Chapitre 2](02-cloud-browser.qmd).
+2. Ajouter respectivement `alice` et `bob` à la "Gestion des utilisateurs → Liste des utilisateurs". Remplissez les boîtes de courrier de test respectives, les mots de passe, sélectionnez "Activer" et sauvegarder.
+3. Entrez dans la liste Gestion du groupe utilisateur → Liste du groupe utilisateur, cliquez sur Ajouter un groupe utilisateur, créez `Support` (groupe de service client). Cliquez sur "Utilisateur" dans le groupe, sélectionnez `alice` et enregistrez-le. Réouvrir la liste des membres, confirmant que `bob` n'a pas été ajouté.
+
+![Nom du groupe de support utilisé lors de la création d'un groupe de clients](/images/v2/groups-add-en.png)
+
+Préparez un site Web de test qui peut être consulté à plusieurs reprises. Si vous utilisez la page d'exercice avec le livre, veuillez confirmer que le système de navigation peut accéder au site Web selon les instructions fournies. La page pratique vérifie les résultats des entrées et des requêtes, et l'authentification des connexions et des sessions nécessite une vérification supplémentaire sur le site de test activé pour les connexions.
+
+## Créer une classification et un site web
+
+Les administrateurs doivent gérer la liste des pages Web et des pages Web pour la liste des autorisations du menu. Si vous ne trouvez pas l'entrée, veuillez consulter le [Rôle et autorisations des administrateurs](https://www.sa2web.com/docs/fr/admin/users#admins-and-roles). Aucune instance de navigateur n'est requise pour être liée à un site Web ou un mot de passe de compte d'entreprise est nécessaire pour s'inscrire.
+
+Utilisez par exemple le système de commande: en anglais, les croquis `Customer Service` le classement correspondant du service à la clientèle, `Orders` le site Web correspondant du système de commande. Exemple de changement de nom de domaine à l'adresse commerciale réelle.
+
+### Étape 1: Créer ou réutiliser une classification
+
+Les données de saisie **Gestion du site → Classification des sites**. Si une catégorie de service à la clientèle existe déjà, elle peut être directement classée comme [Ajout d' un site web](https://www.sa2web.com/docs/fr/admin/sites#add-site). Une seule catégorie peut accueillir plusieurs sites Web, tels que les systèmes de commande, les systèmes de commentaires et les requêtes de retour.
+
+![Liste des gestionnaires de classement des sites Web, classement du service client avant les opérations de financement, de modification et de suppression à droite](/images/v2/sites-catesite-en.png)
+
+Cliquez sur le bouton en haut à droite pour ajouter le bouton catégorie (Ajouter catégorie), remplissez les deux éléments suivants et soumettez.
+
+| champ | Exemple | Qu'est-ce qui est à entrer ? |
+| --- | --- | --- |
+| Nom de catégorie | `Customer Service` | Il est nécessaire, ne peut pas être renommé avec les classifications existantes. Il est recommandé d'utiliser des noms d'entreprise reconnaissables par les utilisateurs |
+| Une sorte | `10` | Le petit numéro est dans la première rangée, et le temps libre est économisé par `0`. |
+
+![Classification ajoutée du service à la clientèle avec une valeur de classement de 10](/images/v2/sites-addcatesite-en.png)
+
+La liste est présentée et retournée pour confirmer le nom et l'ordre de la classification. Par exemple, pour placer le service après-vente entre le service client classé 10 et le service financier classé 20, il peut être classé 15. Cliquez sur le stylo situé à droite de la classification lors du changement de l'ordre.
+
+**La classification des sites Web est différente de la classification des comptes SaaS.** Le service client est utilisé pour les sites Web de classification. Le serveur de service à la clientèle ne peut lire les paramètres que pour distinguer les comptes d'entreprise dans le système de commande, configuré en [Les sites SaaS](https://www.sa2web.com/docs/fr/admin/saas). La création d'une classification de site Web ne donne pas à elle seule les droits d'accès.
+
+### Étape 2: Registrez votre entrée sur le site
+
+1. Entrez **Gestion du site → Liste des sites** et recherchez par nom de site ou nom de domaine pour confirmer si le même site est déjà disponible. Modification directe ou configuration de l'accès lors de l'enregistrement.
+2. Cliquez sur Ajouter site, remplissez le nom du site et l'adresse complète, puis sélectionnez la catégorie que vous allez créer ensuite.
+3. La première fois que vous y accédez, vous pouvez laisser deux champs de mise à jour vides, en gardant la " Séparation de compte de bureau mobile " non sélectionnée. Cliquez sur "Envoyer" et retournez à la liste des sites Web pour vérifier les résultats.
+
+![Ajoutez le site Web du système de commande, remplissez l'adresse de la passerelle et sélectionnez la classification du service client, renouvellez les paramètres et gardez-les vides](/images/v2/sites-addsites-en.png)
+
+| champ | Exemples ou suggestions | Des choses à surveiller |
+| --- | --- | --- |
+| Nom | `Orders` | Il est nécessaire. Le même nom ne peut pas être utilisé à plusieurs reprises, et une nouvelle catégorie ne peut pas être renommée |
+| URL | `https://orders.example.com/` | Si nécessaire, les adresses ne peuvent pas être dupliquées avec les sites Web existants. Remplissez les adresses stables que les utilisateurs peuvent utiliser chaque fois qu'ils se connectent, et gardez les ports et les routes nécessaires pour les affaires |
+| Catégorie | `Customer Service` | C'est à vous de décider. Si la liste de téléchargements manque d'une nouvelle classification, confirmez que la classification a été enregistrée et rouvrez la fenêtre Ajouter |
+| Logo | Cliquez sur le bouton pour télécharger l'image | Facultatif. Il est recommandé d'utiliser une image carrée de 100 × 100 pixels pour vérifier l'aperçu après le téléchargement |
+| Introduction | Commande de requête et état de livraison | Facultatif. Expliquer l'utilisation du site Web et faire la distinction entre les systèmes qui sont proches des noms |
+
+Ne pas enregistrer le URL d'un billet d'entrée unique, de la signature temporaire ou de la pièce d'identité de réunion comme entrée. Si vous passez à la page détails d'une commande après vous être connecté, il est recommandé de rouvrir la page d'accueil de l'entreprise et de confirmer que l'adresse peut être réutilisée, puis de vous inscrire à nouveau.
+
+### Étape 3: Vérifiez la liste des sites
+
+![Liste des sites Web indiquant la classification des commandes, l'adresse, l'intervalle de rafraîchissement et l'état de séparation des comptes de bureau mobiles](/images/v2/sites-sites-en.png)
+
+La case de recherche prend en charge la recherche par nom ou adresse, sans aucune différence de taille. L'entrée `orders.example.com` est l'emplacement du site d'échantillonnage. Cliquez sur le bouton pour réinitialiser le bouton pour effacer les conditions du filtre.
+
+Vérifiez la classification, le nom et l'adresse. L'intervalle de rafraîchissement de l'exemple est indiqué sous forme de ligne courte, et la séparation du compte de bureau mobile est indiquée sous la forme N°. **Les liens d'adresse de la liste seront ouverts directement sur la nouvelle page de la balise**. Pour vérifier l'autorisation du groupe utilisateur, l'environnement du navigateur et l'identité de l'entreprise, accéder à l'entrée principale de l'utilisateur réel.
+
+## Donner un compte client au site
+
+Vous devez créer une liste de sites SaaS et une connexion SaaS. Tout d'abord, créez une classification de compte et ajoutez un enregistrement de compte de navigateur à cette classification.
+
+### Gérer la classification des comptes
+
+1. Allez au **Gestion du site → Liste des sites SaaS** et cliquez sur le lien vers l'onglet de classification des comptes en haut de la page.
+2. Pour trouver le site cible par le nom du site ou URL, cliquez sur l'onglet pour la classification du compte administratif de la banque.
+3. Remplissez un nom et une étiquette pour chaque ligne. Le nom ([[ `name` ]) n'est utilisé qu'en lettres et en chiffres et ne peut pas être répété sur le même site Web. L'étiquette (( `label` ) est utilisée pour afficher l'utilisateur final avant.
+4. Par exemple, ajoutez `support` et collez la couche service client. La liste des sites Web SaaS est enregistrée et retournée.
+
+![La page de classification des comptes administrateurs, où se trouve le système de commande, contient des classifiateurs de comptes administrateurs et la configuration du classifiateur de compte avec deux boutons](/images/v2/saas-types-en.png)
+
+Deux boutons adjacents sur la page Web. Cliquez sur **Gérer les catégories de comptes** pour ajouter des balises de suppression ou de modification. Le côté droit **Configuration de catégorie de compte** est utilisé pour ajuster les paramètres déjà classés. Sélectionnez le premier lors de la création de la classification.
+
+![Commandes Modifier la fenêtre de tri du compte, remplir le support à gauche et le support de l'étiquette avant à droite](/images/v2/saas-type-en.png)
+
+Dans la liste des enregistrements après vérification `support:Support`. Le préfixe à gauche est le nom de la classification et à droite l'étiquette d'affichage. Lorsque vous ajoutez un compte de navigateur, la case déroulante affiche la balise. Si l'étiquette est proche, veuillez consulter le nom et le site internet correspondant ici.
+
+::: {.callout-warning}
+**Vérifiez les références avant de modifier la classification**
+
+Ne changez le nom et l'étiquette que lorsque vous changez le texte. Le changement de nom sera supprimé et le nouveau processus de classification sera effectué en conséquence. Le système refusera de supprimer le contenu collaboratif ou le compte de navigateur du site Web lorsqu'il fait encore référence à la classification originale. La suppression réussie de la catégorie supprime également les enregistrements d'autorisation correspondant du groupe d'utilisateurs et de l'allocation du compte d'utilisateur.
+:::
+
+### Ajoutez un compte et connectez-vous sur le site Web de l'entreprise
+
+Ajoutez le compte dans le coin supérieur droit de la case au **Gestion du site → Liste des sites SaaS**. Remplissez quatre éléments de haut en bas et cliquez sur Soumettre. Ce formulaire ne nécessite pas le mot de passe du site Web de l'entreprise.
+
+![Pour Orders, sélectionner le navigateur orders01 et la catégorie Support, puis saisir le nom de compte support01](/images/v2/saas-add-en.png)
+
+| champ | Value d'exemple | Méthodes de sélection |
+| --- | --- | --- |
+| Sélectionnez le navigateur | `192.0.2.10/orders01` | Confirmation des instances basées sur l' adresse de la machine et le navigateur ID, en particulier attention à plusieurs navigateurs sur la même machine |
+| Sélectionner le site | `Orders` | Vérifiez en même temps le nom et l'adresse du site Web pour éviter de choisir mal l'environnement d'essai |
+| Sélectionnez la catégorie de compte | `Support` | Le site n'est classé en catégorie qu'après son sélection. Re-vérifier la classification après avoir changé le site |
+| Nom du compte | `support01` | Il est recommandé d'être cohérent avec l'identité des entreprises, facile à rechercher et à communiquer. Nom du compte non utilisé pour remplir automatiquement les formulaires d'inscription sur le site Web d'entreprise |
+
+#### Première connexion terminée
+
+Lors de l'utilisation d'une page de pratique basée sur un livre, il suffit de cliquer sur la page " Login " du panneau de contrôle de l'administrateur pour ouvrir la page et de consulter manuellement A100.
+
+1. Retour à la liste, recherche par nom de compte `support01`. Le nouvel enregistrement est que le groupe a été retiré. Après avoir vérifié l'adresse du site Web, le navigateur ID et la classification du compte, cliquez sur la flèche verte de la colonne d'exploitation pour vous connecter.
+2. Connectez-vous au système de commande dans un navigateur ouvert et complétez la vérification requise par le site Web de l'entreprise. Ouvrez un menu de profil ou de compte, vérifiez le nom d'utilisateur réel, les organisations affiliées et les autorisations du service client.
+3. Retour sur l'état de vérification de l'interface de l'administrateur. Pour mettre à jour la balise, cliquez sur le bouton Éditeur de crayon, sélectionnez le bouton Connectez-vous et soumettez-le. Encore une fois, ouvrez la connexion depuis la passerelle de connexion, confirmant que la session est toujours valide.
+
+![Liste SaaS affichant support01 avec le statut Logged In, le navigateur orders01 et la catégorie support](/images/v2/saas-list-en.png)
+
+::: {.callout-tip}
+**Distinguer les balises d'état, les sessions réelles et les autorisations d'accès**
+
+Modifier le menu connecté ou désactivé ne met à jour que les balises de l'interface de gestion. Pour quitter un site Web d'entreprise, veuillez effectuer l'opération de sortie du site Web dans le navigateur correspondant. Pour arrêter de fournir un accès à un groupe d'utilisateurs, modifier l'autorisation SaaS pour ce groupe. Si le site Web est activé [Réhabilités à temps](https://www.sa2web.com/docs/fr/admin/sites#refresh), confirmez que le compte est marqué comme un compte connecté et que les instances sont en cours d'exécution.
+:::
+
+### Autorisé par classification des comptes
+
+1. Le nombre d'utilisateurs qui ont participé à **Classification de la liste → Classification des listes** n'était que de `alice` parmi les "utilisateurs" de `Support`.
+2. Cliquez sur le "site web SaaS" du groupe. Les différentes branches de classement des comptes du même site sont affichées. Vérifiez le nom du site, l'adresse et la classification du compte en sélectionnant la ligne "Service à la clientèle" dans le système de commande et en l'enregistrant.
+3. En utilisant la partie avant du login `alice`, ouvrez le "Système de commande" dans la catégorie "Service client" pour vérifier l'état de connexion réel. Lorsque vous devez ouvrir l'entrée "libre seulement" en même temps, préparez le compte pour la catégorie "libre seulement", puis autorisez le compte correspondant.
+
+![L'équipe de service à la clientèle sélectionne la ligne de support pour les commandes uniquement, et la ligne de lecture uniquement reste non sélectionnée](/images/v2/saas-group-en.png)
+
+Les adresses des deux liens d'accès figurant dans le tableau ci-dessus sont exactement les mêmes, à l'exception de la distinction dans la dernière colonne, "Classification du compte". La lumière bleue indique qu'elle a été sélectionnée.
+
+**Enregistrer par page lorsque vous changez de page à page.** La case de sélection complète de l'en-tête ne modifie que l'état sélectionné de la page en cours. Envoyer la sélection de page actuelle et la classification non sélectionnée lorsque sauvegardée. Avant de changer le code de la page, de rechercher d'autres sites Web ou de réfilter, enregistrez les modifications à la page actuelle, puis entrez à nouveau Confirmation.
+
+Les autres autorisations fonctionnelles, les serveurs proxy et l'espace de travail doivent être définis séparément dans [Gestion du groupe](07-users-permissions.qmd). Pour un accès temporaire via le lien, voir [Gestion de la collaboration](04-collaboration.qmd):
+
+## Confirmer les résultats de deux séances
+
+Ouvrez `https://<APP_DOMAIN>/app/login` à partir du profil de navigateur indépendant et changez l'emplacement au nom de domaine ou à l'adresse réelle. L'administrateur clique directement sur l'adresse de la liste des sites pour sauter l'entrée utilisateur qui est principalement vérifiée.
+
+| Qui vient le faire ? | Opérations | Ce qu'il faut voir dans le succès |
+|---|---|---|
+| Alice. | Entrez "Service client", ouvrez le système de commande et entrez le numéro du formulaire d'essai après la requête. | La page de pratique renvoie à la demande de retour A100, le statut étant livré. |
+| Alice. | Fermer les fenêtres et revenir par la porte | Le vrai site montre toujours l'identité attendue. Si vous souhaitez vous connecter, vérifiez la session à partir des enregistrements de compte du panneau de contrôle de l'administrateur. |
+| Bob est là. | Connectez-vous à un autre profil de navigateur natif | Vous ne pouvez pas voir cette entrée d'invité. Si vous pouvez le voir, vérifiez les autres catégories de Bob et les catégories d'autorisation. |
+
+Si les deux ne peuvent pas voir l'entrée, rouvrez les deux tables de membres du groupe et d'autorisation SaaS, en recherchant respectivement `alice` et `support`. Si vous voyez l'entrée mais que vous ne pouvez pas entrer, vérifiez l'état du `orders01` et le lien du `support01`. Deux contrôles distincts pour déterminer si l'aluminium correspondant est admissible à l'aluminium et quel aluminium environnemental est utilisé après l'entrée de l'aluminium.
+
+C'est un bon début. [Les liens de collaboration](04-collaboration.qmd) Ce qui suit explique pourquoi le même employé peut toujours avoir accès au compte d'origine après l'ajout du compte ou la modification de la configuration.
+
+## Comment les utilisateurs attribuent des comptes lorsqu'ils ouvrent un site Web
+
+Lorsqu'un utilisateur ordinaire accède à un navigateur à partir d'une entrée SaaS et que cette information n'est pas spécifiée, le système recherche le compte attribué à cet utilisateur dans la catégorie des comptes autorisés. Lorsque les enregistrements de compte originaux ne sont pas trouvés, le système tentera de rechercher par le nom du compte enregistré. Lorsque vous ne pouvez toujours pas le trouver, sélectionnez un compte dans la catégorie et enregistrez la relation de distribution, avec un accès prioritaire pour la réplication ultérieure.
+
+**Les comptes de la même catégorie peuvent être partagés par plusieurs utilisateurs.** Par exemple, lorsqu'un serveur de service client est classé comme un seul compte, plusieurs utilisateurs autorisés peuvent accéder au système de commande en utilisant ce compte. Lorsque les autorisations d'entreprise doivent être isolées, les comptes avec des autorisations différentes sont placés dans différentes catégories et autorisés séparément. Le nouveau compte ne redistribuera pas automatiquement les utilisateurs.
+
+### Exemple: Deux comptes de la même catégorie
+
+Supposons qu'Alice, membre de l'équipe de service à la clientèle, soit affectée au `support01` quand elle vient la première fois. Des administrateurs ultérieurs ont ajouté la même catégorie. `support02`.
+
+| Action | Résultat attendu |
+| --- | --- |
+| Alice rouvre la page après qu'elle soit fermée | Utilisation continue pendant que l'allocation initiale est toujours valable `support01` |
+| Les nouveaux membres ouvrent pour la première fois l'entrée du restaurant de Jiajing | Peut être utilisé `support01` ou `support02` sans garantir une distribution rotative |
+| L' administrateur ne marquera que `support01` comme un journal de déconnexion | La distribution originale peut encore y être indiquée. La page vue par l'utilisateur dépend de l'état de connexion réel |
+| Les registres de compte originaux ont été supprimés et aucun compte de remplacement portant le même nom n'a été mis en place. | La prochaine fois que vous visiterez, essayez de choisir parmi les comptes restants de cette catégorie. S'il n'y a pas de compte dans la catégorie, le prompt ne sera pas disponible |
+
+Par conséquent, les comptes de la même catégorie devraient disposer de privilèges commerciaux et d'une gamme de données étroite. Il n'est pas possible de s'attendre à ce qu'un nom de compte qui contient uniquement des lecteurs soit attribué uniquement aux lecteurs.
+
+## Maintenir la classification et les comptes
+
+| Que faire ? | Entrées et notes de fonctionnement |
+| --- | --- |
+| Configuration séparée pour un compte spécifique | Dans la liste des sites Web SaaS → Gérer l'onglet de classification des comptes, trouvez le site Web, cliquez sur l'onglet configuration pour la classification des comptes et sélectionnez Modifier et enregistrer après la classification. |
+| Configurer des serveurs proxy, des mots sensibles ou des scripts pour un seul compte | Cliquez sur l'onglet de l'onglet configuration Java dans la liste des sites Web Java SaaS et enregistrez la configuration après modification. |
+| Afficher le processus d'utilisation du compte | Ouvert dans la configuration de compte [Enregistrement et lecture](10-record-replay.qmd) et enregistré. Retournez à la liste et cliquez sur l'icône verte de jeu du compte pour voir la session. |
+| Remplacez le navigateur | Cliquez sur le bouton de modification, sélectionnez de nouvelles instances et enregistrez-les. La session de connexion du navigateur d'origine ne sera pas migrée, alors veuillez vérifier à nouveau l'état de connexion dans la nouvelle instance. Les fenêtres d'édition ne peuvent pas modifier le site Web ou la classification du compte. |
+| Supprimer les données du compte | Confirmer que l'instance correspondante est en cours d'exécution, vérifier le compte et le navigateur ID, notifier l'utilisateur concerné du travail enregistré, et cliquer sur l'icône de grattage pour supprimer les données. L'opération n'est pas révocable et peut nécessiter de la réenregistrer après sa fin. |
+
+### Modifier le navigateur lié au compte
+
+Par exemple, l'instance initiale `orders01` est sur le point d'être interrompue et exige que `support01` soit re-lié à `orders02`. Tout d'abord, confirmez que les nouvelles instances peuvent accéder au système de commande et organiser pour les personnes qui utilisent déjà le compte pour enregistrer le travail.
+
+1. Recherchez `support01` et enregistrez le navigateur original ID, le site Web et la classification du compte, puis cliquez sur le bouton de modification.
+2. Sélectionnez dans le menu `orders02` du navigateur. Le schéma suivant modifie le statut de " LED " à " LAD " pour marquer le nouvel environnement qui est encore en cours de vérification. Envoyez une fois que le nom du compte a été enregistré.
+3. Revenir à la liste, vérifier que le navigateur ID est mis à jour. La nouvelle instance est utilisée pour compléter l'enregistrement des activités et vérifier l'identité, et mettre à jour les balises d'état.
+4. L'utilisateur qui a précédemment accédé à cette entrée rouvre le compte pour confirmer qu'il est entré dans le compte commercial prévu. Si le même compte est utilisé pour le contenu de collaboration, veuillez vérifier simultanément l'entrée de collaboration.
+
+![Lors du rattachement de support01 à orders02, un message indique que la session ne sera pas transférée](/images/v2/saas-edit-en.png)
+
+### Supprimer, supprimer les données et restaurer les autorisations
+
+| Le but | Les opérations à effectuer |
+| --- | --- |
+| Un travailleur est dans le coma. | Vérifiez les autorisations requises pour vérifier les relations d'adhésion à son groupe d'utilisateurs et les nouvelles positions afin d'éviter d'affecter les autres membres des comptes partagés |
+| Un groupe n'a plus besoin de services à la clientèle | Supprimer la sélection des catégories correspondantes et les enregistrer dans le groupe "Sites Web SaaS" pour vérifier si les membres sont autorisés par d'autres groupes |
+| Nettoyer les données du navigateur provenant des comptes spécifiés | Utilisation de caoutchouc rouge. Vérifiez la séance après le nettoyage, connectez-vous au besoin. Ne l'utilisez pas pour annuler les autorisations |
+| Supprimer les enregistrements de compte non utilisés | Utilisation de poubelles rouges. Tout d'abord, confirmez s'il existe des comptes disponibles dans cette catégorie et quel statut d'entreprise l'utilisateur concerné peut entrer ensuite. |
+
+Le bouton `</>` dans la colonne Opérations est utilisé pour "administrer personnalisé API " pour afficher le nom du compte API, le chemin de la page, le temps d'arrêt et l'état activé. Un accès SaaS normal ne nécessite pas de configuration personnalisée API.
+
+## Mise à jour en temps réel et séparation des comptes mobiles et de bureau
+
+Cliquez sur le crayon jaune à droite du site Web pour ouvrir la page d'édition. Le tableau suivant montre deux paramètres distincts. Le système de commande nécessite un accès régulier à la page de vue d'ensemble, tout en nécessitant respectivement des connexions mobiles et de bureau.
+
+![Modifiez le site, renouvellez 30 minutes de temps, renouvelez l'adresse sur le tableau de bord, puis sélectionnez Séparation de compte de bureau mobile](/images/v2/sites-edit-en.png)
+
+### Comment remplir les paramètres de rafraîchissement
+
+- **Remplissez le URL** Il s'agit d'une page fréquemment visitée dans l'interface d'administration, qui est différente de la page d'accueil où les utilisateurs accèdent au site. Sélectionnez une page sécurisée, accessible à nouveau, en lecture uniquement après la connexion, comme `https://orders.example.com/dashboard` : Évitez d'utiliser les adresses pour la connexion, la soumission de commandes ou la modification des données.
+- **Intervalle de rafraîchissement (minutes)** Remplissez le nombre entier positif, par exemple `30`. L'interface d'administration est calculée en 20 minutes lorsque le URL est rafraîchi mais pas rempli en intervalles. La tâche est vérifiée une fois par minute et ajoute une petite quantité de latence aléatoire à l'exécution suivante, avec des temps d'accès réels susceptibles d'être légèrement tardifs.
+- **Arrêtez de vous rafraîchir à temps** Le temps de nettoyage renouvelle URLs et les économise. Seule l'espacement clair peut toujours être exécuté par défaut. Ne pas régler l'intervalle à 0 ou à négatif.
+
+Les mêmes paramètres de mise à jour du site Web seront utilisés pour les comptes SaaS et Workspace admissibles. Avant de modifier la nouvelle adresse, vérifiez que les deux entrées sont accessibles.
+
+| Mode d'accès | Vérifiez avant de se réchauffer |
+| --- | --- |
+| Les sites SaaS | Le compte de navigateur est marqué comme un navigateur connecté, et l'instance du navigateur lié est en cours d'exécution |
+| Espaces de travail | L'espace de travail est activé, l'instance du navigateur est liée, et l'instance existe toujours et est disponible |
+
+L'accès en temps opportun n'est pas garanti pour garantir que le statut de connexion d'un site Web d'entreprise reste valide. Si l'adresse de mise à jour a déjà été ajoutée à la page de connexion, il convient d'abord de vérifier la réunion du compte d'entreprise et la stratégie de connexion du site Web, puis de décider si l'intervalle de mise à jour doit être ajusté.
+
+### Quand séparer les comptes mobiles et de bureau
+
+Lorsqu'un site Web d'entreprise demande à un appareil mobile et à un ordinateur de bureau de maintenir l'état de connexion, sélectionnez " Compte de bureau mobile séparé " et enregistrez-le. L'utilisateur ouvre ensuite le même lien d'accès à l'entreprise depuis son ordinateur et son téléphone mobile respectivement pour vérifier l'identité de connexion réelle, les autorisations de page et la question de savoir si il doit se connecter à nouveau. Si vous souhaitez uniquement ajuster l'affichage de la page, vous pouvez d'abord voir les paramètres pertinents dans [Configuration du site](12-sites-inner-sites-config.qmd).
+
+## Questions fréquemment posées
+
+| Symptome | Pas de dépannage |
+| --- | --- |
+| Aucune recherche de sites Web ou de comptes | Recherche par nom ou adresse de site, recherche par nom de compte dans la liste des sites Web SaaS. Veuillez utiliser le mot clé correspondant après avoir changé de page. |
+| Ne peut pas supprimer ou renommer la classification de compte | Vérifiez les comptes [Contenu de collaboration](04-collaboration.qmd) et navigateur dans cette catégorie. Seul le nom original peut être modifié lorsque l'extrémité avant du texte est affichée. |
+| Aucune classification de compte disponible lors de l'ajout de comptes | Confirmez le site Web correct et enregistrez la catégorie pour le site dans la liste des sites SaaS → Gérer la classification des comptes. |
+| L' administrateur voit le compte mais pas de bouton de connexion | Vérifiez si le rôle d'administrateur dispose d'autorisations de connexion SaaS indépendantes. |
+| Les utilisateurs ne peuvent pas voir l'entrée | Vérifiez les membres du groupe d'utilisateurs et les lignes d'autorisation, en particulier pour vérifier la classification des comptes sous le même nom. |
+| Pas disponible pour la classification des comptes | Vérifiez s'il y a des comptes dans cette catégorie, s'il y en a encore des instances d'un navigateur lié, et confirmez que des instances peuvent être démarrées. |
+| Ouvert et toujours besoin de connexion | Vérifiez si le navigateur a été remplacé, si les données ont été supprimées, si la séparation des comptes de bureau mobile a été activée ou si les sessions du site Web professionnel ont expiré. Vérifiez à nouveau la connexion et l'entrée de connexion du compte correspondant. |
+| Utilisateur ID après ouverture n'est pas prévu | Vérifiez d'abord la balise d'entrée et l'autorisation du groupe d'utilisateurs, puis vérifiez l'authenticité des connexions réelles dans chaque navigateur de cette catégorie. Ne jugez pas par le nom de votre compte d'interface d'administrateur. |
+| Je ne trouve pas l'icône de jeu vert | Vérifiez si la configuration du compte a été ouverte pour enregistrer la réutilisation et le stockage. Les flèches vertes sont utilisées pour se connecter, au lieu de jouer des boutons. |

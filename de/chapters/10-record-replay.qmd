@@ -1,0 +1,94 @@
+# Sitzungen aufzeichnen und prüfen
+
+Zwei Support-Agenten nutzten das gleiche Geschäftskonto. Wie kann man erkennen, wer eine Handlung ausgeführt hat, wenn man nur den Zeitpunkt und den Namen des Berichts kennt? Üben Sie mit zwei überlappenden Tests.
+
+Die Aufnahme und Wiedergabe werden verwendet, um die Webseiten zu überprüfen, die Benutzer in ihrem Browser-System sehen und Operationen durchführen. Bei der Prüfung der Bearbeitung einer Bestellung kann der Betreiber beispielsweise von [Liste der Personen](https://www.sa2web.com/docs/en/enterprise/replay#by-user) und der geteilte Kundendienstkonto nur von [Liste der Konten](https://www.sa2web.com/docs/en/enterprise/replay#by-resource) suchen.
+
+Wenn Sie die Operation als wiederholbaren Schritt speichern möchten, verwenden Sie [Aufzeichnung von Arbeitsflüssen](19-workflow.qmd). Die Rücksendungen werden verwendet, um historische Sitzungen anzuzeigen und werden keine Formular auf der ursprünglichen Website erneut eingereicht.
+
+## Wählen Sie den Aufnahmerange
+
+Erste Bestätigung [Lizenz](https://www.sa2web.com/docs/en/appendix/license) dass es Aufnahmegefähigkeiten und Wiedergabefunktionen enthält. Konfiguration der für die Aufzeichnung erforderlichen Benutzergruppe- oder Ressourcenverwaltungsberechtigungen. Die Benutzer müssen weiterhin eine separate Zugriffsberechtigung für Websites, Konten oder Workspace erhalten.
+
+| Aufzeichnungsbedarf | Öffnen in der Admin-Schnittstelle | Konfigurationsmethoden |
+| --- | --- | --- |
+| Verfolgung des Prozesses einer Gruppe von Benutzern, die einen Besuch machen | [Gruppenführung → Gruppeliste](07-users-permissions.qmd) | Suchen Sie eine Benutzergruppe, klicken Sie auf "Autorisationen", wählen Sie "Aufzeichnung Wiedergabe" und speichern |
+| Aufzeichnung des Zugriffs auf ein internes System | [Webseitenverwaltung → Liste der internen Webseiten](06-inner-sites.qmd) | Öffnen Sie die Konfiguration der Zielseite, öffnen Sie das Register- und Wiedergabe-Tab im Registerschild "Vorgeordnete Konfiguration" und speichern Sie es |
+| Aufzeichnen Sie die Nutzung eines SaaS-Kontos | [Webseitenmanagement → Liste der SaaS-Webseiten](03-saas-browser.qmd) | Finden Sie das spezifische Konto unter der Seite, öffnen Sie die Kontokonfiguration, öffnen die Aufnahme-Relee und speichern Sie die Datei im Registertast "Vorgeordnete Konfiguration" |
+| Aufzeichnungszugriff auf den angegebenen Arbeitsplatz | [Webseitenverwaltung → Arbeitsplatzliste](05-multi-account.qmd) | Öffnen Sie die Konfiguration des Ziel-Workraums, öffnen Sie die Aufnahme und Wiedergabe der Maus in der Maus-Advanced-Configuration-Maus und speichern Sie sie |
+
+Zum Beispiel klicken Sie in SaaS-Konten auf das Drehmoment-Ikon entlang des Zielkontos, öffnen Sie **Fortgeschrittene Konfiguration** (entwickelte Konfiguration), öffnen Sie die **Aufzeichnung und Wiedergabe** (Aufnahme des Rekords) und klicken Sie dann auf die Schaltfläche unten auf der Seite.
+
+![Aufnahmeschalter und Wiedergabe-Switches sind jetzt in der englischen Version von SaaS-Konten in hoher Konfiguration verfügbar](/images/v2/replay-setting-en.png)
+
+**Sowohl Nutzergruppen als auch Ressourcen können eingestellt werden, um eine Aufzeichnung für jeden von ihnen zu aktivieren.** Sie können beispielsweise das Konto eröffnen, um die Nutzung eines geteilten Kundendienstkontos aufzuzeichnen und separat zu wechseln. Andere Konten auf derselben Website können nicht registriert werden. Wenn die Benutzergruppe, zu der der Besucher gehört, auch das Kundendienstkonto öffnet und schließt, kann die neue Sitzung des Benutzers weiterhin aufgezeichnet werden.
+
+Die Cloud-Browse ermöglicht es Benutzern, die Benutzergruppe zu registrieren und zu spielen. Um die Aufzeichnung der Nachbeobachtungssitzung eines Benutzers zu beenden, überprüfen Sie die Umstellung aller Benutzergruppen und Zielressourcen, zu denen dieser Benutzer gehört. Wenn der Schalter ausgeschaltet wird, werden die aufgezeichneten Sitzungen nicht gelöscht.
+
+::: {.callout-tip}
+**Bestätigen Sie, dass die Aufnahme offen ist.**
+
+Schließen Sie die ursprüngliche Browser-System-Sitzung nach Speichern der Einstellungen und haben Sie erneut vom End des Benutzers auf die Zielressource zugegriffen. Bei der Aufnahme erscheint unter der Browser-Toolbar eine rote Linie, die oben links **REC** zeigt.
+:::
+
+## Suche nach aufgezeichneten Sitzungen
+
+### Besucher sehen
+
+Gehen Sie in das Benutzer-Steuerfeld unter der Maus, [Liste der Benutzer oder Liste der Administratoren](07-users-permissions.qmd) finden Sie die Zielperson und klicken Sie auf das grüne Kreislauf-Spiel-Symbol in der Maus. Nach Eingabe des Chat-Relaysystems wird in der Sitzungsscheine der Domainname und die Dauer des Zugriffs angezeigt, die für die Suche nach Aufzeichnungen auf der Grundlage von Personen und Besuchzeit geeignet sind.
+
+### Siehe nach Website, Konto oder Arbeitsplatz
+
+1. Geben Sie die Liste der internen Websites in der Spalte unter **Webseitenmanagement** ein und siehe die Liste der SaaS-Websites oder die Liste der Arbeitsplatzspielen. Administratoren müssen Zugang zu den entsprechenden Listen haben.
+2. Die Taste für die Aufzeichnung des Ziels klickt auf das grüne Kreislauf-Spiel-Symbol. Die Maus ist auf dem Symbol geparkt, um die Mausspitzen zu sehen.
+3. Wählen Sie das Datum des Zugangs aus. Die Zeitlinie enthält eine Liste der Sitzungen, die verschiedene Personen die Ressource besucht haben, und jede Aufzeichnung zeigt den Besucher und die Zeit an. Die Maus kann in der Sitzungsleiste gestoppt werden, um Details zu sehen und dann ausgewählt werden, um den Besucher über dem Spielbereich zu überprüfen.
+
+Die Symbole in der Ressourcenliste werden zusammen mit dem Aufnahmeschalter für die Ressource angezeigt. ** Wenn Sie nur Gruppenunterlagen geöffnet haben, suchen Sie bitte nach Unterlagen in der Liste der Personen. ** SaaS-Konten werden nach Konten unterschieden, bitte überprüfen Sie beim Such den Kontonamen. Wenn das System den Benutzernamen des Besuchers nicht finden kann, wird der Zeitplan den Besucher mit `#userID` identifizieren.
+
+## Mit einem Relais-System
+
+Nachfolgend ist eine Zeitliste der englischsprachigen Versionen des Abspieles aus demselben SaaS-Konto. Alex begann um 09:10 Uhr zu besuchen und Sam um 09:20 Uhr. Die beiden Treffen überlappen sich, so dass sie auf unterschiedlichen Linien erscheinen. Wählen Sie Sam um 09:25 Uhr, um die Operation, **Sam, 18 Uhr** zu sehen und dann den Fortschritt auf etwa **05:00** abzuspielen. 18:00 Uhr in Klammern zeigt an, dass das Treffen 18 Minuten dauerte.
+
+![Die englische Version der Wiedergabezeitlinie, zwei Überlappungszeiten in drei SaaS-Sessions von Alex, Sam und Taylor](/images/v2/replay-timeline-en.png)
+
+1. **Das Datum ist ausgewählt.** Klicken Sie auf das Datum, um den Kalender zu öffnen, und das Datum mit den runden Punkten ist erfüllt. Sie kann auch verwendet werden, um den rechten Pfeil vor und am nächsten Tag zu wechseln. Die Sitzung wird nach dem Zeitpunkt der Erstellung archiviert und die Sitzung über Mitternacht wird von Anfang des Tages abgesehen. Klicken Sie auf "Zurück zum aktuellen Tag" und Sie können zurück zum aktuellen Tag gehen.
+2. **Wählen Sie die Sitzung aus.** Finden Sie die Zugriffszeit in der folgenden Zeitlinie. Die Zeitsitzungen werden überlappend angezeigt. Die Maus kann zur Zielzeit platziert werden, die Rolle auf die skalierte Zeitlinie rollen oder den skalierten Schieber benutzen. Die Zeitlinie kann horizontal im Raum gezogen und bewegt werden. Das 40x im Diagramm zeigt das Zeitlinie-Skala-Verhältnis, das nichts mit der Spielgeschwindigkeit zu tun hat.
+3. **Beginnen Sie zu spielen.** Klicken Sie auf das Sitzungselement und klicken Sie dann auf die Wiedergabe-Taste. Klicken Sie auf Pause, wenn Sie einen Schritt überprüfen müssen. Der Spielbereich zeigt den aktuellen Fortschritt und die Gesamtzeit der Sitzung an.
+4. **Springen Sie zur angegebenen Zeit.** Klicken Sie auf die Fortschrittsleiste unterhalb des Spielbereichs. Das System stellt die Seite von der aktuellsten gültigen Checkpoint vor der Zielzeit zurück und fügt dann Änderungen zwischen den Zielzeiten hinzu. Nur wenn die Abfrage erfolgreich ist und kein Überprüfungspunkt vorhanden ist, kann die Abfrage von der Sitzung wiederhergestellt werden. Wenn die Abfrage fehlt oder die Checkpoint-Daten ungültig sind, wird die Seite auffordert, dass die Ladung nicht erfolgreich ist. Die Ladevorrichtung kann während der Positionierung kurz angezeigt werden.
+5. **Anpassen Sie den Anzeigemodus.** Sie können zwischen 0,5x und 32x wählen oder auf den Vollbildschirm wechseln. Das System wird die Wiedergabegeschwindigkeit im aktuellen Browser erfassen. Der Bildschirm ist standardmäßig gesperrt, um die Mausoperation zu vermeiden, um den Wiedergabeinhalt zu ändern. Klicken Sie auf das Schloss-Icon, um auf den Schlossstatus zu wechseln.
+
+Besteht für denselben Tag eine andere Aufnahme, so geht die Wiedergabe automatisch fort. Wenn Sie nach Ressource durchsuchen, kann die nächste Sitzung jemand anderem gehören. Überprüfen Sie den Namen über dem Spieler.
+
+## Welche Inhalte können gesehen werden
+
+Das Relaissystem rekonstruierte Bilder auf der Grundlage der Webstruktur (DOM) und Ressourcenänderungen, die bei der Aufzeichnung gespeichert wurden. Einige dynamische Inhalte können nur den ursprünglichen Standort der Seite behalten.
+
+| Inhalt | Wiedergabeleistung |
+| --- | --- |
+| Text, Stil, archivierte Bilder und Schriftarten | Die Anzeige von Bildern und Schriftformen nach Sitzungsverlauf hängt davon ab, ob die entsprechenden Ressourcen archiviert wurden |
+| Durchschaubare Seiten, typische Formulare, Textwahl | Änderungen der Aufzeichnung |
+| Kennwort-Eingabebox | Bewahren Sie das Eingabefeld, das Passwort und die Kontrollpunkte, an denen der Inhalt nicht in die Sitzung geschrieben und aufgezeichnet wird. Die Tastaturen werden gefiltert, nachdem Sie das gleiche Eingabefeld gewechselt haben |
+| Video, Audio, WebRTC, Anrufe, Leinwand | Die Aufzeichnung oder Wiedergabe dieser Medienströme und der Leinwandinhalte kann auf der Seite ein leeres Feld behalten |
+| Teilnehmerlisten, Aufkleber- und Dateisystembetrieb | Keine Aufzeichnung der Teilnehmer und kein einheimisches Clipboard- oder Dateisystem, das bei der Recycling betrieben wird |
+
+::: {.callout-warning}
+**Schutz sensibler Informationen**
+
+Normalen Textfeldern, Seitentext und Bildern können weiterhin personenbezogene Daten, Validierungscodes oder Geschäftsdaten entfallen. Passwort-Füllungen können die Situation nicht abdecken, in der eine Website Passwörter in andere normale Textbereiche kopiert, und sie schreibt auch keine historischen Videos neu. Wählen Sie bitte den tatsächlichen Aufnahmezug aus, begrenzen Sie die Wiedergabeberechtigungen und informieren Sie den Besucher klar.
+:::
+
+## Aufbewahrung und Abrechnung
+
+Die Sitzung wird standardmäßig von der Zeit der Erstellung der Sitzung ab **15 Tage** gespeichert. Die Reinigungsarbeit überprüft alle 30 Minuten veraltete Sitzungen und damit verbundene Archivressourcen. Der Betreiber kann die Systemanordnungen `replay.maxDays` überprüfen und Logs reinigen. Wenn ein Sitzungsartikel vorhanden ist, aber nicht geladen werden kann, überprüfen Sie den Aufnahmemodell in ClickHouse und die Archivdatei in Garage.
+
+## Konfigurationsüberprüfung und Problemüberprüfung
+
+Zwei autorisierte Testnutzer können auf die gleiche Ressource zugreifen, die zur Aufzeichnung geöffnet wurde. Öffnen Sie die Seiten mit Bildern separat, scrollen Sie und füllen Sie nicht empfindlichen Testtext aus. Nach der Sitzung greift der Benutzer vom Ressourcenliste auf das Wiedergabe-System zu, überprüft die beiden Besucher und klickt dann auf die Mitte der Fortschrittsleiste, um zu überprüfen, ob die Bilder, Text und Rollposition der Zeit entsprechen.
+
+| Symptome | empfohlene Kontrollen |
+| --- | --- |
+| Neue Sitzung ohne Roten Linien und REC | Überprüfen Sie die Berechtigungen, Benutzergruppenmitglieder und Aufnahmeschalter. Bestätigen Sie, dass die Konfiguration gespeichert und wieder auf die Zielressource zugegriffen wurde |
+| Ressourcenlisten ohne Ikonen | Überprüfen Sie, ob die hochrangige Konfiguration der Aufnahme aktiviert ist → Aufzeichnung Wiederholung Aufnahmen. Nur wenn eine Benutzergruppe aufgezeichnet wird, siehe die Liste der Personen |
+| Nicht aufgezeichnete Zeitlinien | Überprüfen Sie die Daten der Besuche, Besucher und spezifische Ressourcen. Frühere Aufzeichnungen können die Aufbewahrungsfrist überschritten haben |
+| Wählen Sie den leeren Bildschirm nach der Sitzung aus | Klicken Sie zuerst auf Spielen. Wenn es nur Videofilme, Telefon- oder Leinwand-Lücken gibt, bestätigen Sie bitte den Aufnahmezug in der Checkliste |
+| Wenn das Bild fehlt, das Überspringen fehlt oder die Relais-Fehler auffordern, versuchen Sie es erneut. | Wählen Sie nach der Sitzung erneut aus. Wenn es wiederholt auftritt, erfassen Sie die Zeit des Zugriffs, den Ressourcennamen und den falschen Wiedergabeort und überprüfen Sie die Speicher- und Ressourcenanfrage unter [Unterbrechung des Transports](a-troubleshooting.qmd) |

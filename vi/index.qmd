@@ -1,83 +1,49 @@
-# Sa2web là gì? {.unnumbered}
+# Hướng dẫn đọc ấn bản thứ hai {.unnumbered}
 
-Sa2web là một nền tảng trình duyệt từ xa dành cho các hệ thống nội bộ và ứng dụng kinh doanh của doanh nghiệp. Bạn cũng có thể coi nó như một "trạm bảo vệ trình duyệt" (browser bastion host). Nó làm nhiều hơn việc chỉ chuyển trình duyệt lên đám mây: nó tập trung hóa các điểm truy cập, môi trường chạy trình duyệt, phiên tài khoản, chính sách quyền hạn, bảo vệ dữ liệu nhạy cảm và ghi nhật ký kiểm toán vào một hệ thống không gian làm việc có thể quản lý.
+Một nhóm hỗ trợ dùng chung hệ thống đơn hàng. Nhân viên mới cần tra cứu đơn, trưởng nhóm duyệt phản hồi, còn khách chỉ được xem một số trang trong thời gian nghiệm thu. Cả ba mở cùng URL nhưng cần danh tính nghiệp vụ và quyền thao tác khác nhau. Bạn sẽ dùng trang đơn hàng này để thực hành cấp, kiểm tra rồi thu hồi quyền truy cập.
 
-Trong mô hình truyền thống, nhân viên thường truy cập các sản phẩm SaaS, backend kinh doanh hoặc hệ thống nội bộ trực tiếp từ trình duyệt cục bộ. Tài khoản, cookie, phiên làm việc, dữ liệu trang, hành vi sao chép/tải xuống và dấu vết thao tác bị phân tán trên các thiết bị khác nhau. Khi nhân viên gia nhập, đổi vai trò, rời đi hoặc khi cần cấp quyền truy cập tạm thời cho nhà thầu, khách hàng hoặc AI Agent, quản trị viên gặp khó khăn trong việc kiểm soát ai có thể truy cập cái gì, họ sử dụng danh tính nào, có thể nhìn thấy gì, có thể sao chép/tải xuống gì và cách khắc phục sự cố sau này như thế nào. Sa2web được xây dựng để giải quyết vấn đề quản trị truy cập trình duyệt này.
+Sa2web là hệ thống trình duyệt chạy trong môi trường được kiểm soát. Nhân viên đăng nhập từ thiết bị của mình, còn trình duyệt trên máy chủ truy cập trang đơn hàng. Quản trị viên quản lý riêng phiên đăng nhập, lối truy cập và chính sách thao tác. Hãy kiểm tra người dùng thấy gì trên cổng, trang web nhận diện tài khoản nào và tài khoản đó làm được gì.
 
-Với Sa2web, người dùng vẫn mở trang web qua trình duyệt của mình, nhưng trang đích thực tế được truy cập bởi trình duyệt từ xa được triển khai trong môi trường được kiểm soát. Quản trị viên có thể cấu hình các trang SaaS, trang nội bộ và không gian làm việc làm các điểm truy cập thống nhất, sau đó cấp quyền tài nguyên cho người dùng khác nhau thông qua nhóm, vai trò và quyền hạn. Script trang đích, cookie, phiên làm việc và môi trường tài khoản vẫn nằm trong các không gian làm việc từ xa, nên thiết bị đầu cuối không cần giữ lại thông tin đăng nhập nhạy cảm lâu dài.
+![Phạm vi hoạt động của Sa2web](images/01-overview.svg){#fig-overview}
 
-## Sa2web có thể làm gì? {.unnumbered}
+## Chọn chương theo mục tiêu {.unnumbered}
 
-Cuốn sách này tập trung vào các khả năng sau:
+| Mục tiêu | Phần nên đọc | Kết quả cần kiểm tra |
+|---|---|---|
+| Thiết lập hệ thống đơn hàng | [Triển khai](chapters/01-install-deploy.qmd), [Trình duyệt](chapters/02-cloud-browser.qmd), [Tài khoản hỗ trợ](chapters/03-saas-browser.qmd) | Nhân viên tra cứu được, người ngoài nhóm không thấy lối vào |
+| Mời khách hoặc đổi cửa hàng | Chương 4–7 | Khách chỉ thấy mục được phép, nhân viên vào đúng cửa hàng |
+| Điều tra thao tác nhầm | Chương 8–10 và 17 | Đối chiếu hình mờ, bản ghi và sự kiện DLP, xác định phần không được ghi |
+| Kết nối ứng dụng hoặc tùy chỉnh trang | Chương 11–15 | Dùng tài khoản thử để kiểm tra đăng nhập, quyền đọc ghi và cách hoàn tác |
+| Quản lý đường mạng và tin nhắn | Chương 16–18 | Đường ra đúng dự kiến, tin nhắn chỉ tới người đã chọn |
+| Tự động tra cứu, soạn nháp và đối chiếu | Chương 19–22 | Truy được nguồn và giữ bước duyệt thủ công trước khi gửi nội dung quan trọng |
+| Bảo trì hệ thống | [Diễn tập nâng cấp](chapters/23-operations.qmd) và [Khắc phục sự cố](chapters/a-troubleshooting.qmd) | Khôi phục trong môi trường cô lập và kiểm tra lại quyền |
 
-| Khả năng | Vấn đề được giải quyết |
-|---|---|
-| Cloud Browser | Cung cấp môi trường trình duyệt từ xa được kiểm soát cho nhân viên và giảm thiểu sự khác biệt giữa thiết bị cục bộ và dữ liệu phân tán |
-| Truy cập trang SaaS | Cấu hình các hệ thống website kinh doanh hoặc bên ngoài làm điểm truy cập thống nhất, cho phép quản trị viên đăng nhập trước tài khoản và cấp quyền cho nhân viên sử dụng mà không cần trao đổi trực tiếp thông tin tài khoản |
-| Không gian làm việc (Workspace) | Cố định tài khoản trang, cấu hình trình duyệt và môi trường truy cập; phù hợp cho nhiều tài khoản, cửa hàng, khách hàng và khu vực |
-| Truy cập trang nội bộ (Inner site) | Cho phép nhân viên truy cập hệ thống intranet từ điểm truy cập thống nhất mà không cần phơi bày thiết bị đầu cuối trực tiếp vào mạng nội bộ |
-| Liên kết cộng tác (Collaboration link) | Cung cấp liên kết truy cập có kiểm soát, có thời hạn, được bảo vệ bằng mật khẩu cho khách hàng, nhà thầu, người dùng tạm thời hoặc các tình huống giao hàng |
-| Người dùng, nhóm và quyền hạn | Sử dụng nhóm để quản lý tổ hợp người dùng, trang, không gian làm việc, trang nội bộ, proxy và quyền hạn tính năng |
-| Bảo vệ URL đích (Target URL protection) | Ẩn hoặc mã hóa URL đích thực để giảm việc phơi bày địa chỉ gốc, đường dẫn nội bộ và tham số kinh doanh; phù hợp cho hệ thống nhà cung cấp hoặc hệ thống phải giữ bí mật |
-| Watermark và kiểm soát nội dung nhạy cảm | Kiểm soát trung tâm hiển thị trang, sao chép, tải xuống và các trường nhạy cảm |
-| Ghi âm và phát lại (Recording and replay) | Ghi lại quá trình truy cập quan trọng để kiểm toán, khắc phục sự cố, đào tạo và truy trách |
-| Tùy chỉnh trang và script | Sử dụng script trang, script giao diện, quy tắc kiểm soát trang và các công cụ liên quan để thích ứng các trang kinh doanh phức tạp, cải thiện tương tác cá nhân hóa và tăng hiệu quả |
-| Truy cập MCP / AI | Cho phép các AI client như Codex, Claude Code và Cursor vận hành trình duyệt từ xa trong ranh giới quyền hạn |
+## Tra cứu một đơn hàng mẫu {.unnumbered}
 
-Những khả năng này cùng nhau tạo thành một luồng chính: biến "mở một trang web" từ hành động thiết bị cá nhân thành quy trình truy cập trình duyệt của doanh nghiệp có thể được cấp quyền, cô lập, kiểm toán và bàn giao.
+Trang thực hành độc lập có hai đơn hàng giả lập, không có đăng nhập, cơ sở dữ liệu hay nút gửi. Tra cứu lại hoặc tải lại trang sẽ xóa bản nháp.
 
-## Bạn có thể làm gì sau khi đọc cuốn sách này? {.unnumbered}
-
-Sau khi đọc cuốn sách này, bạn sẽ có thể triển khai môi trường Sa2web có thể sử dụng từ đầu và hoàn thành một vòng lặp quản trị truy cập trình duyệt từ xa phổ biến của doanh nghiệp:
-
-1. Cài đặt Sa2web trên máy chủ Linux và hoàn thành cấu hình cơ bản cho license, máy, trình duyệt và chứng chỉ.
-2. Cho phép nhân viên truy cập Cloud Browser, trang SaaS, trang nội bộ và không gian làm việc.
-3. Sử dụng không gian làm việc để quản lý nhiều tài khoản kinh doanh và môi trường trình duyệt cố định, tránh trộn lẫn tài khoản và trôi dạt môi trường.
-4. Sử dụng liên kết cộng tác để cấp quyền truy cập giới hạn an toàn cho người dùng tạm thời, nhà thầu hoặc khách hàng.
-5. Xây dựng mô hình cấp quyền cơ bản với người dùng, quản trị viên, vai trò, nhóm và quyền hạn.
-6. Bật bảo vệ URL, watermark, giới hạn sao chép/tải xuống, ẩn từ khóa nhạy cảm và ẩn kiểm soát trang cho các trang nhạy cảm.
-7. Bật ghi âm và phát lại cho truy cập kinh doanh quan trọng để tạo bằng chứng thao tác có thể xem lại.
-8. Viết script cho các trang phức tạp để nâng cao trang, xử lý giao diện, che mặt dữ liệu hoặc hỗ trợ tự động hóa.
-9. Cấu hình Sa2web MCP để AI Agent có thể truy cập trang kinh doanh thông qua tài khoản được kiểm soát và phạm vi được cấp phép.
-10. Khắc phục sự cố thường gặp về triển khai, truy cập, chứng chỉ, quyền hạn, MCP và Passkey.
-
-Nói cách khác, mục tiêu của cuốn sách này không chỉ giúp bạn "cài đặt thành công". Mục tiêu là giúp bạn xây dựng một giải pháp truy cập trình duyệt từ xa của doanh nghiệp có thể giao hàng, quản lý, chẩn đoán và phù hợp cho việc sử dụng thực tế của nhóm.
-
-# Cách sử dụng cuốn sách này {.unnumbered}
-
-Đây là một hướng dẫn thực hành được tổ chức theo trình tự bạn thường sử dụng Sa2web.
-
-Nếu bạn lần đầu sử dụng Sa2web, hãy hoàn thành Phần 1 theo thứ tự:
-
-1. Triển khai Sa2web.
-2. Tạo máy và trình duyệt.
-3. Thiết lập truy cập trang SaaS.
-4. Tạo liên kết cộng tác.
-5. Sử dụng không gian làm việc để quản lý nhiều tài khoản.
-6. Kết nối trang nội bộ.
-7. Cấp quyền truy cập bằng nhóm, vai trò và quyền hạn.
-
-Sau đó, chuyển sang các tính năng nâng cao như bảo vệ URL đích, watermark, ghi âm và phát lại, MCP và tùy chỉnh trang.
-
-![Ranh giới vận hành cơ bản của Sa2web](images/01-overview.svg){#fig-overview}
-
-::: {.callout-note}
-Cuốn sách này sử dụng [tài liệu chính thức tiếng Trung của Sa2web](https://www.sa2web.com/docs/en/) làm nguồn thông tin chính, sau đó tổ chức lại nội dung quanh lộ trình thực hành bắt đầu từ con số không. Khi sản phẩm thay đổi, hãy luôn tuân theo tài liệu chính thức và giao diện thực tế của phiên bản bạn đang dùng.
+::: {.content-visible when-format="html"}
+[Mở trang thực hành tra cứu đơn hàng](labs/orders.html)
 :::
 
-# Sáu đối tượng cần biết trước {.unnumbered}
+Mở `labs/orders.html`, nhập `A100` vào **Mã đơn hàng** rồi nhấn **Tra cứu**. Kiểm tra “A100 Yêu cầu trả hàng” và “Đã nhận hàng”. Thử lại với `B200` và `Z999`. Phân biệt nội dung ô nhập với kết quả trước khi tự động hóa.
 
-| Đối tượng | Vai trò |
-|---|---|
-| Người dùng | Đăng nhập frontend người dùng và truy cập trang, không gian làm việc, trang nội bộ |
-| Máy (Machine) | Chứa môi trường chạy trình duyệt từ xa |
-| Trình duyệt (Browser instance) | Môi trường chạy trình duyệt thực tế truy cập trang SaaS hoặc trang nội bộ |
-| Trang SaaS (SaaS site) | Hệ thống kinh doanh bên ngoài được công khai cho người dùng |
-| Trang nội bộ (Inner site) | Điểm truy cập vào hệ thống nội bộ doanh nghiệp |
-| Không gian làm việc (Workspace) | Điểm truy cập cố định tài khoản trang, môi trường trình duyệt và cấu hình |
+![Kết quả A100 với câu hỏi của khách và bản nháp chưa gửi](images/v2/order-lab-A100.png)
 
-Trong cấp quyền thực tế của doanh nghiệp, **nhóm** thường kết hợp người dùng, trang, không gian làm việc, trang nội bộ, agent và quyền hạn.
+### Mở trang thực hành trong hệ thống trình duyệt {.unnumbered}
 
-Tài liệu chính thức:
+1. **Làm quen với trang.** Nhấp đúp vào tệp HTML trên máy. Với bản PDF, Word hoặc EPUB, mở tệp kèm theo và đối chiếu ảnh trong sách.
+2. **Thực hành trong Sa2web.** Đưa tệp HTML lên trang tĩnh thử nghiệm, ghi lại URL HTTPS đầy đủ. Kiểm tra phiên trình duyệt truy cập được rồi đăng ký trang theo [Chương 3](chapters/03-saas-browser.qmd). Không dùng đường dẫn cục bộ hay `localhost`.
+3. **Thử đăng nhập.** Dùng hệ thống thử nghiệm có đăng nhập và tài khoản riêng. Trang thực hành giúp kiểm tra quyền trên cổng, tìm kiếm, định vị phần tử và soạn nháp. Trang không kiểm tra được phiên đăng nhập hoặc vai trò nghiệp vụ. Không nhập dữ liệu thật.
 
-- https://www.sa2web.com/docs/en/concepts
+### Mỗi lần chỉ thay đổi một điều kiện {.unnumbered}
+
+Dùng hồ sơ trình duyệt riêng cho quản trị viên, nhân viên `alice` và người ngoài nhóm `bob`. Đặt tên tài khoản nghiệp vụ là `support01`, phiên trình duyệt là `orders01`. Sau mỗi lần lưu, đóng cửa sổ cũ và mở lại từ cổng. Nếu có lỗi, ghi lại người dùng, lối vào và bước đầu tiên khác dự kiến.
+
+Các màn hình chụp màn hình từ các tài liệu chính thức, giao diện tiếng Anh Orders, Support và Workspace tương ứng với hệ thống đặt hàng, dịch vụ khách hàng và không gian làm việc trong sách.
+
+## Dành cho độc giả ấn bản đầu tiên {.unnumbered}
+
+Những người dân Việt Nam đang sống trong tình trạng khó khăn. Cách cài đặt, nguồn mật khẩu ban đầu và cổng mặc định của Keeper đã thay đổi. Khi nâng cấp, giữ nguyên các tham số triển khai ban đầu, kiểm tra dữ liệu trước khi được gắn. Việc tự động hóa thử nghiệm đầu tiên có thể bắt đầu từ bài tập ghi âm của chương 19, mà không cần phải truy cập mô hình. Khi bạn cần phân tích mô hình, hãy chọn trang AI agent hiện tại hoặc nhiều trang web WebAgents.
+
+Phiên bản này được sắp xếp dựa trên [Sa2web Tài liệu chính thức Trung Quốc](https://www.sa2web.com/docs/vi/) và kiểm tra thực tế thực hiện của các thiết bị quản lý và hệ thống trình duyệt. Các phiên bản phát hành khác nhau, giấy phép và quyền phân nhóm có thể ảnh hưởng đến menu. Các liên kết trong các chương có thể được sử dụng để xem toàn bộ cấu hình.

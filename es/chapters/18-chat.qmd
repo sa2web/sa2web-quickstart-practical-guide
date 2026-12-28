@@ -1,0 +1,164 @@
+# Activar el chat y las notificaciones
+
+Dar a un agente de apoyo y a un supervisor cuentas de prueba separadas. Compruebe si pueden intercambiar mensajes. Luego haz que uno deje la página actual y notifique el dispositivo de prueba. Mantenga ambas cuentas del ejercicio de revisión humana.
+
+Cuando se abrió por primera vez, se utilizaron dos cuentas de prueba para verificar los chats privados, y luego para configurar los chats de grupo, la recepción y las notificaciones de colaboración según sea necesario. Los chats web normales no requieren el empuje del dispositivo o los servicios AI.
+
+| El trabajo que debe hacerse | ¿Dónde empezar? | Cómo confirmar |
+| --- | --- | --- |
+| Hacer que los empleados se pongan en contacto con sus colegas | [Lista de usuarios → Editar el chat](https://www.sa2web.com/docs/es/chat/admin#permissions) | Encuentra cuentas de prueba y envía mensajes |
+| Limitar a los agentes externos AI a los que pueda contactar | [Lista de agentes → Comunicación colaborativa](https://www.sa2web.com/docs/es/chat/admin#agent-chat) | Objetivos permitidos y beneficiarios por incumplimiento de conformidad con los acuerdos |
+| Que el visitante colaborador se comunique directamente con la recepcionista | [Enlaces de colaboración → Chat mensajes de bienvenida](https://www.sa2web.com/docs/es/chat/admin#guests) | Recibe un chat privado que puede ser contestado cuando entra por primera vez |
+| Ajustar el tamaño de los accesorios, retirar y mantener la duración | [Configuración de configuración → Chat](https://www.sa2web.com/docs/es/chat/admin#policy) | Reabrir la página para verificar el valor guardado y luego verificar la cuenta de prueba |
+| Publica anuncios completos del sitio o bienvenida a los nuevos usuarios | [Mensajes del sistema y mensajes de bienvenida](https://www.sa2web.com/docs/es/chat/admin#announcements) | El usuario puede ver el contenido en la barra de mensajes del sistema de mensajería de sólo lectura |
+
+## Abre chat para cuentas
+
+Utilice una interfaz de administración de inicio de sesión de cuenta con los permisos de administración correspondientes. La cuenta puede usar chat y administrar configuraciones de chat de plataforma, licenciadas y controladas por chat respectivamente [Permisos para la gestión de funciones](07-users-permissions.qmd).
+
+| Objetos | Funcionamiento de la entrada | Método de ajuste |
+| --- | --- | --- |
+| Usuarios regulares, ya colaboradores | Gestión de usuarios → Lista de usuarios | Haga clic en la burbuja de chat en la columna de operaciones para abrir "Edit Chat". Seleccione "Abrir chat", seleccione "Permitir que los chatbots busquen a los usuarios", y guarde. |
+| Administrador | Gestión de usuarios → Lista de administradores | Haga clic en la burbuja de chat para abrir el chat. Es cierto que cuando sea necesario, al cliente se le puede dar una contraseña para mostrar la información del cliente |
+| Agente, ¿ qué ? | Lista de agentes | Haga clic en el botón de estado de chat para apagar y encender. Verificación alternativa del alcance del usuario y del grupo que permita la comunicación |
+| Usuarios colaborativos creados mediante vinculación | Gestión de contenidos colaborativos → Lista de enlaces colaborativos o enlaces super colaborativos | Configurar el chat, búsqueda y chat privado al crear enlaces |
+
+### Ejemplo: Haz que Alice se comunique activamente con Sam
+
+1. Prepárese dos cuentas ordinarias activadas `alice` y `sam`. En **Gestión de usuarios → Lista de usuarios** encontrar `alice`, hacer clic en la burbuja de chat en la columna de operaciones, y comprobar el nombre de usuario en el encabezado de la ventana de la bombilla.
+2. Seleccione **Abre la conversación** (Habilitar el chat) y **Permite que los chatbots busquen usuarios** (Permitir la búsqueda del usuario en el chat), y haga clic en **Salva el día** (Guardar).
+3. Abre el `sam` "Editar Chat", seleccione "Abrir Chat" y guardarlo. Esto le permite verificar simultáneamente que Alice inicia activamente un chat privado y Sam responde en una sesión existente.
+
+![La licencia de chat para la cuenta regular de Alice está abierta y los usuarios buscan](/images/v2/admin-chat-users-en.png)
+
+La columna **Estatus de chat** de la lista de usuarios muestra los resultados autorizados. El vacío dice que no está abierto, la burbuja dice que estará abierta, y la lupa adicional dice que permite a los usuarios buscar. El estado actual no se ha confirmado al cargar o cuando se produce un error, y se abre y modifica el cuadro de edición después de volver a cargar.
+
+La caja de chat permite a los usuarios buscar al usuario para controlar si la cuenta puede ser encontrada por otros. Después de cerrar, todavía puede buscar, abrir y recibir mensajes que ya se han enviado. Si la otra parte puede buscar esta cuenta también depende de la autorización, el estado de la cuenta y el alcance de las comunicaciones de la otra parte.
+
+### Verifique el chat privado con dos cuentas
+
+Ingrese en dos navegadores o configuraciones de navegador separadas, para evitar cambiar de cuenta y reemplazar la misma sesión de inicio de sesión.
+
+| Acción | Resultado esperado |
+| --- | --- |
+| Alice abre el chat, usa el ratón para buscar en el navegador del usuario `sam` y envía el ratón para confirmar la recepción del ratón de mensaje de prueba | Sam recibe un chat privado, lo abre y ve el remitente y el contenido completo |
+| Sam respondió a la reunión que la madre había recibido a la madre | Alice recibe una respuesta. Sam no tiene que buscar a Alice primero. |
+| Sam vuelve a abrir la ventana de chat después de cerrarla y la sesión de búsqueda ya está abierta. | Todavía puedo encontrar el recientemente creado chat privado. Si necesita buscar activamente a otros usuarios, entonces abra la búsqueda de usuario con Sam |
+
+Si las partes ya han tenido una reunión, por favor, busque otra cuenta de prueba que aún no haya sido contactada para verificar las búsquedas de los usuarios. Entrada específica ver [Hablar y llamar](https://www.sa2web.com/docs/es/chat/usage#first-contact).
+
+### Información del cliente en chat privado
+
+La burbuja de chat del gerente de gol en el **Gestión de usuarios → Lista de administradores** está clicada. El segundo elemento en la ventana emergente de administrador es **Muestra información del cliente entre sí** (Mostrar información del cliente de pares). El `support-alex` en el gráfico ha sido abierto y aún no se le ha otorgado permiso para ver. Esta opción es recomendada sólo por los administradores que necesitan verificar los problemas de conexión.
+
+![Ventana de permisos de chat del administrador, abra el chat y muestre la información de la cuenta del otro cliente por separado](/images/v2/admin-chat-admins-en.png)
+
+Los administradores que hayan abierto el chat y tengan autorización adicional pueden abrir la pestaña de información de chat privado para ver la última dirección IP, User-Agent, idioma, zona horaria y hora de actualización de la conexión de chat de cada persona. El registro de múltiples dispositivos se actualiza a la última actualización. El cliente facilitará información sobre el idioma, el fuso horario y el navegador únicamente para su uso de referencia.
+
+Este permiso es independiente del propietario del grupo. El botón de chat solo muestra nombres de usuario y apodos. Cuando la otra parte no esté conectada al registro, la barra de información indica que no hay información.
+
+### Pon el destinatario en agente
+
+El agente aquí es [AI usuarios de agentes](https://www.sa2web.com/docs/es/admin/users#agent), para registros de clientes externos. Los empleados utilizan el agente AI en sus navegadores utilizando la identidad de usuario actual.
+
+1. En **Gestión de usuarios → Lista de agentes** encontrar la cuenta objetivo, verificar el estado de Chat, y hacer clic en el botón de estado cuando no se abre.
+2. Abre la misma línea **Comunicación colaborativa** (Comunicación). Seleccione "Usuario" o "Grupo", busque y seleccione el objetivo. Verifique los nombres y números en **Objetivos permitidos**, hasta 200 para la selección. ** La lista está vacía y el agente no puede enviar mensajes. **
+3. La lista incluye a los destinatarios de la notificación por defecto, la aprobación por defecto y la asistencia artificial por defecto. El uso innecesario del objetivo predeterminado puede reservarse sin fijar el objetivo predeterminado. Guarde y vuelva a abrir la confirmación.
+
+![Configuración de comunicación de colaboración con el agente, notificación al equipo de apoyo, aprobación y asistencia manual a Alex Chen](/images/v2/admin-chat-agent-en.png)
+
+La notificación diaria en el gráfico se envía a los grupos `Support team`, la aprobación y la asistencia manual se envía al `Alex Chen`. El destino predeterminado solo determina a quién se le está enviando el mensaje, y no otorga la aprobación ni el acceso del navegador. El agente debe ser un miembro activo y no debe tener prohibido hablar al enviar mensajes al grupo. Si la lista muestra que el objetivo no está disponible, compruebe el estado de la cuenta o grupo y luego seleccione de nuevo.
+
+## Primero mensaje
+
+1. Ingrese a la página de inicio de usuario Sa2web, haga clic en la burbuja de chat. En un sistema de navegador con una entrada de chat, puede hacer clic en la burbuja al lado de la dirección.
+2. Verifique la cuenta de inicio de sesión en la barra de título. Después de seleccionar una sesión, en el centro de la columna de título se muestran los nombres o nombres de grupo de la otra persona y el número de personas.
+3. Puedes elegir tener una sesión con tu propio chat, enviarte un texto o un archivo, y confirmar que la entrada, carga y descarga es normal.
+4. Cambiar a la sesión de un colega, escribir texto, presionar **Ingrese** o hacer clic en el icono Enviar. Por **Cambiar + Ingresar** Cambiar a línea. La longitud máxima de una sola letra es de 2.000 caracteres.
+
+En el diagrama de abajo, la esquina superior izquierda `sam-Chat` indica la cuenta de inicio de sesión actual, y el centro superior **Alice Chen** es el destinatario. La línea azul a la izquierda representa la sesión actual, **Equipo de apoyo** Los números rojos al lado del grupo indican que hay otros dos mensajes que no se han leído.
+
+![La versión en inglés de la ventana de chat, a la izquierda seleccionada Alice Chen, a la derecha muestra chat privado y herramientas de entrada inferior sobre A100 material devuelto](/images/v2/usage-main-en.png)
+
+| Área de ventana | Uso común |
+| --- | --- |
+| Esquina superior izquierda | Iniciar o abrir la pestaña de sesión, establecer [Notificación del sistema de los equipos actuales](https://www.sa2web.com/docs/es/chat/notifications) |
+| En la parte superior de la lista de reuniones | Crear chats de grupo, buscar sesiones ya existentes, buscar usuarios |
+| Por encima del área de diálogo | Iniciar una llamada de voz o de video, ver los detalles de la sesión, configurar traducciones, buscar registros de chat y archivos adjuntos |
+| Caja de entrada arriba | Insertar emoji, enviar imágenes o archivos adjuntos, o grabar un mensaje de voz. Cuando están disponibles, también se muestran los botones de transcripción de voz y traducción |
+
+La primera sesión se celebra en la siguiente dirección: **Envíate un mensaje de prueba primero.** Seleccione una sesión con **(Yo)** y ingrese la casilla de material de devolución de Zinc A100, luego cambie a **Cambiar + Ingresar** y ingrese el número de pedido y la foto de la casilla de mercancías. El mensaje debe ser enviado en dos líneas. El primer paso es verificar la identidad del destinatario antes de pasar a la reunión de un colega.
+
+Si ve una barra de mensajes de sólo lectura, por favor consulte con el administrador [Permitimientos de chat de cuenta](https://www.sa2web.com/docs/es/chat/admin#permissions). Cuando no se abre un chat y no hay un mensaje válido del sistema o un mensaje de bienvenida, la página principal no mostrará una burbuja.
+
+Para escuchar alertas de nuevos mensajes mientras la página está abierta, compruebe el sonido de notificación de chat. Si desea recibir una notificación después de hacer clic en la interfaz de administración, en la pantalla de bloqueo o cerrar la página de etiquetas, debe abrir la notificación del sistema en cada dispositivo. Cuando no se abre ninguna notificación, todavía puede abrir la página web para recibir mensajes y ver registros no leídos.
+
+## Ver el centro de notificación
+
+Haga clic en la página de inicio del usuario para abrir el botón centro de notificación. Puede ver la notificación de negocios aquí. Para los mensajes privados o de grupo enviados por colegas, abra el [Sesiones de chat](https://www.sa2web.com/docs/es/chat/usage). Incluso si el dispositivo actual no abre la notificación del sistema, puede ver los registros en la página web.
+
+1. Seleccione "Show only unread" para ver las notificaciones no leídas en el punto azul. Cuando necesite recuperar la lista, haga clic en el botón de actualización a la derecha.
+2. Haga clic en el título para ver los detalles y el sistema marcará esta notificación como leída. Si quieres tratar con unos pocos, puedes abrirlos uno por uno. Todas las etiquetas son para notificaciones no leídas del centro de notificación que han sido leídas y no borrarán las sesiones de chat no leídas.
+
+![Etiquetas, botones de filtro y actualización no leídos en el Centro de Notificación Inglés](/images/v2/notifications-inbox-en.png)
+
+Por ejemplo, después de abrir la notificación de actualización del Manual de servicio al cliente, las instrucciones de devolución recién añadidas pueden confirmarse por escrito. Cuando notifique la página de destino, haga clic en el enlace para abrir la página correspondiente y continuar viendo. Si el enlace ha expirado o su cuenta corriente no está autorizada, póngase en contacto con el editor para confirmarlo.
+
+![Actualización del manual de servicio al cliente con la notificación oficial y la entrada de la página relacionada](/images/v2/notifications-detail-en.png)
+
+Al volver a la lista, es posible que la notificación que acabas de leer nunca lea la lista. Elimine la opción "Mostrar sólo no leído" y véalo de nuevo.
+
+## Silencioso y ruidoso
+
+El navegador puede bloquear el aviso antes de la primera operación. Haga clic primero en la página, y si en el botón de título del chat aparece un icono de volumen, haga clic en el botón para activar el tono de solicitud.
+
+Haga clic derecho o largo en la sesión, y seleccione el botón de mensaje silencioso. En el mismo menú, seleccione el botón de recuperación de mensajes y se puede eliminar el botón de sonido.
+
+![Mensaje silencioso en la opción de menú de conversación Sonido de mensaje silencioso](/images/v2/usage-menu-en.png)
+
+Si desea reducir el número de recordatorios para un grupo de proyectos después del trabajo y mantener la charla privada del gerente de proyecto, haga clic en **Grupos de proyectos**.
+
+| Objetos silenciosos | Ámbito de impacto |
+| --- | --- |
+| Mensajes directos | El usuario envía mensajes, incluidos los mensajes de la otra parte del grupo |
+| Cate de grupo | Los mensajes en el grupo y otras sesiones no se ven afectados |
+
+El silencio afecta la resonancia del mensaje y el empuje del chat. Los mensajes siguen llegando y el número de no leídos aumenta. Los sonidos de llamadas entrantes se controlan por separado. Si desea restringir el discurso de los miembros, por favor utilice el [Bloquea las palabras](https://www.sa2web.com/docs/es/chat/groups).
+
+## Notificación abierta en el dispositivo actual
+
+1. Abre la página de inicio del usuario con la dirección HTTPS en la que confía el dispositivo. **iPhone o iPad** Comparte la pantalla principal con Safari y luego abra y inicie sesión desde el icono de la pantalla principal. Android y PCs utilizan navegadores que admiten Web Push.
+2. Abra el Centro de notificación de chat → Notificar la configuración del botón de chat, o haga clic en el botón de título de chat para encontrar el botón de notificación del sistema de dispositivo actual.
+
+   ![La configuración de notificación de arriba es la opción de visualización predeterminada de la cuenta, y abajo está el botón de notificación de arranque del dispositivo](/images/v2/notifications-ready-en.png)
+
+3. Haga clic en el botón para abrir el botón de notificación y seleccione permisos en la ventana emergente del navegador o del sistema. Haga clic en el botón de verificación de estado para confirmar que el dispositivo actual ha sido activado.
+4. Haga clic en el botón para enviar una notificación de prueba al botón. Haga clic en él para confirmar que puede devolver la solicitud. Las notificaciones de prueba se utilizan para verificar el dispositivo, y los saltos de chat reales requieren enviar un mensaje a otra cuenta para verificar.
+
+![El dispositivo actual ha abierto la notificación, ocultado el contenido del mensaje y la notificación de ensayo ha entrado en la cola de envío](/images/v2/notifications-enabled-en.png)
+
+### Privacidad de la pantalla de bloqueo y gestión de dispositivos
+
+Por ejemplo, la computadora compartida que se muestra arriba. El usuario ha abierto la notificación del sistema y eliminado la opción anterior de mostrar el texto oficial. Esto le permite saber si hay alguna nueva noticia y volver a abrir la aplicación al leer el idioma oficial.
+
+El centro de notificación puede desactivarse en la configuración de notificación **Muestre el contenido del mensaje en la notificación**. Esto está habilitado por defecto, y se almacena en la cuenta y funciona en todos los dispositivos de esa cuenta. Después de cerrar, la nueva notificación sólo muestra avisos generales y la antigua notificación que se ha mostrado no se volverá a escribir. Se recomienda cerrar cuando se comparten dispositivos o no se desea un resumen de pantalla de bloqueo.
+
+Si la casilla de verificación modificada se restaura a su estado original, no se puede guardar la configuración. Compruebe el estado de inicio de sesión y la red, restablezca y confirme.
+
+Si desea que su teléfono reciba un recordatorio, haga clic en el botón del navegador de la computadora para desactivar la notificación. Esta operación sólo elimina las suscripciones actuales del navegador. La salida regular también desagrega el dispositivo actual, que otros dispositivos pueden seguir recibiendo. Después de cambiar de cuenta, compruebe el estado de suscripción de la cuenta corriente.
+
+### Cómo confirmar que las notificaciones de chat son válidas
+
+Ingrese con dos cuentas que ya se han abierto. El mensaje fue enviado a Chen en su teléfono, que quería verificar. Durante la prueba, la ventana de chat de la pequeña computadora se cambia a otras sesiones para evitar que la computadora lea el mensaje previamente.
+
+| Pasos de ensayo | Resultado esperado |
+| --- | --- |
+| Haga clic en el ratón para enviar notificación de prueba al ratón | El usuario ha aceptado el sistema. También notifique al dispositivo para confirmar si ha sido recibido. |
+| La pantalla de Chen Look más joven, envió un nuevo mensaje de texto de chat privado | Mantenga el mensaje sin leer, espere unos segundos. El teléfono debe ser alertado. Después de que se apague la pantalla oficial, sólo se muestran instrucciones generales |
+| Haga clic en la alerta | Debería abrir una reunión con el joven bosque. Cuando expire el inicio de sesión, inicie sesión en la cuenta original y el sistema vuelve a comprobar los permisos de acceso |
+| Chen silenció la conversación directa y cerró la pantalla de nuevo. Lin envía otro mensaje | Abre el chat y aún ver nuevos y no leídos mensajes que no desencadenan un zumbido o chat empujar |
+| La noticia fue respaldada por una voz fuerte, y Xin Xin envió un nuevo mensaje | Un nuevo mensaje confirma si el sistema ha sido restaurado. Además, puede cortar a la interfaz de administración o repetir la prueba después de cerrar la página de etiqueta |
+
+El chat habitual es para texto, documentos, imágenes y mensajes de voz. Los mensajes manuales enviados a sí mismos, los mensajes leídos o retirados, y las grabaciones grupales, las transcripciones de voz, los cambios de actualización de las tareas grupales y los registros de llamadas no son adecuados para su uso en la empuja de muestras de ensayo.
+
+El terminal de servicio podrá cancelar la notificación cuando el dispositivo lea el mensaje a tiempo en la recepción. Los ángulos no leídos dependen del dispositivo y el soporte del navegador, revise los registros de la ventana de chat para ver si se están enviando mensajes.

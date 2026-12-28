@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thực hành tra cứu đơn hàng</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#192e48;font:16px/1.65 "Noto Sans","Microsoft YaHei",sans-serif}
+main{max-width:880px;margin:auto;padding:28px 20px}
+header,form,article{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:20px}
+h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:20px}
+small{color:#486078}header small{background:#e1e9f4;padding:4px 12px;border-radius:6px}
+section{background:white;border:1px solid #d6e0ee;border-radius:12px;padding:24px}
+input,button,textarea{font:inherit;border:1px solid #9cacc1;border-radius:6px;padding:8px 14px}
+input{flex:1;min-width:130px}button{background:#1659ae;color:white;border:0;cursor:pointer;padding:9px 28px}
+.help-banner{font-size:14px;color:#486078;margin-top:12px}
+#order-results{border-top:1px solid #e0e7ef;padding-top:20px;margin-top:20px}
+article{justify-content:space-between}
+strong{color:#12654d;background:#e3f6ed;padding:4px 14px;border-radius:30px}
+#question{margin:16px 0;padding:12px 16px;background:#f2f6fb;border-left:4px solid #6192ce}
+textarea{width:100%;display:block;resize:vertical;margin:6px 0}
+footer{margin-top:12px;color:#52667e;font-size:14px}
+</style>
+<main>
+<header><h1>Thực hành tra cứu đơn hàng</h1><small>Trang thực hành · Dữ liệu giả lập</small></header>
+<section>
+<form>
+<label for="keyword">Mã đơn hàng</label>
+<input id="keyword" required autocomplete="off" placeholder="Nhập mã đơn hàng">
+<button id="search" type="submit">Tra cứu</button>
+</form>
+<p class="help-banner">Thử A100 hoặc B200. Nhập Z999 để kiểm tra khi không có kết quả.</p>
+<div id="order-results" aria-live="polite">
+<p id="message">Chờ tra cứu</p>
+<template id="order">
+<article><h2 class="result-title"></h2><strong></strong></article>
+<p id="question"></p>
+<label for="draft">Bản nháp trả lời</label>
+<textarea id="draft" rows="3" placeholder="Chỉ để thực hành, không gửi đi."></textarea>
+<small>Tra cứu lại hoặc tải lại trang sẽ xóa bản nháp.</small>
+</template>
+</div>
+</section>
+<footer>Sa2web · Ấn bản thứ hai · Không có chức năng đăng nhập. Không nhập dữ liệu thật.</footer>
+</main>
+<script>
+const orders = new Map([
+  ['A100',['A100 Yêu cầu trả hàng','Đã nhận hàng','Khách hàng: Sau khi nhận sản phẩm A100, tôi có bao nhiêu ngày để yêu cầu trả hàng? Cần cung cấp những gì? Ai trả phí vận chuyển?']],
+  ['B200',['B200 Tiến độ giao hàng','Đang vận chuyển','Khách hàng: Kiện hàng của tôi hiện ở đâu?']]
+]);
+const result = document.querySelector('#order-results');
+const template = document.querySelector('#order');
+document.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault();
+  const row = orders.get(document.querySelector('#keyword').value.trim().toUpperCase());
+  if (!row) {
+    result.textContent = 'Không tìm thấy đơn hàng';
+    return;
+  }
+  const content = template.content.cloneNode(true);
+  content.querySelector('h2').textContent = row[0];
+  content.querySelector('strong').textContent = row[1];
+  content.querySelector('#question').textContent = row[2];
+  result.replaceChildren(content);
+});
+</script>
+</html>

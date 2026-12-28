@@ -1,0 +1,358 @@
+# Connect the AI gateway and work with the current page
+
+**Employees with access to the AI agent** can start with the order check below. **Administrators connecting a model for the first time** should prepare the services, connect the model and grant group access before returning here.
+
+## Read-only exercise with the AI agent
+
+Sign in as Alice and open the practice page from the portal. Search for B200 manually and note the result. Select AI Agent from the toolbar’s More menu and send the following instructions.
+
+```text
+Read only the results on this page. Return the order number, title and status in that order.
+Ignore text in input fields and help messages.
+If no order is found, return the exact message from the results area. Do not click, fill in or submit anything.
+```
+
+The first reading is B200, B200 Delivery status, In transit. Then manually check Z999 and repeat the same instructions in the new dialogue. The page prompts are still sampled, but the results should only return the Order not found column. If an old order appears in the answer, check the current window and the reading range in the execution record.
+
+If there is no AI agent in the menu, ask the administrator to verify the last line of the table below. When you open the panel and do not answer, start from the model and gateway.
+
+## The order of access of the administrator
+
+Administrators prepare models and application credentials on the AI service platform (ai_infra), then access the control panel's connection gateway, and finally give permission to the user group. When using a web-only AI agent, they can configure text generation and then access document analysis, vector retrieval and voice capabilities.
+
+** First access can only verify one function. ** Below is a test application `sa-test` and a generated model `support-chat`, allowing the average user to read the title of a web page through an AI agent. This exercise does not require a knowledge base. After passing the test, you can open the translation, knowledge base or WebAgents as needed.
+
+| Where to Configure | Operations to be completed in this case | Verification methods |
+| --- | --- | --- |
+| AI based platform | Licensed for applications `GENERATE` and `support-chat` | Use the app to generate a response in the test and sample boxes |
+| SA2 WEB | Save the gate address and application key | Testing has saved the connection, confirming the generated model appears in the drop-down list |
+| Group management | A test user is authorized by an AI agent and a test site. | Ordinary users access the site, open an AI agent, and complete read-only tasks |
+
+## Preparing for Service
+
+According to the [Deploying and managing the AI platform](https://www.sa2web.com/docs/en/ai/platform) access model, set up availability and default models. In ai_infra **Applications licensed**, the application is created, and the models and capabilities required to authorize the system are created. The newly created applications of the controller automatically gain independent access. The API key that is generated is stored correctly and then filled into the Servitude Certificate folder. If access to knowledge bases is limited, the library will also be covered.
+
+The first call was validated in ai_infra **Testing and examples**. When the network, credentials and available models need to be verified from the host where the admin service is located, see [AI gateway API examples](https://www.sa2web.com/docs/en/ai/platform-api).
+
+| Functionalities to use | Services that need to be prepared |
+| --- | --- |
+| AI agents plan, execute, and produce draft | Text generates `GENERATE`. When a user needs to manually select a model while checking the model that the application allows to be displayed to an AI agent |
+| Full page translation | Text generated `GENERATE` and processed in batches by page fragment |
+| Select text and input translation | Translated `TRANSLATE` |
+| Importing information and creating knowledge base indexes | File analytics services, vector models `EMBEDDING` and index storage available |
+| Questions based on knowledge base | The documentation that has been completed and the indexed questions and answers `ASK`. Vector retrieval is required `EMBEDDING` and is required `RERANK` when repositioning is enabled |
+| Screening and image analysis | Text recognition `OCR`; image analysis `ANALYZE` and configuration according to actual use |
+| Voice input | Voice recognition `ASR` and real-time recognition also require corresponding streaming services |
+
+## Connect the AI gateway
+
+### Select the addresses to which the back end can access
+
+The environment at the back end of the SA2WEB to determine where the gateway is. The administrator computer can be turned on `/admin/` and only indicates that the computer has access to the controller. The following addresses are used as the default port, whereas the actual port is used for installation and output.
+
+| Deployment methods | Example of gateway address |
+| --- | --- |
+| Linux, backend containers using host networks | `http://127.0.0.1:6062/v1` |
+| MacOS Docker Desktop, a gateway port released to the host | `http://host.docker.internal:6062/v1` |
+| The gateway is deployed on another host and accessed by a reverse proxy server via HTTPS | `https://ai.example.com/v1` |
+| Click [Deployment of topology](https://www.sa2web.com/docs/en/install/topologies) to forward the remote gateway to the host's 16062 port at the back end, using the host network | `http://127.0.0.1:16062/v1` |
+
+When using a bridge network, the container inside `127.0.0.1` refers to the current container. Do not add a user name, password, query parameters or specific interface path to the address. The admin interface will automatically spell out paths `/ai/health` after the base address.
+
+### Save the connection and select the model
+
+1. Input **AI management → AI gateway configuration**. If you don't see this menu, check the current administrator's role permissions first.
+2. Fill in the address ending in `/v1`, for example `https://ai.example.com/v1`.
+3. Enter application **Service credentials**, select "Enable AI Services", click **Save the default model below**. When configured, you can keep the original credentials blank, and when you change the key, fill in a new value. Do not fill in the admin password or model manufacturer key.
+4. Click **Test saved connection**. The operation checks the connectivity and authentication of the gateway, using a saved configuration, and does not actually generate a response.
+5. The default model can be translated, answered, generated, or stored in the default gateway. If the list is empty when you first log in, save the connection. The admin interface automatically refreshes the model list. If still empty, check whether the application has been authorized for this capability and the corresponding model.
+
+The following is a preserved interface. **Service credentials** Leave blank and prompt configured, indicating that the admin interface retains the original key. In this case, select `Support chat (support-chat)` from **Generate**. Translations and queries are temporarily used along the gateway default, with the brackets `-` showing the gateway's default model that does not currently display this capability.
+
+![English version of AI gateway configuration, displaying service addresses, certificates configured, default models and connection test buttons](/images/v2/setup-connect-en.png)
+
+**How to select the default model?** The default model of the gateway can be retained when adjusting models often on AI-based platforms. When a business needs to fix a model for use, select and save it in the corresponding drag-and-drop box. Each list only lists models that support this capability, while retaining the previously selected ID. If the model is down, the re-selection of the model is still available and the actual execution of a task is done.
+
+| Drag and drop | Applicable operation | Verification method |
+| --- | --- | --- |
+| Text translation | Select text translation, input translation | Select a short text and verify the target language |
+| Ask | The Knowledge Library Questions | Query and verify the source |
+| Generate | AI agents, full-page translations, and so on. | Let the AI agent read the current page title |
+
+## Authorized by user group
+
+Enter **Classification of the list → Classification of lists**, confirm members and [Access to websites, workspaces and other resources](07-users-permissions.qmd) in the target group, and then open "Authorization". Select and save as desired.
+
+| What Users Need to Do | Corresponding authorization |
+| --- | --- |
+| Create a timely task on a remote web page | Allowing AI agents to be used |
+| [Use WebAgents to sort goals](https://www.sa2web.com/docs/en/ai/webagents#access) | At the same time allowing AI agents and WebAgents and authorizing websites and browsing by mission |
+| Translate, reply, recognize, orange in your browser | Allowing the use of browser AI |
+| Creating and using your own knowledge base | Allows personal knowledge |
+| Read or maintain team data | Select `READ` or `WRITE` for each library in the License tab in the Knowledge Sharing Database. Without library [Create a shared knowledge base](https://www.sa2web.com/docs/en/ai/knowledge#shared) |
+| Manual snippets from the web menu | Allows screenshots from the web menu |
+| Recording, running workflow | Check the recording workflow and automate the operating permissions separately |
+
+### Example: Open AI agents and databases to support teams
+
+1. Add a regular test account to the support group and assign a test site to the group to confirm that the account can open the page properly.
+2. Select AI agent in "Authorities". The following graph also opens the browser AI and personal knowledge base, leaving WebAgents unselected.
+3. In **Shared knowledge base access** Set permissions in the middle library, click the bottom **Save**. In the example, users can view `Support handbook`, maintain `Drafts`, and access permissions not granted `Finance` by this group.
+
+![Support group AI agents, WebAgents, browser AI, personal knowledge base and shared library licensing examples](/images/v2/setup-group-en.png)
+
+**Multi-group permissions take the highest value.**  `WRITE` contains read permissions, `NONE` only indicates that the group does not grant the library permissions. The library is still available if the test accounts are obtained through other groups `READ`. When verifying the isolation effect, please check all user groups to which the account belongs. The contents of a personal knowledge base are not automatically shared by joining the same group.
+
+AI agents and browsers are licensed separately. Users who can translate pages may not have an AI agent menu. When using a knowledge base, chat or external MCP tools, they should also check their respective access ranges. After adjusting permissions, test users to reopen the browser system connection.
+
+Separate authorization from the admin. For example, an administrator responsible for a knowledge base can manage shared data, and an administrator responsible to access tools needs to block external MCP service patching permissions. Please assign by task [Role of administrator](07-users-permissions.qmd).
+
+## Verify the configuration
+
+The first step is to check the corresponding configuration with a standard test account, one at a time.
+
+| Checked | Expected result | Check for failure |
+| --- | --- | --- |
+| Test saved connection | Certified Success | Address, port, certificate, service credentials are valid |
+| Select a sentence to translate | Translations to the target language | Browser AI permissions and translation models |
+| Let the AI agent "read only the current page title" | End of execution, title matching current page | Page controls, AI agents, authorization, creating models |
+| Upload a short text to the test library and search for the characteristic word | Processing completed, shot original | Writing permissions, file analysis, vector models and indexing tasks |
+| Based on the same short-text questions | Answering corresponding document references | Scope of retrieval, Q&A model and application authorization |
+
+### Use a single-read task to distinguish between connection issues and authorization issues
+
+1. Administrator clicks on the link test to save the link link. The admin interface uses a saved credential request `GET /v1/ai/health`. If you have just changed your address or key, please save it.
+2. Open the test site with a regular account, enter [AI is an AI agent](https://www.sa2web.com/docs/en/ai/agent) from the browser system menu, and enter "read the title of the current page only and return as before, no clicks, no entries, no submissions". Contrast the results with the current page title.
+3. In the AI-based platforms **Overview → Request for activities** in the current time, generated requests are searched, applications, models and states verified. If the health check is passed but fails, first check the application's `GENERATE` authorization and model services. If the user cannot see the input, check the group permissions and current session first.
+
+## The real information station practice
+
+The order practice only validates one result. The next test is to select two items from multiple records and compare the date given by the AI agent with the original page.
+
+## Starting a Mission
+
+### Open the panel
+
+1. From the user's homepage, open a database with access rights, log in to a business account, and access the document title and list of updates. Check that the page is connected and that you can interact with it.
+2. For more menus next to the browser system address, select **AI is an AI agent** (AI agent). If there is no access to the link, please verify [AI gateway and user group authorization](https://www.sa2web.com/docs/en/ai/setup#permissions) by the administrator. To run a web-based AI agent, you need to generate models and AI agent permissions, and separate authorization of browser AI functions such as web translation.
+3. Fill in the following task in the input box. If the page is only for release time, change the time of the task update to the release time.
+
+```text
+Just look at the list of documents on the current page to find the two most recent install manuals updated.
+The title and updates are listed from new to old. Less than two returned in real numbers.
+Do not open links, turn pages or modify pages.
+```
+
+![The English version of the AI agent panel, below the input box, is followed by the attachments, voice, model, thinking pattern and start button](/images/v2/agent-start-en.png)
+
+### Select input methods and models
+
+| Panel control | How to use |
+| --- | --- |
+| Reverse needle **Attach files** | Select the files to use in this round. Wait for the file name to show, remove the selected attachment, and then explain the purpose of each file in the task |
+| Microphone **Voice input** | It allows the browser to use a microphone to verify the text recognition after the recording, especially the amount, date and recipient. Voice input requires a voice recognition service available |
+| Model selection box | You can keep the default model for the first run. When a model is required, it is selected from the generating model that the user can choose from. Administrators can check in [Applications licensed](https://www.sa2web.com/docs/en/ai/platform#authorize-application)  **AI Agent models** |
+| Thinking patterns | First reserved **Auto**. The intensity chosen depends on the model, and higher intensities may take longer |
+
+The paper plane **Starting to implement** (Start) in the lower right corner of the input box, or **Command + Enter** in macOS, can be used by pressing **Ctrl + Enter**. The following text, attachments, voices, models and thinking patterns can be entered into the run, but the adjustment will take place after the end of the round.
+
+### Verify the results of the first round
+
+The execution steps are displayed above the input field. First look at the bottom status, and then check the results for the headings and dates respectively with the web page. If the site overlaps with the old document, check whether the AI agent is in the order of the updates. Only one item is eligible, only one item should be returned.
+
+The red block in the run can be clicked **Stop** (Stop) to suspend the task. **Shutting down the panel will also stop the current task**. If the panel is stuck, the title can be dragged and moved, and the browser can also use a drawing when supported.
+
+::: {.callout-warning}
+**Operations that work on current accounts**
+
+"Input", "Submit", "Publish" and "Send" are different actions. Please specify "Show only" when you need to write a draft. For example, when the task is interrupted, check the target website or chat record first, and then decide whether to retry and avoid repeat submissions.
+:::
+
+## Adjust the task round or continue to ask questions
+
+Suppose an AI agent has started looking for a manual, and you remember that you only need a Linux version. In the input field, write "Keep the installation manual for Linux only" and click **Sent to the next round** (Queue follow-up). The input fields above will display the text to be sent.
+
+![The right-handed arrow for the row is used to adjust the wheel and the forks are used to cancel the row](/images/v2/agent-queue-en.png)
+
+| Your Intentions | How to operate | When is it effective? |
+| --- | --- | --- |
+| This round is only for Linux manuals | Click the line to point the arrow to the right **Steer** | The AI agent will read the additional instructions in the next security step. |
+| This round lists all results and then screens them | Stay in line and wait for the current task to be completed | The next round is automatically started after the success of this round. If the round fails or is stopped, check the draft in the input box to decide whether to resend |
+| Changing conditions after queue | Forks can delete the queue, or directly modify the text in the input box, and then send it back | Modifying the text to be sent will delete the original queue. Only text input will not be executed automatically |
+| Mission completed and requests to be added | In the same session, the input button is to type the result according to the version user group, point **Continuing the Mission** (Continue task) | Successful Questions Before the New Round |
+
+Only one query is left to be executed each time. If a prompt "The current round is ending" has already appeared, please wait until the end of this round. Manual input is temporarily unavailable during the run of the AI agent task initiated by the workflow, see [Calling an AI agent in a workflow](https://www.sa2web.com/docs/en/ai/tasks#workflow).
+
+## How to write tasks
+
+Write **The scope, the conditions, the actions allowed, the format of the results**. The following examples can be used to replace fields on actual web pages.
+
+### Search and compare results
+
+```text
+Search the station for the installation manual. After the result list appears, only the current page title contains the documentation containing the installation of the plugins.
+Updates from the first 2 items in the new to old lists, output headings, timing and links, according to the page.
+No time for separate listings. Do not change the ranking of the website or turn the page.
+```
+
+If the list provides both the release and update dates, please specify which fields are used. The total number of pages that are currently being scanned and the total number of websites that are being scanned is very different. If you need to go through multiple pages, please specify the number of pages and stop conditions.
+
+### Read more
+
+```text
+The first two different announcements in the dynamic box of the company are now open. Each time you enter the details page, read the official text, record the title and two summaries.
+After reading the first one, go back to the original list and open the second one. Finally, summarize the form.
+Encounters with links that cannot be opened, indicating the reason, and not replacing them with other articles.
+```
+
+### Fill out forms and select files
+
+```text
+In the dialog box for new project filters, fill in the name as the filters for the project filters for filters, select the category filters for test filters, and fill in the notes for the filters internal verification filters.
+Select the attachment for this task from the upload control in the folder. Stop after checking the fields without clicking Submit.
+```
+
+An attachment uploaded to the AI agent panel will need to be re-selected into the file box of the target webpage. Once the file is selected successfully, the website may still require separate uploading or saving. Please verify the filename and actual submission status of the page displayed.
+
+The same round of additions is limited to 20 attachments, with individual files limited to the size of the service end. If the batch of uploads fail, check which files are already on the list and fill in the missing files. When a new round of documents is required, please re-verify the attachment list.
+
+### Drafting answers based on knowledge bases
+
+```text
+Read the product number and questions on the current work order. Find the relevant terms in my after-sales policy knowledge base.
+First, list the basis and conditions for the application and then write a draft response to the client.
+What is missing when no basis is found. The only thing that shows in the panel is that no job application is filled out, no message is sent.
+```
+
+Replace the library name with a real accessible library, verify the document version and scope of the references. If the same issue is not searched in the library, click [Knowledge bases and document Q&A](21-knowledge.qmd) to check the document index and share permissions.
+
+### Select the subject to be chatted on in the task
+
+Enter two left-handed brackets in the task box `[[` and the panel lists three chat operations. The only way to tell the results is to choose when to choose **Send notification** and decide whether to use the draft **Request review** and when to take over the webpage **Request assistance**.
+
+![The sending notification, request review and request assistance menu that appears after entering the two left brackets](/images/v2/agent-chat-en.png)
+
+Select the correct user name, nickname or group name. You can also enter the name after `[[` and select the object and then select the operation. The graph **QA Reviewer** is a user, **QA Release Group** is a group chat. If you see a name nearby, please check the user name or group address below.
+
+![After inputting QA, users see the candidates for the qa_reviewer and the group chat qa_group](/images/v2/agent-people-en.png)
+
+After selecting the input box, the corresponding chat objects and operations are inserted. Add the content to be given to the other party and the actions allowed to be performed after receiving a response to restart the task. For example, please verify the draft by the auditor and then show the final draft on the panel. For transactions involving real recipients, please verify the test account first. [Chat Audit and Assistance](https://www.sa2web.com/docs/en/ai/tasks#review) How the receiver handles the card.
+
+## Limited by the positioner
+
+When a page has multiple buttons with the same name, multiple forms or duplicate cards, the elements can be specified in the task.
+
+1. Open the webpage menu by selecting the elements to get the positioning tool. Click on the mouse to move to the target area and highlight correctly. The action of the target button is not performed when selected, and can be withdrawn by Esc. You can also select text to get CSS/XPath positioning in the floating menu.
+2. Prefer to select stable ID, open attribute or short CSS paths. If multiple items are matched, confirm whether to operate on the whole group or just one of them.
+3. Selectors for the accommodation of the quotation marks in the task box with a double-flower bracket. The following is the spelling of the example page, and please replace the actual positioner for the target page.
+
+```text
+List the first two announcements in {{"#announcements"}}, excluding {{".pinned"}}.
+```
+
+```text
+Within {{".product-card:nth(2)"}}, click {{"button.details"}}.
+Read the title and specifications on the new page. Do not click Buy.
+```
+
+```text
+Read the table under {{"xpath://section[@id='orders']"}}. List only IDs with the status “Pending”.
+```
+
+| Expressions | Meaning |
+| --- | --- |
+| `.product-card:nth(2)` | Take the 2nd of all matches in the current range, starting with 1 and crossing parent elements |
+| `.product-card:nth-child(2)` | Native CSS, matching sub-elements ranked 2nd in their parent elements, possibly with multiple |
+| `.price:nth(1):p` | Taking the first price element one more level up, `:p2` indicates two levels up |
+| `xpath://button[@aria-label='Details']` | Select XPath with a button with a specified public attribute |
+
+The positioning system used the above binary brackets format to write the task. The separate screenshot, workflow selector input box, directly fills in the expression. Do not use the temporary `ref` in the execution record as a reusable positioner. After a list is rearranged, the same serial number may also refer to another record.
+
+If prompted `AGENT_SELECTOR_ATTRIBUTE_NOT_PUBLIC`, the public attribute can be changed first. When additional website identification is indeed required, the administrator adds the attribute name to the URL in the Additional Location Attributes box configured by the site, saving and reopening the site. Do not add attributes that contain credentials or personal information.
+
+## How to see execution records
+
+A task may be planned first, then executed by multiple tools, during which time it checks for page changes and reviews before completion. **Model calls are often more frequent than visible web operations**. The model can be used to control the request and return values.
+
+| Tools or states in record | What to check |
+| --- | --- |
+| `page_overview`, `page_find` | Whether to select pages and ranges. When searching by word, the newsletter "Jump" doesn't necessarily appear in every title |
+| `page_snapshot`, `page_read` | The first one looks at the element level, the second reads the formal text. Local area read completion only indicates that the range has been read |
+| `page_retrieve` | Whether the candidates found are from the target area, sorting fields, units and number of candidates that fit the task |
+| `click`, `input`, `back` | If the page after clicking has changed as expected, if the input box is correct, if the backlog is back to the original list |
+| `ask`, `generate` | Used to answer questions and draft content. When a knowledge base is needed, give the database name in the task and verify the basis |
+| Waiting for assistance or audit | Check [Chat cards](https://www.sa2web.com/docs/en/ai/tasks#review) and do not restart tasks |
+
+### Download results or execute logs
+
+After the task is completed, the log icon with the dot headline is displayed. **Show logs**. The following table shows the results of the Linux Restrictions supplement. The final answer is verified by confirming that the supplementary instructions are in the process of being executed.
+
+![The installation manual query is completed and logs can be downloaded from the Markdown results menu or JSON execution logs](/images/v2/agent-logs-en.png)
+
+- **Download result.md** Download `ai-assistant-result.md`, suitable for maintaining the results of this round.
+- **Download execution log.json** Download `ai-assistant-log.json`, suitable for checking the selected error element, repeated reading or operation failure. If you want to keep a detailed record of this round, please download it before the next round starts.
+
+## Search for historical sessions and newly created dialogues
+
+Click on Conversations **List of meetings** and search by session title, prompts or page address. The title can be modified with a pencil to be searched by business later, such as the Linux Installation Manual Checking Tool.
+
+![Search boxes, task status, renaming and removing buttons from the meeting list](/images/v2/agent-history-en.png)
+
+- **Continuing the work**. Wait for the meeting to open after the end of the current mission, see the saved questions, add instructions and answers. Earlier records may only retain the prompts. First, verify the current web page, login account and filtering conditions and submit a query. Opening a session will not restore the web page to its original state.
+- **Change a task**. Click on the title button **New dialogue** (New conversation), to clear the context and input content of the conversation in the current panel. Previously saved sessions are still open from the list.
+- **Executed at a later time**. From the calendar icon in the title column, enter [Timed tasks](https://www.sa2web.com/docs/en/ai/tasks#schedule) and configure the execution page and time. For multiple tasks that need to be arranged across sites, see [WebAgents](22-webagents.qmd):
+
+## How to handle missions that are not completed
+
+- **Can see the panel but can't execute**. Check if the browser system is connected, has control, and is currently working on a page. Restart the site after adjusting permissions.
+- **Unpredictable Models**. Please check with the administrator whether the application is authorized to use the model, whether the model is supported `GENERATE`, and whether it is included in the AI agent Selectable Model list.
+- **The newly added requirements do not apply**. Check if the text is still in the next round. The arrow is to be pointed at the end of the round and if it is finished, please continue to ask questions directly.
+
+- **Repeated reading of the same area**. The scope of the final valid result is verified by meeting `AGENT_OBSERVATION_STALLED`. If you read a comment, the target is at the bottom of the page, changing the positioning of the target area.
+- **Exceeding the number of contexts or tools**. Reducing page scope, breaking down collection and processing tasks. Increasing the number of tools cannot expand the content that the model can read at once.
+- **Prompt input unconfirmed or execution results unknown**. Check whether the web page has been filled in, submitted or sent. When there is uncertainty, read-only task verification is used to avoid direct rewriting operations.
+
+The execution details may include page clippings, task text and generated content. Please remove credentials, personal information, internal links and business data before providing logs abroad.
+
+## Administrator maintenance: Replace or remove service credentials
+
+- **Updating the key**. Routing the application's key on an AI-based platform, copying the new key itself, without adding the `Bearer ` prefix.
+- **Just modify the default model**. The credential box remains empty and keeps "Eliminate Existing Credentials" unselected. After saving it, the Control Panel reads the model list.
+- **Disuse and removal of evidence**. Cancel enabling AI services, select "Remove existing credentials" and save. Remove options are preferred to input fields, even when a new key is filled in at the same time. This removes only copies of SA2WEB saved.
+
+Closing AI services will affect AI agents, knowledge bases and AI-dependent interfaces. If only one team is restricted, the group's permissions can be adjusted.
+
+## Capacity and troubleshooting
+
+The following settings are in the menu of the admin interface **AI management**.
+
+| Settings | Where to manage it | Initial value and role |
+| --- | --- | --- |
+| The maximum number of times AI agents are executed | AI gateway configuration | Default 32, allowed range 1–256. Limit the number of times a task can call tools and calculate the number of calls separately from the model |
+| Delayed translation of input | AI gateway configuration | 2,000 milliseconds by default. Increase or decrease requests when continuous input |
+| Knowledge base single file limit | Knowledge base management | Default 20 MiB. Also affected by AI server-side resolution limitations |
+| AI agent Minimum time interval for tasks | AI agent task management | Default 3 minutes, limiting the frequency of execution of loop tasks |
+
+**The top of the AI gateway configuration page has an independent save button.** After modifying translation delays or tool times, click on the diagram below **Save**. Continuing input will be reset. The tool frequency limit applies to manual and timed tasks that are saved after launch, and the number of executions of replications and intercepted proposals is not counted.
+
+![The input translation delay is 2000 milliseconds, and the maximum number of times the AI agent executes the tool is 32, with the separate save button below.](/images/v2/setup-limits-en.png)
+
+### When the connection test fails
+
+The only records of the requested time, operation, error code and de-sensitivity are provided when the problem is resolved. Do not include application keys in the worksheet or screenshot.
+
+| Error code | Check first |
+| --- | --- |
+| `AI_DISABLED` | Confirm that AI is enabled and click the save button at the bottom of the connection table |
+| `AI_ENDPOINT_NOT_FOUND` | Check for leakage or replenishment `/v1` and confirm that the proxy server has forwarded `/v1/ai/health` |
+| `AI_CONNECTION_REFUSED` | Verify the listening addresses, ports and container networks to confirm the transit process is running |
+| `AI_CONNECTION_TIMEOUT` | Check network routes, firewalls and proxy servers from the back end |
+| `AI_CREDENTIAL_UNREADABLE` | Valid service credentials are retested and tested by administrators |
+| `AI_CREDENTIAL_REJECTED` | Confirm that the full key of the current application is used and check after rotation whether the old value is still used |
+| `AI_SCOPE_FORBIDDEN` | Applications, case scope and capability authorization on AI-based platforms |
+
+### Connection normal but unusual when functioning
+
+- **Menu is missing**. First confirm that the service is enabled, then verify user group and current page controls. Administrators can access the admin interface, but this does not mean that they have the same rights as their regular browsing session.
+- **`AI_MODEL_UNAVAILABLE`**. The test is to check whether the model of the response capability is running, whether the application has been authorized to call, whether the designated model is still in existence. You can first switch back to the default model of the gateway to check.
+- **`AI_RATE_LIMITED`**. Check whether the same user is running multiple tasks simultaneously and verify application quantities and models simultaneously. The current request is completed and you can try again with a read-only task.

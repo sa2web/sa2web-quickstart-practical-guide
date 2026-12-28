@@ -1,0 +1,116 @@
+# Utiliser une clé d’accès et changer d’appareil
+
+Identifiez d'abord le domaine qui gère l'inscription. Vérifiez séparément le compte de la plateforme et le compte du site Web de l'entreprise.
+
+Passkey (pass key) vous permet de compléter l'authentification du site Web avec des clés de déverrouillage de l'appareil, des empreintes digitales, du visage ou du matériel. Cette page décrit le processus de **Après avoir accédé au système de navigateur, connectez-vous au site Web de l'entreprise cible**. Les opérations d'enregistrement, d'enregistrements et de suppression dans le texte sont toutes dirigées vers des comptes sur les sites Web des entreprises.
+
+::: {.callout-warning}
+**Déclaration de la compatibilité**
+
+La fonction est encore dans sa phase Alpha. Le système de navigateur prend en charge le transfert de WebAuthn demandes d'enregistrement et de connexion, et le succès dépend en fin de compte des règles d'authentification du navigateur natif, de l'authentifiant, du nom de domaine et du site Web d'entreprise. Pour le premier test, gardez les autres logins disponibles.
+:::
+
+| Situation actuelle | Où commencer |
+| --- | --- |
+| Compte lié à la clé de passe | [Utilisez un login Passkey existant](https://www.sa2web.com/docs/fr/appendix/passkey#login) |
+| Il faut ajouter une clé de passe au compte d'entreprise | [Première inscription et remplacement de matériel](https://www.sa2web.com/docs/fr/appendix/passkey#register) |
+| Les administrateurs doivent vérifier leurs propres sites Web d'affaires | [Site cible Passkey Test local](https://www.sa2web.com/docs/fr/appendix/passkey#passkey-local-test) |
+| Aucune fenêtre contextuelle, aucune clé ou vérification et toujours pas connecté | [Vérifie par étape de défaillance](https://www.sa2web.com/docs/fr/appendix/passkey#troubleshooting) |
+
+## Trois choses à confirmer avant de commencer
+
+1. **Confirmez les comptes et les appareils.** La première confirmation de la liaison de la clé de passe dans les paramètres de sécurité du compte du site Web d'entreprise. Après avoir changé l'appareil, vérifiez si l'appareillissement actuel a accès à l'administrateur de certificat qui détient la clé. Lorsque vous utilisez une clé de sécurité matérielle, préparez-la sur votre propre appareil.
+2. **Confirmez qui a délivré le certificat.** La demande d'authentification n'est envoyée qu'aux utilisateurs qui ont ouvert la session du navigateur. Même si le participant partagé prend le contrôle de la page Web, aucune demande d'authentification ou de remplacement de la confirmation d'utilisateur originale ne sera reçue. Après la déconnexion de l'utilisateur d'origine, le système ne quittera pas la demande de la prochaine connexion et ne la traitera pas.
+3. **Confirmez l'adresse d'accès.** HTTPS entrée fournie par l'administrateur. Si vous rencontrez un avertissement de certificat, un nom de domaine étrange ou une demande de confirmation non personnelle, annuler l'opération et vérifier l'adresse d'accès.
+
+## Utilisez un login Passkey existant
+
+1. Connectez-vous à l' avant de l' utilisateur et ouvrez le site cible à partir d' un [Les sites SaaS](03-saas-browser.qmd) [Espaces de travail](05-multi-account.qmd) ou [Les sites internes](06-inner-sites.qmd) autorisé. Si vous avez déjà une page d'accueil d'entreprise, veuillez vérifier le compte courant. La session de connexion n'a pas pu prouver l'utilisation de Passkey.
+2. Dans la page de connexion du site Web d'entreprise, sélectionnez le mot de passe à l'aide du mot de passe de connexion de clé d'accès (Sign in with a password). Certains sites Web nécessitent un nom d'utilisateur ou une clé de passe dans l'autre onglet méthode de connexion.
+3. Voir la fenêtre de vérification de sortie **Navigateur ou système d'exploitation à domicile**. Vérifiez les sites Web et les comptes affichés, puis sélectionnez l'appareil ou la clé de sécurité pour stocker la clé. Gardez la page actuelle ouverte et évitez de cliquer à nouveau sur la connexion.
+4. Vérifiez en indiquant à la machine. Une fois que vous êtes retourné sur la page d'affaires, vérifiez si vous avez accès au compte prévu et ouvrez une page à lire uniquement qui nécessite une connexion pour voir.
+
+Ce qui suit est un indice de la version anglaise de Chromium demandant une clé de sécurité matérielle dans une page de test locale. Lorsque vous regardez **Utilisez votre clé de sécurité**, insérez et appuyez sur la clé de sécurité comme indiqué. Lorsque vous utilisez un authentificateur intégré à l'appareil, vous pouvez voir des fenêtres de déverrouillage du système ou biométriques.
+
+![Chromum Login Verification prompt vous oblige à insérer et toucher la clé de sécurité du matériel](/images/v2/passkey-get-en.png)
+
+Le graphique `localhost` est utilisé uniquement pour les présentations faites maison. Le nom de domaine authentifié utilisé par le site Web d'entreprise doit être vérifié lors de la connexion. Si le site n'est pas comme prévu, cliquez sur **Annuler** et n'essayez pas de le confirmer à nouveau avec d'autres comptes.
+
+## Première inscription et remplacement de matériel
+
+### Ajouter une clé de passe au compte d'entreprise
+
+1. Connectez-vous aux méthodes existantes qui sont autorisées sur le site Web de l'entreprise, vérifiez le nom du compte, l'organisation et l'espace de travail actuel.
+2. Ouvrez un site Web d'entreprise avec un compte sécurisé ou une méthode de connexion, recherchez **Les clés de passe**, **Ajouter une clé de passe** ou ajoutez une clé de passe. Les exigences relatives à l'entrée et à la vérification secondaire peuvent varier selon les sites Web.
+3. Sélectionnez le gestionnaire de certificats ou la clé de sécurité du matériel pour enregistrer la clé, et la confirmation est complétée en demandant à la machine. Si c'est le cas, on peut remplir des noms facilement reconnaissables, comme le nom d'un ordinateur.
+4. Retournez à la liste des clés de clé d'accès sur le site Web et confirmez que de nouveaux enregistrements ont été publiés. Gardez les connexions disponibles et vérifiez-les dans une séance de test indépendante à [Pas de connexion](https://www.sa2web.com/docs/fr/appendix/passkey#login).
+
+![Lorsque Chromium enregistre une clé de sécurité matérielle, l'interrupteur conserve les enregistrements du site dans la clé.](/images/v2/passkey-create-en.png)
+
+L'enregistrement et l'enregistrement peuvent nécessiter le toucher d'une clé de sécurité. Le graphique ci-dessus montre le processus d'inscription, qui vous invitera à enregistrer les enregistrements du site Web dans la clé. Veuillez consulter les résultats de l'engagement qui sont enfin affichés sur le site Web de l'entreprise.
+
+### Remplacez l'appareil ou retirez l' ancienne clé
+
+Avant de changer la machine, confirmez que le nouveau dispositif peut accéder à une clé de passe existante ou ajoutez une clé distincte au nouveau dispositif. Vérifiez que le nouvel appareil peut se connecter de manière indépendante et supprimez l'ancienne clé inutilisée des paramètres de sécurité du site Web d'entreprise. Si votre ancien appareil est perdu et qu'il n'y a pas d'autre moyen de vous connecter, utilisez le processus de récupération du compte sur le site Web de l'entreprise.
+
+**La suppression des enregistrements de noms de domaine de SA2WEB ne supprime pas le Passkey lié au compte d'entreprise.** Ne tentez pas de désengager les données de l'instance de navigateur en blanc, ce qui peut effacer simultanément le statut de connexion d'autres sites Web.
+
+## Site cible Passkey Test local
+
+Les étapes suivantes sont utilisées par les administrateurs qui gèrent les noms de domaine et les sites Web d'entreprise qui se testent eux-mêmes. La seule façon d'accéder à un site Web est par un site Web configuré. Pour les sites Web tiers, confirmez que le service prend en charge les méthodes d'accès actuelles.
+
+### Vérifier les noms de domaine et les sources de certification des entreprises
+
+Par exemple, dans le cas des sites Web auto-testés `login.example.com`, distinguer les trois valeurs suivantes: Modifier votre nom de domaine lorsque vous l'avez réellement configuré.
+
+| Article suivant | Exemple | Vérifiez l'emplacement |
+| --- | --- | --- |
+| Page de connexion d'entreprise | `https://login.example.com/sign-in` | Les sites Web d'entreprise lancent enfin des pages certifiées, en particulier avec un seul point de saut de connexion |
+| Origine | `https://login.example.com` | Protocoles dans la barre d'adresse, le nom de l'hôte et le port. Les ports non par défaut sont également source |
+| RP ID | `login.example.com` ou domaine parent qui répond aux exigences `example.com` | Désigné par des sites Web d'entreprise, sans protocoles, ports ou chemins |
+
+Le système de navigation transférera la demande d'inscription ou de connexion de la page d'entreprise au navigateur local. Utilisez le nom d'hôte de la page d'entreprise lorsque le RP ID n'est pas spécifié. Le navigateur web vérifiera toujours le contexte et RP IDs en toute sécurité, et le serveur d'entreprise vérifiera également la source du retour. Les règles spécifiques sont [RP ID de la spécification MDN](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialCreationOptions#rp) et [Spécification WebAuthn](https://www.w3.org/TR/webauthn-3/).
+
+Par exemple, une page d'entreprise est `login.example.com` et la barre d'adresse native est sous un autre domaine `browser.example.net` et ne voit que la case de connexion du site Web d'entreprise à l'intérieur de la page et ne peut pas répondre aux exigences du nom de domaine. La version actuelle ne prend pas en charge le processus d'authentification qui repose sur l'autorisation source interdomaine (demandes d'origine liées).
+
+### Vérifiez le nom de domaine dans l'interface d'administration
+
+Ouvrez **Paramètres → Gestion des noms de domaine** (Gestion de domaine) avec un compte d'administrateur avec les autorisations "Gestion de domaine". Entrez le nom complet de l'hôte dans la zone de recherche, entrez ou cliquez sur le miroir agrandit. Si vous avez déjà un dossier correspondant, vous n'avez pas besoin de le réajouter.
+
+![Pages de gestion des noms de domaine en anglais, recherchez login.example.com et vérifiez les enregistrements existants et la date de création](/images/v2/passkey-list-en.png)
+
+Lorsque vous avez besoin d'ajouter un nouveau nom de domaine auto-testé, cliquez sur le coin supérieur droit **Ajouter** (Ajouter), remplissez **Domaine** `login.example.com` et cliquez sur **Enregistrer** (Enregistrer). Revenir à la liste, chercher à nouveau, vérifier l'orthographe et les noms de sous-domaines.
+
+![Ajoutez une fenêtre de nom de domaine, et le champ de domaine ne remplira que le nom d'hôte login.example.com](/images/v2/passkey-add-en.png)
+
+Cette liste est utilisée pour vérifier les certificats de nom de domaine de la plateforme. L'ajout d'enregistrements ne changera pas les certificats d'installation DNS ou RP ID ou la source crédible des sites Web d'entreprise du client. L'interface d'administrateur renouvelle le cache du nom de domaine sur demande, et si le contrôle n'a pas encore été exécuté après l'avoir enregistré, vous pouvez réessayer pendant environ 15 secondes.
+
+### Vérifiez le HTTPS et l'accès au site
+
+1. La configuration correcte des entrées DNS et HTTPS pour les noms de domaine auto-testés. Si le dispositif d'essai utilise un DNS interne indépendant, vérifiez les résultats de l'analyse à partir du dispositif d'accès réel. Ne pointent pas les noms de domaine tiers vers le serveur de test.
+2. Le certificat d'authentification couvre le nom complet de l'hôte et est fiable sur l'ordinateur ou le téléphone mobile qui effectue réellement l'authentication. Pour les certificats Caddy internes, veuillez vérifier la source du certificat et configurer la fiducie conformément au code [Installation de certificats internes](https://www.sa2web.com/docs/fr/appendix/internalcert).
+3. Le site d'essai est ouvert par une entrée générée par l'utilisateur dans l'adresse de départ de la vérification [Configuration du site](12-sites-inner-sites-config.qmd). Vérifiez la page de connexion, la barre d'adresse locale et le nom de domaine affiché dans la fenêtre de vérification du navigateur après le saut. Les paramètres de requête ne modifient pas la source du navigateur.
+
+### Acceptation avec les comptes d'essai
+
+| Tests | Résultat attendu |
+| --- | --- |
+| Une nouvelle clé d'essai a été ajoutée | Confirmation enregistrée sur le site, page de sécurité du compte du site Web de l'entreprise ajouté un nouveau record |
+| Connectez-vous à une session sans statut de connexion | Le site a été vérifié et le compte d'essai correct a été inscrit |
+| Cliquez sur Annuler dans la fenêtre de vérification | Le processus de vérification a pris fin et le site Web de l'entreprise n'a pas été entièrement connecté en raison de l'annulation. Cliquez à nouveau pour vous connecter pour faire une nouvelle demande |
+| Vérification par l'utilisateur d'origine lors d'une session de partage | Les participants ont partagé les mêmes informations lorsqu'ils ont reçu une demande de vérification de l'utilisateur original. |
+
+## Vérifie par étape de défaillance
+
+| Symptome | Vérifiez d'abord |
+| --- | --- |
+| Page de connexion sans entrée Passkey | Vérifiez si le site Web est ouvert pour le compte et si un nom d'utilisateur est requis. Accès direct aux sites Web d'entreprises avec le même appareil |
+| Pas de fenêtre pop-up après avoir cliqué | Vérifiez si l'utilisateur d'origine est toujours en ligne, si le navigateur prend en charge WebAuthn, HTTPS et est fiable. Retour à la page de connexion en cliquant à nouveau par l'utilisateur d'origine |
+| Appareil `NotSupportedError` | Vérifiez si le navigateur natif fournit des informations d'identification de clé publique et si la page actuelle est sécurisée dans le contexte |
+| Prévision des correspondances manquantes | Vérifiez les comptes courants, les lieux de stockage clés et les noms de domaine de connexion. Confirmer que la clé de l'appareil ou du matériel n'a pas été sélectionnée incorrectement |
+| Appareil `NotAllowedError` | Vérifiez si l'utilisateur a été supprimé, si la date limite a été attendue ou si l'utilisator initial a été déconnecté. L'erreur pourrait être due à un certain nombre de raisons et ne peut être jugée par le fait que la clé est invalide |
+| Appareil `AbortError` | La demande peut être annulée en rafraîchissant, en sautant ou en reconstruisant la page au cours du processus d'authentification. Une nouvelle vérification est lancée après avoir attendu que la page se stabilise |
+| Apparaître au `SecurityError` ou revenir à la page de connexion après la vérification automatisée | Veuillez vérifier la source réelle, RP ID et les résultats de la vérification de fin de service. Si le système de navigation ne parvient pas à accéder à l'accès direct, comparez les deux sources d'entrée |
+| Seuls quelques cas échouent après les mises à niveau | Confirmer que la fin Web du système de navigateur et le moteur ont été mis à jour, le moteur a été redémarré et de nouvelles versions ont été téléchargées |
+
+Lors de la soumission des informations de recherche, enregistrez le temps d'arrêt, le système de l'appareil, la version du navigateur, le nom de domaine de connexion, le nom de stade et l'erreur. L'écran préalable bloque le nom de l'utilisateur, le code 2D, les paramètres de la session et l'adresse interne. Ne pas fournir le dispositif PIN, le code de récupération ou le rapport d'authentification complet.

@@ -1,0 +1,141 @@
+# Überwachung, Sicherungen und Upgrades testen
+
+Der Erholungstest wird bestanden, wenn Sie wieder Bestellungen suchen können. Bevor Sie das Upgrade durchführen, werden die Anwendungs- und Browserversionen, die Berechtigungen des Testkontos und eine Sitzung aufgezeichnet, die Sie wiedergeben können. Wiederholen Sie die gleichen Kontrollen nach der Genesung.
+
+## Was man heute tun sollte
+
+- **Tägliche Besuch** Nur Gesundheitsüberprüfungen und Komponentenüberprüfung durchgeführt, keine Serviceunterbrechung erforderlich
+- **Erholung durch Übung** · Erstens überprüfen Sie die Dateien in den hochgeladenen und historischen Containern und stellen Sie dann ein Backupfenster an · Überprüfen Sie die Isolierungsumgebung und behalten Sie die ursprüngliche Umgebung ·
+- **Aufwertungspläne**. Bestätigen Sie, dass die gleiche Anzahl von Backups wiederhergestellt wurde und notieren Sie die Bedingungen für die Rückführung. Wenn eine Bestellung Zugriff auf einen Link, eine historische Verbindung oder eine Wiedergabe hat, die nicht wiederhergestellt werden können, wird sie vorab überprüft und vorübergehend gewechselt.
+
+In [Wirkliche Installationsverzeichnis](https://www.sa2web.com/docs/en/operations/maintenance) läuft `docker compose ps -a`. Der Dienstname ist auf `docker compose config --services` festgelegt. Erst testen Sie den Endpunkt des Netzwerks des Benutzers und überprüfen Sie dann die Dienste auf dem Deployment-Host.
+
+## Anwendungen und Datenbanken
+
+Ersetzen Sie den Domain-Namen der Instanz durch den tatsächlichen Eingang. Zuerst die interne Zertifikatsumgebung [Installieren Sie vertrauenswürdige Root-Zertifikate](https://www.sa2web.com/docs/en/appendix/internalcert).
+
+```bash
+curl -fsS --max-time 10 https://portal.example.com/status/health
+```
+
+Beispiele für erfolgreiche Reaktionen:
+
+```json
+{"status":1,"msg":"ok"}
+```
+
+Der Managementdienst verbindet die Datenbank-Exekution `select 1`. Die Überwachung sollte gleichzeitig den Erfolgsstatus und den Inhalt der Antwort von HTTP überprüfen, um zu vermeiden, dass HTML normalerweise auf die Login-Seite oder den Proxy-Server zurückgegeben wird. Die Prüfung beinhaltet keine Browserplanung, Objektlesung oder Modellreduktion.
+
+## Überprüfung der Benutzerkomponente
+
+| Ebenen | Wie kann man bestätigen | Überprüfung nach Ausfall |
+| --- | --- | --- |
+| HTTPS Eingabe | Sowohl die Admin-Schnittstelle als auch die Benutzer-Login-Seite sind offen | DNS, Zertifikat, `sa-caddy` Tagebuch |
+| Anwendungen und Datenbanken | Gesundheitsüberprüfungen erfolgreich, Testkonten eingeloggt | `sa-app` `sa-db` Status- und Verbindungsprotokolle |
+| Browser | Öffnen Sie eine neue Webseite mit dem Testkonto, scrollen und klicken | `sa-keeper` Status der Instanz, Netz-Exporte |
+| Dateien | Lesen Sie die historischen Anhänge, laden Sie nicht empfindliche Prüfdokumente hoch und laden Sie sie herunter | Uploads, Räume, Speicherobjekte und strategische Veranstaltungen |
+| Recycling | Eröffnen Sie eine Sitzung während der Reservierungsperiode und überprüfen Sie die Ressourcen | ClickHouse Garage und Recyclingingang |
+| AI | Schicken Sie einen kleinen Testanruf und bestätigen Sie die Ergebnisse. | Gateways, Genehmigungen, Modelle und Budgets |
+| - Ich rufe an. | Zwei Teststandorte, die über Netzwerke verbunden sind | Adressen, Häfen und Netzwerkstrategien von TURN |
+
+## Die Datenbank überprüfen
+
+Erfassen Sie die Zeit des ersten Ausfalls, die betroffenen Eingabe, den Reaktionsstatus und die verbrachte Zeit. Mit `docker compose logs --since 15m --tail 200 sa-app sa-db` koordiniert. Dauerhafter Ausfall, Neustartvergrößerung oder Ressourcenverbrauch, um das Schichtpersonal zu benachrichtigen. Der Schwellenwert wird durch den normalen Einsatzspitzen bestimmt, siehe [Die Kapazitätsbewertung](https://www.sa2web.com/docs/en/operations/capacity).
+
+Akzeptable Datenverlustzeiten und längste Ausfallzeiten, die im Voraus vereinbart wurden. Die Sicherungsunterlagen sollten Zeit, Benutzerinstallation, Anwendungs- und Datenbankversionen, Docker-Bild-Identifizierung, Upload-Listen und wiederhergestellte Verifizierungsergebnisse enthalten.
+
+## Überprüfte Version vor dem Upgrade
+
+Verwenden Sie das Kontrollfeld "Operations → About", um Versionen und Berechtigungen aufzuzeichnen, die ursprünglich installierten Benutzer aufzuzeichnen und Verzeichnisse und aktuelle Docker-Bilder einzusetzen. `docker compose images` Anzeigen Sie das Docker-Bild und speichern Sie die entfernte alte Version. [Sicherungs- und Wiederherstellungsübungen](https://www.sa2web.com/docs/en/operations/backup-restore).
+
+## Überprüfen Sie die alte Container-Datei vor dem Backup
+
+Überprüfung [Wirklich installiert](https://www.sa2web.com/docs/en/operations/storage) und insbesondere `/var/sa/agent-files`, `/var/sa/chat/attachments`, `/var/sa/dlp/files` und `/var/sa/media/favorites`. Custom-Verzeichnissuche nach Standardkonfiguration. Wenn die historischen Dateien nur Schichten enthalten, die geschrieben werden, könnten die rekonstruierten Behälter Daten verlieren.
+
+## Bestätigen Sie die Rückschranken
+
+1. Jeder der folgenden Dienstleistungen wird erbracht: In-Katalog-Installation, Out-Katalog, Namensvolumen und externe Dienstleistungen gemäß [Speichersteuerungen](https://www.sa2web.com/docs/en/operations/storage). Mehrere Browser müssen die Daten separat bestätigen.
+2. Neben dem Installationsverzeichnis und den ursprünglichen Benutzern enthält `.sa` auch MySQL, Browser-Benutzerdaten, alle Anhänge, ClickHouse, Garage-Daten und Metadaten. Verweise auf Dokumente in der Datenbank müssen mit dem Inhalt des Objekts begleitet werden.
+3. Die ursprünglichen Datenmengen `AI_MASTER_KEY`, Gateway und Qdrant werden bei separater Bereitstellung von AI Infra aufbewahrt. Model Runner Bereich siehe [Komponentenrückruf](https://www.sa2web.com/docs/en/install/deploy#upgrades-and-backups).
+4. Wählen Sie einen Platzbeschränkten und außerhalb der Quellen-Backup-Standort aus. Das Backup enthält den Login-Status, das Passwort und den Schlüssel, die verschlüsselt und eine Kopie des Außerirdischen aufbewahrt werden müssen.
+
+### Alte Dateien sind nur verfügbar, wenn sie in Behältern überschichtet sind
+
+Die folgenden Schritte werden nur durchgeführt, wenn die Installation fehlt. Ohne dieses Problem kann man direkt auf das Backup zugreifen.
+
+Während des Wartungsfensters schreibt die Pause und läuft `docker compose stop sa-app`. Behalte den alten Behälter. Dieses Beispiel kopiert nur das Standardmediadirektorium zu einem neuen Staging-Standort.
+
+```bash
+(
+  set -eu
+  umask 077
+  old=$(docker compose ps -aq sa-app)
+  test -n "$old"
+  stage=$(mktemp -d "$HOME/sa-media-XXXXXXXX")
+  printf '%s\n' "$stage"
+  docker cp "$old:/var/sa/media/favorites/." "$stage/"
+)
+```
+
+Beispiel für Einfachverwaltungscontainer. Der Inhalt wird nach Anzahl, Größe und Abwesenheit kopiert, geprüft und geprobt. Halten Sie separate Sicherungen auf, legen Sie die Dateien dann in das entsprechende, neu installierte Host-Verzeichnis und überprüfen Sie die Benutzerberechtigungen des Dienstes. Wenn eine Datei mit demselben Namen vorhanden ist, vergleichen Sie zuerst die beiden Dateien, um zu vermeiden, sie zu überschreiben.
+
+## Erstellen einer Haltbarkeits-Backup
+
+Schreiben Sie im Wartungsfenster in Isolation und stoppen Sie zeitnah Aufgaben. Folgen Sie [Steigen und starten](https://www.sa2web.com/docs/en/operations/maintenance) und stoppen Sie das Projekt regelmäßig und bestätigen Sie, dass die Datenbank gereinigt wurde. Auch externe Schreibquellen und unabhängige Dienste sollten an denselben Wiederherstellungspunkt koordiniert werden. Wenn Sie nicht aufhören können, verwenden Sie die entsprechende Datenbank und Speicher, die einheitliche Sicherungstools unterstützen.
+
+Die folgenden Linux-Beispiele archivieren nur das Standardinstallationsverzeichnis und die Konfiguration des aktuell installierten Benutzers. Zuerst bestätigen Sie, dass die Sicherungsdiskte installiert ist, das Verzeichnis bereit ist und der aktuelle Benutzer alle Quelldateien lesen kann. Als Alternative müssen benutzerdefinierte Verzeichnisse, Namensvolumen und externe Dienste gesichert werden.
+
+```bash
+(
+  set -eu
+  umask 077
+  target=/mnt/backup
+  mountpoint -q "$target"
+  batch=$(mktemp -d "$target/sa-XXXXXXXX")
+  tar -cpf "$batch/install.tar" -C /opt sa
+  tar -cpf "$batch/user.tar" -C "$HOME" .sa
+  cd "$batch"
+  sha256sum install.tar user.tar > SHA256SUMS
+  sha256sum -c SHA256SUMS
+  printf '%s\n' "$batch"
+)
+```
+
+Alle nicht gelesenen Informationen sollten als unvollständig angesehen werden. Die Namensvolumen werden durch Roll-Backup-Tools extrahiert, wobei der tatsächliche Roll-Name, die Verwendung und der Dateiminister beibehalten werden. Externe Speicher-Snapshot-Identifikator. Nach Abschluss des Service starten Sie den ursprünglichen Service, überprüfen Sie den Status und den Zugang zum Geschäft.
+
+## Die Übung in isolierter Umgebung wiederherstellen
+
+1. Vorbereitung der gleichen Version, kompatibler Architektur und Raumfahrt. Schreiben an Produktionsstätten, Benachrichtigungsdienste oder externe Systeme zu blockieren und zeitnahe Aufgabenwiederholungen zu vermeiden.
+2. Es läuft im Backup-Batch-Verzeichnis `sha256sum -c SHA256SUMS` und verwendet `tar -tf install.tar` zur Ansicht der Archivstruktur. Überprüfen Sie, ob die anderen Volumina und Snapshots derselben Charge angehören.
+3. Entpacken Sie den ursprünglichen Eigentümer und die Genehmigung in das leere Verzeichnis. Zum Beispiel erstellen Sie zuerst eine leere `/srv/restore`, führen Sie `tar -xpf install.tar -C /srv/restore` aus und erhalten Sie `/srv/restore/sa`. Der Benutzer konfiguriert das separate Entpacken in das isolierte Verzeichnis des Benutzers und bestätigt es.
+4. Der Dienst wird abgeschaltet, gelöschte Verzeichnisse, Namensvolumen, Datenbanken und Objektspeicher wiederhergestellt. Überprüfen Sie die absoluten Wege, Schlüssel und Verbindungsziele in `.env`, um sicherzustellen, dass keine Produktionsressourcen angegeben sind.
+5. Installation des wiederhergestellten Verzeichnisses `docker compose config --quiet` Die erste ist die Bestätigung des Spiegels und der Roll-Mapping und die zweite ist die Operation. `docker compose up -d` - Ich gehe. [Gesundheitsüberprüfungen](https://www.sa2web.com/docs/en/operations/monitoring) Die erste ist die Überprüfung der Daten.
+6. Testkonten zur Überprüfung von Benutzergruppen, Unternehmensbeiträgen, Browserdaten und einer Historikbeilage. Überprüfen Sie Zeitlinien und Archivierungsressourcen, wenn Wiedergabe aktiviert ist, und validieren Sie alte Wissensbanken, wenn AI aktiviert ist. Aufzeichnen Sie die Wiederherstellungszeit, die Datenfrist und die fehlenden Elemente.
+
+Erst wenn die Überprüfung abgeschlossen ist, organisieren Sie einen formellen Wechsel. Die ursprüngliche Umgebung wird bis zum Ende des Empfangs aufbewahrt, so dass beide Umgebungen nicht gleichzeitig geschrieben werden.
+
+## Nach der Rückgewinnung werden die Ergebnisse der Überprüfung der zweiten Person übermittelt.
+
+| Prüfungen | Qualifizierungsvoraussetzungen |
+|---|---|
+| Alice und Bob loggen sich separat an. | Verfügbarer Bereich nach Wiederherstellung, der mit den Vor-Backup-Dateien übereinstimmt |
+| Sie verlangen dieselbe Bestellung. | Die Identität und der Status des Unternehmens sind korrekt und ein historisches Anhang kann gelesen werden. |
+| Springen Sie aus der Mitte des Wiederholens | Die Dokumentation ist in folgender Form erhältlich: |
+| Überprüfen Sie den Zeitpunkt der Mission. | Die Praxisumgebung schreibt nicht an das reale System oder sendet wiederholt Nachrichten |
+
+Schreiben Sie den Fehlerpunkt zusammen mit der Zeit, der Backupbatch und dem Standort des Logs in den Übungsregister. Wenn eine bestimmte Fähigkeit nicht aktiviert ist, beachten Sie, dass die Aufgabe die Aufgabe nicht aktiviert, und registrieren Sie sie nicht als Pass.
+
+## Upgrade oder migrieren Sie den ursprünglichen Host
+
+1. Suspendieren Sie die Aufgabe und erfassen Sie, wann sie zuletzt geschrieben wurde. Die ursprüngliche Maschine wurde mit dem ursprünglichen Benutzer und dem Verzeichnis auf [Installation und Modernisierung](https://www.sa2web.com/docs/en/install/deploy#upgrades-and-backups) aktualisiert. Bewahren Sie den ursprünglichen Schlüssel, vergleichen Sie neue Variablen und decken Sie keine bestehenden Konfigurationen mit Beispieldateien ab.
+2. Bei der Migration des Hostes wird die isolierte Umgebung in ihre ursprüngliche Version zurückgebracht und dann separat aktualisiert. Überprüfen Sie den Domainnamen, das Zertifikat, die Genehmigung, die Adresse Keeper, den Netzwerkport und den Scroll-Pfad.
+3. Erst in dem Zielverzeichnis `docker compose config --quiet` Ausführen Nach der Bestätigung der Zielversion wie im Installationspaket `bash apply.sh` angezeigt. Dieser Schritt zieht den Spiegel und startet den Service.
+4. Testen Sie neue und alte Accessoires, Logins, Business-Fenster, Automatisierung und AI und Wiedergabe, bevor Sie den Verkehr wechseln. Bestätigen Sie, dass nur eine Reihe von Umgebungen eine zeitliche Aufgabe ausführt.
+
+## Wie man zurückrollen kann, wenn man versagt
+
+Wenn kritische Dienste nicht gestartet werden können oder historische Daten nicht gelesen werden können, hören Sie auf, weiterhin falsche Logs, neue Daten und fehlerhafte Umgebungs-Snapshots zu schreiben und zu führen. Bestimmt, ob eine Datenbankmigration oder eine Änderung des Objektformats stattgefunden hat.
+
+- Wenn die Daten noch nicht neu geschrieben wurden und die Version kompatibel ist, werden die verifizierte alte Konfiguration und das Docker-Bild wiederhergestellt und die Ergebnisse erneut überprüft.
+- Wenn sich die Datenstruktur ändert oder die Kompatibilität unbekannt ist, werden die gleichen Datenbanken, Objekte, Browserdaten, Schlüssel und ältere Versionen des Programms vor dem Upgrade in eine unabhängige Umgebung wiederhergestellt. Verbinden Sie keine alten Programme direkt mit aktualisierten Datenbanken.
+- Bestätigen Sie die Verarbeitung neuer Daten nach dem Upgrade und reduzieren Sie sie dann auf die ursprüngliche Eingabe. Aufzeichnen Sie den tatsächlichen Wiederherstellungspunkt und benachrichtigen Sie die betroffenen Benutzer.

@@ -1,59 +1,31 @@
-# Bảo vệ URL Mục tiêu (Target URL Protection)
+# Bảo vệ URL đích
 
-## Mục tiêu
+Nếu nhà cung cấp truy cập vào hệ thống đặt hàng thông qua liên kết hợp tác, nơi nào có thể thấy địa chỉ của trang nguồn? Trước tiên, hãy sử dụng cùng một người dùng thử nghiệm, ghi lại một lần kiểm tra trước và sau cùng với cùng một đặt hàng.
 
-Bật **Mã hóa URL (Encrypted URL)** để ngăn frontend user hiển thị trực tiếp địa chỉ gốc thực.
+## ghi lại trước khi bắt đầu
 
-## Tình huống Phù hợp
+Từ cửa hàng người dùng vào trang thử nghiệm, mở một liên kết chi tiết có thể truy cập nhiều lần. Sau đó kiểm tra địa chỉ địa chỉ địa phương, trang của công cụ từ xa và các liên kết chi tiết trong trang.
 
-- Cổng nhà cung cấp.
-- Kênh mua sắm đặc biệt.
-- Backend khách hàng.
-- Hệ thống nội bộ.
-- SaaS riêng tư.
-- Địa chỉ gốc mà user cộng tác không nên biết trực tiếp.
+## Thay đổi cấu hình trang web
 
-## Bật Mã hóa URL
+1. Tìm các trang thử nghiệm trong "Chương trình quản lý trang web → Dữ liệu danh sách trang web".
+2. Mở "Site Configuration", tìm URL mã hóa trong cài đặt cơ bản, ghi lại giá trị ban đầu. Sau khi bật, lưu lại, mở lại configuration xác nhận cài đặt vẫn còn.
+3. Đóng cửa sổ thử nghiệm ban đầu, truy cập lại từ cửa hàng người dùng, lặp lại các hoạt động vừa được thực hiện.
 
-Đi đến:
+![Các tùy chọn mã hóa URL trong cài đặt cơ bản của trang web](/images/encrypt-url-checked.png){#fig-encrypt-url-checked}
 
-```text
-Quản lý trang > Danh sách trang
-Quản lý trang > Danh sách trang nội bộ
-```
+## Kết quả kiểm tra từng người
 
-Tìm trang hoặc trang nội bộ mục tiêu và nhấn nút "![](/images/site-config.png){width=22px}" để vào trang cấu hình trang hoặc trang nội bộ, như hình @fig-encrypt-url-checked:
+| Kiểm tra vị trí | Kết quả mong đợi | Nếu không phù hợp với mong đợi |
+|---|---|---|
+| Các công cụ từ xa và liên kết chi tiết | Không trực tiếp hiển thị địa chỉ mục tiêu gốc | Xem xem trang web đã thay đổi hay không, vẫn đang trong cuộc họp cũ |
+| Trượt và đăng nhập trong trạm | Nhưng vẫn có thể quay lại trang dự kiến | ghi lại các bước nhảy thất bại, sử dụng cấu hình ban đầu để lặp lại |
+| Các trang chính thức và các tài liệu tải xuống | Tìm tên của các trang nguồn từng phần | Các văn bản chính thức và tài liệu phải được xử lý riêng biệt, xem [Đặt trang kiểm soát](12-sites-inner-sites-config.qmd) |
 
-1. Bật **Mã hóa URL (Encrypted URL)**.
-2. Lưu.
-3. Truy cập lại với tài khoản test.
-4. Xác minh frontend user không còn hiển thị trực tiếp địa chỉ gốc.
+![Cách hiển thị địa chỉ kiểm soát sau khi truy cập lại](/images/encrypted-url.png){#fig-encrypted-url}
 
-![Sa2web enable Encrypted URL](/images/encrypt-url-checked.png){#fig-encrypt-url-checked}
+Các nhà phát triển cũng có thể chọn liên kết chi tiết trong công cụ nhà phát triển bản địa, so sánh địa chỉ trong thuộc tính liên kết.
 
-Khi user truy cập trang có bật mã hóa URL từ frontend, kết quả như hình @fig-encrypted-url.
+![Kiểm tra thuộc tính liên kết trên trang](/images/encryped-url-hrefs.png){#fig-encryped-url-hrefs}
 
-![Sa2web encrypted URL](/images/encrypted-url.png){#fig-encrypted-url}
-
-Mở công cụ dev trình duyệt và kiểm tra source. Địa chỉ liên kết cũng bị mã hóa, như hình @fig-encryped-url-hrefs.
-
-![Sa2web encrypted link](/images/encryped-url-hrefs.png){#fig-encryped-url-hrefs}
-
-## Kết hợp với Liên kết Cộng tác
-
-Luồng khuyến nghị:
-
-```text
-Nội dung cộng tác
-  ->
-Trang SaaS
-  ->
-Mã hóa URL
-  ->
-Liên kết cộng tác
-```
-
-## Danh sách Kiểm tra Chấp nhận
-
-- [ ] Frontend user không hiển thị trực tiếp URL thực.
-- [ ] Trình duyệt từ xa mở trang bình thường.
+Cuối cùng, hãy đăng nhập lại tài khoản bên ngoài nhóm, xác nhận rằng các mục nhập của đơn đặt hàng vẫn không thể thấy. Khí mật URL sẽ không thay đổi quyền phân nhóm hoặc quyền kinh doanh của trang web. Nếu liên kết hợp tác được tạo ra cho bài tập này, hãy tạm dừng liên kết sau khi thử nghiệm và đặt theo các điểm phục hồi nguyên bản.

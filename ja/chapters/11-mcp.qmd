@@ -1,135 +1,329 @@
-# Sa2web MCPアクセスの有効化
+# MCP で外部エージェントを接続する
 
-## 目標
+この章では,外部クライアントがMCPを通じてテスト注文を読み取ることを許可します.注文テストページにアクセスする許可のみのAgentアカウントを準備し,MCPをインストールするマシンで以下の練習を完了します.ブラウザシステムから直接ツールキーを起動したい場合は, [図書 20](20-agent.qmd) に移動してください.[外部MCPサービスへのアクセス](https://www.sa2web.com/docs/ja/ai/extensions#mcp) を参照してください. AI エージェントにエンタープライズツールを追加したい場合は,
 
-Codex、Claude Code、CursorなどのMCP対応AIクライアントが、Sa2webリモートブラウザを読み取り操作できるようにします。
+最初のステップは3つのことを行うこと:リンクにアクセスするテストを許可し,クライアント配置を選択し,文脈の3段階の検証結果を完了します.
 
-## 準備
+MCPはオープンソースで[sa2web/sa2web-mcp](https://github.com/sa2web/sa2web-mcp)に公開され、[`@sa2web/mcp`](https://www.npmjs.com/package/@sa2web/mcp)に npm に公開された。通常の使用時に npm パッケージをインストールしてください。 開発またはデバッグ時にのみクローンソースが必要です。
 
-- Node.js 20+。
-- `@sa2web/mcp` をインストール。
-- エージェントログインURLを準備。
-- エージェントアカウントが必要なSaaS、ワークスペース、内部サイト、プロキシ権限を持っていること。
+端末からブラウザーシステムを操作するには、[ブラウザーシステム CLI](https://www.sa2web.com/docs/ja/appendix/cli) を参照してください。
 
-エージェントログインURL内の `clientId` と `clientSecret` はシークレットとして扱う必要があります。
+外部のクライアントは標準入力輸出 (stdio) を介して起動する`sa2-mcp`.サービスでは Playwrightブラウザを本機で起動し、ブラウザシステムにログインし、ウェブページから`iframe#rbi-frame`、ブラウザシステムによって提供されたツールで目標ページを操作します.MCPを実行するホストは、ログインアドレスにアクセスする必要があります。ビジネスウェブサイトはブラウザ例でアクセスできます。
+
+## 使用前準備
+
+### アカウントを作成し、授権
+
+例えば,外部AIエージェントが查询命令を出すようにします.管理者は最初に查询権限のみのビジネスアカウントを準備し,次の手順で配置します.
+
+1. 開く**ユーザー管理 → エージェントリスト → エージェントを追加**、識別可能な 名を記入する、例えば 客服注文を查询、有効化、保存する。システムではユーザー名、クライアントID、キーが生成されます。
+2. **ユーザーグループ管理 → ユーザーグループリスト → ユーザー** にアクセスし,Agent タイプを選択し,生成されたユーザー名をアプリケーションユーザーグループに追加します. ユーザーグループが授权したウェブサイト,ワークスペース,クラウド閲覧権限をチェックします.具体操作については[AI エージェントのユーザーを作成](https://www.sa2web.com/docs/ja/admin/users#agent)を参照してください.
+3. Agent のリストでこの行をクリックしてください**ログインアドレスをコピー**.完全なアドレスをサービス運営環境に与え、変数は`SA2_LOGIN_URL`.アゲントを識別するためにログインアドレス。ワークスペースに入ると、ページ内のビジネスアカウントを確認する必要があります。
+4. ステーション内メッセージや人工支援が必要な場合、再配置[連携メッセージ](https://www.sa2web.com/docs/ja/appendix/mcp#communication).ウェブページの読み込みテストは、このステップを跳ね出すことができます。
+
+::: {.callout-warning}
+**アドレスを保護する**
+
+登入リンクの`clientId`と`clientSecret`は登入用となります。提示文字、配置、スクリープ、作業表などを共有しないでください。漏洩後、Agentリストに鍵を書き込み、アドレスを再複製し、このアカウントを使用するすべてのサービスを更新し、再起動します。転置により現在の令子が撤回されます。
+:::
 
 ## インストール
 
+MCPを実際に起動するマシンでは、Node.js 18またはそれ以上のバージョンと npmを準備します。ブラウザはChromiumです。インストール後、PATHに`sa2`、`sa2-browser`、`sa2-mcp`が表示されます。
+
 ```bash
 npm install @sa2web/mcp -g
+npx playwright install --with-deps chromium
+sa2 help
+```
+
+`sa2-mcp`MCPクライアントで使用されている stdio server 入口です。`sa2`と`sa2-browser`は、端末调度および自動化のためのCLI入力である。
+
+オープンソースの倉庫を利用してソース開発を行う。
+
+```bash
+git clone https://github.com/sa2web/sa2web-mcp.git
+cd sa2web-mcp
+npm install
 npx playwright install --with-deps
+npm run build
 ```
 
-インストール後、以下のコマンドが利用可能：
+ソースコードの構築が生成される`dist/server.js`.実行可能`npm start`サーバーが起動できるか確認する.MCPは stdio を使用し、インタラクティブなインターフェースが存在しない。
 
-```text
-sa2
-sa2-browser
-sa2-mcp
+## MCPクライアントを配置する
+
+地方のスタジオが利用されている例は以下のとおりです。顧客アカウントを実行しているユーザーに確認される`sa2-mcp`.Linuxや macOSでは`command -v sa2-mcp`、Windows PowerShellでは`Get-Command sa2-mcp`.デスクトップクライアントの環境変数は、端末と異なる可能性があります。
+
+### Codex
+
+[コードのMCP設定](https://developers.openai.com/codex/mcp/)に以下 TOML を追加する.Codexの環境で設定される`SA2_LOGIN_URL`と、この変数を子プロセスに転送する`env_vars`.
+
+```toml
+[mcp_servers.sa2]
+command = "sa2-mcp"
+env_vars = ["SA2_LOGIN_URL"]
+
+[mcp_servers.sa2.env]
+SA2_HEADLESS = "true"
+SA2_IGNORE_HTTPS_ERRORS = "false"
 ```
 
-## エージェントユーザーの作成
+### OpenCode
 
-以下に移動：
-
-```text
-ユーザー管理 > エージェント一覧
-```
-
-新しいエージェントユーザー（例：`mcp-agent`）を追加し、保存。@fig-add-agentを参照。
-
-![Sa2webエージェントユーザー追加](/images/add-agent.png){#fig-add-agent}
-
-ここでのデフォルトパスワードは `https://<APP_DOMAIN>/app/login` での手動フロントエンドログイン用。ユーザー一覧でエージェントユーザーを見つけるか、フロントエンドにログインしてそこで変更可能。エージェントユーザー名はデフォルトで `a` で始まる。
-
-ユーザー追加後、エージェントユーザー一覧で確認可能。@fig-agent-listを参照。
-
-![Sa2webエージェントユーザー一覧](/images/agent-list.png){#fig-agent-list}
-
-その後、MCPクライアント設定用にエージェントユーザーの `clientId` と `clientSecret` をコピー。"![](/images/copy-agent-url.png){width=90px}" ボタンをクリックしてログインURLをコピーすることも可能。URLは以下のようになる：
-
-```text
-https://192.168.1.105/agent/login?clientId=6d0593b03fa748aa8dee7452ef6221c8&clientSecret=d985786d946e4826aadd07d579c59b06bf41a32aff4a415f8981070915d940a9
-```
-
-これには `clientId` と `clientSecret` が含まれているため、MCPクライアント設定で直接使用可能。
-
-## エージェントユーザーの認可
-
-以下に移動：
-
-```text
-ユーザー管理 > グループ一覧
-```
-
-グループ一覧ページで新しいグループ（例：`agent`）を作成。@fig-agent-groupを参照。**ユーザー** をクリックし、`mcp-agent` などのエージェントユーザーをグループに追加して保存。その後、グループに必要なSaaS、ワークスペース、内部サイト、プロキシ、その他の権限を認可。
-
-![Sa2webエージェントグループ](/images/agent-group.png){#fig-agent-group}
-
-新しいブラウザでエージェントログインURLを開く。例：`https://192.168.1.105/agent/login?clientId=6d0593b03fa748aa8dee7452ef6221c8&clientSecret=d985786d946e4826aadd07d579c59b06bf41a32aff4a415f8981070915d940a9`。Sa2webホームページにリダイレクトされる。@fig-agent-auto-loginを参照。エージェントの認可済みコンテンツが正しいか確認。
-
-![Sa2webエージェント自動ログインページ](/images/agent-auto-login.png){#fig-agent-auto-login}
-
-## MCPクライアント設定
-
-使用するAIエージェントクライアントが要求する形式で設定を記述。例：
+列表`sa2`を既存の`mcp`に統合する。例のログインアドレスが占拠値であり、保護されたローカル配置で管理インターフェース複製された完全なアドレスに替えるようにしてください。
 
 ```json
 {
-  "mcpServers": {
-    "sa2-remote-browser": {
-      "command": "sa2-mcp",
-      "env": {
-        "SA2_LOGIN_URL": "https://<APP_DOMAIN>/agent/login?clientId=...&clientSecret=...",
-        "SA2_LOGIN_REDIRECT_PATH": "/app/login",
-        "SA2_HEADLESS": "false",
-        "SA2_IGNORE_HTTPS_ERRORS": "true"
+  "mcp": {
+    "sa2": {
+      "type": "local",
+      "command": ["sa2-mcp"],
+      "enabled": true,
+      "environment": {
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_HEADLESS": "true",
+        "SA2_IGNORE_HTTPS_ERRORS": "false"
       }
     }
   }
 }
 ```
 
-以下の例ではCodexデスクトップを使用してSa2web MCPの追加方法を示す。Codexの `settings` メニューをクリックし、設定画面を開く。@fig-codex-add-mcpを参照。`Plugins` を見つけ、プラグインページを開き、**MCPサーバー追加** をクリック。
+### 通用 stdio クライアント
 
-![CodexでのSa2web MCP追加](/images/codex-add-mcp.png){#fig-codex-add-mcp}
+Museなどの本地サービスフォームを提供するクライアントでは、 stdioを選択し、コマンドを記入`sa2-mcp`参数を空にして、環境変数領域でログインアドレスとブラウザ設定を記入します。サポートするクライアントは`mcpServers`を参照してください。
 
-次に、このMCPを試す。以下のプロンプトを入力してSa2web MCPを使用し、ワークスペースサイトをブラウズしてコンテンツを収集：
-
-```text
-Open the workspace 'demo2' using sa2-remote-browser, collect the main content of the page, and summarize it.
+```json
+{
+  "mcpServers": {
+    "sa2": {
+      "command": "sa2-mcp",
+      "env": {
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_HEADLESS": "true",
+        "SA2_IGNORE_HTTPS_ERRORS": "false"
+      }
+    }
+  }
+}
 ```
 
-メッセージ送信後、Codexが `sa2-remote-browser` を使用してSa2webターゲットサイトにアクセスし、コンテンツを収集。@fig-mcp-demoを参照。
+試行錯誤の例は、無頭モードとHTTPS証明書の検証を有効にする。調節時にデスク環境がある場合、設定できる`SA2_HEADLESS=false`登記プロセスを観察する。サービスが実行されるデバイスにイン・ネット部署を要請する[根証明書をインストールし確認する](https://www.sa2web.com/docs/ja/appendix/internalcert).
 
-![CodexでのSa2web MCPデモ結果](/images/mcp-demo.png){#fig-mcp-demo}
+クライアントが全局命令解析できない場合は、完全な経路`sa2-mcp`を使用するか、源代で生成物を指すようにしてください。
 
-::: {.callout-warning}
-実際の `clientSecret` 値を公開Gitリポジトリ、スクリーンショット、公開チケットにコミットしないでください。
+```json
+{
+  "mcpServers": {
+    "sa2-remote-browser": {
+      "command": "node",
+      "args": ["/absolute/path/to/sa2web-mcp/dist/server.js"],
+      "env": {
+        "SA2_LOGIN_URL": "https://<APP_DOMAIN>/agent/login?clientId=...&clientSecret=...",
+        "SA2_LOGIN_REDIRECT_PATH": "/app/login",
+        "SA2_HEADLESS": "false",
+        "SA2_IGNORE_HTTPS_ERRORS": "false"
+      }
+    }
+  }
+}
+```
+
+Windowsは絶対経路を使用し、 JSONで変換を反斜めにする、例えば`E:\\sa2web-mcp\\dist\\server.js`.
+
+| クライアント | 配置説明 |
+| --- | --- |
+| Claude Code、Claude Desktop、Cursor、Windsurf、Cline、Roo Code | 使用`mcpServers` |
+| VS Code Copilot | 根字段は`servers` |
+| opencode | 根字段は`mcp` |
+| Zed | 根字段は`context_servers` |
+| Gemini CLI | ゲミニ CLI に追加されました`settings.json` |
+| Hermes Agent | 統合する`~/.hermes/config.yaml`の`mcp_servers` |
+| OpenClaw | ゲートウェイに統合された`mcp.servers`;サンドボックスを有効にするにはMCPツールを放出する必要があります |
+
+## 初回の接続テスト
+
+**MCP に決まった起動フレーズはありません。** 本章の `sa2` はクライアントに設定したサービス名です。[公式ガイド](https://www.sa2web.com/docs/ja/appendix/mcp)のようにサービス名を書くと、エージェントがツールを選びやすくなります。サイト名とワークスペース名も指定すると、同じサイトに複数ある業務アカウントを区別できます。
+
+設定を保存し、MCP サービスを再起動します。npm 版とソースからビルドした版がある場合は、クライアントがどちらを起動するか確認してください。
+
+[第5章](05-multi-account.qmd)の Orders と Day shift を使い、読み取りだけを試します。サービス名は設定に合わせ、サイト名とワークスペース名は Agent アカウントに許可された実際の名前に置き換えます。ログイン URL や秘密鍵は入力しないでください。
+
+```text
+sa2 MCP サービスを使い、アクセスできるサイトとワークスペースを一覧にしてください。
+サイト「Orders」で「Day shift」というワークスペースを探してください。
+一致するものが1件だけなら開いてください。0件または複数なら停止し、私に確認してください。
+ページのタイトルとログイン中の業務アカウントだけを報告し、表示がなければ確認できないと伝えてください。
+```
+
+名前が分からない場合は最初の1行だけ送り、一覧で確認します。練習ページにはログイン機能がないため、タイトルと注文番号の入力欄を確認してください。
+
+### 3段階で確認する
+
+チャットの返答だけではページを開いたか判断できません。クライアントのツール履歴で呼び出しと結果を照合します。
+
+| 確認項目 | 呼び出し | 確認する結果 |
+|---|---|---|
+| 接続 | `sa2_help` に `{}` を渡す | ツールの案内が返る。アカウントは未確認 |
+| 権限 | `sa2_list_available_targets` に `{}` を渡す | 許可されたリソースを確認し、過剰な権限がないか調べる |
+| ページ | 取得した `targetId` で `sa2_open_target` を呼び、続いて `page_overview` を実行 | タイトル、アカウント、検索欄を確認する。ログイン画面なら業務アカウントのセッションを確認 |
+
+端末が動作できる[`sa2 targets`](https://www.sa2web.com/docs/ja/appendix/cli)とクライアントが失敗する場合は、両者の実行ユーザ、命令経路、ブラウザのインストールカタログとログインアドレス源を比較します。
+
+## 注文を1件検索する
+
+[第3章](03-saas-browser.qmd)の SaaS サイトだけを許可した場合、先頭行は「sa2 MCP サービスを使って、許可された SaaS サイト『Orders』を開いてください。」に変更します。
+
+```text
+sa2 MCP サービスを使い、サイト「Orders」のワークスペース「Day shift」を開いてください。
+対象が1件に絞れない場合は止まって私に確認してください。
+「注文番号」に B200 を入力し、「検索」をクリックして結果の更新を待ってください。
+結果欄の注文番号、見出し、状態だけを報告し、該当なしの場合はメッセージをそのまま返してください。
+下書きは空欄のままにし、送信せず、ログインが必要なら停止してください。
+```
+
+B200 は「配送中」、Z999 は「注文が見つかりません」と表示されます。B200 が残る場合は更新を待ったか、入力欄ではなく結果欄を読んだか確認します。
+
+## 推薦作業流
+
+### 目標を選択
+
+ツールには、JSONが表示される。許可された事業システムを開く前に、電話をかける`sa2_list_available_targets`.返済されたIDで事業の身份を選択し、同名のウェブサイトは特に確認する必要があります。
+
+| 利用場面 | `sa2_open_target`例参数 | 選択する方法 |
+| --- | --- | --- |
+| SaaS サイト | `{"targetId":"saas:12"}` | 許可されたサイトを選択 |
+| ワークスペース | `{"targetId":"workspace:123"}` | ワークスペースのアカウントにIDが対応し、Webサイトから異なるアカウントは別々に確認される |
+| 内部サイト | `{"targetId":"inner:56"}` | 内部サイトリストから選択 |
+| クラウドブラウジング | `{"type":"cloud","url":"https://example.com"}` | 完全なウェブサイトで、クラウド閲覧権限を確認する |
+
+クラウドブラウジング可用`surf`代理サーバーを選択します。指定されていないまたは名称が無効である場合直線を使用可能である。業務が固定輸出を要求する場合は代理サーバーのオプションと実際の開通結果を確認してください。目標が開かれた後、現在のウィンドウで他の許可されたアドレスにアクセスする`go_url`.
+
+### 例:注文を問い合わせる
+
+テストアカウントが注文リストに入っていると仮定する例は以下のとおりです。列に次が次が呼び出され、結果を読み取られ、次のステップを決定する。`e3`、`e4`例文引用のみで、実際の値は現在のページから取られなければなりません。
+
+| ステップ | ツール | パラメーター | チェック結果 |
+| --- | --- | --- | --- |
+| 1 | `page_overview` | `{}` | ページのタイトル、現在の事業アカウント、查詢エリア |
+| 2 | `page_find` | `{"query":"注文番号"}` | 入力ボックスの名前と確認`ref` |
+| 3 | `input` | `{"ref":"e3","expectedName":"注文番号","text":"A100","replace":true}` | フィールド内容がA100に変更されました |
+| 4 | `page_find` | `{"query":"検索","role":"button"}` | 確認ボタンが注文查询表に属している |
+| 5 | `click` | `{"ref":"e4","expectedName":"検索"}` | リストの更新を待て、ページを再確認 |
+| 6 | `page_find` | `{"query":"A100"}` | 検索ボックスのキーワードと実際の結果行を区別する |
+| 7 | `page_read` | `{"scopeSelector":"#order-results"}` | 選択器が確認された場合にのみ使用し、結果行番号と状態を確認する |
+
+読み込み提示のみが表示されている場合、しばらく待って再読みできます。ページの明示した空きリストを提示する上で空の結果が提示される。リストがまだ読み込まれておらず、検索結果として が見つからない を表示しないでください。
+
+::: {.callout-tip}
+**引用の2つのセットが同じページにあります**
+
+`page_overview`、`page_find`、`snapshot`取得した操作引用は、Web Agentのようなツールに渡された`click`、`input`.互換性ツール`browser_snapshot`の引用は、対応する`browser_*`のツールのみと並べられる。引用は同じに見えるとしても混同できない。`tN`テキストマークです。ページナビレーション、リストの再描画または人工返済後、再読み取るべきです。
 :::
 
-## AI権限
+## 主要環境変数
 
-AIアカウントは依然としてSa2web権限システムによって制御されます。必要なもののみ付与：
+| 変数 | 既定値 | 用途 |
+| --- | --- | --- |
+| `SA2_LOGIN_URL` | "ない" | 必須のAIエージェントのログイン URL;ブラウザシステム orig がそこから導かれる |
+| `SA2_LOGIN_REDIRECT_PATH` | `/app/login` | ログイン後予期された経路 |
+| `SA2_AUTO_LOGIN_BEFORE_NAVIGATE` | `true` | 目標開く前に自動ログイン |
+| `SA2_HEADLESS` | `false` | ローカルPlaywrightブラウザは、ヘッドレスモードで動作するかどうか |
+| `SA2_BROWSER` | `chromium` | `chromium`、`firefox`または`webkit` |
+| `SA2_IGNORE_HTTPS_ERRORS` | `true` | HTTPS証明書の誤りを無視するか;証明書の有効性を要求する場合は、設定`false` |
+| `SA2_LOGIN_REDIRECT_WAIT_MS` | `8000` | ログインを跳ねる数数数 |
+| `SA2_LOGIN_SETTLE_MS` | `1500` | 登録後安定した待機時間、単位はミリ秒 |
+| `SA2_VIEWPORT_WIDTH` / `SA2_VIEWPORT_HEIGHT` | `1440` / `1000` | 本機ブラウザの初期視角が長 |
+| `SA2_RBI_FRAME_WAIT_MS` | `5000` | 目標フレームが現れるのを待たす数ミリ秒 |
+| `SA2_RBI_FRAME_SELECTOR` | `#rbi-frame` | 目的ページ iframe 選択器 |
+| `SA2_RBI_FRAME_CONTENT_WAIT_MS` | `15000` | 目標 iframeの内容を待機する時間 |
+| `SA2_NAVIGATION_TIMEOUT_MS` | `45000` | 超タイムナビ |
+| `SA2_ACTION_TIMEOUT_MS` | `15000` | 操作と要素が超時 |
+| `SA2_LOG_LEVEL` | `info` | `trace`、`debug`、`info`、`warn`、`error`、`fatal`または`off` |
+| `SA2_LOG_STDERR` | `true` | 記録を stderr に書き、 stdout を MCP stdio に残す |
+| `SA2_LOG_FILE` | なし | 追加日記ファイルを選択 |
 
-- SaaSサイト。
-- ワークスペース。
-- 内部サイト。
-- ネットワーク/プロキシアクセス。
-- その他必要な権限。
+廃墟の配置をしない`SA2_REMOTE_BROWSER_PREFIX`または`SA2_REMOTE_BROWSER_BASE_URL`.ログは自動的にキー、パスワード、Cookie、Token、 Authorizationのフィールドを消します。
 
-公式ドキュメントによると、ターゲットサイトは `iframe#rbi-frame` に位置し、MCPサーバーがPlaywrightを通じてそのiframeを制御し、エージェントはターゲットWebサイトに直接アクセスしません。
+## ツール分類
 
-::: {.callout-warning}
-AIが営業秘密やプライベートデータを暴露するリスクを減らすため、バックエンドでサイトのターゲットURL保護を事前に有効化し、SaaSアカウント情報、企業秘密URL、機密キーワードを隠蔽またはブロックしてください。
-:::
+| 分類 | ツール |
+| --- | --- |
+| 推奨入口 | `sa2_help`、`sa2_list_available_targets`、`sa2_open_target` |
+| Web Agent 読み取りと操作 | 公式[ページツール](https://www.sa2web.com/docs/ja/appendix/mcp#web-tools)を優先して`page_overview`から開始 |
+| 協力 | [メッセージと人工支援](https://www.sa2web.com/docs/ja/appendix/mcp#communication) |
+| 互動性のある読み方 | `browser_snapshot`、`browser_extract_text`、`browser_click`、`browser_type`、`browser_press`、`browser_wait`、`browser_scroll` |
+| 表と指針 | `browser_fill_form`、`browser_select_option`、`browser_check`、`browser_uncheck`、`browser_hover`、`browser_drag` |
+| ファイルと剪定板 | `browser_file_upload`、`browser_paste` |
+| ブラウザ制御 | `browser_navigate_back`、`browser_navigate_forward`、`browser_reload`、`browser_resize`、`browser_list_devices`、`browser_toggle_device`、`browser_handle_dialog` |
+| 出力と调度 | `browser_screenshot`、`browser_take_screenshot`、`browser_evaluate`、`browser_run_code`、`browser_close` |
+| 高度の互換性 | `browser_open_login`、`browser_navigate`、`browser_list_proxies`、`browser_list_*`、`browser_enter_*` |
 
-## 受け入れチェックリスト
+### 連携メッセージ
 
-- [ ] `sa2-mcp` が `PATH` にある。
-- [ ] MCPクライアントがそれを起動できる。
-- [ ] AIが認可されたリソースのみを見られ、企業秘密や隠すべき情報が隠されている。
+**ユーザー管理 → エージェントリスト**で目標エージェントを見つけ、まずチャットバブルで開く[アプリ内チャット](https://www.sa2web.com/docs/ja/chat/admin#permissions)、そして再開**連携メッセージ**.
 
-参考：
+1. 検索して接続許可のあるユーザーまたはグループを追加する。合計最大200人。空間に送受信禁止のリスト。グループチャットでは、Agentが集まって話すことを要求します。
+2. 事業所による選択を默認通知 默認承認 默認人工支援 保存。デフォルトの目標は許可リストから来る必要があります。既定ルーティングは誰に送信されるか決めるが、承認やブラウザアクセス権限を授与しない。
+3. 呼び出し`sa2_list_communication_targets`、参数`{}`、可用目標とデフォルト路由を検証する。このサイトは、ユーザーまたはグループIDと`targetId`の用途とは異なる。
 
-- https://www.sa2web.com/docs/en/appendix/mcp
+**普通メッセージを送信する。**送信許可を得た後に呼び出し`sa2_chat_send_message`.以下の例では、デフォルトの通知目標を使用します。
+
+```json
+{
+  "content": "注文 A100 確認済み 注文管理台を参照してください.",
+  "clientMessageId": "order-A100-check-001",
+  "purpose": "notification"
+}
+```
+
+参数に追加することもできます. `"target":{"type":"GROUP","id":456}` 許可されたグループを指定し,私的なチャット使用 `USER` 。`purpose` 選択可能 `notification` , `approval` , `assistance`文本を公開する際に,現在のブラウザへの人工アクセスが必要な場合は,以下の支援を頼む.
+
+### 人工支援と回復
+
+例えば、中途半端事業サイトを查询するには、人工認証登記が必要です。元のウィンドウとMCPプロセスは実行され、そのページの操作を停止し、再呼び出し`sa2_request_handoff`.
+
+```json
+{
+  "requestKey": "order-A100-login-001",
+  "reason": "登録完了して,注文リストに入っていることを確認して,継続をクリックしてください.",
+  "timeoutSeconds": 600
+}
+```
+
+省略`target`既定人工支援目標を使用する際に、許可されたユーザーまたはグループを明示的に指定することもできます。標準的な600秒の期限を設定すると、30秒86400秒を設定できます。サポート説明書にはパスワードや検証コードが含まれないでください。
+
+| ステップ | どうしたらいいのか |
+| --- | --- |
+| 要求保存 | 記録返済`requestId`.UUIDを後継し、作成時に使用しなかった`requestKey`の代替 |
+| 人工処理 | 接入者はチャットカードの同じブラウザウィンドウに入ると、完了すると、処理済み をクリックし、 を継続します。通常のチャット応答は、要求を終了しない |
+| 問い合わせまたは待機 | `sa2_request_get`送信`requestId`。`sa2_request_wait`送信可能`seconds`、デフォルト20 、範囲1 25。単発の待機終了は可能`pending` |
+| 実行を継続 | ただ`completed`が人工が確認されたことを表示する。呼び出し`page_overview`ページ、アカウント、タスクの進行を再確認し、新しい引用を使用します。人工確認は発行、支払いなどの操作を承認するものではない |
+| 実行停止 | 作成者により利用可能`sa2_request_cancel`送信`requestId`処理待機リクエストをキャンセルします。`expired`または`cancelled`が停止された時、自動的に継続しない |
+
+`clientMessageId`と `requestKey`は8×64位文字,数字,下線,または連結文字である.メッセージの正文と援助は最大2000文字で記述されます.ネットワーク中断後,同じリクエストを繰り返して,原鍵,目標,内容を複製します.新しいタスクは新しいキーを使います.支援期間中に独占操作ロックがないため,AIエージェントが人工と同時に操作することを避ける.
+
+## ツールを指定する指示例
+
+```text
+sa2 MCP サービスで sa2_list_available_targets を呼び出してください。
+「Orders」の「Day shift」を探し、対象が一意に決まらなければ停止して私に確認してください。
+一致した targetId を sa2_open_target に渡してください。
+page_overview で画面を確認し、page_find で要素を探し、page_read で結果を読んでください。
+A100 の状態と根拠だけを報告してください。注文の変更やメッセージ送信は禁止です。
+手動ログインが必要なら中断して支援を求め、完了後にページとアカウントを再確認してください。
+```
+
+## トラブルシューティング
+
+
+| 症状 | 解決方法 |
+| --- | --- |
+| ツールが表示されるのに呼び出されない | 実際のサービス名を明記し、`sa2_list_available_targets` の実行を依頼します。呼び出し履歴、承認待ち、返された対象を確認します。 |
+| MCPツールが見えない | プロジェクトを構築する;チェックする`node`と`dist/server.js`の絶対経路;クライアントを再起動する |
+| ログイン失敗 | 確認`SA2_LOGIN_URL`、証明書およびアカウントの状態;必要に応じて呼び出し`browser_open_login` |
+| ツールのみ表示 | 呼び出し`browser_wait`、または拡大`SA2_RBI_FRAME_CONTENT_WAIT_MS`、`SA2_LOGIN_SETTLE_MS` |
+| 保存された目標が見つかりませんでした | AI エージェントのアカウントのユーザーグループ,サイト,ワークスペース,内部サイト,プロキシ権限をチェックします |
+| 操作は要素が見つからない | 更新された snapshot を再取得し、最新`ref=eN`を使用する;選択器として`tN`を入れない |
+| stdio 接続エラー | stdout は MCP に保存され、日記は stderr または`SA2_LOG_FILE` |

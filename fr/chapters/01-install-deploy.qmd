@@ -1,0 +1,392 @@
+# Installer Sa2web et enregistrer la licence
+
+Vous êtes prêt pour le chapitre 2 lorsque vous pouvez vous connecter à la console d'administration en tant que `system` et voir une licence enregistrée sous Actions → About. Choisissez la route qui vous convient.
+
+| Situation actuelle | Comment lire ce chapitre |
+|---|---|
+| Première épreuve sur un réseau privé | Vérifiez l'hôte, installez-le sur le réseau privé, vérifiez le service et inscrivez la licence. |
+| Vous avez un domaine public | Vérifiez les ports DNS et entrants, puis sélectionnez les certificats automatiques. |
+| Vous pouvez déjà vous connecter à la console | Vérifiez le permis. Avant de mettre à niveau, [test de sauvegarde et de restauration](23-operations.qmd), lisez la fin de ce chapitre. |
+| Vous n'avez qu'un compte d'employé. | Connectez-vous au portail fourni par votre administrateur. Suivez le [contrôles effectués par les utilisateurs au chapitre 3](03-saas-browser.qmd). Vous n'avez pas besoin d'installer de services. |
+
+## Sélection des hôtes et des composants
+
+Les trois suivants peuvent être déployés séparément. Tout d'abord, complétez l'accès du navigateur en cliquant sur la première ligne, puis revenez aux deux lignes suivantes lorsque vous avez besoin d'un modèle.
+
+| Components | Rôle | Quand installer |
+| --- | --- | --- |
+| SA2WEB | Système de navigateur, portail d'utilisateur et interface d'administrateur | Installation lors du déploiement des produits |
+| AI Infra | AI passerelles, analyse de fichiers et bases de données vectorielles | Il est facile à installer avec AI agents, traductions, OCR base de connaissances, et ainsi de suite. |
+| Model Runner | Exécuter des modèles sur votre propre machine | Installé lorsque des raisonnements locaux sont nécessaires. Vous pouvez sauter lorsque vous utilisez un modèle cloud ou lorsque vous avez déjà des services de raisonnement |
+
+La première étape consiste à déterminer quels composants sont situés sur le serveur et quels sont situés localement. Pour que les utilisateurs d'Internet publics puissent accéder aux déploiements locaux ou pour que les serveurs puissent appeler les passerelles locales AI, voir [Trois topologies de déploiement](https://www.sa2web.com/docs/fr/install/topologies):
+
+### L'équipement et les réseaux
+
+- **SA2WEB**. Il est recommandé d'utiliser au moins 1 CPU noyaux, 2 GB de mémoire, 4 GB et plus. C'est la configuration initiale du programme principal. Lorsque vous utilisez AI Infra ou le même modèle, en même temps que le navigateur, réservez des ressources supplémentaires en fonction de la taille de la base de connaissances et des exigences du modèle. La charge maximale réelle est mesurée par [Évaluation de la capacité](https://www.sa2web.com/docs/fr/operations/capacity) avant le départ.
+- **Model Runner**. Préparation d'un espace disque suffisant pour stocker le moteur et le poids du modèle, réservation de la mémoire ou de l'affichage de stockage selon la taille du modèle. Si le GPU est utilisé, la première chose à vérifier est si le système cible et le moteur de raisonnement correspondant peuvent accéder au GPU.
+- **Internet and Domain Names**. Les installateurs ont besoin d'accéder au site officiel et au registre Docker. Lorsque vous utilisez Internet HTTPS, préparez le nom de domaine et indiquez le lien d'accès à Internet. Lors de l'exécution de frp, le nom de domaine pointe vers le serveur exécutant `frps`.
+
+## Vérifiez votre propre système d'exploitation
+
+Les trois sous-sections suivantes sont choisies pour chacune d'elles. Les utilisateurs de Windows accèdent d' abord au terminal Ubuntu de WSL2. Les commandes Shell suivantes sont exécutées sur l'hôte de déploiement.
+
+### Linux
+
+Il prend en charge amd64 ((x86_64 ) et arm64 ((aarch64)). Docker Engine, Docker Compose v2 et les deux suivants arrivent `curl` et `openssl`. Une clé JavaScript dans SA2WEB peut remplir les dépendances manquantes sur Ubuntu/Debian, ce qui nécessite des autorisations root ou sudo. Avant de déployer AI Infra, veuillez confirmer que Docker est activé et que les utilisateurs actuels peuvent accéder à Docker.
+
+```bash
+uname -m
+docker info
+docker compose version
+```
+
+Installation manuelle, vérification des autorisations et vérification des conteneurs voir [Installation de Docker](https://www.sa2web.com/docs/fr/appendix/docker). Le système est également disponible pour téléchargement via la version de distribution du système [Documents installés sur le moteur Docker](https://docs.docker.com/engine/install/).
+
+### macOS
+
+Les Mac Intel et Apple en silicone sont pris en charge. Installez et lancez Docker Desktop. Confirmez que `docker compose version` rapporte **2.24.4 ou plus**, puis exécutez l'installateur en tant qu'utilisateur régulier dans Terminal. SA2WEB installe la configuration Compose pour macOS.
+
+Model Runner fonctionne sur l’hôte macOS. Pour utiliser MLX sur une puce Apple, vérifiez la compatibilité du moteur et du modèle dans les messages de l’installateur. [Installer Docker Desktop pour Mac](https://docs.docker.com/desktop/setup/install/mac-install/)
+
+### Windows WSL2
+
+Installez Ubuntu dans Windows PowerShell et vérifiez la version de distribution après le redémarrer en l'invitant. Les commandes peuvent être exécutées directement lorsque Ubuntu est disponible.
+
+```powershell
+wsl --install -d Ubuntu
+wsl --list --verbose
+```
+
+Vérifiez que la colonne `VERSION` indique `2` pour Ubuntu. Dans le terminal Ubuntu, démarrez Docker Engine en suivant les [instructions Linux](https://www.sa2web.com/docs/fr/install/prerequisites#linux), puis lancez l’installation dans le même terminal. Privilégiez le système de fichiers Linux de WSL pour l’installation et les montages, par exemple `/opt/sa` ou `~/sa2web-ai`. [Installer WSL](https://learn.microsoft.com/windows/wsl/install)
+
+Si le programme utilise frp, il peut également exécuter `frpc` dans Ubuntu, ce qui lui permet de se connecter directement au service dans Ubuntu. Les voies d'accès pour les machines natives Windows, les appareils de réseau local et les conteneurs varient. Lorsque vous n'êtes pas accessible, veuillez confirmer que le mode WSL ou le mode miroir NAT est utilisé et vérifier les pare-feu Windows et Hyper-V. [Définition du réseau Microsoft WSL](https://learn.microsoft.com/windows/wsl/networking)
+
+Pour exécuter Model Runner directement sous Windows, téléchargez depuis le [site officiel](https://www.sa2web.com/download) l’archive ZIP Windows adaptée à votre architecture. Décompressez-la et lancez `Setup-Runner.cmd`. Sous WSL2, utilisez la commande ou le paquet d’installation Linux.
+
+## Installer l’application principale
+
+Notez l’adresse d’accès et le répertoire d’installation. Adaptez les domaines et adresses IP des exemples. Sur plusieurs machines, `127.0.0.1` désigne l’environnement réseau local du processus. Le conteneur et l’hôte peuvent avoir des réseaux distincts.
+
+### Sélectionnez l'adresse et le certificat
+
+Les trois méthodes d'installation suivantes sont choisies: la première tentative d'utilisation du nom de domaine public sans nom de domaine public consiste à utiliser directement la méthode in-net. Déployée, veuillez voir [Mise à niveau et sauvegardes](https://www.sa2web.com/docs/fr/install/deploy#upgrades-and-backups).
+
+**Domain name of the public network**. Première série DNS, permettant `app.example.com` de mettre en évidence l'accès au réseau public et de permettre TCP 80 et 443 pour atteindre les machines qui fonctionnent sur le SA2WEB - Je suis un Caddy. Si l'entrée est un serveur frp, le port à rediriger est [Tableau 2](https://www.sa2web.com/docs/fr/install/topologies#local-stack).
+
+```bash
+curl -fsSL https://www.sa2web.com/setup.sh | sh -s -- --domain app.example.com --tls auto --lang en_US
+```
+
+**Essai en local ou sur un réseau privé.** Omettez le domaine pour détecter automatiquement l’adresse IP de l’hôte. Vous pouvez aussi utiliser un domaine interne résolu par le DNS privé ou le fichier hosts du client.
+
+```bash
+curl -fsSL https://www.sa2web.com/setup.sh | sh -s -- --tls internal --lang en_US
+```
+
+**Domène interne fixe.** Si l'interne DNS résolve déjà `sa.intra.example` à l'hôte de déploiement et que chaque appareil doit utiliser cette adresse, exécutez la commande suivante.
+
+```bash
+curl -fsSL https://www.sa2web.com/setup.sh | sh -s -- --domain sa.intra.example --tls internal --lang en_US
+```
+
+Les clients doivent faire confiance au certificat de racine de Caddy pour le TLS interne. Voir [Installation du certificat interne](https://www.sa2web.com/docs/fr/appendix/internalcert).
+
+Pour les ports ou certificats personnalisés, téléchargez la version du [page de téléchargement officielle](https://www.sa2web.com/download), extraisez-la et exécutez `bash install.sh --advanced`. Pour utiliser votre propre certificat, suivez les instructions de l'installation. Enregistrer le certificat comme `cert.crt` et la clé privée comme `cert.key` sous `volumes/ssl/` dans le répertoire d'installation, puis redémarrer Caddy.
+
+### Configurer un proxy en cas de délai dépassé
+
+Si l’installation réussit, passez à la vérification. Sinon, recherchez **la première URL dont le téléchargement a échoué**. Si `TLS handshake timeout` apparaît pendant le téléchargement d’une image, le script est déjà disponible. Vérifiez la connexion de Docker au registre d’images.
+
+| Message de journaux | Que vérifier d'abord |
+|---|---|
+| `Could not resolve host` pendant le téléchargement `setup.sh` | Vérifiez le nom de domaine et les paramètres DNS sur l'hôte d'installation. |
+| Le temps de la page Web avant le démarrage de l'installation | Vérifiez l'accès direct au site. Si un proxy est nécessaire, suivez les instructions de téléchargement du script ci-dessous. |
+| `i/o timeout` ou `TLS handshake timeout` lors d'une séquence d'image | Vérifiez le DNS et l'accès à l'hôte Docker. Choisissez les paramètres de proxy pour votre configuration Docker. |
+| Le registre renvoie `unauthorized` | Vérifiez l'adresse du registre, les informations d'identification et l'autorisation de tirer l'image. |
+
+Remplacez le `http://127.0.0.1:7890` par votre adresse proxy. Utilisez `127.0.0.1` uniquement si le processus de demande peut atteindre le proxy sur sa propre interface loopback. Un proxy exécuté sur Windows et Docker Engine dans WSL2 peut avoir des interfaces de rétroaction différentes.
+
+#### Télécharger le script d’installation via un proxy
+
+Si le site officiel a besoin d'un proxy, téléchargez le script dans un répertoire vide et affichez le texte d'aide. Ceci confirme le téléchargement avant le début de l'installation.
+
+```bash
+curl --proxy http://127.0.0.1:7890 -fsSL https://www.sa2web.com/setup.sh -o setup.sh &&
+  sh setup.sh --help
+```
+
+Lorsque les options d'installation apparaissent, exécutez le script en utilisant la méthode d'accès choisie. L'exemple suivant est celui d'un procès interne. Pour accéder au public, utilisez le domaine et les options TLS que vous avez choisies précédemment.
+
+```bash
+sh setup.sh --tls internal --lang en_US
+```
+
+L’option `--proxy` ne concerne que ce téléchargement avec `curl`. Docker récupère les images séparément. En cas d’échec d’accès au registre, suivez la procédure correspondant à l’environnement Docker.
+
+#### Docker Engine autonome sous Linux ou WSL2
+
+Ces étapes s'appliquent à un moteur Docker à l'échelle du système géré par systemd. Si votre terminal WSL2 utilise Docker Desktop sur Windows, passez à la section suivante.
+
+Modifiez le `/etc/docker/daemon.json`. Si le fichier manque, créez-le comme indiqué ci-dessous. Sinon, faites une sauvegarde et fusionnez `proxies` dans l'objet de niveau supérieur. Gardez tous les autres réglages. Si la clé existe, modifiez seulement les valeurs nécessaires.
+
+```json
+{
+  "proxies": {
+    "http-proxy": "http://127.0.0.1:7890",
+    "https-proxy": "http://127.0.0.1:7890",
+    "no-proxy": "localhost,127.0.0.1,::1"
+  }
+}
+```
+
+Cet exemple transmet HTTPS demandes par le biais d'un proxy HTTP, donc les deux adresses commencent par `http://`. Pour accéder directement à un registre interne, ajoutez son domaine à la liste `no-proxy` séparée par des virgules.
+
+::: {.callout-warning}
+Le redémarrage de Docker peut interrompre d’autres conteneurs. Prévoyez une plage de maintenance. La commande suivante ne redémarre Docker que si la configuration est valide.
+:::
+
+```bash
+sudo dockerd --validate --config-file=/etc/docker/daemon.json &&
+  sudo systemctl restart docker
+```
+
+Si la validation rejette les champs proxy, restaurer la configuration d'origine et utiliser [Variables de l'environnement du système de Docker](https://docs.docker.com/engine/daemon/proxy/). Lorsque vous supprimez un proxy temporaire, validez la nouvelle configuration et redémarrez Docker pendant une fenêtre de maintenance.
+
+#### Docker Desktop sous macOS ou Windows
+
+Ouvrez le **Paramètres** et cherchez le **Les mandataires**. Dans le code **Proxy du bureau de Docker**, utilisez le proxy du système ou entrez manuellement les adresses HTTP et HTTPS, puis appliquez les modifications. Docker Desktop ignore les paramètres de proxy dans `daemon.json`. Voir [Paramètres de proxy du bureau](https://docs.docker.com/desktop/settings-and-maintenance/settings/#proxies).
+
+#### Vérifier le téléchargement de l’image et reprendre l’installation
+
+Copiez le nom complet de l'image à partir de l'appel échoué dans le journal, y compris l'adresse du registre et la balise de version. Remplacez le nom de l'exemple ci-dessous et réessayez dans l'environnement d'installation d'origine.
+
+```bash
+docker pull registry.example.com/project/image:tag
+```
+
+Une fois que Docker télécharge l'image ou rapporte qu'elle est mise à jour, répétez l'installation avec le même utilisateur, le même répertoire, le même domaine et les mêmes options TLS. Si elle est toujours éteinte, vérifiez que l'hôte Docker peut atteindre l'adresse proxy et le port. Après installation, vérifiez les conteneurs et la page d'inscription comme décrit ci-dessous.
+
+Voir [Configurer un proxy Docker dans le guide d'installation Sa2web](https://www.sa2web.com/docs/fr/install/deploy#docker-daemon-proxy).
+
+### Confirmer les résultats de l'installation
+
+La première installation affichera le protocole d'utilisation du logiciel, confirmé comme indiqué. L'installation de Script est actuellement disponible `y` Accordez-vous, `n` annuler, et sera directement récupérée en appuyant sur Entrer. Lorsque personne n'est présent, le protocole peut être lu et transmis explicitement. `--accept-license`.
+
+| Article suivant | Localisation par défaut après installation |
+| --- | --- |
+| Directory de déploiement | Linux et WSL2 pour le `/opt/sa` macOS pour le `~/sa` |
+| Interface de gestion | `https://portal.example.com/admin/login` |
+| Administrateur initial | `system` Le mot de passe est généré en installant un seul bouton |
+| Adresse, compte et mot de passe | Les utilisateurs voient quand il est installé `~/.sa/credentials.txt` |
+
+Accédez au répertoire d'installation réel sur l'hôte déployé. Les exemples suivants utilisent le chemin par défaut pour Linux ou WSL2, et macOS changera la première ligne à `cd ~/sa` :
+
+```bash
+cd /opt/sa
+docker compose config --quiet && echo "Compose OK"
+docker compose config --services
+docker compose ps -a
+```
+
+![Calculateur SA2WEB Composer Configurer et répertorier les services actuellement déployés définis](/images/v2/deploy-compose-en.png)
+
+Le diagramme `Compose OK` montre que la configuration peut être analysée. `config --services` Liste des services définis dans la configuration. Veuillez continuer à voir l'état d'exploitation réel de `ps -a` et vous concentrer sur ce qui suit:
+
+| Services | Méthode de vérification |
+| --- | --- |
+| `sa-caddy` | Contrôles d'accès depuis le réseau de l'utilisateur. Lorsqu'il est connecté à un délai, vérifiez l'analyse des noms de domaine, la cartographie des ports et le pare-feu des liens d'accès. |
+| `sa-app`, `sa-db` | Confirmez que la page de connexion peut être ouverte et connectée. Si l'entrée renvoie 502, vérifiez si l'application est en cours d'exécution et complétez le journal de la connexion à la base de données. |
+| `sa-keeper` | Après avoir enregistré la licence, ajoutez la machine à la liste des machines pour confirmer qu'elle peut lire la version du navigateur intégrée. |
+
+Si le conteneur est redémarré ou a été retiré, les journaux de service correspondants peuvent d'abord être vérifiés. Veuillez supprimer les mots de passe, les jetons et les informations d'activation avant de fournir des journaux à d'autres.
+
+```bash
+docker compose logs --tail 100 sa-caddy sa-app
+docker compose logs --tail 100 sa-keeper
+```
+
+### Obtention et inscription de licences
+
+Après avoir confirmé le protocole d'utilisation du logiciel lors de son installation, une licence de produit est requise pour être enregistrée dans l'interface d'administration. L'utilisateur qui a installé l'appareil sur son terminal `cat ~/.sa/credentials.txt` peut consulter les informations de connexion générées par l'installation à l'aide d'un seul bouton. Ne pas envoyer l'écran du terminal contenant le mot de passe à d'autres personnes.
+
+1. Connectez-vous au [SA2WEB](https://www.sa2web.com/) et entrez mon formulaire de commande. La version gratuite de l'application est disponible gratuitement en appuyant sur un bouton, et les utilisateurs qui l'ont achetée peuvent trouver l'ordre correspondant.
+2. Copiez le code de licence de la commande, cliquez sur Cliquez pour voir les informations d'activation et copiez le contenu complet à `v3.` start.
+3. Ouvrez l'interface de gestion de connexion avec `system` et ouvrez l'opération de connexion avec la licence de connexion. Le code de licence est rempli dans la case de code d'enregistrement de licence et les informations d'activation sont remplies dans la case de certificat d'enregistrements. Le certificat HTTPS pour le nom de domaine n'est pas requis. Les informations suivantes sont fournies pour la demande d'homologation de la demande:
+
+Ouvrez dans l' interface d' administration anglaise **Les actions → Licence d'enregistrement**. Dans le tableau ci-dessous, remplissez le code d'enregistrement ci-dessus et collez les informations d'activation pour le même ordre ci-dessout.
+
+![Code d'enregistrement et certificat d'enregistrements dans la fenêtre de licence d'enregistrlement en anglais](/images/v2/license-register-en.png)
+
+Pour l'obtention des informations d'identification et pour la gestion de l'absence d'enregistrement, voir [Obtention et inscription d'une licence](https://www.sa2web.com/docs/fr/appendix/license):
+
+::: {.callout-tip}
+**La première ronde d'entraînement peut être arrêtée ici.**
+
+Fermez la page d'administrateur et connectez-vous à nouveau avec l'adresse que vous venez d'enregistrer. Pour vérifier les informations d' autorisation dans " À propos ", notez l' adresse et le port réels Keeper (nouveau déploiement par défaut `6061` ): Le message est de le porter à [Chapitre 2](02-cloud-browser.qmd). Si vous pouvez ouvrir une page mais que le navigateur vous montre toujours une erreur de certificat, vérifiez et installez [Certificat de racine d'Internet local](https://www.sa2web.com/docs/fr/appendix/internalcert).
+:::
+
+## Sélectionnez: Vérifiez les paramètres et les annuaires personnalisés
+
+Les commandes suivantes sont utilisées pour sélectionner la préinstallation. Les lecteurs qui ont terminé l'installation n'ont pas besoin de le redémarrer.
+
+Si vous voulez voir les paramètres d'abord, vous pouvez enregistrer le script officiel dans un répertoire vide et exécuter les commandes suivantes dans ce répertoire. Le deuxième commandement ne montre que de l'aide.
+
+```bash
+curl -fsSL https://www.sa2web.com/setup.sh -o setup.sh
+sh setup.sh --help
+```
+
+![Installez l'aide Script en anglais, affichez les noms de domaine, les langues, TLS et les versions de l'option](/images/v2/deploy-help-en.png)
+
+| Parametres | Utiliser les instructions |
+| --- | --- |
+| `--domain` | Ne remplissez que le nom de domaine ou IP, sans port ou chemin `https://`. Les hôtes de cartes multi-réseaux recommandent de préciser les adresses des clients. |
+| `--tls` | Le nom de domaine public est automatiquement certifié pour une utilisation sur Internet, `auto` et le nom de domaine IP ou interne est utilisé sur Internet. `internal`. |
+| `--lang` | Le chinois est utilisé pour suggérer `zh_CN` et l' anglais est utilisé `en_US`. |
+| `--version` | Veuillez spécifier la version du paquet de libération. Certains des déploiements ont également été vérifiés dans le répertoire d' installations `.env` `APP_VERSION`. |
+| `--no-bootstrap` | Lorsque le système est prêt, la dépendance peut être sautée sur la dépendance. Les paquets d'installation et les conteneurs L'image de Docker peut encore être téléchargée en ligne. |
+
+Indiquer l'installation de Script sur le côté droit du pipeline, si un répertoire personnalisé est nécessaire `SA_INSTALL_PATH`. Par exemple, l'installation de l'environnement d'essai en réseau à `/srv/sa` devrait également être utilisée pour les mises à niveau ultérieures.
+
+```bash
+curl -fsSL https://www.sa2web.com/setup.sh | SA_INSTALL_PATH=/srv/sa sh -s -- --tls internal --lang en_US
+```
+
+## Installation AI Infra sur demande
+
+AI Infra est déployé par l'hôte spécifié lors de l'exécution de AI agents, traductions, OCRs ou bases de connaissances. Il exécute AI passerelles, parseur de fichiers, et Qdrant indépendamment.
+
+```bash
+curl -fsSL https://www.sa2web.com/ai-infra/setup.sh | sh -s -- --lang en_US
+```
+
+1. Installez d'abord, lisez comme une requête, et acceptez le protocole pour utiliser le logiciel AI Infra. Le répertoire par défaut est `~/sa2web-ai`. Disponible `--install-dir /absolute/path` répertoire spécifié.
+2. Après l'installation, exécutez `docker compose ps` dans le répertoire et l'hôte dans le déploiement exécute `curl -fsS http://127.0.0.1:6062/ready` pour vérifier l'état de port par défaut. Ouvrez `http://<AI_HOST>:6062/admin/` sur l' hôte déployé ou sur le réseau de gestion de confiance et connectez-vous à `AI_ADMIN_PASSWORD` dans le répertoire d' installation `.env`.
+3. Ajouter un service modèle existant au contrôleur AI, ou continuer à installer le Model Runner ci-dessous. L'application est configurée selon le modèle [Déploiement et gestion de la plateforme AI](https://www.sa2web.com/docs/fr/ai/platform) et créée en **Les demandes autorisées** et conserve la clé de l'application API.
+4. Dans SA2WEB **Gestion de AI → configuration de passerelle AI**, remplissez l'adresse réelle de l'arrière-plan, qui se termine par `/v1`, puis appliquez la clé API pour activer le service AI et cliquez sur **Test de connexion enregistrée**. Pour un exemple des trois types d'adresses, voir [Déploiement de la topologie](https://www.sa2web.com/docs/fr/install/topologies). La possibilité d'ouvrir un groupe d'utilisateurs selon les besoins de [AI Autorisations de passerelle et d'utilisateur](20-agent.qmd).
+
+### Vérifie les connexions de la passerelle et de l'application
+
+Les commandes suivantes sont exécutées sur la machine hôte AI Infra: Veuillez modifier le répertoire par défaut, l'adresse d'écoute ou le port en conséquence.
+
+```bash
+cd ~/sa2web-ai
+docker compose config --services
+docker compose ps -a
+curl -fsS http://127.0.0.1:6062/ready
+```
+
+![Trois services de AI Infra et les contrôles de préparation de la passerelle reviennent au stade de préparation](/images/v2/deploy-ai-en.png)
+
+Le retour `"status":"ready"` indique que la passerelle est prête. L'étape suivante consiste à tester la connexion réelle à partir de l'interface d'administrateur SA2WEB. Les trois adresses et les identifiants suivants sont utilisés différemment.
+
+| Localisation de l'utilisation | Adresse ou entrée | Les informations de référence utilisées |
+| --- | --- | --- |
+| Les administrateurs se connectent au panneau de commande AI | `http://<AI_HOST>:6062/admin/` | Le AI Infra `AI_ADMIN_PASSWORD` |
+| SA2WEB Revenir à l' arrière pour la passerelle | Par exemple, `https://ai.example.com/v1` | Les clés API générées dans la clé de licence du panneau de contrôle AI |
+| AI passerelles gèrent les hôtes de modèle local | L'écran de coureur URL affiché lors de l'installation | Le coureur est `config/runner.json` dans `token` |
+
+![SA2WEB Interface d'administrateur remplissez AI adresses de passerelle et les clés de l'application après le test a sauvegardé la connexion](/images/v2/setup-connect-en.png)
+
+Après avoir modifié l'adresse de la passerelle ou la clé de l'application, enregistrez-la et cliquez sur "Testez la connexion enregistrée". Si la machine originale est prête à vérifier, mais que la connexion back-end échoue, veuillez nous contacter au: SA2WEB Le réseau à l'arrière-plan vérifie les adresses de la porte, les ports et le `/v1` Le chemin. Une fois la connexion approuvée, une demande réelle est envoyée à l'utilisateur autorisé, confirmant que le service modèle répondra normalement.
+
+Si le gateway ne nécessite que SA2WEB ou l'accès frpc sur le même hôte Linux ou WSL2, `AI_BIND_ADDRESS=127.0.0.1` peut être réglé dans AI Infra 's `.env` et exécuter la configuration d'application `bash deploy.sh --lang en_US`. Le serveur macOS est disponible depuis le conteneur de Docker pour vérifier la disponibilité réelle et le pare-feu en appelant [Adresse du connecteur](https://www.sa2web.com/docs/fr/install/topologies#addresses).
+
+## Sélectionnez pour installer Model Runner
+
+Lorsque vous devez exécuter le modèle sur votre propre hôte, exécutez-le sur le terminal Linux, macOS ou WSL2 de l'hôte:
+
+```bash
+curl -fsSL https://www.sa2web.com/model-runner/setup.sh | sh -s --
+```
+
+L'instruction par défaut est installée dans le répertoire où se trouve la commande d'exécution. `sa2web-model-runner/`. Première installation confirmée comme indiqué. L'installateur prépare le moteur à l'utilisation et le poids du modèle nécessite des téléchargements ou des importations supplémentaires. Après l'installation, le port est configuré pour enregistrer la sortie de l'installation. `Runner URL`.
+
+Dans AI Infra, **Modèle de gestion de l' exécution → Ajout d' hôte** le Runner URL est rempli depuis le conteneur de passerelle, et dans `config/runner.json` `token` : le modèle est ensuite téléchargé ou importé, des instances d'exécution et des capacités de test sont lancées. Si un pare-feu est installé entre le Runner et la passerelle, il est également nécessaire de permettre à la passerelle d'accéder au port où l'instance modèle écoute réellement. Interface d' opération voir [Je fais des modèles locaux avec Runner](https://www.sa2web.com/docs/fr/ai/platform#runner-local-models).
+
+![Le contrôleur AI ajoute Runner à l'hôte, remplissant l'hôte ID, nom, adresse et jeton](/images/v2/platform-runner-en.png)
+
+Lorsqu'il est nouvellement configuré, l'installateur sélectionne le port disponible par défaut de `8092` à `8123`. Dans le diagramme `8092` par exemple seulement. Si l'hôte est en ligne mais que le modèle ne peut pas être appelé, veuillez confirmer que l'instance modèle est lancée et vérifier si la passerelle peut accéder à l'adresse de raisonnement publiée dans l'instance model.
+
+### Option de configuration du serveur proxy
+
+**Télécharger et installer Script** Si l'hôte a besoin d'accéder au site officiel via un serveur d'agent, il peut recevoir `curl` plus `--proxy`. Remplacez l'adresse de l'instance par l'adresse du serveur proxy à laquelle l'hôte installé peut accéder. Ce paramètre est valable uniquement pour ce téléchargement de Script.
+
+```bash
+curl --proxy http://127.0.0.1:7890 -fsSL https://www.sa2web.com/model-runner/setup.sh | sh -s --
+```
+
+**Télécharger l'installateur et le moteur** Si vous avez besoin d'un serveur agent, insérez Script à droite du pipeline pour installer `--proxy`. Par exemple, lorsque les deux phases sont téléchargées via le même serveur proxy HTTP, les commandes d'installation ci-dessus sont remplacées par la commande suivante:
+
+```bash
+curl --proxy http://127.0.0.1:7890 -fsSL https://www.sa2web.com/model-runner/setup.sh |   sh -s -- --proxy http://127.0.0.1:7890
+```
+
+L' installateur écrira le serveur proxy désigné `config/download-sources.conf`. Si le serveur proxy est explicitement désactivé lors de la réinstallation, il peut être accédé du côté droit du pipeline `--proxy ""`.
+
+**Modèle de téléchargement** Lorsque le serveur proxy est configuré à courir séparément dans AI Infra. Il est recommandé d'effectuer les opérations suivantes avant de télécharger le modèle.
+
+1. Entrez **Modèle de gestion de la mise en œuvre** et sélectionnez l'hôte Runner, ouvrez **Télécharger les paramètres → Télécharger des serveurs proxy**.
+2. Remplissez les adresses HTTP, HTTPS ou SOCKS5. Par exemple, le proxy HTTP pour le serveur natif de Runner peut être rempli sous le nom de `http://127.0.0.1:7890`. S'il vous plaît remplir le protocole réel, l'hôte et le port. Lorsque l'authentification est requise, veuillez remplir le nom d'utilisateur et le mot de passe de l'utilisateur proxy respectivement pour éviter d'entrer les informations d'identification dans les adresses.
+3. Cliquez sur **Enregistrer le serveur proxy** pour confirmer que la page montre que le serveur a été activé pour télécharger le serveur serveur, puis pour tester la source du téléchargement dans le répertoire modèle. Restaurer la connexion directe, effacer l'adresse du serveur proxy et l'enregistrer.
+
+Si la version actuelle de la page est invitée à configurer le serveur proxy uniquement via un fichier de profil, modifiez le répertoire d'installation sur l'hôte Runner sous `config/runner.json`. Les champs `downloadProxy` suivants sont fusionnés dans la couche supérieure de JSON, en conservant les champs `token` originaux et en réinitialisant Runner après enregistrement.
+
+```json
+{
+  "downloadProxy": {
+    "url": "http://127.0.0.1:7890"
+  }
+}
+```
+
+Ajouter les champs `username` et `password` à `downloadProxy` lorsque l'authentification est requise. Si la page a incité le Runner à ne pas télécharger la possibilité de téléchargement de proxy, veuillez d'abord mettre à niveau et redémarrer le Runner.
+
+::: {.callout-tip}
+**La portée du serveur proxy**
+
+Le fichier modèle de l'exécuteur télécharge et télécharge la vitesse source du serveur partagé, qui ne se convertira pas automatiquement en connexion directe lorsque la connexion au serveur échoue. Le téléchargeur ne lit pas automatiquement `HTTP_PROXY` `HTTPS_PROXY`, ou `ALL_PROXY`. Les passerelles AI accèdent aux répertoires de modèles, aux demandes de raisonnement de service de modèle et aux modèles de traction Ollama en utilisant respectivement des configurations de réseau distinctes.
+:::
+
+## Mise à niveau et sauvegardes
+
+L' opération a été pré-vérifiée [Directories et volumes de données](https://www.sa2web.com/docs/fr/operations/storage), terminée [Des exercices de secours et de récupération cohérents](23-operations.qmd) et prédéterminée [Pas pour bouger et revenir en arrière](23-operations.qmd).
+
+### Confirmer l'annuaire d'installation et l'emplacement des données d'origine
+
+Enregistrer la version actuelle, installer l'utilisateur et déployer le répertoire. Utilisez des instantanés de cohérence ou arrêtez d'écrire lorsque vous sauvegardez des bases de données. Les commandes suivantes sont utilisées pour vérifier la plage de sauvegarde et ne pas copier les données. La deuxième ligne est sautée lorsque AI Infra n'est pas déployé.
+
+```bash
+cd /opt/sa && ls -d .env docker-compose.yml volumes data apply.sh
+cd ~/sa2web-ai && docker compose config --volumes
+```
+
+![Voir le répertoire de configuration et de données dans le répertoire d'installation SA2WEB et le livre de nommage AI Infra](/images/v2/deploy-backup-en.png)
+
+Si vous êtes un `DATA_PATH` par défaut, veuillez sauvegarder le répertoire auquel il fait référence. Les volumes AI du graphique sont nommés d'après les configurations de Compose, et les volumes réels de Docker correspondant au projet en cours sont également vérifiés lors de la sauvegarde. La sauvegarde contient des mots de passe et des clés, donc veuillez limiter l'accès et confirmer que vous pouvez la restaurer.
+
+### Mise à niveau des composants utilisateurs
+
+| Components | Réservation avant mise à niveau | Les améliorations |
+| --- | --- | --- |
+| SA2WEB | Sauvegardez `.env`, `volumes/`, `data/`, les journaux utiles, le répertoire `~/.sa/` de l’utilisateur initial et la base de données. Sous macOS, incluez les volumes Docker nommés. | Relancez l’installation avec le même utilisateur. Si vous avez défini `SA_INSTALL_PATH`, conservez ce répertoire. Vérifiez `APP_VERSION` dans `.env` selon les notes de version. Pour changer l’image de l’application, modifiez cette valeur et lancez `bash apply.sh`. |
+| AI Infra | `.env` et `AI_MASTER_KEY` originaux; volumes de données de passerelle; volumes de data Qdrant | Réactiver une commande à clé unique dans le répertoire d'origine. Utilisez `--version <VERSION>` pour spécifier le paquet de distribution à déployer et la balise d'image Docker. |
+| Model Runner | `config/`, `data/`, `models/`, `engines/` dans le répertoire des installations | Exécuter dans le répertoire d'installation original `sh stop.sh`, puis exécuter une commande à clé unique à partir du répertoire parent original, ou spécifier explicitement le répertoire original en utilisant `--install-dir` |
+
+::: {.callout-warning}
+**Vérifiez les fichiers téléchargés avant de mettre à niveau à partir de l'ancienne version**
+
+Certaines des versions plus anciennes de AI les fichiers des agents, les pièces jointes du chat, les supports de collecte et DLP Les fichiers peuvent toujours être dans le conteneur `sa-app`. Avant la reconstruction des conteneurs, vérifiez que les conteneurs `/var/sa/agent-files`, `/var/sa/chat/attachments`, `/var/sa/media/favorites` et `/var/sa/dlp/files` ont été montés de façon permanente. Pour les fichiers historiques non surveillés, arrêtez d'écrire et copiez les fichiers à un emplacement de sauvegarde puis passez au répertoire de données correspondant dans la nouvelle version.
+:::
+
+### Configuration et révision des applications
+
+Après avoir modifié `.env` dans le répertoire d'installation SA2WEB, exécutez les commandes suivantes dans le répertoire. N'exécutez pas `.env` sous forme de script Shell. `apply.sh` synchronise la configuration, télécharge l'image Docker et lance le service, et recommande l'exécution au moment de la maintenance.
+
+```bash
+bash apply.sh
+docker compose ps -a
+```
+
+Après la mise à niveau, vérifiez à nouveau l'interface de gestion, les systèmes de navigateur, les connexions AI et les appels de modèle réels. Lorsque le site n'est pas accessible, accédez au répertoire d'installation correspondant `docker compose logs --tail 100` pour voir le journal et le vérifier étape par étape en cliquant sur [Déploiement de l'acceptation](https://www.sa2web.com/docs/fr/install/topologies#verify).

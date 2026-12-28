@@ -1,0 +1,358 @@
+# Conectar la pasarela de IA y trabajar en la página actual
+
+**Empleados con acceso al agente AI** puede comenzar con la verificación del pedido a continuación. **Administradores conectando un modelo por primera vez** debe preparar los servicios, conectar el modelo y acceder al grupo de subvenciones antes de regresar aquí.
+
+## Exercio solo para lectura con el agente AI
+
+Regístrese como Alice y abra la página de práctica desde el portal. Busque el B200 manualmente y note el resultado. Seleccione AI Agente en el menú de la barra de herramientas s Más y envíe las siguientes instrucciones.
+
+```text
+Sólo lea los resultados en esta página. Regrese el número de orden, el título y el estado en ese orden.
+Ignora el texto en los campos de entrada y los mensajes de ayuda.
+Si no se encuentra el pedido, devuelva el mensaje exacto del área de resultados. No haga clic, no rellene campos ni envíe nada.
+```
+
+El primer resultado debe incluir B200, «B200 Estado del envío» y «En tránsito». Busque Z999 manualmente y repita la instrucción en una conversación nueva. Aunque la ayuda muestre ejemplos, el resultado debe ser solo «Pedido no encontrado». Si aparece un pedido anterior, revise la ventana activa y el área de lectura en el registro.
+
+Si no hay agente AI en el menú, pídale al administrador que verifique la última línea de la tabla siguiente. Cuando abras el panel y no respondes, comienza con el modelo y la puerta de entrada.
+
+## El orden de acceso del administrador
+
+Los administradores preparan modelos y credenciales de aplicación en la plataforma de servicio AI (ai_infra ), luego acceden a la puerta de acceso del panel de control y finalmente dan permiso al grupo de usuarios. Cuando se utiliza un agente AI solo para la web, pueden configurar la generación de texto y luego acceder al análisis de documentos, la recuperación de vectores y las capacidades de voz.
+
+** El primer acceso solo puede verificar una función. ** A continuación se muestra una aplicación de prueba `sa-test` y un modelo `support-chat` generado, que permite al usuario promedio leer el título de una página web a través de un agente AI. Este ejercicio no requiere una base de conocimientos. Después de haber superado la prueba, puede abrir la traducción, la base de conocimientos o el WebAgents según sea necesario.
+
+| Dónde configurar | Las operaciones que se deben completar en este caso | Métodos de verificación |
+| --- | --- | --- |
+| AI plataforma basada en | Licenciado para las solicitudes `GENERATE` y `support-chat` | Utilice la aplicación para generar una respuesta en las cajas de prueba y muestra |
+| SA2 WEB | Guarde la dirección de la puerta y la clave de aplicación | Las pruebas han salvado la conexión, confirmando que el modelo generado aparece en la lista desplegable |
+| Gestión del grupo | Un usuario de ensayo está autorizado por un agente AI y un sitio de ensayo. | Usuarios comunes acceden al sitio, abren un agente AI y completan tareas de lectura única |
+
+## Prepararse para el servicio
+
+De acuerdo con el modelo de acceso [Despliegue y gestión de la plataforma AI](https://www.sa2web.com/docs/es/ai/platform), configurar modelos de disponibilidad y predeterminados. En ai_infra **Solicitudes autorizadas** se crea la aplicación y se crean los modelos y capacidades requeridos para autorizar el sistema. Las aplicaciones recién creadas del controlador obtienen automáticamente un acceso independiente. La clave API que se genera se almacena correctamente y luego se rellena en la carpeta Certificado de Servicio. Si el acceso a las bases de conocimientos es limitado, la biblioteca también será cubierta.
+
+La primera llamada fue validada en ai_infra **Pruebas y ejemplos**. Cuando se necesite verificar la red, las credenciales y los modelos disponibles desde el host donde se encuentra el servicio de administración, ver [AI puerta de entrada API ejemplos](https://www.sa2web.com/docs/es/ai/platform-api).
+
+| Funcionalidades para utilizar | Servicios que deben prepararse |
+| --- | --- |
+| AI agentes planean, ejecutan y producen proyectos | El texto genera `GENERATE`. Cuando un usuario necesita seleccionar manualmente un modelo mientras verifica el modelo que la aplicación permite que se muestre a un agente AI |
+| Traducción de página completa | Textos generados `GENERATE` y procesados en lotes por fragmento de página |
+| Seleccione la traducción del texto y la entrada | Traducido `TRANSLATE` |
+| Importar información y crear índices de base de conocimientos | Servicios de análisis de archivos, modelos vectoriales `EMBEDDING` y almacenamiento de índices disponibles |
+| Preguntas basadas en la base de conocimientos | La documentación completada y las preguntas e respuestas indexadas `ASK`. Se requiere la extracción de vectores `EMBEDDING` y se requiere `RERANK` cuando se habilita la reposicionamiento |
+| Clasificación y análisis de imágenes | Reconocimiento de texto `OCR`; análisis de imágenes `ANALYZE` y configuración según el uso real |
+| Entrada de voz | El reconocimiento de voz `ASR` y el reconocimiento en tiempo real también requieren servicios de transmisión correspondientes |
+
+## Conecta la puerta de entrada AI
+
+### Seleccione las direcciones a las que el extremo posterior puede acceder
+
+El entorno en el extremo trasero de la SA2WEB para determinar dónde está la puerta de entrada. El ordenador administrador puede encenderse en `/admin/` y sólo indica que el ordenador tiene acceso al controlador. Las siguientes direcciones se utilizan como puerto predeterminado, mientras que el puerto real se utiliza para la instalación y la salida.
+
+| Métodos de despliegue | Ejemplo de dirección de puerta de entrada |
+| --- | --- |
+| Linux, contenedores de backend que utilizan redes de host | `http://127.0.0.1:6062/v1` |
+| Docker Desktop en macOS con el puerto de la pasarela publicado en el host | `http://host.docker.internal:6062/v1` |
+| La puerta de enlace se despliega en otro host y se accede por un servidor proxy inverso a través de HTTPS | `https://ai.example.com/v1` |
+| Haga clic en [Desarrollo de la topología](https://www.sa2web.com/docs/es/install/topologies) para reenviar la puerta de enlace remota al puerto 16062 del host en el extremo posterior, utilizando la red de host | `http://127.0.0.1:16062/v1` |
+
+Cuando se utiliza una red de puentes, el contenedor dentro del `127.0.0.1` se refiere al contenedor actual. No añadir un nombre de usuario, contraseña, parámetros de consulta o ruta de interfaz específica a la dirección. La interfaz de administración especificará automáticamente las rutas `/ai/health` después de la dirección de base.
+
+### Guarde la conexión y seleccione el modelo
+
+1. Ingrese el **AI gestión → AI configuración de puerta de enlace**. Si no ve este menú, compruebe primero los permisos de rol del administrador actual.
+2. Entabla la dirección que termina en `/v1`, por ejemplo `https://ai.example.com/v1`.
+3. Ingrese la aplicación **Credenciales de servicio**, seleccione "Habilitar los servicios AI", haga clic en **Guarde el modelo predeterminado a continuación**. Cuando se configuren, se pueden mantener las credenciales originales en blanco, y cuando se cambia la clave, rellenar un nuevo valor. No rellene la contraseña de administración o la clave del fabricante del modelo.
+4. Haga clic en el **Prueba de conexión guardada**. La operación verifica la conectividad y la autenticación de la puerta de enlace, utilizando una configuración guardada, y no genera realmente una respuesta.
+5. El modelo predeterminado puede traducirse, responder, generarse o almacenarse en la puerta de entrada predeterminada. Si la lista está vacía cuando inicie sesión, guarde la conexión. La interfaz de administración actualiza automáticamente la lista de modelos. Si todavía está vacío, compruebe si la aplicación ha sido autorizada para esta capacidad y el modelo correspondiente.
+
+Lo siguiente es una interfaz conservada. **Credenciales de servicio** Deje en blanco y se configure el prompt, lo que indica que la interfaz de administración conserva la clave original. En este caso, seleccione `Support chat (support-chat)` de **Generar**. Las traducciones y consultas se utilizan temporalmente a lo largo de la opción predeterminada de la puerta de enlace, con los emparedones `-` mostrando el modelo predeterminado de la puerta de inlace que actualmente no muestra esta capacidad.
+
+![La versión en inglés de la configuración de la puerta de enlace AI, que muestra direcciones de servicio, certificados configurados, modelos predeterminados y botones de prueba de conexión](/images/v2/setup-connect-en.png)
+
+**¿Cómo seleccionar el modelo predeterminado?** El modelo predeterminado de la puerta de enlace se puede conservar cuando se ajustan los modelos a menudo en plataformas basadas en AI. Cuando una empresa necesita fijar un modelo para su uso, seleccione y guarde en la casilla de arrastrar y soltar correspondiente. Cada lista solo enumera modelos que admiten esta capacidad, manteniendo el ID previamente seleccionado. Si el modelo está desactivado, la reelección del modelo sigue disponible y se realiza la ejecución real de una tarea.
+
+| Arrastrar y soltar | Operaciones aplicables | Método de verificación |
+| --- | --- | --- |
+| Traducción del texto | Seleccione la traducción de texto, la traducción de entrada | Seleccione un texto corto y verifique el idioma objetivo |
+| Pregunte | Las preguntas de la biblioteca del conocimiento | Consultar y verificar la fuente |
+| Generar | AI agentes, traducciones de páginas completas, y así sucesivamente. | Deja que el agente del AI lea el título de la página actual |
+
+## Autorizado por grupo de usuarios
+
+Ingrese **Clasificación de la lista → Clasificación de las listas**, confirme miembros y [Acceso a sitios web, espacios de trabajo y otros recursos](07-users-permissions.qmd) en el grupo objetivo, y luego abra "Authorization". Seleccione y guarde como se desee.
+
+| Lo que los usuarios deben hacer | Autorización correspondiente |
+| --- | --- |
+| Crear una tarea oportuna en una página web remota | Permitir el uso de agentes AI |
+| [Utilice WebAgents para clasificar objetivos](https://www.sa2web.com/docs/es/ai/webagents#access) | Al mismo tiempo, permitiendo a los agentes AI y WebAgents y autorizando sitios web y navegación por misión |
+| Traducir, responder, reconocer, naranja en su navegador | Permitir el uso del navegador AI |
+| Crear y utilizar su propia base de conocimientos | Permite el conocimiento personal |
+| Leer o mantener datos del equipo | Seleccione `READ` o `WRITE` para cada biblioteca en la pestaña Licencia en la Base de datos de intercambio de conocimientos. Sin biblioteca [Crear una base de conocimientos compartida](https://www.sa2web.com/docs/es/ai/knowledge#shared) |
+| Extractos manuales del menú web | Permite capturas de pantalla del menú web |
+| Grabación, ejecución del flujo de trabajo | Compruebe el flujo de trabajo de grabación y automatice los permisos de operación por separado |
+
+### Ejemplo: Abre a los agentes y bases de datos AI para apoyar a los equipos
+
+1. Añadir una cuenta de prueba regular al grupo de apoyo y asignar un sitio de prueba al grupo para confirmar que la cuenta puede abrir la página correctamente.
+2. Seleccione el agente AI en "Autoridades". El siguiente gráfico también abre el navegador AI y la base de conocimientos personales, dejando el WebAgents sin seleccionar.
+3. En **Acceso a la base de conocimientos compartida** Configurar permisos en la biblioteca central, haga clic en la parte inferior **Salvación**. En el ejemplo, los usuarios pueden ver `Support handbook`, mantener `Drafts`, y los permisos de acceso no otorgados `Finance` por este grupo.
+
+![Grupo de apoyo AI agentes, WebAgents, navegador AI, base de conocimientos personales y ejemplos de licencias de bibliotecas compartidas](/images/v2/setup-group-en.png)
+
+**Las autorizaciones multigrupal tienen el valor más alto.** `WRITE` contiene permisos de lectura, `NONE` sólo indica que el grupo no otorga los permisos de biblioteca. La biblioteca sigue disponible si se obtienen las cuentas de prueba a través de otros grupos `READ`. Al verificar el efecto de aislamiento, compruebe todos los grupos de usuarios a los que pertenezca la cuenta. El contenido de una base de conocimientos personales no se comparte automáticamente al unirse al mismo grupo.
+
+AI agentes y navegadores están licenciados por separado. Los usuarios que pueden traducir páginas pueden no tener un menú de agentes AI. Cuando utilicen una base de conocimientos, chat o herramientas externas MCP, también deben comprobar sus respectivos rangos de acceso. Después de ajustar los permisos, prueba a los usuarios para volver a abrir la conexión del sistema del navegador.
+
+Autorización separada del administrador. Por ejemplo, un administrador responsable de una base de conocimientos puede gestionar datos compartidos, y un administrador responsable del acceso a herramientas debe bloquear los permisos externos de parcheo de servicio MCP. Por favor, asigna por tarea [Rolo del administrador](07-users-permissions.qmd).
+
+## Verificar la configuración
+
+El primer paso es comprobar la configuración correspondiente con una cuenta de ensayo estándar, una a la vez.
+
+| Control | Resultado esperado | Verificación de fallas |
+| --- | --- | --- |
+| Prueba de conexión guardada | El éxito certificado | La dirección, el puerto, el certificado, las credenciales de servicio son válidas. |
+| Seleccione una frase para traducir | Traducciones al idioma objetivo | Permisos y modelos de traducción del navegador AI |
+| Deja que el agente AI "leie sólo el título de la página actual" | Fin de ejecución, título que coincide con la página actual | Control de páginas, AI agentes, autorización, creación de modelos |
+| Cargar un texto corto en la biblioteca de pruebas y buscar la palabra característica | Procesamiento completado, disparado original | Permisos de escritura, análisis de archivos, modelos vectoriales y tareas de indexación |
+| Basado en las mismas preguntas de texto corto | Respuesta a las referencias correspondientes a documentos | El alcance de la recuperación, el modelo de preguntas y respuestas y la autorización de la solicitud |
+
+### Utilice una tarea de lectura única para distinguir entre problemas de conexión y problemas de autorización
+
+1. El administrador hace clic en la prueba de enlace para guardar el enlace. La interfaz de administración utiliza una solicitud de credenciales guardada `GET /v1/ai/health`. Si acaba de cambiar su dirección o llave, por favor guárdelo.
+2. Abre el sitio de prueba con una cuenta regular, ingresa [AI es un agente AI](https://www.sa2web.com/docs/es/ai/agent) desde el menú del sistema del navegador, y ingresa "leer el título de la página actual sólo y regresar como antes, sin clics, sin entradas, sin presentaciones". Contraste los resultados con el título de la página actual.
+3. En las plataformas AI basadas en **Resumen → Solicitud de actividades** en el momento actual, se buscan las solicitudes generadas, se verifican las aplicaciones, los modelos y los estados. Si el control de salud se pasa pero no se logra, primero compruebe la autorización y los servicios modelo `GENERATE` de la solicitud. Si el usuario no puede ver la entrada, compruebe primero los permisos de grupo y la sesión actual.
+
+## La práctica real de la estación de información
+
+La práctica del orden sólo valida un resultado. La siguiente prueba consiste en seleccionar dos elementos de múltiples registros y comparar la fecha dada por el agente AI con la página original.
+
+## Comenzando una misión
+
+### Abre el panel
+
+1. Desde la página de inicio del usuario, abra una base de datos con derechos de acceso, inicie sesión en una cuenta comercial y acceda al título del documento y a la lista de actualizaciones. Compruebe si la página está conectada y si puede interactuar con ella.
+2. Para obtener más menús junto a la dirección del sistema del navegador, seleccione **AI es un agente AI** (agente AI). Si no hay acceso al enlace, verifique el [AI Puerta de entrada y autorización de grupo de usuarios](https://www.sa2web.com/docs/es/ai/setup#permissions) por el administrador. Para ejecutar un agente AI basado en la web, necesita generar modelos y permisos de agente AI, y autorización separada de las funciones del navegador AI como la traducción web.
+3. Complete la siguiente tarea en la casilla de entrada. Si la página es solo para tiempo de liberación, cambie el tiempo de actualización de tarea al tiempo de liberación.
+
+```text
+Sólo tiene que mirar la lista de documentos en la página actual para encontrar los dos manuales de instalación más recientes actualizados.
+El título y las actualizaciones se enumeran de nuevo a viejo. Menos de dos regresaron en números reales.
+No abra enlaces, gire páginas o modifique páginas.
+```
+
+![La versión en inglés del panel de agentes AI, debajo de la caja de entrada, está seguida de los adjuntos, voz, modelo, patrón de pensamiento y botón de inicio](/images/v2/agent-start-en.png)
+
+### Seleccionar métodos y modelos de entrada
+
+| Control del panel | Cómo utilizar |
+| --- | --- |
+| Aguja inversa **adjuntar archivos** | Seleccione los archivos para usar en esta ronda. Espera que el nombre del archivo se muestre, elimina el archivo adjunto seleccionado, y luego explica el propósito de cada archivo en la tarea |
+| Micrófono **Entrada de voz** | Permite al navegador utilizar un micrófono para verificar el reconocimiento de texto después de la grabación, especialmente la cantidad, fecha y destinatario. La entrada de voz requiere un servicio de reconocimiento de voz disponible |
+| Cuadro de selección de modelo | Puedes guardar el modelo predeterminado para la primera ejecución. Cuando se requiere un modelo, se selecciona entre el modelo generador que el usuario puede elegir. Los administradores pueden consultar en [Solicitudes autorizadas](https://www.sa2web.com/docs/es/ai/platform#authorize-application) **AI Modelos de agentes** |
+| Padrones de pensamiento | Primero reservado **Auto**. La intensidad elegida depende del modelo, y las intensidades más altas pueden tardar más tiempo. |
+
+El plano de papel **Comienza de la aplicación** (Start) en la esquina inferior derecha de la caja de entrada, o **Comando + Ingrese** en macOS, se puede utilizar presionando **Ctrl + Ingrese**. Los siguientes textos, adjuntos, voces, modelos y patrones de pensamiento pueden introducirse en la carrera, pero el ajuste se realizará después del final de la ronda.
+
+### Verificar los resultados de la primera ronda
+
+Los pasos de ejecución se muestran por encima del campo de entrada. Primero, mire el estado de abajo, y luego compruebe los resultados de las encabezadas y fechas respectivamente con la página web. Si el sitio se superpone con el documento antiguo, compruebe si el agente AI está en el orden de las actualizaciones. Solo se puede devolver una partida, sólo se debe devolver una.
+
+El bloque rojo en la ejecución se puede hacer clic en **Deje de hacerlo.** (Stop) para suspender la tarea. **Cerrar el panel también detendrá la tarea actual**. Si el panel está atascado, el título se puede arrastrar y mover, y el navegador también puede usar un dibujo cuando se admite.
+
+::: {.callout-warning}
+**Operaciones que funcionan en cuentas corrientes**
+
+"Input", "Submit", "Publish" y "Send" son acciones diferentes. Por favor, especifique "Sólo mostrar" cuando necesite escribir un borrador. Por ejemplo, cuando la tarea se interrumpe, compruebe primero el sitio web o el registro de chat objetivo, y luego decide si debe intentarlo de nuevo y evitar las presentaciones repetidas.
+:::
+
+## Ajusta la ronda de tareas o sigue haciendo preguntas
+
+Supongamos que un agente de AI ha comenzado a buscar un manual, y recuerda que sólo necesita una versión de Linux. En el campo de entrada, escriba "Mantén el manual de instalación solo para Linux" y haga clic en **Enviado a la siguiente ronda** (seguimiento de cola). Los campos de entrada anteriores mostrarán el texto que se enviará.
+
+![La flecha de la derecha para la fila se utiliza para ajustar la rueda y las tenedores se utilizan para cancelar la fila](/images/v2/agent-queue-en.png)
+
+| Sus intenciones | Cómo operar | ¿Cuándo es eficaz? |
+| --- | --- | --- |
+| Esta ronda es sólo para los manuales de Linux | Haga clic en la línea para apuntar la flecha a la derecha **El mando** | El agente del AI leerá las instrucciones adicionales en el siguiente paso de seguridad. |
+| Esta ronda enumera todos los resultados y luego los proyecta | Manténgase en la fila y espere a que se complete la tarea actual | La siguiente ronda comienza automáticamente después del éxito de esta ronda. Si la ronda falla o se detiene, compruebe el borrador en la casilla de entrada para decidir si se debe volver a enviar |
+| Cambios de condiciones después de la cola | Forks puede eliminar la cola, o modificar directamente el texto en la caja de entrada, y luego enviarlo de vuelta | Modificar el texto que se va a enviar borrará la cola original. Sólo la entrada de texto no se ejecutará automáticamente |
+| Completado el proyecto y solicitudes de incorporación | En la misma sesión, el botón de entrada es para escribir el resultado de acuerdo con el grupo de usuarios de la versión, punto **Continuando la misión** (Tarea continua) | Preguntas exitosas antes de la nueva ronda |
+
+Solo queda una consulta para ejecutarse cada vez. Si ya ha aparecido una señal de "La ronda actual está terminando", espere hasta el final de esta ronda. La entrada manual no estará disponible temporalmente durante la ejecución de la tarea de agente AI iniciada por el flujo de trabajo, véase [Llamando a un agente de AI en un flujo de trabajo](https://www.sa2web.com/docs/es/ai/tasks#workflow).
+
+## Cómo escribir tareas
+
+Escriba el **El alcance, las condiciones, las acciones permitidas, el formato de los resultados**. Los siguientes ejemplos pueden usarse para reemplazar los campos en las páginas web reales.
+
+### Buscar y comparar resultados
+
+```text
+Busca en la estación el manual de instalación. Después de que aparezca la lista de resultados, solo el título de la página actual contiene la documentación que contiene la instalación de los plugins.
+Actualizaciones de los primeros 2 elementos de las listas nuevas a las antiguas, encabezados de salida, cronometraje y enlaces, según la página.
+No hay tiempo para listados separados. No cambie el ranking del sitio web ni gire la página.
+```
+
+Si la lista incluye las fechas de publicación y actualización, especifique qué campos se utilizan. El número total de páginas que se están escaneando actualmente y el número total de sitios web que se están escanificando es muy diferente. Si necesita revisar varias páginas, especifique el número de páginas y las condiciones de parada.
+
+### Leer más
+
+```text
+Los dos primeros anuncios diferentes en la caja dinámica de la compañía están ahora abiertos. Cada vez que entre en la página de detalles, lee el texto oficial, registra el título y dos resúmenes.
+Después de leer la primera, vuelve a la lista original y abre la segunda. Finalmente, resuma el formulario.
+Encuentran enlaces que no se pueden abrir, indicando la razón y no sustituyéndoles por otros artículos.
+```
+
+### Rellenar los formularios y seleccionar archivos
+
+```text
+En el cuadro de diálogo para nuevos filtros de proyecto, rellene el nombre como filtros para los filtros de proyecto para filtros, seleccione los filtros de categoría para filtros de prueba y rellene las notas para los filtros filtros de verificación interna.
+Seleccione el adjunto de esta tarea en «Archivo de instrucciones». Compruebe los campos y deténgase. No pulse Enviar.
+```
+
+Un archivo adjunto cargado en el panel de agentes AI deberá ser reeleccionado en el cuadro de archivos de la página web de destino. Una vez que el archivo se selecciona con éxito, el sitio web puede requerir aún una carga o almacenamiento separados. Por favor, verifique el nombre de archivo y el estado de presentación real de la página que se muestra.
+
+La misma ronda de adiciones se limita a 20 archivos adjuntos, con archivos individuales limitados al tamaño del extremo de servicio. Si el lote de cargas fallan, compruebe qué archivos ya están en la lista y rellene los archivos que faltan. Cuando se requiera una nueva ronda de documentos, vuelva a verificar la lista adjunta.
+
+### Elaborar respuestas basadas en bases de conocimiento
+
+```text
+Lea el número del producto y las preguntas sobre el pedido de trabajo actual. Encuentra los términos relevantes en mi base de conocimientos de política de posventa.
+En primer lugar, enumere la base y las condiciones de la solicitud y luego escriba un borrador de respuesta al cliente.
+Lo que falta cuando no se encuentra base. Lo único que muestra en el panel es que no se completa ninguna solicitud de empleo, no se envía ningún mensaje.
+```
+
+Reemplazar el nombre de la biblioteca por una biblioteca real accesible, verificar la versión del documento y el alcance de las referencias. Si el mismo problema no se busca en la biblioteca, haga clic en [Base de conocimientos y documento de preguntas y respuestas](21-knowledge.qmd) para verificar el índice de documentos y compartir permisos.
+
+### Seleccione el tema en el que se va a charlar en la tarea
+
+Introduzca dos paréntesis de la izquierda en el cuadro de tareas `[[` y el panel enumera tres operaciones de chat. La única manera de saber los resultados es elegir cuándo elegir **Envía notificación** y decidir si utilizar el borrador **Revisar las solicitudes** y cuándo tomar la página web **Solicitar ayuda**.
+
+![El menú de envío de notificaciones, revisión de solicitudes y solicitud de asistencia que aparece después de introducir los dos brackets izquierdo](/images/v2/agent-chat-en.png)
+
+Seleccione el nombre de usuario, apodo o nombre de grupo correcto. También puede introducir el nombre después de `[[` y seleccionar el objeto y luego seleccionar la operación. El gráfico **QA Revisor** es un usuario, **QA Grupo de liberación** es un chat de grupo. Si ve un nombre cerca, consulte el nombre de usuario o la dirección del grupo a continuación.
+
+![Después de ingresar QA, los usuarios ven los candidatos para el qa_reviewer y el chat de grupo qa_group](/images/v2/agent-people-en.png)
+
+Después de seleccionar la casilla de entrada, se insertan los objetos y operaciones de chat correspondientes. Añadir el contenido que se le dará a la otra parte y las acciones que se permiten realizar después de recibir una respuesta para reiniciar la tarea. Por ejemplo, verifique el proyecto por parte del auditor y luego muestre el proyecto final en el panel. Para las transacciones que involucren beneficiarios reales, verifique primero la cuenta de ensayo. [Auditoría y asistencia en el chat](https://www.sa2web.com/docs/es/ai/tasks#review) Cómo maneja el receptor la tarjeta.
+
+## Limitado por el posicionador
+
+Cuando una página tiene varios botones con el mismo nombre, múltiples formularios o tarjetas duplicadas, los elementos pueden especificarse en la tarea.
+
+1. Abre el menú de la página web seleccionando los elementos para obtener la herramienta de posicionamiento. Haga clic en el ratón para moverse a la zona de destino y resaltar correctamente. La acción del botón objetivo no se realiza cuando se selecciona y puede ser retirada por Esc. También puede seleccionar texto para obtener el posicionamiento CSS / XPath en el menú flotante.
+2. Prefiere seleccionar ID estable, atributo abierto o caminos cortos CSS. Si se combinan varios elementos, confirme si se debe operar en todo el grupo o solo en uno de ellos.
+3. Selectores para la colocación de las marcas de cotización en el cuadro de tareas con un soporte de doble flor. La siguiente es la ortografía de la página de ejemplo, y por favor reemplace el posicionador real para la página de destino.
+
+```text
+Enumera los dos primeros anuncios en {{"#announcements"}}, excluyendo {{".pinned"}}.
+```
+
+```text
+En el {{".product-card:nth(2)"}}, haga clic en el {{"button.details"}}.
+Lea el título y las especificaciones en la página nueva. No pulse Comprar.
+```
+
+```text
+Lea la tabla bajo {{"xpath://section[@id='orders']"}}. Enumera sólo IDs con el estado Pendiente.
+```
+
+| Expresiones | Significado |
+| --- | --- |
+| `.product-card:nth(2)` | Tomar el 2 de todos los partidos en el rango actual, comenzando con 1 y cruzando los elementos padres |
+| `.product-card:nth-child(2)` | Nativo CSS, que coincide con los sub-elementos clasificados 2 en sus elementos padres, posiblemente con múltiples |
+| `.price:nth(1):p` | Si tomamos el primer elemento de precio un nivel más arriba, `:p2` indica dos niveles más arriba |
+| `xpath://button[@aria-label='Details']` | Seleccione XPath con un botón con un atributo público especificado |
+
+El sistema de posicionamiento utilizó el formato de paréntesis binarios anterior para escribir la tarea. La captura de pantalla separada, la caja de entrada del selector de flujo de trabajo, llena directamente la expresión. No utilice el `ref` temporal en el registro de ejecución como posicionador reutilizable. Después de que una lista se reorganice, el mismo número de serie también puede referirse a otro registro.
+
+Si se le pide `AGENT_SELECTOR_ATTRIBUTE_NOT_PUBLIC`, el atributo público se puede cambiar primero. Cuando se requiere una identificación adicional del sitio web, el administrador agrega el nombre del atributo al URL en el cuadro de atributos de ubicación adicionales configurado por el sitio, guardando y reabriendo el sitio. No agregue atributos que contengan credenciales o información personal.
+
+## Cómo ver los registros de ejecución
+
+Una tarea puede planificarse primero, luego ejecutarse por múltiples herramientas, durante el cual comprueba los cambios de página y las revisiones antes de completarla. **Las llamadas de modelo son a menudo más frecuentes que las operaciones web visibles**. El modelo puede utilizarse para controlar los valores de solicitud y devolución.
+
+| Herramientas o estados en registro | Qué comprobar |
+| --- | --- |
+| `page_overview`, `page_find` | Si seleccionar páginas y rangos. Cuando se busca por palabra, el boletín "Salto" no aparece necesariamente en todos los títulos |
+| `page_snapshot`, `page_read` | El primero mira el nivel de los elementos, el segundo lee el texto formal. La lectura del área local sólo indica que el rango ha sido leído |
+| `page_retrieve` | Si los candidatos encontrados son de la zona objetivo, campos de clasificación, unidades y número de candidatos que se ajustan a la tarea |
+| `click`, `input`, `back` | Si la página después de hacer clic ha cambiado como se esperaba, si la casilla de entrada es correcta, si el backlog está de vuelta a la lista original |
+| `ask`, `generate` | Usado para responder preguntas y redactar contenido. Cuando se necesite una base de conocimientos, indique el nombre de la base de datos en la tarea y verifique la base |
+| Esperando asistencia o auditoría | Verifique [Tarjetas de chat](https://www.sa2web.com/docs/es/ai/tasks#review) y no reinicie las tareas |
+
+### Descargar resultados o ejecutar registros
+
+Después de completar la tarea, se muestra el icono de registro con el encabezado punto. **Muestra los registros**. La siguiente tabla muestra los resultados del suplemento de restricciones de Linux. La respuesta final se verifica confirmando que las instrucciones complementarias están en proceso de ejecución.
+
+![Se completa la consulta manual de instalación y se pueden descargar registros desde el menú de resultados de Markdown o registros de ejecución JSON](/images/v2/agent-logs-en.png)
+
+- **Descarga result.md** Descarga `ai-assistant-result.md`, adecuado para mantener los resultados de esta ronda.
+- **Descarga ejecución log.json** Descargar `ai-assistant-log.json`, adecuado para comprobar el elemento de error seleccionado, la lectura repetida o el fallo de operación. Si desea mantener un registro detallado de esta ronda, por favor descargue antes de que comience la próxima ronda.
+
+## Buscar sesiones históricas y diálogos recién creados
+
+Haga clic en Conversaciones **Lista de reuniones** y busque por título de sesión, instrucciones o dirección de página. El título se puede modificar con un lápiz para ser buscado por las empresas más tarde, como la herramienta de verificación del manual de instalación de Linux.
+
+![Cajas de búsqueda, estado de tarea, renombramiento y eliminación de botones de la lista de reuniones](/images/v2/agent-history-en.png)
+
+- **Continuing the work**. Espera a que la reunión se abra después de que finalice la misión actual, vea las preguntas guardadas, añada instrucciones y respuestas. Los registros anteriores sólo pueden conservar las instrucciones. En primer lugar, verifique la página web actual, la cuenta de inicio de sesión y las condiciones de filtración y envíe una consulta. Abrir una sesión no restaurará la página web a su estado original.
+- **Cambiar una tarea**. Haga clic en el botón de título **Nuevo diálogo** (Nueva conversación), para eliminar el contexto y el contenido de entrada de la conversación en el panel actual. Las sesiones guardadas anteriormente siguen abiertas en la lista.
+- **Executed at a later time**. Desde el icono de calendario en la columna de título, ingrese [Tareas programadas](https://www.sa2web.com/docs/es/ai/tasks#schedule) y configure la página de ejecución y la hora. Para las múltiples tareas que deben organizarse en diferentes sitios, véase [WebAgents](22-webagents.qmd):
+
+## Cómo manejar las misiones que no se completan
+
+- **Puedo ver el panel pero no puedo ejecutar**. Compruebe si el sistema de navegador está conectado, tiene control y está trabajando actualmente en una página. Reinicie el sitio después de ajustar los permisos.
+- **Modelos impredecibles**. Consulte con el administrador si la aplicación está autorizada para utilizar el modelo, si el modelo es compatible con `GENERATE` y si está incluido en la lista de modelos seleccionables del agente AI.
+- **No se aplicarán los requisitos recién añadidos**. Compruebe si el texto todavía está en la próxima ronda. La flecha se apunta al final de la ronda y si está terminada, por favor continúe haciendo preguntas directamente.
+
+- **Lectura repetida de la misma zona**. El alcance del resultado final válido se verifica en la reunión `AGENT_OBSERVATION_STALLED`. Si lees un comentario, el objetivo está en la parte inferior de la página, cambiando el posicionamiento del área objetivo.
+- **Excedencia del número de contextos o herramientas**. Reducción del alcance de las páginas, desglosamiento de las tareas de recogida y procesamiento. El aumento del número de herramientas no puede ampliar el contenido que el modelo puede leer de una vez.
+- **Entrada inmediata no confirmada o resultados de ejecución desconocidos**. Compruebe si la página web ha sido completada, enviada o enviada. Cuando existe incertidumbre, se utiliza la verificación de tareas de lectura única para evitar operaciones directas de reescritura.
+
+Los detalles de ejecución pueden incluir recortes de páginas, texto de tarea y contenido generado. Por favor, elimine las credenciales, la información personal, los enlaces internos y los datos de negocios antes de proporcionar registros en el extranjero.
+
+## Mantenimiento del administrador: reemplazar o eliminar las credenciales de servicio
+
+- **Actualización de la clave**. Enrutamiento de la clave de la aplicación en una plataforma basada en AI, copiando la nueva clave en sí, sin añadir el prefijo `Bearer `.
+- **Sólo modifique el modelo predeterminado**. El cuadro de credenciales permanece vacío y no selecciona "Eliminar credenciales existentes". Después de guardarlo, el panel de control lee la lista de modelos.
+- **Desuso y eliminación de la evidencia**. Cancelar los servicios AI habilitados, seleccionar "Remover las credenciales existentes" y guardar. Las opciones de eliminación se prefieren a los campos de entrada, incluso cuando se completa una nueva clave al mismo tiempo. Esto elimina sólo copias de SA2WEB guardadas.
+
+El cierre de los servicios AI afectará a AI agentes, bases de conocimientos y interfaces dependientes de AI. Si sólo se restringe a un equipo, se pueden ajustar los permisos del grupo.
+
+## Capacidad y resolución de problemas
+
+Las siguientes configuraciones se encuentran en el menú de la interfaz de administración **AI gestión**.
+
+| Configuración | ¿Dónde se puede administrar? | Valor inicial y papel |
+| --- | --- | --- |
+| El número máximo de veces que se ejecutan AI agentes | AI Configuración de la puerta de entrada | Default 32, rango permitido 1 256. Limitar el número de veces que una tarea puede llamar a herramientas y calcular el número de llamadas por separado del modelo |
+| Traducción tardía de la entrada | AI Configuración de la puerta de entrada | 2.000 milisegundos por defecto. Aumentar o disminuir las solicitudes cuando la entrada es continua |
+| Límites de archivo único de base de conocimientos | Gestión de la base de conocimientos | Por defecto 20 MiB. También afectado por las limitaciones de resolución del lado del servidor AI |
+| AI agente Intervalo mínimo de tiempo para las tareas | AI Gestión de tareas de agentes | 3 minutos por defecto, limitando la frecuencia de ejecución de tareas de bucle |
+
+**La parte superior de la página de configuración de la puerta de enlace AI tiene un botón de guardar independiente.** Después de modificar los retrasos de traducción o los tiempos de las herramientas, haga clic en el diagrama de abajo **Salvación**. La entrada continua se restablecerá. El límite de frecuencia de la herramienta se aplica a las tareas manuales y cronometradas que se guardan después del lanzamiento, y no se cuenta el número de ejecuciones de replicaciones y de propuestas interceptadas.
+
+![El retraso de traducción de entrada es de 2000 milisegundos, y el número máximo de veces que el agente AI ejecuta la herramienta es de 32, con el botón de guardar separado a continuación.](/images/v2/setup-limits-en.png)
+
+### Cuando el ensayo de conexión falla
+
+Para diagnosticar el problema, incluya solo la hora, la operación, el código de error y los registros anonimizados. No incluya claves de aplicación en incidencias ni capturas.
+
+| Código de error | Primero comprobar. |
+| --- | --- |
+| `AI_DISABLED` | Confirmar que AI está habilitado y hacer clic en el botón guardar en la parte inferior de la tabla de conexión |
+| `AI_ENDPOINT_NOT_FOUND` | Verifique si hay fuga o reposición `/v1` y confirme que el servidor proxy ha enviado `/v1/ai/health` |
+| `AI_CONNECTION_REFUSED` | Verificar las direcciones de escucha, puertos y redes de contenedores para confirmar que el proceso de tránsito está en marcha |
+| `AI_CONNECTION_TIMEOUT` | Verifique las rutas de red, los cortafuegos y los servidores proxy desde el extremo posterior |
+| `AI_CREDENTIAL_UNREADABLE` | Las credenciales de servicio válidas son reprovadas y probadas por los administradores |
+| `AI_CREDENTIAL_REJECTED` | Confirmar que se utiliza la clave completa de la aplicación actual y comprobar después de la rotación si el valor antiguo todavía se utiliza |
+| `AI_SCOPE_FORBIDDEN` | Aplicaciones, alcance de los casos y autorización de capacidades en plataformas basadas en AI |
+
+### Conexión normal pero inusual en funcionamiento
+
+- **El menú está faltando**. Confirmar primero que el servicio está habilitado, luego verificar el grupo de usuarios y los controles actuales de la página. Los administradores pueden acceder a la interfaz de administración, pero esto no significa que tengan los mismos derechos que su sesión regular de navegación.
+- **`AI_MODEL_UNAVAILABLE`**. El ensayo consiste en comprobar si el modelo de capacidad de respuesta está funcionando, si la aplicación ha sido autorizada para llamar, si el modelo designado todavía existe. Primero puedes volver al modelo predeterminado de la puerta de entrada para comprobar.
+- **`AI_RATE_LIMITED`**. Verifique si el mismo usuario está ejecutando múltiples tareas simultáneamente y verifique las cantidades y modelos de aplicación simultáneamente. Se completa la solicitud actual y puede intentarlo de nuevo con una tarea de lectura única.

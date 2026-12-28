@@ -1,18 +1,26 @@
 # Sa2web Quickstart and Practical Guide
 
-*Sa2web Quickstart and Practical Guide* is a multilingual Quarto Book for enterprise administrators, IT operations teams, security teams, and automation practitioners. It explains how to deploy Sa2web from scratch and gradually build cloud browser access, SaaS access control, inner site access, workspaces, collaboration links, permissions, audit replay, site customization, and MCP / AI Agent browser workflows.
+The second edition of *Sa2web Quickstart and Practical Guide* follows a support team as it sets up a self-hosted browser system, grants access to an order site and checks what employees, guests and AI agents can do.
 
-Sa2web can be understood as a "browser bastion" for enterprise web access. Users still open pages from their own browsers, but the target systems are actually accessed by remote browsers running in a controlled environment. Account sessions, cookies, browser profiles, permission policies, sensitive data controls, and operation records can all be managed centrally.
+Employees sign in from their own devices. Browser instances on the server access the business sites. Administrators manage account sessions, cookies, permissions and audit records centrally.
 
-## Read Online
+## Second edition
 
-- [English version](en/README.md)
-- [简体中文版](zh/README.md)
-- [日本語版](ja/README.md)
-- [हिन्दी संस्करण](hi/README.md)
-- [Phiên bản tiếng Việt](vi/README.md)
-- [한국어판](ko/README.md)
+Each edition includes 23 chapters, two appendices and a standalone order lookup exercise. Open the exercise locally to try A100, B200 and Z999. For automation and agent tasks, follow the introduction to host the page on a test site accessible to the browser instance.
 
+| Edition | Guide | Exercise |
+|---|---|---|
+| English | [Start reading](en/README.md) | [Order lookup](en/labs/orders.html) |
+| 简体中文 | [开始阅读](zh/README.md) | [订单查询](zh/labs/orders.html) |
+| 日本語 | [読み始める](ja/README.md) | [注文検索](ja/labs/orders.html) |
+| हिन्दी | [पढ़ना शुरू करें](hi/README.md) | [ऑर्डर खोजें](hi/labs/orders.html) |
+| Tiếng Việt | [Bắt đầu đọc](vi/README.md) | [Tra cứu đơn hàng](vi/labs/orders.html) |
+| 한국어 | [읽기 시작](ko/README.md) | [주문 조회](ko/labs/orders.html) |
+| Español | [Leer en español](es/README.md) | [Consulta de pedidos](es/labs/orders.html) |
+| Français | [Lire en français](fr/README.md) | [Recherche de commandes](fr/labs/orders.html) |
+| Deutsch | [Auf Deutsch lesen](de/README.md) | [Bestellsuche](de/labs/orders.html) |
+| Português | [Ler em português](pt/README.md) | [Consulta de encomendas](pt/labs/orders.html) |
+| Русский | [Читать на русском](ru/README.md) | [Поиск заказов](ru/labs/orders.html) |
 
 After deployment to GitHub Pages, the landing page links to all online books:
 
@@ -23,6 +31,13 @@ After deployment to GitHub Pages, the landing page links to all online books:
 - `vi/` -> Vietnamese book
 - `ko/` -> Korean book
 - `ja/` -> Japanese book
+- `es/` -> Spanish book
+- `fr/` -> French book
+- `de/` -> German book
+- `pt/` -> Portuguese book
+- `ru/` -> Russian book
+
+Spanish, French and Russian editions link to the corresponding official documentation. German and European Portuguese editions use the English documentation. Installation examples select English prompts with `--lang en_US`.
 
 ## Why Sa2web?
 
@@ -38,7 +53,7 @@ Sa2web turns "opening a web page" from an individual device action into a contro
 
 ## How This Book Helps
 
-This book is organized around the practical rollout path rather than a flat feature list. You can start with a Linux x86_64 server, prepare Docker / Docker Compose, install Sa2web, register a license, configure machines and browser instances, and then move into team collaboration and security governance.
+Chapter 1 covers Linux amd64/arm64, macOS and Windows with WSL2. Choose your installation method, check Docker and register a license before setting up browser instances.
 
 The learning path covers:
 
@@ -50,12 +65,12 @@ The learning path covers:
 - Configuring users, administrators, roles, groups, and feature permissions.
 - Enabling target URL protection, watermarks, sensitive content controls, recording, and replay.
 - Using site scripts, API scripts, and page controls to adapt complex business pages.
-- Configuring Sa2web MCP so Codex, Claude Code, Cursor, and other AI clients can operate remote browsers within permission boundaries.
+- Configuring Sa2web MCP so Codex, Claude Code, Cursor, and other AI clients can use the browser system within permission boundaries.
 - Troubleshooting deployment, certificates, access, permissions, Passkey, and MCP issues.
 
 ## What You Will Build
 
-After reading the book, you should be able to build an enterprise remote browser access solution suitable for real team use:
+After reading the book, you should be able to build an enterprise browser system suitable for real team use:
 
 - A deployable and maintainable Sa2web service.
 - A set of cloud browsers, SaaS sites, inner sites, and workspaces that can be authorized to employees.
@@ -65,48 +80,31 @@ After reading the book, you should be able to build an enterprise remote browser
 
 ## Book Structure
 
-- Part 1: Getting Started with Sa2web
-- Part 2: Advanced Sa2web
-- Part 3: Appendices
-
-Core topics include Sa2web installation and deployment, cloud browsers, SaaS browsers, collaboration links, multi-account workspaces, inner sites, user permissions, target URL protection, watermarking, recording and replay, MCP, site customization, script APIs, Passkey, and troubleshooting.
+| Part | Chapters |
+|---|---|
+| Deployment and business access | 1–7 |
+| Access controls and site customization | 8–13 |
+| Developer reference and authentication | 14–15 |
+| Networking, data protection and teamwork | 16–18 |
+| Automation and agents | 19–22 |
+| Operations and appendices | 23, troubleshooting and glossary |
 
 ## Build Locally
 
-Render the English book:
+For HTML, PDF, DOCX and EPUB together, run the edition’s build script, for example `bash en/scripts/render.sh`. See each edition’s README for font requirements. To build only the website, choose a command below.
+
+Choose the edition directory, for example `pt` for European Portuguese.
 
 ```bash
-quarto render en --to html
+quarto render pt --to html
 ```
 
-Render the Chinese book:
+To check all editions locally, run the following from the repository root.
 
 ```bash
-quarto render zh --to html
-```
-
-Render the Hindi book:
-
-```bash
-quarto render hi --to html
-```
-
-Render the Vietnamese book:
-
-```bash
-quarto render vi --to html
-```
-
-Render the Korean book:
-
-```bash
-quarto render ko --to html
-```
-
-Render the Japanese book:
-
-```bash
-quarto render ja --to html
+for lang in en zh hi vi ko ja es fr de pt ru; do
+  python3 "$lang/scripts/check_project.py" || exit 1
+done
 ```
 
 GitHub Pages uses [.github/workflows/pages.yml](.github/workflows/pages.yml) to render all language editions and publish:
@@ -118,7 +116,12 @@ GitHub Pages uses [.github/workflows/pages.yml](.github/workflows/pages.yml) to 
 - `publish/vi/`
 - `publish/ko/`
 - `publish/ja/`
+- `publish/es/`
+- `publish/fr/`
+- `publish/de/`
+- `publish/pt/`
+- `publish/ru/`
 
 ## Keywords
 
-Sa2web, Sa2web tutorial, Sa2web guide, Sa2web quickstart, remote browser, cloud browser, browser bastion, enterprise browser, SaaS access control, internal site access, workspace browser, browser audit, record and replay, watermark, target URL protection, MCP browser, AI Agent browser access, enterprise remote browser, cloud browser governance, controlled browser access, browser security, Sa2web 教程, Sa2web 快速入门, 企业远程浏览器, 云浏览器, 浏览器堡垒, Sa2web मार्गदर्शिका, Sa2web त्वरित आरंभ, Sa2web hướng dẫn, Sa2web khởi đầu nhanh, Sa2web 가이드, Sa2web 빠른 시작, Sa2web ガイド, Sa2web クイックスタート.
+Sa2web, Sa2web tutorial, Sa2web guide, Sa2web quickstart, browser system, cloud browser, browser bastion, enterprise browser, SaaS access control, internal site access, workspace browser, browser audit, record and replay, watermark, target URL protection, MCP browser, AI Agent browser access, enterprise browser system, cloud browser governance, controlled browser access, browser security, Sa2web 教程, Sa2web 快速入门, 浏览器系统, 云浏览器, 浏览器堡垒, Sa2web मार्गदर्शिका, Sa2web त्वरित आरंभ, Sa2web hướng dẫn, Sa2web khởi đầu nhanh, Sa2web 가이드, Sa2web 빠른 시작, Sa2web ガイド, Sa2web クイックスタート.

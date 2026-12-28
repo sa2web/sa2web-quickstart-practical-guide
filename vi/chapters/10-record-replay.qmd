@@ -1,62 +1,94 @@
-# Bật Ghi âm và Phát lại Kiểm toán (Recording and Replay Audit)
+# Ghi và phát lại phiên để kiểm tra
 
-## Mục tiêu
+Giả sử hai khách hàng sử dụng cùng một tài khoản kinh doanh sau đó. Khi nhận được một phản hồi chỉ có thời gian và tài khoản, làm thế nào để định vị đến người truy cập và người hoạt động tại thời điểm đó?
 
-Đưa truy cập duyệt web từ xa của nhóm được chỉ định vào chế độ ghi âm và phát lại lịch sử thao tác trong backend.
+Tải lại và phát lại để xem lại các trang web và các hoạt động được thực hiện trong hệ thống trình duyệt của người dùng. Ví dụ, khi kiểm tra quá trình xử lý một đơn đặt hàng, người điều hành biết tìm kiếm từ [Danh sách nhân viên](https://www.sa2web.com/docs/vi/enterprise/replay#by-user) và chỉ biết tài khoản dịch vụ khách hàng được chia sẻ tìm kiếm từ [Danh sách tài khoản](https://www.sa2web.com/docs/vi/enterprise/replay#by-resource).
 
-## Điều kiện Tiên quyết
+Nếu bạn muốn lưu hành hoạt động như một bước có thể thực hiện lặp lại, hãy sử dụng [Ghi lại dòng công việc](19-workflow.qmd). Các trang web đã được tái tạo để xem lịch sử của các cuộc họp, và không được gửi lại các biểu mẫu cho trang web gốc.
 
-- Phiên bản triển khai hỗ trợ bộ tính năng đầy đủ và gói cài đặt phải là Enterprise Edition.
-- Quản trị viên có quyền **Xem Ghi âm và Phát lại (View Recording and Replay)**.
-- Bản ghi truy cập đã được tạo.
+## Chọn phạm vi ghi âm
 
-## Bật Ghi âm
+Đảm bảo [Giấy phép](https://www.sa2web.com/docs/vi/appendix/license) bao gồm chức năng ghi lại và phát lại. Các nhóm người dùng hoặc quyền quản lý tài nguyên cần thiết để cấu hình ghi lại. Người dùng vẫn cần phải được cấp phép truy cập trang web, tài khoản hoặc Workspace riêng lẻ.
 
-Đi đến:
+| Khả năng ghi âm | Mở trong giao diện quản lý | Cách cấu hình |
+| --- | --- | --- |
+| Tracking các truy cập của một nhóm người dùng | [Quản lý nhóm → Danh sách nhóm](07-users-permissions.qmd) | Tìm một nhóm người dùng, nhấp vào "Bản quyền", chọn "Tài liệu bản sao" và lưu |
+| Ghi lại truy cập vào một hệ thống nội bộ | [Quản lý trang web → Danh sách trang web nội bộ](06-inner-sites.qmd) | mở cấu hình trang web mục tiêu, mở hộp ghi lại và lưu lại hộp ghi lại trong hộp cấu hình cao cấp |
+| ghi lại sử dụng tài khoản SaaS | [Quản lý trang web → Danh sách các trang web SaaS](03-saas-browser.qmd) | Tìm tài khoản cụ thể dưới trang web, mở cấu hình tài khoản, mở hộp ghi lại và lưu lại trong hộp cấu hình cao cấp của Apple |
+| Ghi lại truy cập vào Workspace được chỉ định | [Quản lý trang web → danh sách Workspace](05-multi-account.qmd) | Mở cấu hình của WorkSpace mục tiêu, mở hộp ghi lại và lưu lại trong hộp cấu hình cao cấp |
 
-```text
-Quản lý nhóm > Danh sách nhóm
-```
+Ví dụ như tài khoản SaaS, click vào biểu tượng tour của tài khoản mục tiêu, mở **Advanced Config** (sự cấu hình cao), mở **Record and replay** (sự tái phát ghi âm), và sau đó click vào hộp lưu trữ cấu hình ở dưới cùng của trang.
 
-Nhấn **Quyền hạn** để mở trang cài đặt quyền nhóm, như hình @fig-group-privileges-replay. Chọn **Ghi âm và Phát lại (Recording and Replay)**, sau đó lưu.
+![Phiên bản tiếng Anh của SaaS đã mở khóa Record and Replay trong cấu hình cao cấp tài khoản](/images/v2/replay-setting-en.png)
 
-![Sa2web group recording and replay](/images/group-privileges-replay.png){#fig-group-privileges-replay}
+**Hai thiết lập của nhóm người dùng và tài nguyên có thể kích hoạt ghi âm cho bất kỳ mục nào.** Ví dụ, chỉ cần ghi lại sử dụng tài khoản dịch vụ khách hàng được chia sẻ, bạn có thể mở các chuyển đổi riêng cho tài khoản đó. Các tài khoản khác trên cùng một trang web sẽ không được mở để ghi lại. Nếu nhóm người dùng mà người truy cập cũng mở và tắt tài khoản dịch vụ khách hàng, cuộc họp mới của người dùng vẫn có thể được ghi lại.
 
-Sau đó, user trong nhóm vào chế độ ghi âm khi duyệt web, như hình @fig-replay-record.
+Khả năng lưu trữ và phát lại các bản ghi âm qua nhóm người dùng được mở trong đám mây. Nếu bạn muốn dừng việc ghi lại các cuộc họp tiếp theo của một người dùng, hãy kiểm tra chuyển đổi tất cả các nhóm người dùng và tài nguyên mục tiêu của người dùng đó. Tắt công tắc sẽ không xóa các cuộc họp đã được ghi lại.
 
-![Sa2web frontend recording page](/images/replay-record.png){#fig-replay-record}
+::: {.callout-tip}
+**Xác nhận ghi âm đã được mở**
 
-Trong khi ghi âm, một đường đỏ xuất hiện ở đầu trang để nhắc user rằng truy cập hiện tại đang được ghi âm.
+Sau khi lưu cài đặt, bạn sẽ tắt phiên bản hệ thống trình duyệt gốc và truy cập lại tài nguyên mục tiêu từ bên người dùng. Khi ghi lại, một đường đỏ sẽ xuất hiện dưới quầy công cụ trình duyệt, phía trên bên trái sẽ hiển thị. **REC** .
+:::
 
-## Xem Phát lại
+## Tìm các buổi họp được ghi lại
 
-Đi đến:
+### Xem theo người truy cập
 
-```text
-Quản lý User > Danh sách User
-Quản lý User > Danh sách Admin
-```
+Nhập vào hộp quản lý người dùng của plugin [Danh sách người dùng hoặc danh sách quản trị viên](07-users-permissions.qmd) để tìm người bị nhắm mục tiêu, và nhấp vào biểu tượng chơi hình tròn xanh trong hộp điều hành. Sau khi vào hệ thống tái phát, các mục cuộc họp sẽ hiển thị tên miền và thời gian truy cập, phù hợp để tìm kiếm hồ sơ dựa trên người và thời gian tham quan.
 
-Tìm user mục tiêu và nhấn nút "![](/images/replay.png){width=30px}" để vào trang phát lại, như hình @fig-replay-page.
+### Xem theo trang web, tài khoản hoặc Workspace
 
-![Sa2web replay page](/images/replay-page.png){#fig-replay-page}
+1. Nhập vào **Quản lý trang web** dưới đây là danh sách các trang web nội bộ của các trang web SaaS hoặc danh sách Workspace của các trang Web. Người quản lý cần phải có quyền truy cập vào danh sách tương ứng.
+2. Nhấp vào biểu tượng phát sóng hình tròn xanh trong các bản ghi mục tiêu. Bạn có thể thấy các biểu tượng của bạn khi đặt chuột ở đây để ghi lại và lặp lại các biểu tượng.
+3. Chọn ngày truy cập. Dòng thời gian sẽ liệt kê các cuộc họp mà người khác truy cập tài nguyên, và mỗi ghi lại cho thấy người đến và thời gian. Bạn có thể xem chi tiết trong mục trò chuyện và xác minh người truy cập trên vùng phát.
 
-1. Chọn bản ghi truy cập.
-2. Dùng điều khiển phát, tạm dừng và tiến độ để xem lại.
-3. Nếu cần copy nội dung từ trang phát lại, nhấn nút "![](/images/unlock-record-copy.png){width=30px}". Bạn có thể copy nội dung từ trang phát lại.
+Các biểu tượng trong danh sách tài nguyên được hiển thị với chuyển đổi ghi lại của tài nguyên. ** Khi bạn mở việc ghi lại nhóm, hãy tìm kiếm ghi lại từ danh sách người dùng. ** Tài khoản SaaS được phân biệt theo tài khoản cụ thể, hãy kiểm tra tên tài khoản khi tìm kiếm. Nếu hệ thống không thể tìm thấy tên người dùng của người truy cập, dòng thời gian sẽ sử dụng `#userID` để xác định người truy cập đó.
 
-## Tình huống Phù hợp
+## Sử dụng hệ thống tái phát
 
-- Kiểm toán thao tác nhân viên.
-- Xem lại đào tạo.
-- Khắc phục sự cố.
-- Bàn giao kinh doanh.
-- Xem lại backend rủi ro cao.
+Dưới đây là dòng thời gian phát hành phiên bản tiếng Anh được truy cập từ cùng một tài khoản SaaS. Alex bắt đầu truy cập vào 09:10 và Sam bắt đầu truy vấn vào 09:20. Các cuộc họp của hai người được chồng chéo, do đó được hiển thị trên các dòng khác nhau. Để xem Sam hoạt động vào khoảng 09:25 thì chọn **Sam (18:00)** và chuyển phát phát tiến lên khoảng **05:00**. 18:00 trong khung nói rằng cuộc họp kéo dài 18 phút.
 
-## Danh sách Kiểm tra Chấp nhận
+![Trong phiên bản tiếng Anh, hai thời gian qua nhau trong ba cuộc họp SaaS của Alex, Sam và Taylor](/images/v2/replay-timeline-en.png)
 
-- [ ] Ghi âm được bật cho nhóm mục tiêu.
-- [ ] Truy cập mới tạo bản ghi.
-- [ ] Trang phát lại mở được.
-- [ ] Điều khiển phát lại và tiến độ hoạt động bình thường.
-- [ ] Admin không được cấp quyền không thể xem bản ghi.
+1. **Ngày chọn.** Nhấp vào ngày mở lịch, có buổi họp về ngày với các điểm tròn. Bạn có thể thay đổi mũi tên bên trái vào ngày trước, ngày sau. Các cuộc họp được lưu trữ theo ngày tạo, và các cuộc họp giữa đêm được tìm kiếm từ ngày bắt đầu. Nhấp vào "Tuyền về ngày hôm nay" để "Tuyết về ngày hôm đó".
+2. **Chọn cuộc họp.** Tìm thời gian truy cập tại dòng thời gian sau đây. Các dòng phiên họp có thời gian chồng chéo được hiển thị. Đặt chuột vào thời điểm mục tiêu, xoay vòng xoay đường thời gian mở rộng, hoặc sử dụng các khối slide mở rộng. Đưa ra và kéo theo khoảng trống của đường thời gian. 40x trong biểu đồ cho thấy tỷ lệ thời gian mở rộng không liên quan đến tốc độ phát.
+3. **Bắt đầu phát sóng.** Nhấp vào bài họp, và sau đó nhấp vào nút Play. Cần phải kiểm tra một bước nào đó và nhấn pause. Khu vực phát sóng cho thấy tiến bộ hiện tại và thời gian tổng thể của cuộc họp.
+4. **Nhảy đến thời điểm được xác định.** Click vào mục tiến bộ bên dưới trong play area. Hệ thống sẽ khôi phục trang của điểm kiểm tra hiệu quả gần nhất trước thời điểm mục tiêu, và bổ sung vào các thay đổi giữa thời điểm mục đích. Chỉ khi truy vấn thành công và xác nhận không có điểm kiểm tra trước đó, bạn sẽ được hồi phục từ buổi họp. Nếu truy vấn thất bại hoặc dữ liệu kiểm tra điểm không hiệu quả, trang sẽ gợi ý tải thất bại. Trong thời gian định vị có thể hiển thị các gợi ý tải ngắn.
+5. **Điều chỉnh cách xem.** Bạn có thể chọn tốc độ phát từ 0.5 x đến 32 x hoặc chuyển toàn màn hình. Hệ thống sẽ ghi nhớ tốc độ phát trên trình duyệt hiện tại. Các màn hình được khóa bằng mặc định để tránh việc điều khiển chuột thay đổi nội dung phát lại. Nhấp vào biểu tượng hình khóa để chuyển đổi trạng thái khóa.
+
+Khi có một bản ghi tiếp theo vào cùng ngày, phiên hiện tại sẽ tự động được chuyển đổi và phát lại sau khi phát sóng. Theo tài nguyên, bài tiếp theo có thể thuộc về người truy cập khác, hãy lưu ý tên trên khu vực phát sóng.
+
+## Xem nội dung
+
+Hệ thống phát lại sẽ xây dựng lại hình ảnh dựa trên cấu trúc trang (DOM), nguồn và thay đổi trang được lưu trữ khi ghi lại. Một số nội dung động có thể chỉ giữ lại vị trí trang ban đầu.
+
+| Nội dung | Recycle |
+| --- | --- |
+| Các văn bản, phong cách, hình ảnh và chữ được lưu trữ | Khôi phục, hiển thị hình ảnh và chữ theo tiến trình phiên bản tùy thuộc vào tài nguyên tương ứng đã được lưu trữ hay không |
+| Chuyển trang, nhập đơn giản, chọn văn bản | Xem sự thay đổi khi ghi âm |
+| Hộp nhập mật khẩu | Giữ hộp nhập, nội dung mật khẩu không ghi lại các cuộc họp và điểm kiểm tra. Các mã hóa sẽ được lọc sau khi chuyển đổi vào cùng một hộp nhập |
+| Video, âm thanh, WebRTC, cuộc gọi, Canvas | Không ghi lại hoặc tái phát các dòng truyền thông và nội dung khung hình này, trang có thể giữ vùng trống |
+| Các danh sách người tham gia, bảng điều khiển và hệ thống tài liệu | Không ghi danh sách người tham gia, không vận hành bảng cắt ảnh hoặc hệ thống file tự nhiên khi tái phát |
+
+::: {.callout-warning}
+**Bảo vệ thông tin nhạy cảm**
+
+Các khung văn bản thông thường, văn bản chính xác của trang và hình ảnh vẫn có thể chứa thông tin cá nhân, mã xác nhận hoặc dữ liệu kinh doanh. Các bộ lọc mã hóa không thể bao gồm các trường hợp các trang web sao chép mật khẩu sang các vùng văn bản thông thường khác, cũng như sẽ không chuyển đổi video lịch sử. Xin chọn phạm vi thu âm theo nhu cầu thực tế, hạn chế quyền phát lại và thông báo rõ ràng cho người truy cập.
+:::
+
+## Thời hạn lưu giữ và xóa
+
+Các cuộc họp được giữ nguyên theo mặc định **15 ngày** kể từ khi cuộc họp được tạo ra. Nhiệm vụ thanh lọc kiểm tra các phiên hết hạn và tài nguyên tài liệu liên quan mỗi 30 phút. Người vận chuyển có thể kiểm tra cài đặt hệ thống `replay.maxDays` và xóa sổ. Nếu có bài thảo luận nhưng không thể tải hình ảnh, hãy kiểm tra các chỉ mục ghi âm trong ClickHouse và các tài liệu lưu trữ trong Garage.
+
+## Xác minh các vấn đề cấu hình và kiểm tra
+
+Có thể truy cập vào cùng một tài nguyên đã mở được bằng cách sử dụng hai người dùng thử nghiệm được ủy quyền. Bước 1: mở các trang có hình ảnh, cuộn và điền vào các văn bản thử nghiệm không nhạy cảm. Sau khi kết thúc phiên, bạn sẽ truy cập vào hệ thống replay từ danh sách tài nguyên, xác minh hai người truy cập, sau đó nhấp vào phần giữa đoạn tiến bộ để kiểm tra hình ảnh, văn bản và vị trí xoay có phù hợp với thời điểm đó không.
+
+| Hiện tượng | Cố gắng kiểm tra |
+| --- | --- |
+| Cuộc họp mới không có đường dây đỏ và REC | Kiểm tra giấy phép, thành viên nhóm người dùng và chuyển đổi ghi âm. xác nhận đã lưu định và truy cập lại tài nguyên mục tiêu |
+| Không có biểu tượng được phát trên danh sách tài nguyên | Kiểm tra xem liệu có mở các cấu hình cao cấp của ván trong tài liệu này hay không → ghi lại ván tái phát. Chỉ cần thay đổi khi ghi lại nhóm người dùng để xem từ danh sách người dùng |
+| Không ghi lại dòng thời gian | Đảm bảo ngày truy cập, người truy cập và nguồn tài nguyên cụ thể. Có thể đã có nhiều hồ sơ trước đó hơn thời hạn lưu giữ |
+| Chọn không gian ảnh sau cuộc họp | Nhấp vào play trước. Nếu chỉ có khoảng trống trong video, cuộc gọi hoặc vải, hãy kiểm tra bảng để xác nhận phạm vi ghi lại |
+| Hình ảnh bị mất, nhảy không thành công hoặc gợi ý cho bạn quay lại dữ liệu tải không thành công, hãy thử lại. ” | Chọn lại bài kiểm tra sau buổi họp. Nếu xảy ra nhiều lần, ghi lại thời gian truy cập, tên tài nguyên và vị trí phát sai, theo [Thiết lập lỗi vận hành](a-troubleshooting.qmd) kiểm tra lưu trữ và yêu cầu tài nguyên |

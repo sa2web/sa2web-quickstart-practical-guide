@@ -1,0 +1,133 @@
+# Mudar de conta com áreas de trabalho
+
+Se um agente de suporte precisar alternar entre duas lojas, crie um espaço de trabalho de teste para cada uma. Registre o nome da loja, conta e instância do navegador em cada espaço de trabalho. Passe de volta e de frente duas vezes, verificando a loja mostrada no site cada vez.
+
+Cada área de trabalho abre um ambiente de navegação específico. No site **Orders**, crie **Day shift** para o turno diurno e **Night shift** para o turno noturno. Associe uma instância diferente a cada área.
+
+Crie Workspace primeiro [Localização registada](03-saas-browser.qmd) e não é necessária classificação de conta SaaS. Para efeitos da atribuição sistemática de contas comerciais aos utilizadores, ver [Sites SaaS](03-saas-browser.qmd):
+
+## Preconfigurado
+
+Esta página fornece um exemplo de duas classes de sistemas de ordenação. Nas aulas de dia e noite, cada utilizador usa uma instância de navegador. Os administradores acessam o site da empresa no navegador correspondente e, em seguida, abrem o acesso aos dois grupos, respectivamente. A seguinte captura de ecrã em inglês usa os seguintes dados de exemplo.
+
+| Espaços de trabalho | Browser ID | Grupo | Objetivos de verificação |
+| --- | --- | --- | --- |
+| Day shift | `orders01` | Day team | Em Orders só aparece Day shift. Ao abrir, confirme a conta do turno diurno. |
+| Night shift | `orders02` | Night team | Em Orders só aparece Night shift. Ao abrir, confirme a conta do turno noturno. |
+
+- Em [Categorias e locais](03-saas-browser.qmd) foi confirmado que o sistema de encomendas foi configurado sob a categoria de códigos de serviço ao cliente e que o endereço pode ser acessado a partir do ambiente do navegador-alvo.
+- Prepare um exemplo no [Gerenciamento de máquinas e navegadores](02-cloud-browser.qmd) e note o endereço da máquina e o navegador ID. Selecione as instâncias correspondentes quando classes diferentes exigem um ambiente de login independente.
+- Os administradores precisam remover as permissões de listagem do espaço de trabalho. Os sites de negócios também são obrigados a abrir a partir da interface do administrador com um bloco de permissões de login do Workspace, e permissões de gerenciamento de grupos de utilizadors para membros do administrador e requisitos de autorização. Verificavel no meio do [Lista de permissões](https://www.sa2web.com/docs/en/admin/users#admins-and-roles).
+
+## Criar e ativar espaço de trabalho
+
+### Encontrar o sítio web relevante
+
+Digite **Gestão do site → Lista de espaços de trabalho** e procure pelo nome ou endereço do site. Em `Orders`, por exemplo, encontre a linha `https://orders.example.com/` e clique em coluna verde + coluna na coluna Espaço de Trabalho.
+
+![Ordens nas listas de espaços de trabalho do espaço branco e do espaço da noite do site, verde mais para adição de espaço](/images/v2/workspaces-list-en.png)
+
+O gráfico mostra uma lista de criados. A etiqueta azul significa "activado" e a etiqueta cinzenta significa "desligado". A mesma linha pode ter vários espaços, com seu próprio botão de operação ao lado de cada nome.
+
+### Preencha o nome e liga o navegador
+
+![Criar Day shift para o site 12, escolher o navegador ativo orders01 e ativar a área de trabalho](/images/v2/workspaces-add-en.png)
+
+| Campo | Valor de exemplo | Como preencher |
+| --- | --- | --- |
+| Site ID | `12` | O utilizador entra automaticamente no site da página anterior e só pode ser lido. Se você selecionar o site errado, retorne a lista e escolha novamente |
+| Nome do espaço de trabalho | `Day shift` | Requerido, o front-end do utilizador irá exibir este nome. Recomenda-se utilizar um nome que distingua classes, projectos ou lojas |
+| Navigador | `192.0.2.10:9000 (orders01) - running` | - Depende de ti. Verificar endereços, portas, navegador IDs e estado de funcionamento, especialmente prestando atenção a várias instâncias na mesma máquina |
+| É a primeira vez que vejo isto. | Activado | O padrão padrão é "Inactivo" quando criado de novo. |
+
+Clique no botão para voltar à lista depois de guardar o botão e verifique o nome e o status do espaço. Ao adicionar turnos atrasados, clique ainda na linha do sistema de pedidos de "A" + "A", preencha o `Night shift` e selecione o `orders02`.
+
+::: {.callout-warning}
+**Verifique a autorização de toda a estação antes de adicionar espaço**
+
+O espaço recém-criado também está no âmbito da autorização quando todo o site foi licenciado a um grupo de utilizadors. Se quiser completar o registo e a verificação das empresas, por favor, mude o grupo de utilizadores relevante para o espaço designado apenas autorizado existente. Não dependa apenas do uso de uma mangueira para isolar espaços não abertos.
+:::
+
+### Faça login no site da empresa
+
+1. Encontre a etiqueta Yellow-Bell-Bell e clique na seta verde na etiqueta para fazer login. O link de endereço na lista abrirá o endereço diretamente e usará o botão de login do Espaço de Trabalho para verificar o ambiente vinculativo.
+2. Registo completo da empresa e verificação necessária em um navegador aberto. Abra o perfil do site da empresa, verifique o nome de utilizador, organização ou loja e confirme que pode ver o conteúdo necessário para a classe.
+3. Feche a página e entre no mesmo espaço de trabalho para verificar se a sessão ainda é válida. São seguidos os mesmos passos para verificar o espaço de turno tardío, confirmando os dois espaços utilizando as respectivas identidades esperadas.
+
+Os nomes dos espaços de trabalho são utilizados apenas para identificar as entradas. A alteração do nome para ler apenas o código não alterará as permissões de operação no sistema de ordens. Quando precisar ler apenas visitas, use o site da empresa para uma conta com permissões de leitura apenas.
+
+## Autorização e verificação de grupos de utilizadores
+
+Digite **Gestão do grupo → Lista do grupo** e encontre a guia grupo, clique na guia utilizador para adicionar e guardar membros. Volte para a lista de grupos de utilizadors, clique na guia Espaço de Trabalho do mesmo grupo e encontre o sistema de encomendas por nome ou endereço do site.
+
+### Abre apenas espaços especificados
+
+O grupo branco só precisa de `Day shift`. Se originalmente era uma autorização completa do site, primeiro excluir o "Todos os Espaços Selecionados" no canto superior direito do site, depois selecionar `Day shift` separadamente, deixando `Night shift` não selecionado, e clique em "Guardar" abaixo da página.
+
+![Grupo branco apenas selecionado turno de dia, turno de noite não selecionado, canto superior direito não aberto autorização de estação completa](/images/v2/workspaces-group-en.png)
+
+Da mesma forma, o grupo da noite seleciona apenas `Night shift`. Quando um grupo precisa utilizar vários espaços especificados, pode ser selecionado individualmente. Ao modificar os resultados de várias páginas, salve a página atual antes de mudar para o código da página ou procurar outros sites, e, em seguida, reinserir o check.
+
+### Abre todo o espaço de trabalho da estação
+
+Se um grupo precisa acessar **Todas as adições existentes e subsequentes** sob o sistema de pedidos, selecione Todos os espaços de trabalho no canto superior direito do site e salve-o. O quadro seguinte mostra um método de autorização diferente no mesmo grupo. Por favor, mantenha as definições na seção anterior para uma visita em branco.
+
+![Selecione Todos os espaços de trabalho no canto superior direito da ordem e a caixa de seleção para cada espaço será limpa.](/images/v2/workspaces-all-en.png)
+
+**Como distinguem as duas autorizações?** Após clicar em "Selecionar todos os espaços", a selecção dos espaços individuais abaixo será limpa e o sistema salvará toda a autorização da estação. O canto superior direito de cada opção também pode mostrar que todos os espaços existentes foram selecionados, mas cada espaço permanece na opção e o sistema mantém as permissões individuais. Os dois terão um escopo de acesso diferente quando um novo espaço for adicionado.
+
+### Verificação do front end do utilizador
+
+1. Faça login no grupo branco [Utilizador regular](07-users-permissions.qmd) `https://<APP_DOMAIN>/app/login` e encontre o servidor de atendimento ao cliente ((Workspace).
+2. Clique no cartão do sistema de encomenda para abrir a lista. A confirmação é mostrada apenas `Day shift` e o ambiente circundante é mostrado `Browser-orders01`. Clique no lado direito da linha para acessar a seta.
+3. Verificar a identidade de login real e a disponibilidade operacional dos sites comerciais. As contas do grupo são então registadas de forma independente, confirmando que as indicações `Night shift` e `Browser-orders02`.
+
+![No portal, Orders mostra Day shift e Browser-orders01 com a seta de acesso à direita](/images/v2/workspaces-home-en.png)
+
+Se o mesmo utilizador ver duas entradas, verifique se o utilizador é adicionado. **Todos os grupos de utilizadors**. Um grupo escolheu apenas uma classe em branco, enquanto o outro grupo atribuiu uma estação completa ou um turno tardío, e os utilizadors ainda podiam ver dois espaços. Após a verificação do registo de ajustes, ver [Gestão de grupo](07-users-permissions.qmd).
+
+## Configuração e manutenção diária
+
+| Ação | Casos de utilização |
+| --- | --- |
+| Edição de lápis e lápis | Alterar o nome do espaço, ligar um navegador ou ativar o status. Guardar o nome do espaço a ser editado antes da verificação |
+| Configuração de turbocompressão | Ajustar o servidor proxy, fuso horário, palavras sensíveis, interceptação de endereços e definições de Script no espaço. Recomenda-se ajustar apenas um item por vez e verificar a partir da entrada correspondente |
+| Iconas de jogo verde | Veja sessões do espaço de trabalho que foram gravadas para reprodução |
+| Filtro de esfregar a pele vermelha para limpar o filtro de dados | Limpa os dados do navegador no espaço. Notificar o utilizador para guardar o trabalho antes da operação, confirmar espaços e instâncias e verificar novamente o status do registo após a conclusão |
+| `</>` Controle do API | Visualizar e manter os nomes API, os caminhos de página, o tempo de espera e o estado habilitado do espaço. |
+| Login Arrow Verde | Do lado do administrador, acesse o ambiente do navegador, entre no site da empresa ou verifique sessões |
+| O lixo vermelho pode remover o lixo | Remova as permissões do Workspace e seus grupos de utilizadors separados. As referências devem ser tratadas primeiro quando ainda são citadas [Conteúdo colaborativo](04-collaboration.qmd) |
+
+### Substitui instâncias do navegador
+
+Por exemplo, a faixa branca deve mudar de `orders01` para `orders03`. Primeiro, grava o navegador original ID, confirme que novas instâncias podem acessar o sistema de pedidos e organize um utilizador em branco para guardar o trabalho. Edite o espaço em branco e salve-o após selecionar novas instâncias. Não presuma que o status de login da instância original irá migrar automaticamente.
+
+O gateway de login verifica o status de negócios da nova instância a partir da interface do administrador e, em seguida, permite que a faixa branca reinserir, confirmando que o ambiente é exibido `Browser-orders03` e a faixa tardia ainda é usada `orders02`. Se [Situação de atualização no tempo](https://www.sa2web.com/docs/en/admin/sites#refresh) é possível verificar se o endereço atualizado está disponível no novo ambiente.
+
+### Restaurar o acesso
+
+Só quando um grupo é acessado é autorizado e guardado o espaço de trabalho do grupo. Se o site inteiro tiver sido autorizado antes, a "Selecção de todos os espaços" é excluída e o espaço restante é selecionado. Só quando todos os outros membros forem chamados, verifique as relações de grupo de utilizadors desse membro para evitar afetar outros utilizadors.
+
+**A autorização do grupo de utilizadores não será removida do espaço de utilização exclusiva.** Quando planejar sair do site, verifique a autorização de todo o site, autorização individual e citação colaborativa, e verifique novamente com o utilizador original. Não utilizar a remoção de dados para substituir a reciclagem de permissões.
+
+## Gravação e reprodução
+
+1. Clique na guia TurboConfiguration no espaço-alvo e desbloqueie a Configuração Avançada.
+2. Abre a guia de gravação e reprodução, clique na guia guardar. Vá para a página de configuração para confirmar o status de comutação.
+
+![Computação avançada de gravação em espaço de trabalho](/images/v2/workspaces-config-en.png)
+
+3. Deixe os utilizadors autorizados abrirem um novo espaço de trabalho a partir do front end, concluirem uma consulta e encerrem uma sessão.
+4. Regressar à lista Espaço de Trabalho, clicar no ícone de reprodução verde na etiqueta correspondente e verificar os registos por visitante e hora. Para detalhes, consulte o [Gravação e reprodução](10-record-replay.qmd).
+
+## Perguntas frequentes
+
+| Sintoma | Verificação recomendada |
+| --- | --- |
+| Não procuram espaço de trabalho | Gerenciar listas por nome do site ou busca de endereço. Por exemplo, pesquise primeiro `Orders`, e depois pesquise a barra `Day shift` |
+| Não posso adicionar espaço de trabalho | Verifique o nome, o site ID e a seleção do navegador. Verificar o número de espaços de trabalho permitidos quando a capacidade é insuficiente [Licença](https://www.sa2web.com/docs/en/appendix/license) |
+| Os administradores podem ver espaço sem fazer login | Verifique se o papel de administrador tem permissões de login independentes do espaço de trabalho |
+| Nenhum input do utilizador na parte frontal | Confirme a validade da classificação do site, verifique o status do espaço, os membros do grupo de utilizadors e os registos de autorização, e abra o site correspondente |
+| O ambiente do navegador é correto, mas a identidade de negócio é incorreta | Verifique a entrada de login do espaço para ver se a sessão atual expirou, a conta foi trocada ou limpa e re-log na conta de negócios correta |
+| Outros grupos podem ver o novo espaço | Verifique se toda a estação está autorizada. Se o âmbito de aplicação for limitado, alteração para autorização e verificação individuais |
+| Mostra os recursos utilizados quando excluídos | Encontrar projectos colaborativos que façam referência ao espaço e confirmem como migrar ou desconectar após as operações |

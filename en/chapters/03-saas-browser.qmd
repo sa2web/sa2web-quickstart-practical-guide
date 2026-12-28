@@ -1,89 +1,249 @@
-# Enable SaaS Browsing
+# Give support staff access to the order system
 
-## Goal
+Give `alice` access to Customer Service → Orders from the user portal and ask her to look up a specific order. Then sign in as `bob`, who has no permission, and check whether he can see the same entry. Leave auto-refresh, proxies and workspaces unconfigured for now.
 
-Configure a fixed business website as a SaaS site so employees can enter it directly from the Sa2web user frontend and reuse a remote browser account that an administrator has already logged in to.
+## Find out who signed in and where.
 
-SaaS browsing is suitable when multiple people share the same business account. The administrator logs in to a site in the backend first. Authorized frontend users then access the site in an already logged-in state.
+Administrators are allocating resources to the Control Panel. Employees use `alice` Log in Sa2web . The order website identifies the business account based on the login session saved in the browser system. For convenience of comparison, this chapter names the business account and its management control records as `support01`, with no associated passwords.
 
-## Create a Site Category
+| Objects | Example | Purpose |
+| --- | --- | --- |
+| Website classification | Customer Service | Help users find the order system at the front end |
+| Site | Orders | Save the business address `https://orders.example.com/` and the same website only needs [Register once](https://www.sa2web.com/docs/en/admin/sites) |
+| Account classification | Name `support`, tag "Customer Service" | Decides which access links are provided to users for the group of accounts and which objects are selected when authorizing the group of users |
+| Web browser account | `support01` | Related websites, account classification and browser examples. Administrators log in from this record to the business website and complete the registration |
+| Browser examples | `orders01` | Running the order system and maintaining the log-in status in the environment |
+| User group | The first is the "Support" | Deciding which platform users can use the customer service gateway |
 
-Go to:
+## Preparing two staff and a browser
 
-```text
-Site Management > Site Category Management
-```
+1. In "Browser Management → Browser Listing", confirm that `orders01` is running. When no available instances exist, complete the boot exercise for [Chapter 2](02-cloud-browser.qmd).
+2. Add `alice` and `bob` respectively to the "User Management → User List". Fill in the respective test mailboxes, passwords, select "Enable" and save.
+3. Enter the User Group Management → User Group List, click Add User Group, create `Support` (Customer Service Group). Click the "User" in the group, select `alice` and save it. Reopen the member list, confirming that `bob` has not been added.
 
-Create categories by business area, such as foreign trade platforms, customer service systems, data analytics, and common systems, as shown in @fig-site-category.
+![Support group name used when creating a customer group](/images/v2/groups-add-en.png)
 
-![Sa2web site category management](/images/site-category.png){#fig-site-category}
+Prepare a test website that can be accessed repeatedly. If you use the practice page with the book, please confirm that the browser system can access the website according to the instructions provided. The practice page verifies the input and query results, and authentication of logins and sessions requires additional verification on the login-enabled test site.
 
-## Add a SaaS Site
+## Create a classification and website
 
-Go to:
+Administrators need to manage the list of web pages and web pages for the list of menu permissions. If you can't find the entrance, please check out [Roles and permissions of administrators](https://www.sa2web.com/docs/en/admin/users#admins-and-roles). No browser instances are required to be tied to a website or a business account password is required to register.
 
-```text
-Site Management > Site List
-```
+For example, use the order system: In English sketches `Customer Service` the corresponding customer service ranking, `Orders` the corresponding order system ranking website. Example domain name change to actual business address.
 
-When adding a site, as shown in @fig-add-site, fill in:
+### Step 1: Create or reuse a classification
 
-- Site name.
-- Full `https://` URL.
-- Category.
-- Logo.
-- Description.
-- Status.
-- Account category.
+Input **Site management → Classification of sites**. If there is already a customer service category, it can be directly categorized as [Adding a website](https://www.sa2web.com/docs/en/admin/sites#add-site). A single category can accommodate multiple websites, such as order systems, order systems and return queries.
 
-![Sa2web add SaaS site](/images/add-site.png){#fig-add-site}
+![The list of website classification managers, customer service ranking before finance, editing and deleting operations on the right](/images/v2/sites-catesite-en.png)
 
-After the site is added, it appears in the site list, as shown in @fig-site-list.
+Click the top right corner button to add the category button (Add Category), fill in the following two items and submit.
 
-![Sa2web site list](/images/site-list.png){#fig-site-list}
+| Field | Example | What to enter |
+| --- | --- | --- |
+| Category Name | `Customer Service` | Required, cannot be renamed with existing classifications. Recommended to use user-recognizable business names |
+| Sort | `10` | The small number is in the front row, and the free time is saved by `0`. 10/20/30 with reservation insertion |
 
-## Create an Account Type and Browser Account
+![Added customer service classification with a ranking value of 10](/images/v2/sites-addcatesite-en.png)
 
-Go to:
+Submit the list and return it to confirm the name and order of the classification. For example, to put the after-sales service between customer service ranked 10 and financial ranked 20, it can be ranked as 15. Click the pen on the right side of the classification when changing the order.
 
-```text
-Site Management > Site Browser Account
-```
+**The classification of websites is different from the SaaS account classification.** The customer service is used for classification websites. The customer service server can only read the settings to distinguish business accounts in the order system, configured in [SaaS sites](https://www.sa2web.com/docs/en/admin/saas). Creating a website classification alone does not grant access rights.
 
-Create a browser account for the target site. After saving, click the "![](/images/login.png){width=20px}" button in the list so the remote browser opens the target site and completes login, as shown in @fig-site-browser-account.
+### Step 2: Register your website entry
 
-![Sa2web site browser account login](/images/site-browser-account.png){#fig-site-browser-account}
+1. Enter **Site management → List of sites** and search by website name or domain name to confirm whether the same site is already available. Direct editing or configuring access when recorded.
+2. Click on Add Site, fill in the website name and full address, and select the category you will create next.
+3. The first time you access it, you can leave two refresher fields blank, keeping the "Mobile Desktop Account Separation" unselected. Click "Submit" and go back to the website list to verify the results.
 
-## Group Authorization
+![Add order system website, fill in the gateway address and select customer service classification, refresh settings and keep them empty](/images/v2/sites-addsites-en.png)
 
-Authorize the following resources in the group:
+| Field | Examples or suggestions | Things to look out for |
+| --- | --- | --- |
+| Name | `Orders` | Required. The same name cannot be used repeatedly, nor can a new category be renamed |
+| URL | `https://orders.example.com/` | Required, addresses cannot be duplicated with existing websites. Fill in the stable addresses that users can use every time they log in, and keep the ports and routes needed for business |
+| Category | `Customer Service` | It's up to you. If the download list lacks a new classification, confirm that the classification has been saved and reopen the Add window |
+| Logo | Click on the button to upload the image | Optional. It is recommended to use a square image of 100 × 100 pixels to check the preview after uploading |
+| Introduction | Query orders and delivery status | Optional. Explain the use of the website and distinguish between systems that are close to names |
 
-- Users.
-- SaaS sites.
+Do not save the URL of a single entry ticket, temporary signature or meeting credential as an entry. If you jump to the details page of an order after logging in, it is recommended to reopen the business homepage and confirm that the address can be reused and then register again.
 
-Select the SaaS site in the group, as shown in @fig-group-privileges-site.
+### Step 3: Check the list of sites
 
-![Sa2web group authorization for SaaS sites](/images/group-privileges-site.png){#fig-group-privileges-site}
+![List of websites showing the order classification, address, refresh interval and mobile desktop account separation status](/images/v2/sites-sites-en.png)
 
-## User Access
+The search box supports searching by name or address, without any size difference. Input `orders.example.com` is the location of the sample site. Click on the button to reset the button to clear the filter conditions.
 
-Users log in at:
+Verify the classification, name and address. The refresh interval in the example is shown as a short line, and the mobile desktop account separation is shown as No. **The address links in the list will be opened directly on the new tag page**. To verify user group authorization, browser environment and business identity, access from the actual user front entrance.
 
-```text
-https://<APP_DOMAIN>/app/login
-```
+## Give the site a customer account
 
-On the user home page, as shown in @fig-user-access-saas, click the authorized site to enter the remote browser and access the SaaS site, as shown in @fig-user-access-saas-site.
+You need to create a SaaS site list and a SaaS login. First, create an account classification and add a browser account record to that classification.
 
-![Sa2web user center](/images/user-access-saas.png){#fig-user-access-saas}
+### Manage account classification
 
-![Sa2web user access to a SaaS site](/images/user-access-saas-site.png){#fig-user-access-saas-site}
+1. Go to **Site management → List of SaaS sites** and click on the link to the account classification tab at the top of the page.
+2. To find the target site by the website name or URL, click on the tab for the bank's admin account classification.
+3. Fill in a name and label for each line. The name ([[ `name`) is only used in letters and numbers and cannot be repeated on the same website. The tag ((`label`) is used to display the front end user.
+4. For example, add `support` and paste the customer service layer. The list of SaaS websites is saved and returned.
 
-Because the administrator has already completed login in the backend, users enter the SaaS site in a logged-in state. The account name is automatically hidden according to configuration so frontend users do not see shared account information.
+![The admin account classification page, where the order system is located, has admin account classifiers and account classifier configuration two buttons](/images/v2/saas-types-en.png)
 
-## Acceptance Checklist
+Two adjacent buttons on the web page. Click **Manage Account Categories** to add deleting or modifying tags. The right-hand side **Account Category Config** is used to adjust the already classified settings. Select the former when first creating the classification.
 
-- [ ] The user frontend can show the authorized site.
-- [ ] Unauthorized users cannot see the site.
-- [ ] Clicking the site opens the remote browser.
-- [ ] The corresponding browser account remains logged in.
+![Orders Edit the account sorting window, fill in support on the left, and the front end tag support on the right](/images/v2/saas-type-en.png)
+
+In the list of saved after checks `support:Support`. The prefix on the left is the classification name, and the right is the display label. When adding a browser account, the drop-down box shows the tag. If the label is close, please check the name and corresponding website here.
+
+::: {.callout-warning}
+**Check the references before changing the classification**
+
+Only change the name and tag when you change the text. The name change will be deleted and the new classification process will be done accordingly. The system will refuse to delete the collaborative content or website browser account when it still refers to the original classification. Successful deletion of the category also removes the corresponding user group authorization and user account allocation records.
+:::
+
+### Add an account and log in to the business website
+
+Add Account in the upper right corner of the box at **Site management → List of SaaS sites**. Fill in four items from top to bottom and click Submit. This form does not require the password of the business website.
+
+![Select orders01 for the browser and support account category, and fill in support01](/images/v2/saas-add-en.png)
+
+| Field | Example value | Selecting methods |
+| --- | --- | --- |
+| Select Navigator | `192.0.2.10/orders01` | Confirmation instances based on machine address and browser ID, especially attention to multiple browsers on the same machine |
+| Select Site | `Orders` | Verify the website name and address at the same time to avoid mis-selecting the test environment |
+| Select Account Category | `Support` | The site is classified as a category only after the site is selected. Re-verify the classification after changing the site |
+| Account Name | `support01` | Recommended to be consistent with business identity, easy to search and communicate. Account name not used to automatically fill out business website registration forms |
+
+#### First login completed
+
+When using a book-based practice page, just click on the "login" page of the admin control panel to open the page and manually query A100.
+
+1. Return to the list, search by account name `support01`. The new recording is that the band has been logged out. After verifying the website address, browser ID and account classification, click the green arrow in the operating column to log in.
+2. Log in to the order system in an open browser and complete the verification required by the business website. Open a profile or account menu, verify the actual user name, affiliated organizations and customer service permissions.
+3. Return to the admin interface verification status. To update the tag, click on the Pencil Editor button, select the Logged In button and submit it. Once again, open the login from the login gate, confirming that the session is still valid.
+
+![Support01 is marked as Logged In in the list of SaaS websites, binding orders01 and support categories](/images/v2/saas-list-en.png)
+
+::: {.callout-tip}
+**Distinguish status tags, actual sessions and access permissions**
+
+Modify the logged-in or logged-out menu only updates the management interface tags. To exit a business website, please execute the exit operation of the website in the corresponding browser. To stop providing access to a group of users, modify the SaaS authorization for that group. If the website is enabled [Refurbished on time](https://www.sa2web.com/docs/en/admin/sites#refresh), confirm that the account is marked as a logged-in account and that instances are running.
+:::
+
+### Authorized by account classification
+
+1. The number of users who entered **Classification of the list → Classification of lists** was only `alice` among the "users" of `Support`.
+2. Click on the "SaaS website" of the group. The different account classification branches of the same website are shown. Verify the website name, address and account classification by selecting the "Customer Service" line in the order system and saving it.
+3. Using the front end of the `alice` login, open the "Order System" from the "Customer Service" category to verify the actual login status. When you need to open the read-only entry at the same time, prepare the account for the "read-only" category and then authorize the corresponding account.
+
+![The customer service team selects the Support line for Orders only, and the Read only line remains unselected](/images/v2/saas-group-en.png)
+
+The addresses of the two access links in the table above are exactly the same, with the distinction in the last column, "Account Classification". The blue highlight indicates that it is selected.
+
+**Save by page when changing across pages.** The full selection box in the header only changes the selected status of the current page. Submit the current page selection and unselected classification when saved. Before switching the page code, searching for other websites or re-filtering, save the changes to the current page and then re-enter Confirmation.
+
+Other functional permissions, proxy servers and workspace must be set separately in [Group management](07-users-permissions.qmd). For temporary access via the link, see [Managing collaboration](04-collaboration.qmd):
+
+## Confirm the results of two sessions
+
+Open `https://<APP_DOMAIN>/app/login` from the independent browser profile and change the location to the actual domain name or address. The administrator clicks directly on the address in the site list to skip the user entry that is primarily verified.
+
+| Who's coming to do it? | Operations | What to see in success |
+|---|---|---|
+| Alice | Enter "Customer Service", open the order system, and enter the test form number after the query. | The practice page returns to A100 Return request, with the status being Delivered. |
+| Alice | Closing business windows and re-entering through the gate | The real site still shows the expected identity. If you want to log in, check the session from the admin control panel account records. |
+| Bob | Log in to another native browser profile | You can't see this guest entry. If you can see it, check out Bob's other categories and authorization categories. |
+
+If both cannot see the input, reopen the two tables of group members and SaaS authorization, looking for `alice` and `support` respectively. If you can see the entrance but can't get in, check the status of `orders01` and the binding of `support01`. Two separate checks on whether the corresponding aluminum is eligible for aluminum and which environmental aluminum is used after the aluminum is entered.
+
+It's a great place to start. [Collaborative links](04-collaboration.qmd) The following explains why the same employee may still be able to access the original account after the account has been added or configuration changed.
+
+## How users allocate accounts when they open a website
+
+When a regular user accesses a browser from a SaaS input and is not specified, the system searches for the account assigned to that user in the authorized account category. When the original account records are not found, the system will try to search by the saved account name. When still unable to find it, select an account from the category and save the distribution relationship, with access prioritized for subsequent replication.
+
+**Accounts in the same category may be shared by multiple users.** For example, when a customer service server is classified as a single account, multiple authorized users may access the order system using that account. When business permissions are required to be isolated, accounts with different permissions are placed in different categories and authorized separately. The new account will not automatically redistribute users.
+
+### Example: Two accounts in the same category
+
+Assume that Alice, a member of the customer service team, is assigned to `support01` when she first visits. Later administrators added the same category. `support02`.
+
+| Action | Expected result |
+| --- | --- |
+| Alice reopens the page after it is closed | Continued use while the original allocation is still valid `support01` |
+| New members open the entrance to the Jiajing restaurant for the first time | May be used `support01` or may be used `support02` without guaranteeing a rotational distribution |
+| Administrator will only mark `support01` as a logged-out log | The original distribution may still be pointed to it. The page viewed by the user depends on the actual log-in status |
+| The original account records have been deleted and no replacement accounts with the same name | The next time you visit, try to select from the remaining accounts in this category. If there is no account under the category, the prompt will be unavailable |
+
+Therefore, accounts in the same category should have close business privileges and data ranges. It is not possible to expect that an account name that contains only readers will be assigned to readers only.
+
+## Maintaining account classification and accounts
+
+| What to Do | Operating entrances and notes |
+| --- | --- |
+| Configure for a specific account separately | In the list of SaaS websites → Manage account classification tab, find the website, click on the configuration tab for the account classification, and select Modify and Save after the classification has been made. |
+| Configure proxy servers, sensitive words or scripts for a single account | Click on the tab of the Java configuration tab in the list of Java SaaS websites and save the configuration after modification. |
+| View the usage process of the account | Opened in account configuration [Recording and playing](10-record-replay.qmd) and saved. Go back to the list and click on the green play icon of the account to view the session. |
+| Replace the browser | Click on the edit button, select new instances and save them. The login session of the original browser will not be migrated, so please re-verify the login status in the new instance. Edit windows cannot change the website or account classification. |
+| Delete account data | Confirm the corresponding instance is running, verify the account and browser ID, notify the relevant user of the saved work, and click on the scratch icon to remove the data. The operation is not revocable and may need to be logged back after completion. |
+
+### Change the account-bound browser
+
+For example, the original instance `orders01` is about to be discontinued and requires that `support01` be re-bound to `orders02`. First, confirm that new instances can access the order system and arrange for people who already use the account to save work.
+
+1. Search `support01` and record the original browser ID, website and account classification, and click on the edit button.
+2. Select from the browser's menu `orders02`. The following diagram changes the status to "LED" to "LAD" to mark the new environment that is still being verified. Submit after the account name is saved.
+3. Return to the list, verify that the browser ID is updated. The new instance is used to complete business logging and verify identity, and update status tags.
+4. The user who previously accessed this entry reopens the account to confirm that they have entered the expected business account. If the same account is used for collaboration content, please simultaneously verify the collaboration entry.
+
+![Edit support01 and change the order02 binding, the interface tells you to log in to the session and not move with the browser](/images/v2/saas-edit-en.png)
+
+### Delete, delete data and restore permissions
+
+| Purpose | Operations to be performed |
+| --- | --- |
+| A worker is in a coma | Verify the permissions required to verify its user group membership relationships and new positions to avoid affecting other members of the shared accounts |
+| A group no longer needs customer service input | Delete the selection of corresponding categories and save them in the group "SaaS websites" to check whether members are authorized by other groups |
+| Clear browser data from specified accounts | Use of red rubber rubber. Re-verify the session after cleaning, log on as needed. Do not use it to cancel permissions |
+| Remove unused account records | Use of red garbage can. First, confirm whether there are any available accounts under this category and which business status the affected user may enter next |
+
+The `</>` button in the Operations column is used to "administer custom API" to view the account's API name, page path, timeout time and enabled status. Normal SaaS access does not require configuring custom API.
+
+## Updating in real time and separating mobile and desktop accounts
+
+Click on the yellow pencil to the right of the website to open the edit page. The following table shows two separate settings. The order system requires regular access to the overview page, while requiring mobile and desktop end logins respectively.
+
+![Edit the website, refresh 30 minutes apart, refresh the address to the dashboard, and select Mobile Desktop Account Separation](/images/v2/sites-edit-en.png)
+
+### How to fill in the refresh settings
+
+- **Refresh the URL** It is a regularly visited page in the admin interface, which is different from the homepage where users access the site. Select a secure, re-accessible read-only page after logging in, such as `https://orders.example.com/dashboard`: Avoid using the addresses for logging out, submitting orders or modifying data.
+- **Refresh intervals (minutes)** Fill in the positive integer, for example `30`. The admin interface is calculated by 20 minutes when the URL is refreshed but not filled in intervals. The task is checked once a minute and added a small amount of random latency to the next execution, with actual access times likely to be slightly late.
+- **Stop refresh in time** Clean time refreshes URLs and saves them. Only clear spacing can still be executed by default. Do not set the interval to 0 or negative.
+
+The same website refresh settings will be used for qualifying SaaS accounts and Workspace. Before modifying the new address, verify that both entrances are accessible.
+
+| Access modes | Check before refresh |
+| --- | --- |
+| SaaS sites | The browser account is marked as a logged-in browser, and the linked browser instance is running |
+| Workspaces | Workspace enabled, browser instance tied, and the instance still exists and is available |
+
+Timely access is not guaranteed to ensure that the log-in status of a business website remains valid. If the refresh address has already jumped to the login page, the meeting of the business account and the login strategy of the website should be verified first and then decided whether to adjust the refresh interval.
+
+### When to separate mobile and desktop accounts
+
+When a business website requests that a mobile device and a desktop maintain log-in status, select "Separate Mobile Desktop Account" and save it. The user then opens the same business access link from their computer and mobile phone respectively to verify the actual login identity, page permissions and whether to re-log in. If you only want to adjust the display of the page, you can first see the relevant settings in [Configuration of the site](12-sites-inner-sites-config.qmd).
+
+## Frequently asked questions
+
+| Symptom | Troubleshooting steps |
+| --- | --- |
+| No search for websites or accounts | Search by website name or address, search by account name in the list of SaaS websites. Please use the corresponding keyword after switching the page. |
+| Cannot delete or rename account classification | Check [Collaborative content](04-collaboration.qmd) and browser accounts under this category. Only the original name can be changed when the front end of the text is displayed. |
+| No account classification available when adding accounts | Confirm the correct website and save the category for the site in the list of SaaS websites → Manage Account Classification. |
+| Administrator sees the account but no login button | Check whether the administrator role has independent SaaS login permissions. |
+| Users cannot see the entrance | Check user group members and authorization lines, especially to verify the account classification under the same name. |
+| Not available for account classification | Check if there are accounts under this category, if there are still instances of a browser that is tied, and confirm that instances can be started. |
+| Open and still require login | Check if the browser has been replaced, data has been deleted, mobile desktop account separation enabled, or business website sessions have expired. Re-verify the login and login entrance of the corresponding account. |
+| User ID after opening is not expected | First verify the entry tag and user group authorization, then verify the authenticity of the actual logins in each browser under this category. Don't judge by the name of your admin interface account. |
+| Can't find the green play icon | Check if the account configuration has been opened for recording re-use and storage. Green arrows are used for logging in, as opposed to playing buttons. |

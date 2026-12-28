@@ -1,0 +1,340 @@
+# Ngăn rò rỉ dữ liệu nhạy cảm bằng DLP
+
+Chương này sẽ trả lời một câu hỏi cụ thể: liệu người dùng thử nghiệm có thể nhập các ghi chép thông thường nhưng không thể nhập các nhãn thử nghiệm được chỉ định?
+
+Bạn có thể dùng trang bài tập để thực hiện bài kiểm tra này. Để kiểm tra người dùng, mở một trang tập luyện riêng biệt `alex`, hỏi A100, và nhập bằng tay vào khung bấm Bản nháp trả lời. Để giữ cho người khác có thể truy cập vào trang thử nghiệm nhưng không phải là người dùng trong nhóm thử nghiệm DLP để kiểm tra. Mỗi vòng ghi lại tên người dùng, thời gian hoạt động, cách nhập và các lời nhắc chặn.
+
+Khởi mở trong giao diện quản lý **Quản lý an ninh dữ liệu → phòng chống rò rỉ dữ liệu** và vào trong phòng chống rò rỉ dữ liệu của Trung tâm. Trước tiên **Quy tắc kiểm tra** xác định nội dung để nhận ra, sau đó sử dụng **Chiến lược bảo vệ** để chọn nhóm người dùng, hoạt động và hành động sau khi đánh. Ví dụ, cho phép dịch vụ khách hàng xem lệnh, đồng thời ngăn chặn việc gửi sửa đổi đến giao diện được chỉ định.
+
+![Các chiến lược, quy tắc, dịch vụ bên ngoài, phân tích và ghi lại các thông tin nhập cảnh của trung tâm chống rò rỉ dữ liệu](/images/v2/dlp-overview-en.png)
+
+Khi sử dụng lần đầu tiên, nó được khuyến cáo hoàn thành trước [Kiểm tra nhập văn bản](https://www.sa2web.com/docs/vi/enterprise/dlp#pilot). Việc kiểm tra này chỉ cần một quy tắc từ khóa và một chiến lược chung, không cần triển khai dịch vụ kiểm tra bên ngoài hoặc dịch vụ phân tích tài liệu. Sử dụng giao diện tiếng Anh và dữ liệu ví dụ trong nội dung.
+
+## Điều kiện tiên quyết
+
+- [Giấy phép](https://www.sa2web.com/docs/vi/appendix/license) Thực hiện, người quản lý có quyền kiểm soát danh sách kiểm soát dữ liệu. Khi các chiến lược hoặc quy tắc mới được bổ sung, hệ thống sẽ kiểm tra số lượng giấy phép riêng biệt.
+- Các người dùng mục tiêu và tài nguyên được thêm vào trong [Quản lý nhóm](07-users-permissions.qmd).
+- Sử dụng phiên bản sa2web đã hỗ trợ DLP. Sau khi nâng cấp hoặc bật chính sách bảo vệ lần đầu tiên, hãy tắt phiên bản gốc và mở lại hệ thống trình duyệt.
+
+## Hiểu một số đối tượng cấu hình
+
+| Đối tượng | Mục đích |
+| --- | --- |
+| Chiến lược bảo vệ | Định nghĩa nhóm người dùng được bảo vệ, hoạt động nào và cách xử lý sau khi bị tấn công |
+| Quy tắc kiểm tra | Định nghĩa nội dung nào là nhạy cảm, chẳng hạn như từ khóa, quy tắc, kích thước tài liệu hoặc tên mở rộng |
+| Điều kiện kiểm tra | Một quyết định cụ thể trong một quy tắc; ANY cho rằng bất cứ điều kiện nào được đánh, ALL cho rằng tất cả điều kiện được đáp ứng |
+| Nhà cung cấp dịch vụ kiểm tra bên ngoài | Các dịch vụ HTTP JSON được cung cấp cho doanh nghiệp để trả lại các quyết định ALLOW/AUDIT/WARN/BLOCK |
+| Dịch vụ phân tích file | Tạo ra văn bản tài liệu mà không trả lại các quyết định chặn; lấy kết quả cho kiểm tra quy tắc nội dung |
+
+Phạm vi chiến lược chỉ chọn nhóm người dùng, không cần phải chọn lại Workspace, SaaS website hoặc website nội bộ. Quyền truy cập tài nguyên vẫn được quyết định bởi quản lý nhóm người dùng; Các chiến lược DLP không cung cấp quyền tài nguyên bổ sung. Khi người dùng thuộc nhiều nhóm, có thể áp dụng nhiều chiến lược cùng một lúc.
+
+## Hoạt động và hoạt động được bảo vệ
+
+| Thao tác | Chẩn đoán đường dẫn | Sử dụng phổ biến |
+| --- | --- | --- |
+| Truy cập trang web | NAVIGATION | Cho phép danh sách hoặc chặn danh sách |
+| [HTTP yêu cầu](https://www.sa2web.com/docs/vi/enterprise/dlp#http-request) | HTTP_REQUEST | Đặt hoặc chặn theo phương pháp yêu cầu, tên miền và đường dẫn mục tiêu trước khi gửi |
+| Nhập văn bản | TEXT_INPUT | Khám nhập thông thường, hộp mật khẩu, vùng văn bản, nội dung chỉnh sửa văn bản giàu |
+| Dán | PASTE | Chẩn đoán nội dung được dán vào khu vực chỉnh sửa |
+| File upload | FILE_UPLOAD | Chẩn đoán các tài liệu được gửi đến trang web từ xa |
+| Tải về tài liệu | FILE_DOWNLOAD | Chọn các tài liệu được lưu từ môi trường xa đến máy tính |
+
+Các hoạt động xử lý của webpage hoạt động bao gồm: bỏ qua `ALLOW`, kiểm toán `AUDIT`, cảnh báo `WARN`, và ngăn chặn `BLOCK`. Đánh giá cho phép hoạt động tiếp tục, cảnh báo sẽ cho người dùng thấy cảnh báo rủi ro, ngăn chặn việc từ chối hoạt động. HTTP chỉ hỗ trợ lệnh bỏ và chặn.
+
+**Truy cập trang web** Kiểm soát những trang web mà người dùng có thể truy cập. Khả năng cho phép các trang web chỉ được xếp hàng khi được phép danh sách, và cho phép chặn các trang web mà chỉ bị chặn khi được ngăn chặn danh sách. Khi không sử dụng danh sách, các động tác và cài đặt xử lý khi không bị bắn theo các quy tắc. Để phân biệt các truy vấn và gửi trên cùng một trang web, hãy sử dụng [HTTP Request Rules](https://www.sa2web.com/docs/vi/enterprise/dlp#http-request):
+
+## Configuration: Block the Input Test Mark
+
+Ví dụ này cho phép người dùng thử nghiệm `alex` tiếp tục hoạt động khi nhập văn bản thông thường vào trang đơn, và bị chặn khi nhập `DLP_TEST_SECRET`. Trước đây, trong [Quản lý nhóm](07-users-permissions.qmd) mới được tạo `DLP Test` chỉ cần thêm tài khoản thử nghiệm để xác nhận tài khoản này có thể mở trang thử nghiệm. **Các nguồn tài nguyên được ủy quyền cho người dùng trong nhóm chiến lược** Workpage chỉ là vị trí xác minh này.
+
+### Tạo các quy tắc và thêm các từ khóa
+
+1. Đánh ra các quy tắc phát hiện và nhấn vào các quy tắc bổ sung. Tên được lấp đầy `Test marker`, loại chọn các mã văn bản, cách phù hợp chọn các mã theo một điều kiện ((ANY) mã, cấp độ rủi ro chọn trong mã. Bật và lưu.
+2. Nhấp vào điều kiện kiểm tra (Conditions) của quy tắc. Giữ tất cả các hàm vào các hàm điều khiển, chọn các loại hàm điều kiện, và các trình điều khiển điền vào `MATCHES`.
+3. Đơn vị JSON bên dưới trong giá trị điều kiện, click vào Thêm Thêm Thử. Xác nhận các điều kiện sau đây `KEYWORD`: Chỉ giữ tên của quy tắc hoặc chỉ điền vào các giá trị trong hộp nhập, quy tắc sẽ không bị đánh.
+
+```json
+{"values":["DLP_TEST_SECRET"]}
+```
+
+![Toàn bộ phạm vi kiểm soát nhập của Test marker và các điều kiện từ khóa đã được thêm vào](/images/v2/dlp-rule-en.png)
+
+### Tạo chiến lược bảo vệ
+
+Khởi động "Cách thức bảo vệ" và click "Cách thức bổ sung". Tên là `Support pilot`, chọn loại "Thường" và ưu tiên là `10`. Chọn "Tạo chiến lược cho phép" và "Tài ghi chặn sự kiện" và sau khi lưu, bạn có thể nhấp vào "Tài chỉnh" để xác minh các thiết lập trong biểu đồ dưới đây.
+
+![Chiến lược thông thường Support pilot: Đăng và ghi lại sự cố ngăn chặn, ưu tiên là 10](/images/v2/dlp-policy-en.png)
+
+Diary of the Dead giữ ngày và ngày ngăn chặn các tập tin giữ hồ sơ quản lý các sự kiện và các tập tin gốc bị chặn trong một vài giờ. Trong hình `30` và `0` biểu tượng ghi chép được đặt để giữ lại 30 ngày, ngay sau khi ngăn chặn các tài liệu, cố gắng xóa các đối tượng tài liệu. Kiểm tra nhập văn bản không cần lưu trữ tài liệu.
+
+### Bảo tồn phạm vi nhóm người dùng
+
+Để quay lại danh sách các chiến lược, vào dòng `Support pilot` click "Configure" (Configure). Tìm kiếm và chọn `DLP Test`, xem bản tóm tắt nhóm đã được chọn dưới đây, xác nhận không có nhóm dịch vụ khách hàng chính thức `Support` được chọn, và nhấp vào "Save User Group Scope". Quay lại vào trang config và xác nhận nhóm thử nghiệm vẫn được chọn.
+
+![Chỉ chọn DLP Test test group và lưu phạm vi](/images/v2/dlp-scope-en.png)
+
+### Bảo quản các quy tắc hoạt động và ràng buộc
+
+1. Trong các hộp yêu cầu bảo vệ, chọn hộp nhập văn bản hộp (text input), chọn hộp thư để mở hộp thư khi máy không bị đánh, bấm vào hộp thư để lưu hành hộp thư.
+2. Trong dòng nhập văn bản đã được lưu giữ, nhấp vào "rules/service binding", chọn `Test marker`, đặt "action after hit" là "block" và nhấp vào "règles de liaison sélection".
+3. Check the linked list below. Trong biểu đồ `Test marker` bên cạnh `Block` cho thấy sự ràng buộc đã có hiệu lực. Khóa trên `0` cho thấy không có quy tắc mới được chọn hiện tại. Các dịch vụ bên ngoài sau đây có thể không có.
+
+![Các lệnh nhập văn bản đã gắn vào Test marker, và các lệnh đánh là Block](/images/v2/dlp-bind-en.png)
+
+### xác minh nhập và dán
+
+Để `alex` đóng phiên bản gốc và mở lại trang thử nghiệm. Trước tiên làm sạch hộp nhập, sau đó thử nghiệm từng mục. Kết quả sau đây giả định không có chiến lược khác ảnh hưởng đến thử nghiệm.
+
+| Các hoạt động kiểm tra | Kết quả mong đợi | Check trước khi kết quả không phù hợp |
+| --- | --- | --- |
+| Nhập tự động `DLP_TEST_PUBLIC` | Đăng nhập | Đăng nhập văn bản không bị đánh khi được đặt |
+| Nhập tự động `DLP_TEST_SECRET` | Chặn | Thành viên nhóm thử nghiệm, trạng thái kích hoạt quy tắc, các từ khóa đã được thêm vào và phạm vi kiểm soát nhập |
+| + + + + - + + + + + + clamp + + + sau khi hoạt động, lưu và gắn cùng một quy tắc, + + + | Chặn | Có phải liên kết được thực hiện trong các dòng này của clamp |
+| Thử nghiệm lặp lại với tài khoản không được tham gia vào nhóm thử nghiệm | Không bị chặn | Có phải các nhóm khác thuộc tài khoản có chiến lược |
+
+Chỉ khi mở các ghi âm để ngăn chặn sự kiện xảy ra, văn bản thông thường sẽ không có ghi lại sau khi thông qua. Nếu giao diện đã ngăn chặn đánh dấu thử nghiệm nhưng không thể xem sự kiện, hãy kiểm tra [Các sự kiện truy vấn](https://www.sa2web.com/docs/vi/enterprise/dlp#events) chuyển đổi ghi chép và ClickHouse.
+
+::: {.callout-warning}
+**Sử dụng dữ liệu kiểm tra**
+
+Không sử dụng mật khẩu thực, số ID hoặc quy tắc xác minh tài liệu khách hàng. Nếu cấu hình các dịch vụ kiểm tra khung mật khẩu hoặc kiểm tra bên thứ ba, nội dung được kiểm tra có thể chứa chứng chỉ, nên đặc biệt đánh giá kết nối, nhật ký và lưu trữ.
+:::
+
+## Từ cảnh báo chặn đến sự kiện
+
+Khám phá các hoạt động, chiến lược, quy tắc và hành động của các công ty, khi mở hồ sơ sự kiện tại Trung tâm phòng chống rò rỉ dữ liệu, xác minh theo thời gian và người dùng vừa mới tìm kiếm. Chỉ cần xem các lời khuyên từ chối trên trang, bạn vẫn không thể xác định chiến lược nào sẽ hiệu quả.
+
+Nếu chỉ thực hiện bài tập vào, bạn có thể kết thúc ở đây. Hãy ngừng sử dụng chiến lược thử nghiệm chuyên dụng này và nhập cùng một thẻ sau khi đóng phiên cũ. Nếu vẫn bị cản trở, hãy kiểm tra các nhóm khác thuộc tài khoản và hạn chế chỉnh sửa trang web. Nếu bạn tiếp tục thử nghiệm các quy tắc sau, hãy giữ cài đặt ban đầu.
+
+## Phạm vi áp dụng của quy tắc và logic điều kiện
+
+Các cấp độ rủi ro của quy tắc được sử dụng để đánh dấu sự kiện, và các hành động sau khi đánh được đặt trong chiến lược. Một quy tắc có thể được sử dụng nhiều chiến lược khác nhau. Các giá trị điều kiện sau đây có thể được điền trực tiếp vào hộp nhập JSON tương ứng.
+
+| Điều kiện kiểm tra | Cấp dẫn | Ví dụ về giá trị điều kiện | Kết quả phù hợp |
+| --- | --- | --- | --- |
+| Từ khóa | `MATCHES` | `{"values":["Internal","TestSecret"]}` | Bao gồm bất kỳ câu nào |
+| Biểu hiện chính xác | `MATCHES` | `{"pattern":"TEST-[0-9]{6}"}` | Số bao gồm 6 chữ số sau TEST |
+| File name | `EQUALS` | `{"values":["pem","key"]}` | Tên mở rộng là pem hoặc key, bỏ qua các điểm khi điền |
+| Kích thước file | `GT` | `{"bytes":10485760}` | File lớn hơn 10 MiB |
+
+Khi sử dụng bất cứ điều kiện nào, điều kiện này cũng được áp dụng. Khi sử dụng ALL, tất cả các điều kiện cần được đáp ứng cùng lúc. Ví dụ, đặt các điều kiện của hai file trên bảng là ALL, chỉ có thể đánh vào các file lớn hơn 10 MiB và được mở rộng với tên pem hoặc key.
+
+Khi các quy tắc văn bản thêm các từ khóa hoặc điều kiện chính, bạn có thể chọn các điều khiển sau trong quầy phạm vi áp dụng để nhập các quầy văn bản và nhấp vào quầy Save the Applied Range.
+
+- Tất cả:
+- Các hộp nhập thông thường, bao gồm text, search, number, email, url, tel, và các loại nội dung có thể nhập.
+- Mã thông tin.
+- Textarea:
+- Các trang web có nội dung contenteditable.
+
+Ngoài cả các loại bìa, có thể lựa chọn nhiều loại điều khiển tùy chọn. Các quy định được áp dụng trước khi được xác định và được thực hiện theo các điều kiện ANY/ALL. Nó không phải là một điều kiện kiểm tra khác, không tham gia ANY/ALL. Các quy tắc tài liệu, quy tắc hỗn hợp hoặc các quy tắc có chứa các điều kiện khác không sử dụng tùy chọn này.
+
+Các quy tắc tài liệu có thể sử dụng các điều kiện siêu dữ liệu như tên tập tin, tên mở rộng, MIME, kích thước, SHA-256. **Các khóa/quan tắc cần được trích xuất thành công**; Không có kết quả phân tích không thể coi là nội dung của tệp đã được kiểm tra, và không thể coi việc phân tích thất bại như là tệp trống bình thường dựa trên điều kiện nhận phản hồi.
+
+[WebAgents](22-webagents.qmd) Manager Agent cũng sẽ kiểm tra nội dung theo các chiến lược chat khi gửi tin nhắn trò chuyện hoặc yêu cầu phê duyệt theo văn bản nhập khẩu của chủ sở hữu mục tiêu. Không có các điều khiển nhập vào trang web, và các quy tắc văn bản giới hạn các điều khiển cụ thể sẽ không bị ảnh hưởng. Chỉ có những thông tin được cho phép để gửi hoặc kết quả kiểm toán, cảnh báo và ngăn chặn sẽ bị đình chỉ. Các nhà máy thường xuyên có thể được sử dụng để trò chuyện trong các nhà ga [Cài đặt giao diện quản lý trò chuyện](18-chat.qmd):
+
+## Chiến lược chung và chiến lược ngoại lệ
+
+Người dùng có thể thuộc nhiều nhóm. Đối với truy cập trang web, nhập văn bản, dán và xử lý các tệp, hệ thống trước tiên so sánh các chiến lược thông thường và các chiến lược ngoại lệ, và xác định hành động cuối cùng.
+
+1. Chỉ so sánh các chiến lược để tạo ra kết quả kiểm tra cho hoạt động này. Khi các quy tắc thông thường không được đặt và được đặt theo mặc định, giá trị mặc định này sẽ không tạo ra kết quả riêng.
+2. Trong mỗi loại chiến lược, số ưu tiên càng lớn càng được ưu tiên. Ưu tiên đồng thời, thực hiện động thái mạnh nhất theo `BLOCK > WARN > AUDIT > ALLOW`.
+3. Khi có kết quả chiến lược ngoại lệ, áp dụng kết quả ngoại lệ. Nếu không, áp dụng kết quả chiến lược thông thường. Cả hai loại đều không có kết quả.
+
+Ví dụ, chiến lược chung ngăn chặn một nhãn thử nghiệm, và chiến lược ngoại lệ kiểm toán thiết lập nhãn tương tự. Khi cả hai bị tấn công, hoạt động tiếp tục theo cách kiểm toán. Khi các quy tắc ngoại lệ không được đặt và chỉ được thiết lập bằng mặc định, chiến lược thông thường vẫn ngăn chặn dấu hiệu.
+
+## Điều khiển HTTP yêu cầu theo phương pháp và đường dẫn
+
+Các trình duyệt sử dụng quy tắc lưu trữ để kiểm tra HTTP trước khi gửi yêu cầu. Điều kiện chỉ kiểm tra phương pháp yêu cầu, tên miền và đường đi mục tiêu, không kiểm tra chính xác yêu cầu. Điều này chỉ gắn các quy tắc yêu cầu HTTP về kiểu cục, không liên kết với các dịch vụ kiểm tra bên ngoài hoặc phân tích file.
+
+### Ví dụ: Cho phép truy vấn, ngăn chặn sửa đổi lệnh
+
+1. Trong "Chính sách kiểm tra" mới được thêm vào và kích hoạt một quy tắc "HTTP yêu cầu". Nhấp vào "Chính sách điều tra" và chọn `POST`, `PUT`, `PATCH` và `DELETE`.
+2. Địa chỉ mục đích là: Địa chỉ địa chỉ `api.example.org` và Path `/api/orders` và chọn mục tiêu của danh mục và thêm điều kiện. Trong thực tế, tên miền và đường dẫn của hệ thống thử nghiệm được thay đổi.
+3. Trong chiến lược nhóm thử nghiệm, thêm "HTTP Request" để hoạt động và lưu lại. Chọn quy tắc này trong "rules/service binding" để đặt "block" cho các động thái tấn công.
+4. Khởi mở lại các phiên thử nghiệm, xác minh bằng các tính năng truy vấn và chỉnh sửa của hệ thống thử nghiệm. Bảng dưới đây giả định chỉ có quy tắc này là hiệu quả.
+
+![Các giao diện đặt hàng phù hợp với POST, PUT, PATCH, DELETE và mục trước](/images/v2/dlp-http-en.png)
+
+Chữ trước khi click vào + +. Các mẫu phương pháp, tên miền và đường dẫn được thêm vào dưới đây. Khi xác minh, bạn cần phải truy vấn đơn đặt hàng, thử sửa đổi đơn đặt hàng thử nghiệm, và cuối cùng tươi mới dữ liệu xác minh trang. Nếu truy vấn cũng bị chặn, hãy kiểm tra xem liệu giao diện truy vấn cũng được sử dụng như vậy hay không `POST`. Khi truy vấn và sửa đổi cùng một phương pháp, tên miền và đường đi chung, chỉ dựa vào việc yêu cầu chữ chính xác để phân biệt, quy tắc này sẽ ảnh hưởng đến cả hai hoạt động cùng lúc.
+
+| Yêu cầu | Kết quả mong đợi | Lý do |
+| --- | --- | --- |
+| `GET /api/orders` | Thả đi | GET không được chọn |
+| `POST /api/orders?draft=1` | Chặn | Thỏa thuận tự danh mục, bỏ qua các tham số truy vấn |
+| `PATCH /api/orders/42` | Chặn | Subpaths dưới danh mục phù hợp |
+| `POST /api/orders-old` | Thả đi | Không thuộc danh mục được chỉ định |
+
+**Phạm vi phù hợp.** Mỗi điều kiện chọn ít nhất một cách. Tên miền phù hợp chính xác, bạn có thể điền tên chủ sở hữu và không chứa tất cả tên miền. Các đường dẫn không chứa toàn bộ đường, khi điền bắt đầu bằng `/` và bỏ qua các tham số truy vấn và đoạn. Đường chính xác của con đường chỉ phù hợp với chính đường đó. Việc chặn GET có thể khiến trang hoặc tài nguyên không tải được.
+
+**Khi nhiều quy tắc bị tấn công** Các động cơ kiểm tra các chiến lược ngoại lệ trước và kiểm tra các chính sách thông thường. Các chiến lược tương tự được xếp hạng từ lớn đến nhỏ theo ưu tiên, và các ưu tiên ngăn chặn trước khi được phát hành. Quy tắc đầu tiên khớp sẽ quyết định kết quả. Khi cần mở một giao diện cho một nhóm cụ thể, các quy tắc rảnh rỗi khắt khe hơn có thể được sử dụng để buộc theo chiến lược ngoại lệ.
+
+## Dịch vụ kiểm tra bên ngoài
+
+Địa chỉ HTTP (S) có thể truy cập được ở phía sau trong dịch vụ kiểm tra bên ngoài, configure, authenticate, request head, timeout, fail mode và enable. Sau đó kết nối dịch vụ này trong các hoạt động tương ứng của chiến lược bảo vệ. Chỉ cần tạo dịch vụ sẽ không tự động kích hoạt kiểm tra. Ngoài HTTP yêu cầu, một hoạt động có thể liên kết nhiều quy tắc và dịch vụ kiểm tra bên ngoài.
+
+sa_admin gửi JSON bằng POST với `userId`, `channel`, `url`, `domain` và tùy thao tác có thêm `text`, `element` hoặc `file`. Một số trường có thể trống. Dịch vụ kiểm tra tệp nhận JSON, không phải tệp gốc tải lên. Bỏ qua các trường không dùng và xử lý cả trường hợp không có văn bản trích xuất.
+
+```json
+{
+  "userId": 42,
+  "channel": "TEXT_INPUT",
+  "url": "https://example.com/form",
+  "text": "DLP_TEST_SECRET",
+  "element": { "tag": "textarea", "contentEditable": false }
+}
+```
+
+Đưa HTTP 2xx và JSON:
+
+```json
+{"action":"BLOCK","severity":"HIGH","reason":"Thử nghiệm đánh dấu nhạy cảm trong cuộc sống"}
+```
+
+`action` hỗ trợ ALLOW/AUDIT/WARN/BLOCK; `severity` hỗ trợ LOW/MEDIUM/HIGH/CRITICAL. Không bao gồm toàn văn bản nhạy cảm trong các nguyên nhân. Phản ứng bất hợp pháp, không 2xx, quá thời gian hoặc kết nối bất thường theo kiểu thất bại: OPEN tạo ra kết quả rảnh cho dịch vụ, CLOSED tạo ra kết luận chặn; các quy tắc và chiến lược khác vẫn tham gia vào quyết định cuối cùng.
+
+Chứng chỉ hỗ trợ NONE, BEARER, BASIC, nhập khóa `username:password` và HEADER, sử dụng `X-DLP-Authorization`. Môi trường sản xuất sử dụng giao diện HTTPS đáng tin cậy và hạn chế các nhật ký, lưu trữ dữ liệu và quyền truy cập của các dịch vụ bên thứ ba. Các vụ việc chỉ là một vụ việc dữ liệu không có nghĩa là bên thứ ba sẽ không nhận được nội dung rõ ràng cần thiết để xác định.
+
+## Dịch vụ phân tích file
+
+Không cần phải phân tích văn bản khi chỉ kiểm tra các thuộc tính file như tên mở rộng, kích thước, và khác. Khi kiểm tra văn bản trong tài liệu Office, PDF hoặc hình ảnh, hãy chọn nguồn phân tích và liên kết các quy tắc nội dung của tài liệu.
+
+### Cấu hình giao diện quản lý
+
+Thêm dịch vụ vào bộ phận dịch vụ phân tích file, chọn nguồn phân tích file cho các ứng dụng.
+
+![Dịch vụ phân tích file chọn trạm thông qua AI, thiết lập xử lý thất bại, phản ứng quá thời gian và giới hạn file](/images/v2/dlp-parser-en.png)
+
+Trong biểu đồ, chọn trạm thông qua AI, thời gian vượt quá là `30000` millisecond, một tập tin được giới hạn ở `20971520` bytes (20 MiB), và trích xuất văn bản được giới hạn tại `1000000` các ký tự. Đơn vị này được đặt vào các trang web của bạn. Khi thử nghiệm, chuẩn bị hai tập tin cùng dạng, kích thước gần nhau, chỉ có một trong số đó viết nhãn thử nghiệm chính thức. Tên tài liệu không bao gồm dấu hiệu để xác nhận rằng mục tiêu xuất phát từ chữ chính thức.
+
+| Nguồn phân tích | Cấu hình và xác minh |
+| --- | --- |
+| AI gateway (phân tích các file mặc định) | Trước tiên [Enable AI gateways](20-agent.qmd), họ đã cấu hình [nền tảng AI](https://www.sa2web.com/docs/vi/ai/platform) dịch vụ phân tích tập tin mặc định và cấp phép cho ứng dụng. DLP sử dụng địa chỉ và chứng chỉ của cửa hàng, chỉ trích văn bản, không tạo ra danh mục, không cần quyền truy cập dữ liệu dữ liệu. Không có tùy chọn này khi không bật cửa ngõ. |
+| Dịch vụ HTTP bên ngoài | Có thể được triển khai [sa2web-file-parser](https://github.com/sa2web/sa2web-file-parser) hoặc dịch vụ tương thích. Được xác minh trước `GET /health` và được chứng nhận `POST /parse` và điền vào địa chỉ mà dịch vụ quản lý có thể truy cập, ví dụ như `http://file-parser:4190/parse`: Đơn hiệu được configure trên thiết bị dịch vụ khi sử dụng BEARER. |
+
+1. Đặt giới hạn thời gian, kích thước tệp và số ký tự trích xuất. Thử với 30000 ms, 20971520 byte (20 MiB) và 1000000 ký tự. Chọn CLOSED nếu cần chặn các tệp không phân tích được.
+2. Xây dựng mới tài liệu hoặc quy tắc hỗn hợp, thêm "phần phác thảo nội dung" hoặc "phần pháp nội dung" điều kiện.
+
+   ```json
+   {"values":["DLP_TEST_SECRET"]}
+   ```
+
+3. Trong chiến lược bảo vệ, các định dạng cần kiểm tra các tệp tin tin tin tin được tải lên và tải về tệp tin Tin tin. mở các quy tắc chia sẻ tương ứng / dịch vụ gắn chia sẻ, gắn các quy tắc nội dung và thiết lập các động thái tấn công, sau đó gắn các dịch vụ phân tích đã được kích hoạt. Mỗi hoạt động cho phép tối đa một dịch vụ phân tích.
+4. Các mẫu test được xác minh bằng hai tập tin test cùng định dạng, một trong số đó có dấu hiệu test và một trong số này không có. Các scan khác cần được OCR để xác định có thể lấy văn bản trong ngôn ngữ mục tiêu.
+
+::: {.callout-tip}
+**Địa chỉ được truy cập từ phía sau**
+
+Localhost trong container là container hiện tại, không thể đại diện cho container dịch vụ phân tích khác. Sử dụng tên dịch vụ container hoặc địa chỉ có thể truy cập ở hậu cổng, hạn chế truy cập mạng và configure chứng nhận; không cho các giao diện không được chứng nhận tiếp xúc với mạng công cộng.
+:::
+
+### Thiết lập dịch vụ phân tích tập tin mặc định bằng các biến môi trường
+
+Nếu nhiều chiến lược chia sẻ một dịch vụ phân tích bên ngoài, có thể đặt các giá trị mặc định cho dịch vụ quản lý `sa-app`. **Priority of explicitly bound parsing services in the strategy**. Dịch vụ mặc định chỉ được sử dụng để tải lên hoặc tải về các tài liệu được bảo vệ và không bị ràng buộc bởi dịch vụ phân tích, sẽ không tự động tạo ra các chiến lược và sẽ không xuất hiện trong danh sách dịch vụ của giao diện quản lý.
+
+Khi sử dụng Docker Compose, hãy đặt các biến sau đây trong danh mục cài đặt `.env`: Xin thay thế địa chỉ ví dụ và thẻ để hạn chế quyền đọc của tài liệu.
+
+```dotenv
+DLP_FILE_PARSER_URL=http://file-parser:4190/parse
+DLP_FILE_PARSER_TOKEN=replace_with_your_token
+APP_DLP_FILE_PARSER_MAX_FILE_BYTES=20971520
+APP_DLP_FILE_PARSER_MAX_TEXT_CHARS=1000000
+```
+
+| Biến đổi môi trường | Mô tả |
+| --- | --- |
+| `DLP_FILE_PARSER_URL` | Các dịch vụ quản lý có thể truy cập vào địa chỉ đầy đủ của giao diện phân tích. Không bật dịch vụ phân tích mặc định khi trống. |
+| `DLP_FILE_PARSER_TOKEN` | Thẻ chứng nhận dịch vụ phân tích. Được sử dụng bằng chứng nhận Bearer mặc định, chỉ cần tự điền vào thẻ. |
+| `APP_DLP_FILE_PARSER_MAX_FILE_BYTES` | Các file có thể được chọn, giới hạn các byte của từng file, mặc định là 20971520 (20 MiB). |
+| `APP_DLP_FILE_PARSER_MAX_TEXT_CHARS` | Các mã thông báo có thể được chọn để lấy các mã thông báo, và tùy chọn là 1000000. |
+
+Các mẫu cài đặt hiện tại đã được truyền đến `sa-app` với hai biến giới hạn. **Địa chỉ và thẻ cũng cần được chuyển vào container**. Trong danh mục cài đặt `docker-compose.override.yml` kết hợp các nội dung sau đây: Các file có thể được tạo lại khi không tồn tại, chỉ bổ sung các biến môi trường thiếu khi đã có `sa-app` cấu hình, giữ lại cài đặt gốc.
+
+```yaml
+services:
+  sa-app:
+    environment:
+      DLP_FILE_PARSER_URL: "${DLP_FILE_PARSER_URL:-}"
+      DLP_FILE_PARSER_TOKEN: "${DLP_FILE_PARSER_TOKEN:-}"
+```
+
+Thiết lập và xây dựng lại các container quản lý dịch vụ trong danh mục cài đặt. Dịch vụ quản lý bị gián đoạn trong thời gian hoạt động.
+
+```bash
+docker compose config --quiet && docker compose up -d --no-deps --force-recreate sa-app
+```
+
+Thời gian trôi qua mặc định là 30.000 ms, phân tích thất bại theo CLOSED. Các dịch vụ phân tích có thể được tạo ra và kết nối trên các console quản lý khi cần phải thiết lập cách xác thực, thời gian ra hoặc xử lý thất bại riêng cho một hoạt động. Khi xác minh dịch vụ mặc định, chọn chiến lược thử nghiệm không ràng buộc dịch vụ phân tích để kiểm tra nội dung của các quy tắc có chứa các tài liệu có nhãn thử nghiệm hay không.
+
+### Giao thức giao diện và xác minh
+
+Ví dụ sau đây là các dịch vụ phân tích HTTP bên ngoài. Các nhà mạng AI sử dụng giao diện phân tích tài liệu của riêng họ.
+
+POST multipart/form-data: `file` là file gốc, `filename` là tên file, `mimeType` là gợi ý MIME.
+
+```sh
+curl -H 'Authorization: Bearer <Kiểm tra chìa khóa>' \
+  -F 'file=@test.docx' -F 'filename=test.docx' \
+  http://127.0.0.1:4190/parse
+```
+
+Ví dụ về phản ứng thành công:
+
+```json
+{"status":"SUCCESS","text":"DLP_TEST_SECRET","truncated":false,"mimeType":"text/plain"}
+```
+
+Các mục tiêu này được xác định bởi các trang web khác nhau, như: UNSUPPORTED, ENCRYPTED, FAILED, override, timeout, text interrupt or lack of text are all considered to be analytical failures. OPEN tạo ra kết quả kiểm toán thất bại phân tích và tiếp tục các kiểm tra khác, CLOSED tạo ra BLOCK; cuối cùng vẫn theo các chiến lược và ưu tiên kết hợp chung. OCR không chính xác 100% và nên bao gồm các phần quét, gói ngôn ngữ và kiểm tra chất lượng hình ảnh.
+
+## Thư mục địa phương và trải nghiệm tải xuống
+
+Các trang như vscode.dev sau khi chọn danh mục máy tính:
+
+- Chọn/điểm danh mục chỉ đọc cấu trúc và metadata của danh mục, không quét toàn bộ tài liệu ngay lập tức.
+- Mỗi lần đọc các tài liệu trên trang web, các tài liệu hoàn chỉnh được kiểm tra theo chiến lược tải lên, và chỉ được chuyển cho các trang web xa; không trực tiếp loại bỏ các phân đoạn truyền để kiểm tra mẫu.
+- Lưu trữ trong bộ nhớ của khách hàng trước khi chỉnh sửa. Các tài liệu được lưu lại và kiểm tra hoàn chỉnh sau khi tải về theo chiến lược, và được viết sau đó; Không gửi nội dung để lưu lại khi bị chặn, nội dung của tệp gốc vẫn không thay đổi. Các bộ chọn file có thể tự tạo ra các file trống trước khi lưu trữ nội dung.
+- Các công cụ truy vấn các chiến lược tài liệu trong thời gian thực trước. Không có chiến lược đáp ứng, không gửi các tài liệu bổ sung đến cuối để quét hoặc lưu trữ; nếu không có các yêu cầu phạm vi, không được bỏ để kiểm tra.
+- Các file đơn này có tối đa 20 MiB, tối đa 16 lưu trữ lưu trữ tạm thời; không thể tương tác với các bản đọc giao thức cũ.
+
+Khi tải xuống trang web thông thường, file cache đã sẵn sàng. Khách hàng sẽ thử tự động tải xuống; Nhấp vào "Tài lưu" khi được chặn bởi trình duyệt. Tháo lại thất bại sẽ hiển thị lỗi, có thể thử lại; Một lần rút lại, động cơ giữ lại cửa sổ thử lại 60 giây, lưu trữ liên kết tại địa phương và giữ lại cho đến khi nhắc đến việc đóng cửa hoặc rời khỏi trang.
+
+## Ghi lại sự kiện và tài liệu
+
+### Các sự kiện truy vấn
+
+Trong việc ghi lại sự kiện, các con chuột được lọc theo các kênh và động thái, xác minh người dùng, thời gian, trang web hoặc tài liệu, mức độ rủi ro và nguyên nhân. Danh sách hiển thị tên người dùng trước tiên, và không thể tìm thấy ID người dùng. Sử dụng ClickHouse để ghi lại các sự kiện lịch sử và các cuộc gọi phát hiện bên ngoài, vẫn có thể thực hiện các quy tắc khi không được cấu hình.
+
+![Các hồ sơ cho thấy việc nhập văn bản của alex đã bị chặn, và mức nguy cơ là MEDIUM](/images/v2/dlp-events-en.png)
+
+Khi kiểm tra trước, các đường dẫn được đặt là hộp nhập văn bản, động tác được đặt là ngăn chặn hộp, và click vào hộp tìm kiếm. Các ghi chép được tìm thấy `alex` trong `help.intra.example` theo thời gian thử nghiệm. Trong biểu đồ `MEDIUM` từ mức rủi ro của quy tắc, `Block` từ động tác buộc. Khi xác minh dán phải chuyển đường dẫn để tránh nhập các điều kiện lọc theo văn bản.
+
+- Quá trình truy cập trang web, văn bản và các file, cuối cùng hoạt động như là ALLOW để kiểm tra các ghi chép và hành trình. AUDIT, WARN và BLOCK đều kiểm tra các hồ sơ ngăn chặn sự cố. Trong các chiến lược áp dụng, bất kỳ mục nào mở các tùy chọn tương ứng đều có thể được ghi lại.
+- HTTP yêu cầu chỉ đăng các yêu cầu bị chặn. Cần configure ClickHouse và chọn "Tài liệu ngăn chặn sự kiện" trong chiến lược dự định. Địa chỉ mục tiêu trong bản ghi sẽ loại bỏ các tham số truy vấn và đoạn phim không có văn bản yêu cầu.
+- Nội dung kiểm toán được cố định là chỉ có các metadata. Hệ thống không ghi văn bản phát hiện hoặc trích dẫn mục tiêu vào văn bản chính thức của sự kiện, nhưng sẽ giữ lại các thông tin liên quan như địa chỉ, tên tệp, lý do xử lý. Các lý do để dịch vụ kiểm tra bên ngoài quay lại cũng nên tránh chứa nội dung nhạy cảm.
+
+### Kiểm tra lưu trữ và xóa tài liệu
+
+Trong file file, ghi lại file theo trạng thái của file, kiểm tra hướng chuyển, tên, loại, kích thước và lý do phân phối. **Các thiết lập chỉ ghi lại dữ liệu siêu không kiểm soát lưu trữ của các file gốc.**
+
+Các tài liệu được bảo vệ cần phải được ghi lại trước khi quét. Thiết lập để lưu trữ đối tượng trong Garage. Các thư mục địa phương sử dụng dịch vụ quản lý khi không được cấu hình Garage, mặc định là `/var/sa/dlp/files`, có thể đặt đường lưu trữ trong hộp chứa sửa đổi `DLP_FILE_STORAGE_LOCAL_PATH` trong `.env`. Trước khi sửa đổi, xác nhận rằng các tài liệu đã có vẫn có thể truy cập theo đường mới, chuyển dữ liệu trước khi cần thiết, và tái tạo `sa-app` container. Khi sử dụng container, hãy kiểm tra việc lắp đặt, quyền viết và không gian đĩa của danh mục. Việc lưu trữ tạm thời sẽ bị đình chỉ trong tài liệu này.
+
+Thử chặn các file để giữ lại vài giờ. Các chiến lược này có thể được sử dụng để tạo ra những chiến lược có thể được thực hiện. Nếu cài đặt 0 giờ, hệ thống sẽ ngay lập tức cố gắng xóa các đối tượng tài liệu, và giữ thời gian lớn hơn 0 thì được xử lý sau khi nhiệm vụ dọn dẹp hết hạn. Sau khi xóa các đối tượng file, các tài liệu có thể được hiển thị như đã bị xóa.
+
+## Nhận và giải quyết lỗi
+
+1. Thông thường nhập, thả đường, chặn nhập nhạy cảm; Các mục tiêu khác nhau là kiểm tra khung thông thường, khung mật khẩu, textarea, văn bản giàu, và các dán.
+2. Kiểm tra hiệu quả của ANY/ALL, tách khỏi phạm vi kiểm soát, liên kết nhiều quy tắc, chiến lược ngừng sử dụng và ưu tiên ngoại lệ.
+3. Lên/tải các tệp Office có thẻ thử nghiệm để xác nhận việc phân tích thành công và các quy tắc nội dung đã được đánh; Đồng thời, không có tài liệu thông thường, tài liệu mã hóa, tài liệu vượt quá hạn và dịch vụ.
+4. Đăng danh mục địa phương; Đọc các tài liệu nhạy cảm bị chặn; Sau khi các tài liệu được lưu trữ nhạy cảm thất bại, các tài liệu gốc được mở độc lập bởi máy tính để xác nhận rằng không phải đã nộp sửa đổi.
+5. Không có chiến lược tài liệu, mở thư mục địa phương không nên bị chặn toàn bộ vì chiến lược văn bản. Các cuộc họp không được bật DLP cần phải được thiết lập lại.
+6. Khi file đã sẵn sàng nhưng không thấy file máy tính, hãy nhấp vào Save Link và kiểm tra quyền tải xuống tự động của trình duyệt và yêu cầu rút lại các file thực tế.
+7. Khi HTTP yêu cầu không bị chặn theo dự kiến, kiểm tra phương pháp yêu cầu thực tế, tên miền và đường đi, xác nhận chiến lược đã ràng buộc quy tắc yêu cầu HTTP và kiểm tra các quy tắc ngoại lệ trong mục tiêu ưu tiên.
+8. Nhận danh sách ghi lại trong thời gian trống, kiểm tra ClickHouse và tùy chọn ghi lại chiến lược. Khi các tài liệu tạm thời không được lưu trữ, kiểm tra Garage hoặc danh mục địa phương của dịch vụ quản lý theo lưu trữ thực sự được sử dụng.
+
+### Từ nhóm thử nghiệm được triển khai sang nhóm chính thức
+
+1. Nó ghi lại các ưu tiên, phạm vi nhóm và các động thái gắn bó của mỗi hoạt động của chiến lược thí điểm. Khi cần quan sát các thông báo sai, các quy tắc văn bản có thể được gắn vào các mã kiểm toán và giữ các mã ghi lại các tùy chọn lọc ngăn chặn sự kiện. Các yêu cầu HTTP chỉ cho phép để lại hoặc chặn, nên được kiểm tra riêng biệt.
+2. Được chính thức tập hợp vào phạm vi chiến lược và lưu giữ. Khởi động lại cuộc họp với tài khoản kiểm tra tập thể chính thức, lặp lại hoạt động và tấn công bình thường, kiểm tra các sự kiện.
+3. Nếu chỉ cần loại bỏ quyền bảo vệ nhóm chính thức, hủy chọn nhóm đó và lưu lại, nhóm thử nghiệm vẫn tiếp tục kiểm tra. Nếu cần tạm dừng toàn bộ chiến lược, hãy nhấp vào "tắt sử dụng" trong danh sách chiến lược.
+
+Các sản phẩm được thử nghiệm trước khi được triển khai và mở rộng dần. Các chiến lược ngoại lệ, mô hình OPEN, xử lý văn bản của bên thứ ba và nhận dạng sai lầm OCR nên được đưa vào đánh giá rủi ro của doanh nghiệp.

@@ -1,10 +1,12 @@
 project:
   type: book
   output-dir: _book
+  resources:
+    - labs/orders.html
 
 book:
   title: "Hướng dẫn khởi đầu nhanh và thực hành Sa2web"
-  subtitle: "Xây dựng môi trường trình duyệt từ xa cho doanh nghiệp, từ triển khai riêng đến cộng tác nhóm"
+  subtitle: "Ấn bản thứ hai · Từ hệ thống đơn hàng đầu tiên đến tự động hóa và phối hợp nhiều tác nhân"
   author: "Alex Mercer"
   date: today
   cover-image: images/cover.png
@@ -14,7 +16,7 @@ book:
   page-navigation: true
   chapters:
     - index.qmd
-    - part: "Phần 1 | Bắt đầu với Sa2web"
+    - part: "Phần 1 · Triển khai và truy cập ứng dụng nghiệp vụ"
       chapters:
         - chapters/01-install-deploy.qmd
         - chapters/02-cloud-browser.qmd
@@ -23,7 +25,7 @@ book:
         - chapters/05-multi-account.qmd
         - chapters/06-inner-sites.qmd
         - chapters/07-users-permissions.qmd
-    - part: "Phần 2 | Sa2web nâng cao"
+    - part: "Phần 2 · Kiểm soát truy cập và tùy chỉnh trang web"
       chapters:
         - chapters/08-target-url-protection.qmd
         - chapters/09-watermark.qmd
@@ -31,10 +33,24 @@ book:
         - chapters/11-mcp.qmd
         - chapters/12-sites-inner-sites-config.qmd
         - chapters/13-site-customization.qmd
-    - part: "Phần 3 | Phụ lục"
+    - part: "Phần 3 · Tài liệu lập trình và xác thực"
       chapters:
         - chapters/14-script-api.qmd
         - chapters/15-passkey.qmd
+    - part: "Phần 4 · Mạng, bảo vệ dữ liệu và cộng tác"
+      chapters:
+        - chapters/16-network.qmd
+        - chapters/17-dlp.qmd
+        - chapters/18-chat.qmd
+    - part: "Phần 5 · Tự động hóa và tác nhân AI"
+      chapters:
+        - chapters/19-workflow.qmd
+        - chapters/20-agent.qmd
+        - chapters/21-knowledge.qmd
+        - chapters/22-webagents.qmd
+    - part: "Phần 6 · Vận hành và phụ lục"
+      chapters:
+        - chapters/23-operations.qmd
         - chapters/a-troubleshooting.qmd
         - chapters/b-glossary.qmd
 
@@ -52,6 +68,8 @@ format:
   pdf:
     documentclass: scrbook
     pdf-engine: xelatex
+    filters:
+      - filters/pdf-code.lua
     include-in-header: styles/preamble.tex
     toc: true
     number-sections: true
@@ -59,16 +77,16 @@ format:
     header-includes: |
       \usepackage{graphicx}
       \usepackage{eso-pic}
-      
-      % Add a full-page cover image at the start of the document.
+
+
       \AtBeginDocument{
-        \thispagestyle{empty} % Hide page number/header on the first page.
-        \AddToShipoutPictureBG*{%
-          \AtPageLowerLeft{%
-            \includegraphics[width=\paperwidth, height=\paperheight]{images/cover.pdf}%
-          }%
+        \thispagestyle{empty}
+        \AddToShipoutPictureBG*{
+          \AtPageLowerLeft{
+            \includegraphics[width=\paperwidth, height=\paperheight]{images/cover.pdf}
+          }
         }
-        \null\newpage % Force a first blank page for the cover, then continue to the body/title page.
+        \null\newpage
       }
     geometry:
       - top=22mm

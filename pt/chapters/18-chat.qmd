@@ -1,0 +1,164 @@
+# Ativar o chat e as notificações
+
+Dê a um agente de apoio e a um supervisor contas de teste separadas. Verifique se podem trocar mensagens. Depois, deixe a página atual e teste as notificações do dispositivo. Mantenha ambas as contas do exercício de revisão humana.
+
+Quando foram abertas pela primeira vez, duas contas de teste foram usadas para verificar conversas privadas e, em seguida, para configurar conversas de grupo, colaborar recepção e notificações conforme necessário. Os chats normais na web não exigem dispositivos pushing ou serviços AI.
+
+| O trabalho a realizar | Onde começar | Como confirmar |
+| --- | --- | --- |
+| Fazer com que os funcionários contatem ativamente os colegas | [Lista de utilizadors → Edit chat](https://www.sa2web.com/docs/en/chat/admin#permissions) | Encontrar contas de teste e enviar mensagens |
+| Limitar os agentes externos do AI aos que pode contactar | [Lista de agentes → Comunicação colaborativa](https://www.sa2web.com/docs/en/chat/admin#agent-chat) | Objectivos autorizados e destinatários por inadimplência em conformidade com os acordos |
+| Deixe o visitante colaborador entrar em contato com a recepcionista diretamente | [Links colaborativos → Chat mensagens de boas-vindas](https://www.sa2web.com/docs/en/chat/admin#guests) | Recebe um bate-papo privado que pode ser respondido quando você entrar pela primeira vez |
+| Ajustar o tamanho dos anexos, retirar e manter a duração | [Configuração de chat → Configuração de Chat](https://www.sa2web.com/docs/en/chat/admin#policy) | Reabrir a página para verificar o valor guardado e verificar a conta de teste |
+| Publicar anúncios completos do site ou dar boas-vindas a novos utilizadors | [Mensagens do sistema e mensagens de boas-vindas](https://www.sa2web.com/docs/en/chat/admin#announcements) | O utilizador pode ver o conteúdo na barra de mensagens do sistema de mensagens somente leitura |
+
+## Abre chat para contas
+
+Use uma interface de gerenciamento de login de conta com permissões correspondentes de gerenciamento do menu. A conta pode usar chat e gerenciar definições de chat da plataforma, licenciadas e controladas pelo chat, respectivamente [Permissões para gestão de funções](07-users-permissions.qmd).
+
+| Objetos | Funcionamento da entrada | Método de fixação |
+| --- | --- | --- |
+| Utilizadors regulares, utilizadors já colaboradores | Gestão de utilizadors → Lista de utilizadors | Clique na bolha de bate-papo na coluna de operação para abrir "Editar bate-papo". Selecione "Open Chat", selecione "Permitir que os Chatbots busquem os utilizadors", e salve. |
+| Administrador | Gestão de utilizadors → Lista de administradores | Clique na bolha de chat para abrir o chat. É verdade que, quando necessário, o cliente pode receber uma palavra-passe para mostrar as informações do cliente |
+| Agente. | Lista de agentes | Clique no botão de status de chat para desligar e ligar. Verificação alternativa do alcance do utilizador e do grupo que permita a comunicação |
+| Utilizadores colaborativos criados através de ligações | Gerenciamento de conteúdos colaborativos → Lista de links colaborativos ou super-ligação colaborativa | Configurar o chat, a pesquisa e o chat privado ao criar links |
+
+### Exemplo: Faça com que Alice contacte ativamente Sam
+
+1. Prepare duas contas ordinárias activadas `alice` e `sam`. Em **Gestão de utilizadors → Lista de utilizadors** encontrar `alice`, clique na bolha de bate-papo na coluna operacional, e verificar o nome de utilizador no cabeçalho da janela de lâmpada.
+2. Selecione **Abre a conversa.** (Activação de chat) e **Permite que os chatbots busquem utilizadors** (Permitir pesquisa do utilizador no chat), e clique em **Salva o dia** (Save).
+3. Abra o `sam` "Editar Chat", selecione "Open Chat" e salve-o. Isso permite verificar simultaneamente que Alice inicia ativamente um bate-papo privado e Sam responde em uma sessão existente.
+
+![A licença de chat para a conta regular da Alice está aberta e os utilizadors procuram](/images/v2/admin-chat-users-en.png)
+
+A coluna **Status do chat** da lista de utilizadores apresenta os resultados autorizados. O vácuo diz que não está aberto, a bolha diz que vai estar aberta, e a lupa extra diz que permite aos utilizadors procurar. O estado atual não foi confirmado ao carregar ou quando ocorre um bug, e a caixa de edição é aberta e modificada após o recarregar.
+
+A caixa de bate-papo permite que os utilizadors busquem o utilizador para controlar se a conta pode ser encontrada por outros. Após fechar, ainda pode procurar, abrir e receber mensagens que já foram enviadas. A possibilidade de a outra parte procurar esta conta depende também da autorização, do estado da conta e da gama de comunicações da outra parte.
+
+### Verifique o chat privado com duas contas
+
+Faça login em dois navegadores ou definições de navegador separadas, para evitar a troca de contas e a substituição da mesma sessão de login.
+
+| Ação | Resultados esperados |
+| --- | --- |
+| Alice abre o chat, usa o mouse para pesquisar o navegador do utilizador pesquisa `sam` e envia o mouse para confirmar a recepção do mouse de mensagem de teste | Sam recebe um bate-papo privado, abre-o e vê o remetente e o conteúdo completo |
+| Sam respondeu à reunião que a mãe recebeu a mãe | A Alice recebe uma resposta. O Sam não precisa de procurar a Alice primeiro. |
+| O Sam abre a janela de chat depois de fechá-la e a sessão de busca já está aberta. | Ainda consigo encontrar o recém-criado chat privado. Se você precisa activamente procurar por outros utilizadors, então abra a pesquisa de utilizador com Sam |
+
+Se as partes já tiverem uma reunião, encontre outra conta de ensaio que ainda não tenha sido contactada para verificar as pesquisas dos utilizadores. Introdução específica, ver [Chat e chamadas](https://www.sa2web.com/docs/en/chat/usage#first-contact).
+
+### Informações do cliente no chat privado
+
+A bolha de chat do gerente do gol no **Gestão de utilizadors → Lista de administradores** está clicada. O segundo item na janela pop-up do administrador é **Mostra informações dos clientes uns dos outros** (A mostra de informações do cliente de pares). O `support-alex` no gráfico foi aberto e ainda não foi concedido permissão para visualização. Esta opção é recomendada apenas por administradores que precisam verificar os problemas de conexão.
+
+![Janela de permissões de chat do administrador, abra o chat e exibe as informações da conta do outro cliente separadamente](/images/v2/admin-chat-admins-en.png)
+
+Os administradores que abriram o chat e têm autorização adicional podem abrir a guia de informações de chat privado para ver o último endereço IP, o User-Agent, a língua, o fuso horário e a hora de atualização da conexão de chat de cada pessoa. A registos de vários dispositivos é atualizada para a última atualização. As informações sobre idioma, fuso horário e navegador são fornecidas pelo cliente apenas para referência.
+
+Esta autorização é independente do proprietário do grupo. O botão de chat mostra apenas nomes de utilizador e apelidos. Quando a outra parte não estiver ligada ao registo, a barra de informações indica que não há informação.
+
+### Coloque o destinatário em Agente
+
+O agente aqui é o [AI utilizadores de agentes](https://www.sa2web.com/docs/en/admin/users#agent), para registos de clientes externos. Os funcionários usam o agente AI em seus navegadores usando a identidade de utilizador atual.
+
+1. Em **Gestão de utilizadores → Lista de agentes** encontre a conta alvo, verifique o status do Chat e clique no botão status quando não estiver aberto.
+2. Abre a mesma linha **Comunicação colaborativa** (Comunicação). Selecione "Utilizador" ou "Grupo", pesquise e selecione o alvo. Verifique os nomes e números em **Objetivos autorizados**, até 200 para seleção. ** A lista está vazia e o agente não pode enviar mensagens. **
+3. A lista inclui os destinatários da notificação por defeito, da aprovação por defeito e da assistência artificial por defeito. O uso desnecessário do objetivo por defeito pode ser reservado sem a definição do objetivo por defeite. Guardar e reabrir a confirmação.
+
+![Configuração de comunicação de colaboração com os agentes, notificação à equipa de apoio, aprovação e assistência manual para Alex Chen](/images/v2/admin-chat-agent-en.png)
+
+A notificação diária no gráfico é enviada aos grupos `Support team`, a aprovação e a assistência manual são enviadas ao `Alex Chen`. O destino padrão só determina a quem está sendo enviado a mensagem e não concede aprovação ou acesso ao navegador. O agente deve ser um membro ativo e não ter proibição de falar ao enviar mensagens ao grupo. Se a lista mostrar que o objetivo não está disponível, verifique o status da conta ou do grupo e selecione novamente.
+
+## Primeira mensagem
+
+1. Faça login na página inicial do utilizador Sa2web, clique na bolha de chat. Em um sistema de navegador com uma entrada de chat, você pode clicar na bolha ao lado do endereço.
+2. Verifique a conta de login na barra de título. Após a selecção de uma sessão, no meio da coluna de título aparecem os nomes ou nomes de grupo da outra pessoa e o número de pessoas.
+3. Pode escolher fazer uma sessão com o seu próprio chat, enviar-se um texto ou um ficheiro e confirmar que a entrada, upload e download são normais.
+4. Passe para a sessão de um colega, digite texto, pressione **Entrar** ou clique no ícone Enviar. Por **Shift + Enter** Cambio para linha. O comprimento máximo de uma única letra é de 2.000 caracteres.
+
+No diagrama abaixo, o canto superior esquerdo `sam-Chat` indica a conta de login atual, e o centro superior **Alice Chen** é o destinatário. A linha azul à esquerda representa a sessão atual, **Equipa de apoio** Os números vermelhos ao lado do grupo indicam que há outras duas mensagens que não foram lidas.
+
+![A versão em inglês da janela de chat, esquerda selecionada Alice Chen, direita mostra chat privado e ferramentas de entrada inferior sobre A100 material devolvido](/images/v2/usage-main-en.png)
+
+| Área de janelas | Comumente utilizado |
+| --- | --- |
+| Corredor superior esquerdo | Iniciar ou abrir a guia sessão, definir [Notificação do sistema de equipamentos atuais](https://www.sa2web.com/docs/en/chat/notifications) |
+| No topo da lista de reuniões | Criar bate-papo em grupo, procurar sessões já existentes, procurar utilizadors |
+| Acima da área de diálogo | Inicie uma chamada de voz ou de vídeo, veja os detalhes da sessão, configure traduções, procure registos de bate-papo e anexos |
+| Caixa de entrada acima | Inserir emoji, enviar imagens ou anexos, ou gravar uma mensagem de voz. Quando disponível, também são exibidos os botões de transcrição de voz e tradução |
+
+A primeira sessão é realizada no seguinte endereço: **Envie-se uma mensagem de teste primeiro.** Selecionar uma sessão com **Eu.** e inserir a caixa de material de devolução de zinco A100, depois passar para **Shift + Enter** e inserir o número de pedido e a foto da caixa de mercadorias. A mensagem deve ser enviada em duas linhas. O primeiro passo é verificar a identidade do destinatário antes de passar para a reunião de um colega.
+
+Se vir uma barra de mensagens somente leitura, consulte o administrador [Permissões de chat de conta](https://www.sa2web.com/docs/en/chat/admin#permissions). Quando um chat não está aberto e não há nenhuma mensagem válida do sistema ou mensagem de boas-vindas, a página inicial não exibirá uma bolha.
+
+Para ouvir alertas de novas mensagens enquanto a página está aberta, verifique o som de notificação de bate-papo. Se quiser receber uma notificação após clicar na interface do administrador, na ecrã de bloqueio ou fechar a página de tag, é necessário abrir a notificação do sistema em cada dispositivo. Quando não se abre nenhuma notificação, ainda pode abrir a página web para receber mensagens e ver registos não lidos.
+
+## Consulte o centro de notificação
+
+Clique na página inicial do utilizador para abrir o botão centro de notificação. Pode ver a notificação comercial aqui. Para mensagens particulares ou de grupo enviadas por colegas, abre o [Sessões de chat](https://www.sa2web.com/docs/en/chat/usage). Mesmo que o dispositivo atual não abra a notificação do sistema, você pode visualizar os registos na página web.
+
+1. Selecione "Show only unread" para visualizar notificações não lidas no ponto azul. Quando precisar recuperar a lista, clique no botão Refresh à direita.
+2. Clique no título para ver os detalhes e o sistema marcará esta notificação como lida. Se quiser lidar com apenas alguns deles, pode abrindo-os um a um. Todas as etiquetas são para notificações não lidas do centro de notificação que foram lidas e não excluirão sessões de bate-papo não lidas.
+
+![Tags, botões de filtro e de atualização não leitos no Centro de Notificação Inglês](/images/v2/notifications-inbox-en.png)
+
+Por exemplo, após a abertura da notificação de atualização do Manual de Serviço ao Cliente, as instruções de devolução recém adicionadas podem ser confirmadas por escrito. Quando notificar a página-alvo, clique no link para abrir a página relevante e continuar a visualizar. Se o link tiver expirado ou a sua conta corrente não estiver autorizada, por favor contacte o editor para confirmar.
+
+![Atualização do manual de atendimento ao cliente para a notificação oficial e a entrada da página relacionada](/images/v2/notifications-detail-en.png)
+
+Ao voltar à lista, a notificação que acabou de ler pode nunca ler a lista. Elimine a opção "Show Unread Only" e visualize-a novamente.
+
+## Silêncio e barulho
+
+O navegador pode bloquear o prompt antes da primeira operação. Clique na página primeiro, e se o botão de título do bate-papo mostrar um ícone de volume, clique no botão para ativar o tom de solicitação.
+
+Clique com o botão direito ou clique em longo a sessão e selecione o botão de mensagem silenciosa. No mesmo menu, selecione o botão de recuperação de mensagens e o botão de som pode ser excluído.
+
+![Mensagem silenciosa na opção Menu de conversação Som de mensagem silenciosa](/images/v2/usage-menu-en.png)
+
+Se quiser reduzir o número de lembretes para um grupo de projeto após o trabalho e manter a conversa privada do gerente do projeto, clique no **Grupos de projectos**.
+
+| Objetos silenciosos | Ámbito de impacto |
+| --- | --- |
+| Mensagens diretas | O utilizador envia mensagens, incluindo mensagens da outra parte do grupo |
+| Câmara de grupo | As mensagens no grupo e outras sessões não são afetadas |
+
+O silêncio afeta a ressonância da mensagem e o empurrão do bate-papo. As mensagens ainda chegam e o número de não-leitos aumenta. Os sons de chamadas recebidas são controlados separadamente. Se quiser restringir o discurso dos membros, por favor, use o [Bloquear palavras](https://www.sa2web.com/docs/en/chat/groups).
+
+## Notificação aberta no dispositivo corrente
+
+1. Abra a página inicial do utilizador com o endereço HTTPS em que o dispositivo confia. **iPhone ou iPad** Compartilhe a ecrã principal com o Safari e, em seguida, abra e inicie a sessão a partir do ícone da ecrã principal. O Android e o PCs usam navegadores que suportam o Web Push.
+2. Abra o Centro de Notificação de Chat → Notificar a configuração do botão de chat, ou clique no botão de título do chat para encontrar o botão de notificação do sistema do dispositivo atual.
+
+   ![A configuração de notificação acima é a opção de exibição padrão da conta, e abaixo está o botão de notificação de inicialização do dispositivo](/images/v2/notifications-ready-en.png)
+
+3. Clique no botão para abrir o botão de notificação e selecione permissão na janela emergente do navegador ou do sistema. Clique no botão de verificação do estado para confirmar que o dispositivo atual foi ativado.
+4. Clique no botão para enviar notificação de teste ao botão. Clique nele para confirmar que pode devolver o pedido. As notificações de teste são usadas para verificar o dispositivo, e saltos de chat reais exigem o envio de uma mensagem para outra conta para verificar.
+
+![O dispositivo atual abriu a notificação, ocultou o conteúdo da mensagem e a notificação de ensaio entrou na fila de envio](/images/v2/notifications-enabled-en.png)
+
+### Privacidade da ecrã de bloqueio e gestão de dispositivos
+
+Por exemplo, o computador compartilhado mostrado acima. O utilizador abriu a notificação do sistema e retirou a opção acima de exibir o texto oficial. Isso permite que você saiba se há novas notícias e abra o aplicação novamente ao ler a língua oficial.
+
+O centro de notificação pode ser desligado na configuração de notificação **Visualizar o conteúdo da mensagem na notificação**. Este sistema é habilitado por padrão e é armazenado na conta e funciona em todos os dispositivos nessa conta. Após o encerramento, a nova notificação apresenta apenas avisos gerais e a antiga notificação que foi apresentada não será reescrita. Recomenda-se fechar quando compartilhar dispositivos ou não desejar um resumo de ecrã de bloqueio.
+
+Se a caixa de seleção modificada for restaurada ao seu estado original, a configuração não pode ser salvada. Verifique o status de login e rede, resete e confirme.
+
+Se quiser que o seu telefone receba um lembrete, clique no botão do navegador do computador para desativar a notificação. Esta operação só elimina as assinaturas atuais do navegador. A saída regular também desliga o dispositivo atual, que outros dispositivos podem continuar a receber. Após a alteração de contas, verifique o status de assinatura da conta corrente.
+
+### Como confirmar que as notificações de chat são válidas
+
+Entre com duas contas já abertas. A mensagem foi enviada ao Chen no telefone, o que ele queria verificar. Durante o teste, a janela de bate-papo no pequeno computador é alterada para outras sessões para evitar que o computador leia a mensagem.
+
+| Passo de ensaio | Resultados esperados |
+| --- | --- |
+| Clique no mouse para enviar notificação de teste para o mouse | O sistema foi aceite pelo utilizador. Também notifique o dispositivo para confirmar se foi recebido |
+| O jovem Chen Look, a ecrã, enviou uma nova mensagem de texto de chat privado | Mantém a mensagem sem ler, espere alguns segundos. O telefone deve ser alertado. Após a exibição oficial ser desligada, apenas as instruções gerais são exibidas |
+| Clique no alerta | Devia abrir uma reunião com a Jovem Floresta. Quando o login expirar, entre na conta original e o sistema verifica novamente as permissões de acesso |
+| Chen silenciou a conversa direta e bloqueou a ecrã novamente. Lin envia outra mensagem. | Abra o chat e ainda veja mensagens novas e não lidas que não desencadeiam um buzz ou bate-papo |
+| A notícia foi confirmada por uma voz alta, e Xin Xin enviou uma nova mensagem | Uma nova mensagem confirma se o sistema foi restaurado. Além disso, você pode cortar para a interface do administrador ou repetir o teste após fechar a página de tag |
+
+O chat habitual é para mensagens de texto, documentos, imagens e voz. As mensagens manuais enviadas a si mesmas, as mensagens lidas ou retiradas, as gravações de grupo, as transcrições de voz, as alterações de atualização das tarefas de grupo e os registos de chamadas não são adequados para utilização na expulsão de amostras de ensaio.
+
+O terminal de serviço pode cancelar a notificação quando o dispositivo ler a mensagem em tempo útil na recepção. Os ângulos não leídos dependem do suporte do dispositivo e do navegador, verifique os registos da janela de bate-papo para ver se as mensagens estão sendo enviadas.

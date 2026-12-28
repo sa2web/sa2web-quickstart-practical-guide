@@ -1,35 +1,127 @@
-# よくある質問とトラブルシューティング
+# トラブルシューティング
 
-## 管理コンソールが開けない
+訪問時間,入口,ユーザー,事例,最後の成功の記録.ログを収集する際にログインリンク,令和,事業データを削除します.
+
+## 目的
+
+部署後常用な運行管理命令、健康検査方法、典型的な問題検査経路を提供します。
+
+## 常用命令
+
+実際のデプロイメントの目録へ。以下の例は Linux と WSL2 のデフォルトインストールに適用され、macOS では最初の行を`cd ~/sa || exit 1`に変更してください。
 
 ```bash
-docker compose ps
-docker compose logs --tail 200
+cd /opt/sa || exit 1
+docker compose ps -a
+docker compose logs --tail 200 sa-app
 ```
 
-ドメイン、ポート80/443、証明書、アプリケーションログを確認。
+[都市データベースの更新と停電の維持を継続する](https://www.sa2web.com/docs/ja/operations/maintenance)·[データ目録](https://www.sa2web.com/docs/ja/operations/storage)·[バックアップを復元する](23-operations.qmd)
 
-## ユーザーがSaaSサイトを見られない
+## 健康診断
 
-順番に確認：サイトステータス -> ユーザーグループ -> SaaSサイト認可 -> アカウントタイプ。
+| 対象をチェック | 命令または入力 | 正常な結果 |
+| --- | --- | --- |
+| 容器状態 | `docker compose ps` | キーサービスは running/up |
+| 健康を適用する | `https://<APP_DOMAIN>/status/health` | 返回`{"status":1,"msg":"ok"}`、再行[ユーザーコンポーネントチェック](23-operations.qmd) |
+| 管理インターフェース | `/admin/login` | ログインページを開ける |
+| ユーザー前端 | `/app/login` | ログインページを開ける |
+| HTTPS | ブラウザアドレス | 証明書が有効またはインターネット自签策に適合する |
+| リサイクルリソース | `/__replay__/...` | 企業版は読み込み可能 |
 
-## ユーザーがワークスペースを見られない
+## 典型的な問題
 
-グループ内のワークスペース認可を確認。
+| 症状 | 可能原因 | 提案処理 |
+| --- | --- | --- |
+| メディアや古いアニメが見つかりませんでした | 保存方法またはアップロードが変更 | チェック[ファイルがどこにあるか](https://www.sa2web.com/docs/ja/operations/storage)と[旧版移行](https://www.sa2web.com/docs/ja/operations/upgrade#legacy) |
+| ログイン後機能が欠けている | バージョン、角色、ユーザーグループが一致しない | 対照[機能とバージョン](https://www.sa2web.com/docs/ja/features)および[授権源](07-users-permissions.qmd) |
+| ページが開けない | ドメイン名解析されていない ポートが開いていない キャンディが起動していない | DNS、80/443,防火壁、容器日記をチェック |
+| ロープ、PVCのスロー画面または複数のウィンドウを同時にアクセスするカートン | frpトンネルは、包装を捨て、公共網の出口が塞いで、または地上での移動帯域不足 | [段落でfrpと公網TCP転送をチェック](https://www.sa2web.com/docs/ja/operations/troubleshooting#tcp-tuning) |
+| 管理者はログインできません | 暗号エラー、初期化未完了、ブラウザキャッシュ | 管理者の証明書を確認し、初めて登記時にインストール情報を確認し、アプリケーション日記をチェックする |
+| サイトが閲覧できない | 許可のないユーザーグループ、サイト停止、分類、サイトなし | ユーザーグループ SaaS ウェブサイトの権限とウェブサイトの状態をチェック |
+| ワークスペースが表示されない | ユーザーグループ未承認の作業エリア | ワークスペース管理のユーザーグループで追加権限 |
+| クラウドブラウジングでは隔離例が見つかりませんでした | クラウド閲覧権限または例授権が欠けている | チェック[ユーザーグループアクセス権限](https://www.sa2web.com/docs/ja/admin/isolated-network#access) |
+| WebAgents 入口は利用できません ページのステップは排列または目標が停止されます | AIゲンゲンの使用停止、権限不足、ブラウザの準備が整っていない、番号や予算が不足している | 按摩[WebAgentsのチェック手順](https://www.sa2web.com/docs/ja/ai/webagents#troubleshooting)確認 |
+| 隔離例が起動失敗 ドメイン名は解析できないか輸出できない | TUN未準備、DNS未アクセス、代理サーバー認証失敗またはヒット直結規則 | [ネットワークを隔離する誤ったステップ](https://www.sa2web.com/docs/ja/admin/isolated-network#troubleshooting)でネットカード,ルーティング,そして2級プロキシ日記を確認する |
+| サイトへのアクセス異常 | アカウント分類、スクリプト、目標サイト戦略変更 | サイト配置、アカウント分類配置、スクリプトマッチ URLを確認 |
+| 自動証明書失敗 | ドメイン名は公の IPやポートに指向しない | ドメイン名解析と80/443の入口規則を確認する |
+| 再生可能でない | 記録、セッションインデックス、アーカイブリソースが開かれていない | 確認[記録範囲とアクセス日期](10-record-replay.qmd)を完了し、ClickHouse の`packet_info`、Garage オブジェクトの保存と`/__replay__/`の成功を確認します |
 
-## 内部サイトが開けない
+## ウェブソケット カートン
 
-1. まずターゲットURLがSa2webブラウザノードのあるネットワークから到達可能か確認、次にDNS、ルート、ファイアウォール、ACLを確認。
-2. グループ内の内部サイト認可を確認。
+[地方部署](https://www.sa2web.com/docs/ja/install/topologies#local-stack)で実行する際には,ページデータは先ずローカルfrpcから公網frpsに転送され,その後公網入口からブラウザに送られる.先は,ローカル伝達帯域が満載かどうかを確認する.以下の2つの最適化によって線路の帯域上限を向上させることはできません.
 
-## MCPが接続できない
+同じネットワークで2つのウィンドウを開く.一つは大きなページをロードし,もう一方は継続的にクリック,ロールする.画面が最初に表示された時間,他のウィンドウの応答遅延,WebSocketの重複を記録する.単一の調整を1回,同じキャッシュ条件で3回繰り返して,時間耗中位数と重複連結の頻度を比較します.
 
-Node.js、 `@sa2web/mcp`、Playwright、 `SA2_LOGIN_URL`、clientId/clientSecret、エージェント権限、HTTPSを確認。
+### 複数のウィンドウを同時にキャットすると、frpをオフにするTCP多路複製をテストします
 
-## Passkeyが失敗する
+frpc は TCP で frps を接続する際、デフォルトで複数の代理サーバーが接続し、 TCP 接続を共有することを許します。再びパックが失われ、他の接続が待ってしまいます。複製を閉鎖することで、この影響が軽減されるが、接続コストとファイル記述子の使用量を増加させる。
 
-ターゲットドメイン、HTTPS信頼、ブラウザオリジン、Passkeyバインド状態、ターゲットサイト互換性をまず確認。
+公開ネットサーバーの先備份`frps.toml`およびそれに接続されているすべての`frpc.toml`.[サービス端](https://gofrp.org/zh-cn/docs/reference/server-configures/)と[クライアント](https://gofrp.org/zh-cn/docs/reference/client-configures/)は一致しなければならない。文書の最初の表前の前にはこの行を追加または変更する (例えば`[[proxies]]`).
 
-公式ドキュメント：
+```toml
+transport.tcpMux = false
+```
 
-- https://www.sa2web.com/docs/en/operations/troubleshooting
+表が既にある場合`[transport]`表内で直接設定`tcpMux = false`で、再定義を避ける。各端のインストール目録校閲配置。
+
+```bash
+# オープンネットサーバー
+./frps verify -c frps.toml
+
+# 顧客は
+./frpc verify -c frpc.toml
+```
+
+再起動すると既存のチャンネルが切れる。保守期間中にfrpsを初始起動し、すべてのfrpcを再起動し、代理サーバが再起動された後確認の復元。接続が失敗した場合または遅延が起きると、両端のバックアップを復元し、同じ順序で再起動します。
+
+### 公的インターネットサーバーがブラウザに送信するデータが遅いとき、BBR+fqをテストします
+
+ブラウザに直接 TCP データを送信する**公開ネットワーク Linux 主機**.Caddyの代理サーバーから入力が逆行する際、 Caddyの公共ネットワーク主機を操作する選択.[BBR](https://github.com/google/bbr/blob/master/Documentation/bbr-quick-start.md)バンドバンドと往復時間による送信速度の延期調整[fq](https://man7.org/linux/man-pages/man8/tc-fq.8.html)、流量調整による送信。これらのシステムデフォルト値は、同機の他のサービスにも影響します。本地 Mac で実行する必要はありません。
+
+先は現在の値と輸出列を記録する。例では`eth0`切替して実際の公開網出口網カードを表示します。
+
+```bash
+sysctl net.ipv4.tcp_congestion_control net.core.default_qdisc
+sysctl net.ipv4.tcp_available_congestion_control
+tc qdisc show dev eth0
+```
+
+実行可能なリストには`bbr`がない場合は`sudo modprobe tcp_bbr`を実行して再確認できます。まだ利用できないときにこの項を跳ねます。サポートを確認した後、一時的にデフォルトを変更します。
+
+```bash
+sudo sysctl -w net.core.default_qdisc=fq
+sudo sysctl -w net.ipv4.tcp_congestion_control=bbr
+```
+
+ページを再開し、転送中に実際の接続とキューをチェックします。公開HTTPS端口の変更は、変更される場合、変更してください`443`.
+
+```bash
+ss -tin '( sport = :443 )'
+tc qdisc show dev eth0
+```
+
+- [TCP 渋滞制御](https://docs.kernel.org/networking/ip-sysctl.html)新しい接続に使用されるデフォルト値。対応接続が表示されているかチェック`bbr`.接続されたまたは指定された他のアルゴリズムに監視サクセードは、元のアルゴリズムを使用している可能性があります。
+- [デフォルトのキュー](https://docs.kernel.org/admin-guide/sysctl/net.html#default-qdisc)変更は、現在使用されている行列を代替しない。チェックする場合は、表示`qdisc fq`、多列網卡の下にあるサブ列を参照`mq`.`fq_codel`関連`fq`異なる。配列が変わらなければ、BBRの効果を一時的に評価するだけです。列を切り替える必要があった場合、維持期間中に維持後主機を再起動し、既存の自定义速制限規則を維持する。
+
+**持続**。保存される設定を書き込む`/etc/sysctl.d/99-sa2web-network.conf`ファイルが備蓄されている。実行`sudo sysctl -p /etc/sysctl.d/99-sa2web-network.conf`読み込み結果をチェックします。
+
+```ini
+net.core.default_qdisc = fq
+net.ipv4.tcp_congestion_control = bbr
+```
+
+**退場** ・ この書き込みの配置を撤回し,上記2つの`sysctl -w`命令の値を記録された元の値に交換した後に実行します. また接続を確立し,輸出列をチェックします.
+
+## 駅内会話の問題
+
+- [チャットバブルやユーザー入力検索なし](https://www.sa2web.com/docs/ja/chat/admin#permissions)
+- [連絡が遅い、接続が失敗、電話が通れない](https://www.sa2web.com/docs/ja/chat/notifications#troubleshooting)
+- [鍵盤が通知を受けないか Web Push を起動できないか](https://www.sa2web.com/docs/ja/chat/notifications#deploy)
+
+## 変更の提案
+
+- サイト脚本、プラグイン、代理、またはワークゾーンを変更する前に、古い配置を記録します。
+- 大量バージョンアップ前のバックアップ`$INSTALL_PATH/volumes` `$INSTALL_PATH/logs`とデータベースデータ。
+- 配送コラボリンクを外に出する前に、無特権テストのユーザーを完全に開く。
+- 制作サイトにScriptが有効になった後、事業員がログインし、重要なページの受付を予定すべきです。

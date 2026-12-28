@@ -1,0 +1,340 @@
+# Evitar fugas de datos con DLP
+
+¿Puede un usuario de prueba escribir una nota ordinaria mientras se bloquea un marcador de prueba específico? Comience con la comparación al final de la configuración inicial. Las secciones posteriores cubren el archivo y la protección API.
+
+El examen se puede hacer con una página de práctica basada en libros. El usuario puede abrir un sitio de práctica separado para probar `alex`, consultar A100 y ingresarlo manualmente en la casilla de respuesta. Mantenga a otro usuario para acceder a la página de prueba, pero no al grupo de prueba DLP para comprobar. Cada ronda registra los nombres de usuarios, los tiempos de operación, los métodos de entrada y las pistas de interceptación.
+
+La interfaz de gestión se abre en **Gestión de la seguridad de los datos → Prevención de las filtraciones de datos** y entra en la base de datos del centro de prevención de violaciones de datos. El primer **Reglas de ensayo** define el contenido a identificar, y el segundo **Estrategias de protección** selecciona el grupo de usuarios, la operación y la acción después del golpe. Por ejemplo, permitir que el servicio de atención al cliente vea los pedidos y evitar que se presenten modificaciones a una interfaz designada.
+
+![Las políticas, reglas, servicios externos, análisis de archivos y registro de las entradas de datos del centro de prevención de infracciones de datos](/images/v2/dlp-overview-en.png)
+
+Cuando se usa por primera vez, se recomienda completar el procedimiento primero. [Prueba de entrada de texto](https://www.sa2web.com/docs/es/enterprise/dlp#pilot). La prueba requiere una sola regla de palabras clave y una estrategia general, sin necesidad de implementar servicios de prueba externos o servicios de análisis de archivos. Utilizando la interfaz en inglés y los datos de ejemplo en el contexto.
+
+## Pré-requisitos
+
+- [Licencia](https://www.sa2web.com/docs/es/appendix/license) A partir de ahora, los administradores tienen derecho a bloquear las violaciones de datos. Cuando se añaden nuevas políticas o reglas, el sistema verificará el número máximo de licencias por separado.
+- El usuario objetivo y su autorización de recursos se han añadido en [Gestión del grupo](07-users-permissions.qmd).
+- Usando la versión de sa2web que ya admite DLP. Después de actualizar o habilitar primero la política de protección, cierre la sesión original y vuelva a abrir el sistema del navegador.
+
+## Comprender varios objetos de configuración
+
+| Objetos | Propósito |
+| --- | --- |
+| Estrategias de protección | Especifique qué grupos de usuarios proteger, qué operaciones hacer y cómo manejarlos después de un golpe |
+| Reglas de ensayo | Definición de los contenidos sensibles, como palabras clave, reglas, tamaño de archivo o nombres de extensiones |
+| Condiciones de ensayo | ANY indica cualquier condición alcanzada, ALL indica que todas las condiciones se cumplen |
+| La empresa es un proveedor líder de servicios de pruebas externas | HTTP JSON servicios prestados por las empresas para devolver ALLOW / AUDIT / WARN / BLOCK decisiones |
+| Servicio de análisis de archivos | Extraer el texto del archivo sin devolver la decisión de interceptación; extraer los resultados de las pruebas de reglas de contenido |
+
+La gama de estrategias consiste en seleccionar solo grupos de usuarios, sin tener que volver a seleccionar sitios de Workspace, SaaS o sitios internos. El acceso a los recursos sigue siendo decidido por la gestión del grupo de usuarios; la estrategia DLP no concede autorización adicional de recursos. Cuando los usuarios pertenecen a múltiples grupos, se pueden aplicar múltiples estrategias simultáneamente.
+
+## Operaciones y acciones protegidas
+
+| Acción | Detección del paso | Utilizaciones comunes |
+| --- | --- | --- |
+| Acceso al sitio | NAVIGATION | Permitir listas o bloquear listas |
+| [HTTP solicitudes](https://www.sa2web.com/docs/es/enterprise/dlp#http-request) | HTTP_REQUEST | El nombre de dominio objetivo y el camino se dejarán o bloquearán por el método solicitado antes de ser enviados |
+| Ingreso de texto | TEXT_INPUT | Detecta las cajas de entrada comunes, las cajas de contraseñas, los campos de texto y el contenido para la edición de texto |
+| Peste de la pasta | PASTE | Detecta el contenido que se pega en el área de edición |
+| Archivos subidos | FILE_UPLOAD | Detección de archivos enviados a páginas web remotas |
+| Descargar archivos | FILE_DOWNLOAD | Detecta archivos guardados desde entornos remotos a nativos |
+
+Las acciones de procesamiento de las operaciones web incluyen: liberación `ALLOW` (), auditoría `AUDIT` (), alerta `WARN` (), y bloqueo `BLOCK` (). La auditoría permite que las operaciones continúen, alerta a los usuarios para que presenten una advertencia de riesgo y evita la denegación de operaciones. HTTP solicita sólo apoyo a la pasada y bloqueo.
+
+**Acceso al sitio** Control de los sitios web a los que los usuarios pueden acceder. Habilitar sitios que coincidan sólo después de que una lista está permitida, y habilitar sitios que bloquean sólo después de que se permite una coincidencia. Cuando no se utilice la lista, las reglas se vinculan a los movimientos y a la hora del tiempo sin acentuar. Para distinguir entre consultas y presentaciones en el mismo sitio web, utilice el número [HTTP Reglas de solicitud](https://www.sa2web.com/docs/es/enterprise/dlp#http-request).
+
+## Primera configuración: bloqueo de la marca de prueba de entrada
+
+Este ejemplo permite al usuario de ensayo `alex` continuar con la operación cuando se introduce texto típico en la hoja de cálculo, y se bloquea cuando se introduce `DLP_TEST_SECRET`. La nueva cuenta se creó en [Gestión del grupo](07-users-permissions.qmd) `DLP Test` y sólo se añadió una cuenta de prueba para confirmar que la cuenta puede abrir una página de prueba. **Recursos autorizados para los usuarios del grupo estratégico** La hoja de cálculo es sólo la ubicación de esta verificación.
+
+### Crear reglas y añadir palabras clave
+
+1. Abre las nuevas reglas y haz clic en las nuevas reglas. Nombre rellenado `Test marker`, tipo seleccionado en el cuadro de texto, método de coincidencia seleccionado en la matriz condicionada (ANY), matriz de nivel de riesgo seleccionada en la matriz. Habilitado y guardado.
+2. Haga clic en las "Condiciones" para la prueba. Mantenga todos los controles de entrada en la matriz, seleccione la matriz de palabras clave para la matriz de tipo de condición y complete el operador `MATCHES`.
+3. Rellenar la línea JSON a continuación en el valor de condición y hacer clic en la cadena Añadir. Confirme las siguientes condiciones `KEYWORD`. Solo guarde el nombre de la regla o rellene el valor en la casilla de entrada, y la regla no se golpeará.
+
+```json
+{"values":["DLP_TEST_SECRET"]}
+```
+
+![Controls completos de entrada para los marcadores de prueba y las condiciones de palabras clave añadidas](/images/v2/dlp-rule-en.png)
+
+### Crear una estrategia de protección
+
+Abra las políticas de protección y haga clic en Estrategias añadidas. El nombre es `Support pilot`, el tipo "Ordinario" y la prioridad es `10`. Seleccione "Habilitar la estrategia" y "Registrar eventos de bloqueo" y guarde las configuraciones en la tabla siguiente para comprobar la opción "Edit".
+
+![El piloto de apoyo habilita y registra eventos que se detengan, con prioridad de 10](/images/v2/dlp-policy-en.png)
+
+Los registros del bloque mantienen los días y bloquean los archivos para mantener las horas de los documentos originales bloqueados y los registros de los eventos administrados respectivamente. Los diagramas `30` y `0` indican que los registros se mantienen fijados a 30 días y que se intenta eliminar el objeto del archivo inmediatamente después de bloquear el archivo. Prueba de entrada de texto sin la necesidad de guardar archivos.
+
+### Guardar el grupo de usuarios
+
+Para volver a la lista de estrategias, haga clic en "Configurar" en la línea `Support pilot`. Busque y seleccione `DLP Test`, vea el resumen del grupo seleccionado a continuación, confirme que no se ha seleccionado ningún grupo oficial de servicio al cliente `Support` y haga clic en "Guardar el rango de grupo de usuarios". Regrese la página de configuración y confirme que el grupo de ensayo sigue siendo seleccionado.
+
+![Seleccione el grupo de ensayo de ensayo DLP y guarde el rango](/images/v2/dlp-scope-en.png)
+
+### Salva la operación y obliga las reglas
+
+1. Seleccione la entrada de texto de la casilla de control que necesita protección, seleccione la casilla de mando cuando la casilla de comando no se golpee, seleccione el barril de liberación y haga clic en la casilla de controle para guardar la casilla de controlo.
+2. En la línea de entrada de texto guardado, haga clic en "reglas/servicio de unión", seleccione `Test marker`, imponga "acción después de golpear" a "bloquear" y haga clic en "regulas para vincular seleccionadas".
+3. Compruebe la siguiente lista vinculada. En el diagrama `Test marker` junto al `Block` la unión está en efecto. El botón en el `0` indica que actualmente no hay nuevas reglas seleccionadas. Los siguientes servicios externos pueden quedarse vacíos.
+
+![La operación de entrada de texto está vinculada al marcador de prueba, la acción de golpe es bloquear](/images/v2/dlp-bind-en.png)
+
+### Verificar la entrada y pegar
+
+Que `alex` cierre la sesión original y vuelva a abrir la página de prueba. Primero despeje la caja de entrada, luego prueba por elemento. Los siguientes resultados suponen que ninguna otra estrategia afecta la prueba.
+
+| Acciones de ensayo | Resultado esperado | Verifique primero si los resultados no son correctos. |
+| --- | --- | --- |
+| Tipo manual `DLP_TEST_PUBLIC` | Entrada | Si la entrada de texto no está acentuada cuando la entrada es para liberar |
+| Tipo manual `DLP_TEST_SECRET` | Deje de hacerlo. | Miembros del grupo de prueba, estado de habilitación de la regla, palabras clave añadidas y controles de entrada |
+| Pasta adhesiva añadida después de guardar y vincular la misma regla, etiquetas de prueba de pasta | Deje de hacerlo. | Si la línea está atada al palo |
+| Repite la prueba utilizando cuentas que no estén incluidas en el grupo de ensayo | Esta estrategia no intercepta | Si otros grupos que forman parte de la cuenta tienen estrategias |
+
+El texto normal se puede escribir sin grabar después de que se detenga el evento. Si la interfaz ha bloqueado la etiqueta de prueba pero no puede ver el evento, haga clic en [Eventos de investigación](https://www.sa2web.com/docs/es/enterprise/dlp#events) para comprobar el interruptor de registro y ClickHouse.
+
+::: {.callout-warning}
+**Utilización de datos de ensayo**
+
+No utilice reglas de autenticación con contraseñas reales, números ID o archivos de clientes. Si se configura una casilla de verificación de contraseñas o un servicio de verificación de terceros, el contenido de la verificación puede contener credenciales, y en particular se debe evaluar el extremo receptor, el registro y la retención.
+:::
+
+## Desde la interceptación de las alertas hasta los eventos
+
+Abre el registro de eventos en el Centro de Prevención de Fugas de Datos, compruebe el tipo de operación, la estrategia, las reglas y las acciones, según el tiempo y la búsqueda de los usuarios, vea la solicitud de rechazo en la página, y aún no es posible determinar qué estrategia será efectiva.
+
+Si sólo haces el ejercicio de entrada, puedes terminar aquí. Deja de usar esta estrategia de prueba dedicada y escribe la misma etiqueta después de cerrar la vieja sesión. Si todavía está bloqueado, revise los otros grupos y las restricciones de edición del sitio de la cuenta. Si continúa probando las reglas a continuación, por favor, mantenga las configuraciones originales.
+
+## Ámbito de aplicación de las normas y la lógica condicional
+
+El nivel de riesgo de las reglas se utiliza para marcar los eventos, y la acción después del golpe se establece en la estrategia. La misma regla puede usarse para múltiples estrategias. El siguiente valor de condición se puede rellenar directamente en la casilla de entrada JSON correspondiente.
+
+| Condiciones de ensayo | Operador | Ejemplos de valores de condición | Efectos de coincidencia |
+| --- | --- | --- | --- |
+| Palabras clave | `MATCHES` | `{"values":["Internal","TestSecret"]}` | Contiene cualquier frase |
+| Expresión regular | `MATCHES` | `{"pattern":"TEST-[0-9]{6}"}` | El número que contiene el TEST - seis dígitos después del TEST |
+| Nombre de extensión de archivo | `EQUALS` | `{"values":["pem","key"]}` | La extensión se llama pem o clave, y omite el número de puntos al completar |
+| Tamaño de archivo | `GT` | `{"bytes":10485760}` | Archivos de más de 10 MiB |
+
+La misma regla se aplica a ANY y se cumple cualquier condición. Todas las condiciones se cumplen al mismo tiempo cuando se utiliza el ALL. Por ejemplo, establecer las dos condiciones de archivo en la tabla como ALL solo golpeará un archivo mayor de 10 MiB y extenderá el nombre pem o clave.
+
+Después de que la regla de texto añade una palabra clave o una condición regular, puede seleccionar los siguientes controles de la matriz de rango aplicable en la entrada de texto de cadena y hacer clic en la cadena para guardar la matriz de range aplicable.
+
+- Todo por defecto.
+- Las cajas de entrada típicas incluyen texto, búsqueda, número, correo electrónico, url, tel y otros tipos de entrada.
+- Cuadro de contraseña.
+- Área de texto (textarea).
+- El contenido está disponible en la zona contenida.
+
+Los controles pueden ser arbitrariamente múltiples, excepto para todos los controles. Este ámbito determina si las normas se aplican y luego realiza juicios condicionales ANY / ALL; no es otra condición de prueba, no participando en ANY / ALL. Las normas de expedientes, las normas mixtas o las normas que contienen otras condiciones no utilizan esta opción.
+
+Las reglas de archivos pueden utilizar condiciones de metadatos como nombres de archivos, nombres de extensiones, MIME, tamaño, SHA -256. **Palabra clave/regla para la extracción exitosa de texto**; Ningún resultado puede considerarse haber verificado el contenido del archivo, ni una falta de análisis puede considerarse un archivo en blanco normal mediante la obtención de condiciones de retroalimentación.
+
+[WebAgents](22-webagents.qmd) El agente administrador también comprobará el contenido del texto de entrada a paso del titular objetivo al enviar mensajes de chat o solicitudes de aprobación. Las normas textuales para limitar controles específicos no se verán afectadas cuando no se introduzca ninguna página web. Sólo la liberación o los resultados de la auditoría permiten el envío, las advertencias y los bloqueos se suspenderán. El alcance del chat en las estaciones regulares es el siguiente: [Configuración de la interfaz de gestión de chat](18-chat.qmd) :
+
+## Estrategias generales y excepciones
+
+El mismo usuario puede pertenecer a varios grupos. El sistema compara las estrategias habituales y las estrategias excepcionales para determinar la acción final.
+
+1. Sólo comparar las estrategias que producen resultados de detección para esta operación. El valor predeterminado no produce resultados por sí solo cuando la regla normal no se ejecuta y se establece por defecto.
+2. Cuanto mayores sean los valores prioritarios, mayor será la prioridad en cada categoría de estrategia. Se da prioridad a la acción más poderosa según el `BLOCK > WARN > AUDIT > ALLOW`.
+3. Los resultados de la estrategia de excepción se utilizan cuando hay resultados excepcionales. De lo contrario, se adoptarán los resultados de la estrategia general. Ambas clases quedan sin resolver.
+
+Por ejemplo, una estrategia común impide que una marca de ensayo sea auditada, y una estrategia excepcional impide que la misma marca sea fijada para ser auditada. La operación continuó de forma auditoria cuando ambos fueron golpeados. La estrategia estándar bloqueará aún el marcado cuando la regla de excepción no se proponga y se impone únicamente por defecto.
+
+## Control de las solicitudes HTTP por método y trayectoria
+
+El motor del navegador utiliza reglas de almacenamiento en caché para verificar las solicitudes HTTP antes de enviar solicitudes. Las condiciones solo comprueban el método de solicitud, el nombre de dominio objetivo y el camino, no el texto correcto de la solicitud. Esta operación se vincula únicamente a las reglas de las solicitudes HTTP para el tipo de cadena, y no puede vincularse a los servicios externos de detección o análisis de archivos.
+
+### Ejemplo: Permitir que las consultas bloqueen cambios en los pedidos
+
+1. Añadir y habilitar una regla de solicitud HTTP en las Reglas de ensayo. Haga clic en Condiciones de prueba para seleccionar `POST`, `PUT`, `PATCH` y `DELETE`.
+2. Rellenar el nombre de dominio objetivo `api.example.org`, rellenar el camino `/api/orders`, seleccionar los paréntesis del directorio y agregar las condiciones. La prueba real consiste en cambiar el nombre de dominio y la ruta del sistema de prueba.
+3. Añadir y guardar la operación " HTTP solicitud " a la estrategia del grupo de ensayo. Seleccione la regla en la sección "Reglas/obligatoriedad de servicio" y ajuste la acción de huelga a "bloqueo".
+4. Reabrir la sesión de ensayo, verificar con la consulta y editar las funciones del sistema de ensayo. La siguiente tabla supone que sólo se aplica esta regla.
+
+![La interfaz de pedido coincide con las líneas POST, PUT, PATCH, DELETE y directorio.](/images/v2/dlp-http-en.png)
+
+El gráfico muestra el estado antes de hacer clic en el botón para agregar el botón. Se añadirá el método, el nombre de dominio y el resumen de la ruta a continuación. Lo primero que hay que hacer es comprobar el orden, tratar de modificar un orden de prueba, y luego actualizar la página para verificar los datos. Si la consulta también está bloqueada, compruebe si la interfaz de consulta se utiliza de la misma manera `POST`. Cuando se comparten los mismos métodos, nombres de dominio y caminos y se modifican las consultas, solo solicitando una distinción en el idioma original, esta regla afecta a ambas operaciones simultáneamente.
+
+| Se solicita | Resultado esperado | ¿Por qué ? |
+| --- | --- | --- |
+| `GET /api/orders` | Déjame ir. | GET no seleccionado |
+| `POST /api/orders?draft=1` | Deje de hacerlo. | Apareciendo con el propio directorio, ignorando los parámetros de consulta |
+| `PATCH /api/orders/42` | Deje de hacerlo. | Subrutas en el directorio de correspondencia |
+| `POST /api/orders-old` | Déjame ir. | No en el directorio especificado |
+
+** Rango de juego. ** Cada condición elige al menos un método. El nombre de dominio se combina correctamente, el nombre de host se completa y todos los nombres de dominio quedan en blanco. El camino se deja en blanco para cubrir todo el camino, comenzando con `/` cuando se llena, omitiendo parámetros de consulta y fragmentos. El camino exacto sólo coincide con el camino en sí. Bloquear el GET puede hacer que las páginas o recursos no se carguen.
+
+**Cuando se golpean varias reglas** El motor comprueba primero la estrategia de excepción y luego la estrategia general. Las estrategias similares se clasifican por prioridad desde grandes a pequeñas, con la misma prioridad de prevenirlas antes de su lanzamiento. Las reglas de la primera vida determinan el resultado. Cuando se necesita abrir una interfaz para un grupo específico, se pueden utilizar reglas de liberación más estrechas para vincular la estrategia excepcional.
+
+## Servicios de ensayo externo
+
+Añadir direcciones de HTTP (s) accesibles en el servicio de detección externa, configurar y habilitar la autenticación, solicitar la cabeza, el tiempo de espera y el modo de falla. El servicio se vincula entonces al funcionamiento correspondiente de la estrategia de protección. Sólo la creación de servicios no permitirá la detección automáticamente. Además de las solicitudes HTTP, una operación puede vincular múltiples reglas y servicios de ensayos externos.
+
+sa_admin envía una solicitud JSON POST que contiene `userId`, `channel`, `url` y `domain`. Dependiendo de la operación, también proporciona `text`, `element` o `file`. Algunos campos pueden estar vacíos. El servicio de inspección de archivos recibe JSON en lugar de una carga de archivo crudo. Ignore los campos no utilizados y maneje los casos en los que el texto extraído no esté disponible.
+
+```json
+{
+  "userId": 42,
+  "channel": "TEXT_INPUT",
+  "url": "https://example.com/form",
+  "text": "DLP_TEST_SECRET",
+  "element": { "tag": "textarea", "contentEditable": false }
+}
+```
+
+Regreso HTTP 2xx y JSON:
+
+```json
+{"action":"BLOCK","severity":"HIGH","reason":"Testing sensitive markers in life"}
+```
+
+`action` apoya ALLOW / AUDIT / WARN / BLOCK; `severity` apoya LOW / MEDIUM / HIGH / CRITICAL. No incluya el texto completo sensible en su razonamiento. Respuesta a irregularidades de tiempo o conexión ilegales, no-2xx en modo de falla: OPEN produce un resultado de liberación para el servicio, CLOSED produce un resultado de bloqueo; otras reglas y estrategias siguen implicadas en la decisión final.
+
+La clave es llenar la llave. `username:password` El primero es el "Header" y el "Header". `X-DLP-Authorization` ). El entorno de producción utiliza una interfaz HTTPS de confianza y restringe los registros, la retención de datos y el acceso a los servicios de terceros. Los metadatos de solo metadatos de eventos no significan que terceros no reciban el contenido explícito requerido para su detección.
+
+## Servicio de análisis de archivos
+
+No se requiere análisis de texto al verificar sólo las propiedades de archivo como nombres de extensiones, tamaño, etc. Al probar el texto en un documento de Office, PDF o imagen, seleccione la fuente del análisis y luego vincule las reglas al contenido del archivo.
+
+### Gestionar la configuración de la interfaz
+
+Agregue servicios a la casilla de servicio de análisis de archivos y seleccione la casilla de origen para analizar la implementación de archivos.
+
+![Servicios de análisis de archivos seleccionar AI pasarelas, establecer el procesamiento de fallos, tiempo de respuesta y límites de archivos](/images/v2/dlp-parser-en.png)
+
+En el diagrama, seleccione una puerta de enlace AI, con un tiempo de `30000` milisegundos, un límite de archivo único de `20971520` bytes (~ 20 MiB) y un límite de extracción de texto de `1000000` caracteres. Haga clic en "Agregar" para rellenar el nombre del servicio fácil de reconocer. Cuando se realice el ensayo, se deben preparar dos documentos del mismo formato, de casi el mismo tamaño, y uno de ellos sólo se escriba en el idioma oficial. El nombre del expediente no debe marcarse para confirmar que el golpe proviene de la letra original.
+
+| Fuente del análisis | Configuración y verificación |
+| --- | --- |
+| AI puerta de enlace (análisis de archivos por defecto) | En primer lugar, [Habilitar la puerta de entrada AI](20-agent.qmd) configura el servicio de análisis de archivos por defecto y autoriza la aplicación en [AI plataforma basada en](https://www.sa2web.com/docs/es/ai/platform). DLP utiliza direcciones de entrada y credenciales, extrae sólo texto, no crea un índice y no requiere autorización de base de conocimientos. Esta opción no está disponible cuando la puerta no está habilitada. |
+| Servicios externos HTTP | Servicio [Sa2web-file-parser](https://github.com/sa2web/sa2web-file-parser) desplegable o compatible. Verificado previamente `GET /health` y certificado `POST /parse` y rellenado en las direcciones a las que pueda acceder el servicio de gestión, como `http://file-parser:4190/parse` : Rellenar los tokens de configuración del lado del servicio al utilizar BEARER. |
+
+1. Establezca límites para el tiempo, el tamaño del archivo y el texto extraído. Comience con 30000 ms, 20971520 bytes (20 MiB) y 1000000 caracteres. Seleccione CLOSED si los archivos que no pueden ser analizados deben bloquearse.
+2. Las reglas nuevas o híbridas para la creación de un archivo añaden las condiciones de "palabra clave de contenido de archivo" o "regla de contenido de archivio". Las siguientes condiciones de prueba se pueden completar cuando se utilizan palabras clave.
+
+   ```json
+   {"values":["DLP_TEST_SECRET"]}
+   ```
+
+3. En la estrategia de protección, cargue y descargue el archivo del archivo de un guardia de seguridad para ser revisado por separado. Abre las reglas de cadena/service binding string de la operación correspondiente, enlace las reglas de contenido y establece la acción de golpe, y luego enlace el servicio de análisis habilitado. Cada operación permite un servicio de análisis máximo.
+4. El ensayo se valida utilizando dos documentos de ensayo del mismo formato, uno que contiene etiquetas de ensayo y otro que no. El escáner OCR se utiliza para confirmar que el idioma objetivo está escrito.
+
+::: {.callout-tip}
+**Las direcciones se acceden desde el fondo**
+
+Localhost en un contenedor se refiere al contenedor actual y no puede representar otro contenedor de servicios de análisis. Utilice el nombre o la dirección del servicio de contenedores a los que el backend pueda acceder, restrinja el acceso a la red y configure la autenticación; no exponga interfaces no verificadas a la red pública.
+:::
+
+### Configurar el servicio de análisis de archivos por defecto con variables ambientales
+
+Si varias estrategias comparten un servicio de análisis externo, se puede establecer el valor predeterminado para el servicio de gestión `sa-app`. **Prioridad para los servicios de análisis explícitamente vinculados en la estrategia**. El servicio predeterminado solo se utiliza para cargar o descargar archivos protegidos y no vinculados al servicio de parse, no crea políticas automáticamente, ni aparece en la lista de servicios en la interfaz de administración.
+
+Al implementar Docker Compose, ajuste la siguiente variable en el directorio de instalación `.env`. Por favor, cambie la dirección de ejemplo y los tokens para limitar los derechos de lectura del archivo.
+
+```dotenv
+DLP_FILE_PARSER_URL=http://file-parser:4190/parse
+DLP_FILE_PARSER_TOKEN=replace_with_your_token
+APP_DLP_FILE_PARSER_MAX_FILE_BYTES=20971520
+APP_DLP_FILE_PARSER_MAX_TEXT_CHARS=1000000
+```
+
+| Variables ambientales | Descripción |
+| --- | --- |
+| `DLP_FILE_PARSER_URL` | La dirección completa de la interfaz de análisis accesible al servicio de administración. No habilitar el servicio de análisis predeterminado cuando se deje sin vigilancia. |
+| `DLP_FILE_PARSER_TOKEN` | Tokens de certificación para servicios de análisis. Por defecto, se utiliza la certificación del portador, sólo llenando la propia insignia. |
+| `APP_DLP_FILE_PARSER_MAX_FILE_BYTES` | El límite predeterminado de byte para archivos individuales es 20971520 (20 MiB). |
+| `APP_DLP_FILE_PARSER_MAX_TEXT_CHARS` | El límite de caracteres predeterminado para extraer texto es 1000000. |
+
+La plantilla de instalación actual se ha introducido en `sa-app` con dos variables de nivel superior. **Las direcciones y tokens también requieren contenedores de entrada explícitos**. El siguiente contenido se incorpora al directorio de instalación `docker-compose.override.yml` : El archivo puede reconstruirse cuando no está presente, y cuando ya está configurado `sa-app` solo agrega variables ambientales faltantes, manteniendo las configuraciones originales.
+
+```yaml
+services:
+  sa-app:
+    environment:
+      DLP_FILE_PARSER_URL: "${DLP_FILE_PARSER_URL:-}"
+      DLP_FILE_PARSER_TOKEN: "${DLP_FILE_PARSER_TOKEN:-}"
+```
+
+Configurar y reconstruir el contenedor del servidor de gestión en el directorio de instalación. Los servicios de gestión se interrumpirán temporalmente durante la operación.
+
+```bash
+docker compose config --quiet && docker compose up -d --no-deps --force-recreate sa-app
+```
+
+El tiempo de espera predeterminado es de 30000 milisegundos, y el análisis de fallos se procesa en formato CLOSED. Se puede crear y vincular un servicio de análisis en el controlador de gestión cuando sea necesario establecer un modo de autenticación, tiempo de espera o procesamiento de fallas separados para una operación. Cuando se valide el servicio predeterminado, seleccione una estrategia de prueba que no vincule explícitamente al servicio de análisis para determinar si las reglas de contenido se están probando con un archivo que contenga la etiqueta de prueba.
+
+### Protocolos de interfaz y verificación
+
+Los siguientes ejemplos se aplican a los servicios externos de análisis HTTP: La puerta de enlace AI utiliza su propia interfaz de análisis de archivos.
+
+POST multiparte/datos de formulario: `file` para el archivo original, `filename` para el nombre del archivo, `mimeType` para el pedido MIME.
+
+```sh
+curl -H 'Authorization: Bearer <Testing the key>' \
+  -F 'file=@test.docx' -F 'filename=test.docx' \
+  http://127.0.0.1:4190/parse
+```
+
+Ejemplos de respuesta exitosa:
+
+```json
+{"status":"SUCCESS","text":"DLP_TEST_SECRET","truncated":false,"mimeType":"text/plain"}
+```
+
+El estado, el texto y el truncado deben comprobarse, no el HTTP 200 para representar el éxito del análisis. UNSUPPORTED, ENCRYPTED, FAILED, OVERLIMITED, TIMEOUT, texto interrumpido o texto faltante se consideran fallas analíticas. OPEN produce una auditoría de análisis fallida y continúa con otras pruebas, CLOSED produce BLOCK; el resultado final sigue siendo una estrategia normal/excepcional y una fusión prioritaria. OCR no es 100% exacto y debe abarcar el escaneo, el embalaje de lenguaje y las pruebas de calidad de imagen.
+
+## Carpetas locales y experiencias de descarga
+
+Las siguientes páginas se enlazan con el directorio del sitio:
+
+- Seleccione/visite directorios para leer sólo la estructura y los metadatos del directorio, no para escanear todos los archivos de inmediato.
+- Cada página web lee un archivo, el archivo completo se detecta mediante la estrategia de carga, y luego se entrega a la página web remota; no hay pérdida directa del subbloque transmitido para la prueba de muestreo.
+- La memoria del cliente se almacena temporalmente durante la edición. El archivo completo final se verifica mediante la estrategia de descarga cuando se guarda y se anota más tarde; el contenido del archivo original permanece sin cambios. El selector de archivos puede crear primero el archivo en blanco, que no es almacenamiento de contenido.
+- El motor primero consulta el rango de estrategia de archivos en tiempo real. Sin una estrategia de respuesta, no se escanean o almacenan archivos adicionales en el extremo posterior; no se permiten detectar fallos en el alcance de la consulta.
+- Este canal de archivo único tiene un máximo de 20 MiB y un máximo de 16 flujos de almacenamiento; no puede confundirse con la versión anterior del protocolo de lectura.
+
+Cuando se descarga una página web normal, el archivo está listo. El archivo indica que la descarga remota y la detección está completa, no lo mismo que el navegador se ha guardado en la máquina. El cliente intentará descargar automáticamente; haga clic en el botón para guardarlo en el botón del navegador cuando esté bloqueado. La recuperación del fallo mostrará errores y puede ser retestado; el motor conserva la ventana de retest de 60 segundos después de una recuperación, y el almacenamiento local del enlace se conserva hasta que se cierra el aviso o se deja la página.
+
+## Eventos y registros de documentos
+
+### Eventos de investigación
+
+El evento registra el canal y la acción del canal, y verifica el usuario, el tiempo, el sitio web o el archivo, el nivel de riesgo y la causa. Las listas muestran primero los nombres de usuarios, y cuando los usuarios no se encuentran, muestran el usuario IDs. Los eventos históricos y los registros de llamadas externas se detectan utilizando ClickHouse, que aún aplica reglas cuando no se configura.
+
+![El registro de eventos muestra que la entrada de texto de Alex fue bloqueada, con un nivel de riesgo de MEDIUM](/images/v2/dlp-events-en.png)
+
+Cuando se realiza la prueba, se establece el canal en la cadena de entrada de texto, se establece la acción para bloquear la cadena y se hace clic en la cadena de búsqueda. El registro se encuentra en `alex` en `help.intra.example` por el momento de las pruebas. En el diagrama `MEDIUM` se indica el nivel de riesgo de las normas, `Block` se indica la acción vinculante. Al verificar la pegada, cambie el camino para evitar las condiciones de filtración a lo largo del texto.
+
+- El funcionamiento del acceso a la página web, el texto y los archivos, que se activa finalmente como ALLOW, verifica los registros del evento. AUDIT, WARN y BLOCK revisan los registros de los eventos que impidieron los eventos. Cualquier de las siguientes estrategias puede utilizarse para registrar la apertura de la opción correspondiente.
+- HTTP solicitudes sólo subir solicitudes que han sido bloqueadas. Configure ClickHouse y seleccione "Registrar eventos de bloqueo" en la estrategia objetivo. La dirección de destino en el registro eliminará los parámetros de la consulta y los fragmentos que no contienen el texto de la solicitud.
+- El contenido de la auditoría se fija en un único archivo de metadatos. El sistema no escribe el texto de detección o el extracto de éxito en el evento, pero conserva las direcciones, nombres de archivos y razones de eliminación pertinentes. También debe evitarse que las razones para la devolución de los servicios de detección externa contenan contenido sensible.
+
+### Verificar y borrar archivos
+
+En la grabación del archivo, el archivo es consultado por estado del archivo, verificando la dirección de transmisión, el nombre del archivo, tipo, tamaño y razón de eliminación. **Las configuraciones que registran solo metadatos no controlan la retención del archivo original.**
+
+Los archivos protegidos deben ser escritos y almacenados antes de escanearse. El almacenamiento de objetos está configurado para su uso en el garaje. Los directorios locales que utilizan el servicio administrado cuando no están configurados en Garage, por defecto `/var/sa/dlp/files`, pueden ser configurados en `.env` `DLP_FILE_STORAGE_LOCAL_PATH` para modificar las rutas de almacenamiento dentro del contenedor. Antes de la modificación, se confirmó que los archivos existentes todavía eran accesibles con nuevos caminos, y si era necesario, los datos fueron primero migrados y reconstruidos. `sa-app` Contenedores. Al usar el contenedor, verifique la carga, los permisos de escritura y el espacio en disco del directorio. Una falla temporal en el almacenamiento detendrá el funcionamiento de este archivo.
+
+El archivo bloqueo retiene los archivos bloqueados durante horas. El tiempo de retención más largo para múltiples ataques estratégicos. Se establece en 0 horas, el sistema intentará eliminar el objeto de archivo inmediatamente, y cuando el tiempo sea mayor de 0 se tratará después de que haya expirado la tarea de limpieza. Después de que el objeto se elimine, el registro de archivo todavía se puede mostrar como eliminado.
+
+## Acceptar y solucionar problemas
+
+1. Liberación normal de entrada, bloqueo de entrada sensible; Verifique la caja común, la caja de contraseña, el área de texto, el texto rico y los pegatinas respectivamente.
+2. Verifique la validez de la norma ANY / ALL separadamente del ámbito de control, la vinculación de múltiples reglas, las estrategias de interrupción y las prioridades de excepción.
+3. Cargar/descargar archivos de Office que contienen etiquetas de prueba para confirmar el éxito de la resolución y los golpes de la regla de contenido; al mismo tiempo, no está disponible la verificación de archivos ordinarios, archivos cifrados, archivos y servicios de superposición.
+4. Se pueden enumerar directorios locales; se bloquea la lectura de archivos sensibles; el archivo original se abrió de forma independiente después de la falla del almacenamiento sensible, lo que confirma que la enmienda no había sido presentada.
+5. Los directorios locales abiertos no deben ser interceptados por la estrategia de texto en su conjunto cuando no existe una estrategia de documentos. La sesión DLP necesita ser reconstruida, que no fue habilitada.
+6. Cuando el botón de descarga esté listo para arrancar pero no vea el archivo nativo, haga clic en Guardar el enlace y compruebe en el navegador los permisos de descarga automáticos y las solicitudes de extracción de archivos reales.
+7. Cuando las solicitudes HTTP no se bloqueen como se espera, compruebe el método de solicitud real, el nombre de dominio y el camino, confirme que la estrategia ha vinculado la regla de solicitud HTTP y compruebe la regla de excepción en prioridad.
+8. Registra la lista para tiempo libre, véase las opciones ClickHouse y Registro de estrategia. Cuando los archivos no se almacenen, compruebe el directorio local de Garage o servicios administrados basándose en el almacenamiento real utilizado.
+
+### Desde la promoción del grupo de ensayo al grupo formal
+
+1. Registrar las prioridades, el alcance de los grupos y las acciones vinculantes de cada operación de la estrategia piloto. Al observar informes erróneos, las reglas de texto pueden estar vinculadas al cuadro de verificación de errores y la selección del bloque de verificación de error puede mantenerse. Las solicitudes HTTP se permitirán dejar o bloquear únicamente y deben ser probadas por separado.
+2. La agrupación formal se añadirá a la estrategia y se conservará. La cuenta oficial de prueba de grupo reabre la sesión, repite las operaciones y golpes normales y verifica el evento.
+3. Si se retira la protección del grupo formal, el grupo se borra y se guarda, y el grupo de ensayo se mantiene bajo control. Si es necesario suspender toda la estrategia, haga clic en "Desabilitar" en la lista de estrategias. La misma regla puede duplicarse mediante múltiples estrategias, antes de verificar a otros usuarios antes de modificar las reglas.
+
+El primer grupo de ensayo se verificó antes de que se iniciara la producción y el alcance se amplió gradualmente. Las estrategias excepcionales, los modelos OPEN, el tratamiento explícito de terceros y el reconocimiento de errores OCR deben incluirse en la evaluación del riesgo empresarial.

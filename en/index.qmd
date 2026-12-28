@@ -1,83 +1,49 @@
-# What Is Sa2web? {.unnumbered}
+# A guide to the second edition {.unnumbered}
 
-Sa2web is a remote browser platform for internal enterprise systems and business applications. You can also think of it as a "browser bastion host". It does more than move a browser to the cloud: it centralizes access entries, browser runtime environments, account sessions, permission policies, sensitive data protection, and audit records into a manageable workspace system.
+A support team shares an order system. A new employee needs to look up orders, a supervisor reviews replies, and a guest may see selected pages only during acceptance testing. All three open the same URL, but each needs a different business identity and set of permissions. This guide takes you from setting up that order page to testing and revoking access.
 
-In the traditional model, employees usually access SaaS products, business backends, or internal systems directly from local browsers. Accounts, cookies, sessions, page data, copy/download behavior, and operation traces are scattered across different devices. When employees join, transfer roles, leave, or when temporary access is granted to contractors, customers, or AI Agents, administrators struggle to control who can access what, which identity they use, what they can see, what they can copy or download, and how issues can be traced afterward. Sa2web is built to solve this kind of browser access governance problem.
+Sa2web is a browser system that runs in a controlled environment. Employees sign in on their own devices. A browser instance on the server visits the order site. Administrators manage sessions, access points and policies separately. Verify what each person sees in the portal, which account the site recognizes and what that account can do.
 
-With Sa2web, users still open pages through their own browsers, but the target site is actually accessed by a remote browser deployed in a controlled environment. Administrators can configure SaaS sites, inner sites, and workspaces as unified entries, then authorize resources to different users through groups, roles, and permissions. Target-site scripts, cookies, sessions, and account environments remain in remote workspaces, so endpoint devices do not need to retain sensitive access credentials long term.
+![How Sa2web separates user devices from business sites](images/01-overview.svg){#fig-overview}
 
-## What Can Sa2web Do? {.unnumbered}
+## Choose a reading path {.unnumbered}
 
-This book focuses on the following capabilities:
+| Your goal | Read | Check the result |
+|---|---|---|
+| Set up the order system | [Deployment](chapters/01-install-deploy.qmd), [Browsers](chapters/02-cloud-browser.qmd), [Support accounts](chapters/03-saas-browser.qmd) | Support can search. A user outside the group cannot see the entry. |
+| Invite a guest or switch stores | Chapters 4–7 | Guests see only agreed items. Employees enter the correct store. |
+| Investigate a mistake | Chapters 8–10 and 17 | Match watermarks, replay and DLP events. Identify what was not recorded. |
+| Connect a client or customize a site | Chapters 11–15 | Verify sign-in, read and write permissions and rollback with a test account. |
+| Manage network routes and team messages | Chapters 16–18 | Check the exit route and the recipients of a test message. |
+| Automate searches, draft replies and compare sites | Chapters 19–22 | Trace results to the source. Keep a human reviewer for important submissions. |
+| Maintain an installation | [Upgrade rehearsal](chapters/23-operations.qmd) and [Troubleshooting](chapters/a-troubleshooting.qmd) | Restore in isolation and recheck access. |
 
-| Capability | Problem Solved |
-|---|---|
-| Cloud Browser | Provides employees with controlled remote browser environments and reduces differences between local devices and scattered data |
-| SaaS site access | Configures business or external website systems as unified entries, allowing administrators to pre-login accounts and authorize employees to use them without handing over account information directly |
-| Workspace | Fixes a site account, browser configuration, and access environment; suitable for multiple accounts, stores, customers, and regions |
-| Inner site access | Lets employees access intranet systems from a unified entry without exposing endpoint devices directly to the internal network |
-| Collaboration link | Provides controllable, expirable, password-protected access links for customers, contractors, temporary users, or delivery scenarios |
-| Users, groups, and permissions | Uses groups to manage combinations of users, sites, workspaces, inner sites, proxies, and feature permissions |
-| Target URL protection | Hides or encrypts the real target URL to reduce exposure of origin addresses, internal paths, and business parameters; suitable for supplier systems or systems that must remain confidential |
-| Watermarks and sensitive content controls | Centrally controls page display, copy, download, and sensitive fields |
-| Recording and replay | Records key access processes for auditing, troubleshooting, training, and accountability |
-| Site customization and scripts | Uses page scripts, interface scripts, page control rules, and related tools to adapt complex business pages, improve personalized interaction, and increase efficiency |
-| MCP / AI access | Lets AI clients such as Codex, Claude Code, and Cursor operate remote browsers within permission boundaries |
+## Look up a sample order {.unnumbered}
 
-Together, these capabilities form one main thread: turning "opening a web page" from a personal device action into a controlled enterprise access process that can be authorized, isolated, audited, and handed over.
+Use the two fictitious orders in the standalone exercise. The page has no login, database or send button. Refreshing the page or starting a new search clears the draft.
 
-## What You Can Do After Reading This Book {.unnumbered}
-
-After reading this book, you should be able to deploy a usable Sa2web environment from scratch and complete a common enterprise access governance loop:
-
-1. Install Sa2web on a Linux server and complete the basic configuration for license, machines, browsers, and certificates.
-2. Enable employees to access Cloud Browser, SaaS sites, inner sites, and workspaces.
-3. Use workspaces to manage multiple business accounts and fixed browser environments, avoiding account mixing and environment drift.
-4. Use collaboration links to safely grant limited access to temporary users, contractors, or customers.
-5. Build a basic authorization model with users, administrators, roles, groups, and permissions.
-6. Enable URL protection, watermarks, copy/download restrictions, sensitive word hiding, and page control hiding for sensitive sites.
-7. Enable recording and replay for critical business access to create reviewable operation evidence.
-8. Write scripts for complex sites to enhance pages, process interfaces, mask data, or assist automation.
-9. Configure Sa2web MCP so AI Agents can access business pages through controlled accounts and authorized scopes.
-10. Troubleshoot common deployment, access, certificate, permission, MCP, and Passkey issues.
-
-In other words, the goal of this book is not merely to help you "install it successfully". It is to help you build an enterprise remote browser access solution that is deliverable, manageable, diagnosable, and suitable for real team use.
-
-# How to Use This Book {.unnumbered}
-
-This is a hands-on tutorial organized in the order you would normally use Sa2web.
-
-If you are using Sa2web for the first time, complete Part 1 in order:
-
-1. Deploy Sa2web.
-2. Create a machine and a browser.
-3. Set up SaaS site access.
-4. Create collaboration links.
-5. Use workspaces to manage multiple accounts.
-6. Connect inner sites.
-7. Authorize access with groups, roles, and permissions.
-
-After that, move on to advanced features such as target URL protection, watermarking, recording and replay, MCP, and site customization.
-
-![Basic operating boundary of Sa2web](images/01-overview.svg){#fig-overview}
-
-::: {.callout-note}
-This book uses the [official Sa2web Chinese documentation](https://www.sa2web.com/docs/en/) as its primary factual source, then reorganizes the material around the practical path of getting started from zero. When the product changes, always follow the official documentation and the actual UI for your version.
+::: {.content-visible when-format="html"}
+[Open the order lookup exercise](labs/orders.html)
 :::
 
-# Six Objects to Know First {.unnumbered}
+Open `labs/orders.html`, enter `A100` in **Order number** and click **Search**. Look for “A100 Return request” and “Delivered”. Repeat with `B200` and `Z999`. Compare the input box with the result before you automate the search.
 
-| Object | Role |
-|---|---|
-| User | Logs in to the user frontend and accesses sites, workspaces, and inner sites |
-| Machine | Hosts the remote browser runtime environment |
-| Browser instance | The browser runtime that actually accesses SaaS or inner sites |
-| SaaS site | An external business site exposed to users |
-| Inner site | An entry point to an internal enterprise system |
-| Workspace | An access entry that fixes a site account, browser environment, and configuration |
+![The A100 result shows a customer question and an unsent draft](images/v2/order-lab-A100.png)
 
-In real enterprise authorization, **groups** usually combine users, sites, workspaces, inner sites, agents, and permissions.
+### Open the exercise in the browser system {.unnumbered}
 
-Official documentation:
+1. **Explore the page locally.** Double-click the HTML file. If you are reading the PDF, Word or EPUB edition, open the accompanying file and compare the results with the screenshots.
+2. **Use Sa2web.** Host the HTML file on a static test site and copy its full HTTPS URL. Check that the browser instance can reach it, then register the site as shown in [Chapter 3](chapters/03-saas-browser.qmd). A local file path or `localhost` will not point to your computer from the server.
+3. **Test sign-in.** Use a test system with authentication and a dedicated account. The exercise page lets you test portal access, search, locate elements and draft replies. It cannot verify site sessions or business roles. Never enter real data.
 
-- https://www.sa2web.com/docs/en/concepts
+### Change one thing at a time {.unnumbered}
+
+Use separate local browser profiles for the administrator, support agent `alice` and nonmember `bob`. Name the business account record `support01` and the browser instance `orders01`. After saving each change, close the old window and re-enter from the portal. If anything differs from what you expect, record who signed in, where they entered and the first step that differed.
+
+The console and toolbar screenshots come from the official documentation and show the English interface. Look for Orders, Support and Workspace. Images labeled “Practice site” show the exercise page running in a browser.
+
+## For readers of the first edition {.unnumbered}
+
+For a new deployment, start with Chapters 1 and 2. The installation method, initial password source and default Keeper port have changed. For upgrades, retain your original deployment settings and check the data mounts first. Try recording a workflow in Chapter 19 without a model. For tasks that require a model, use the current-page agent or WebAgents for multiple sites.
+
+This edition draws on the [Sa2web documentation](https://www.sa2web.com/docs/en/) and the implementation of the admin console and browser system. Menus may vary by release, license and group permissions. Follow the links in each chapter for the full configuration details.

@@ -1,0 +1,17 @@
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKmainfont{Noto Sans CJK SC}
+  \setCJKsansfont{Noto Sans CJK SC}
+}{
+  \IfFontExistsTF{WenQuanYi Zen Hei}{
+    \setCJKmainfont{WenQuanYi Zen Hei}
+    \setCJKsansfont{WenQuanYi Zen Hei}
+  }{}
+}
+
+% 允许长命令在页面边界换行，保留原始代码以便复制。
+\usepackage{fvextra}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\small}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\raggedbottom

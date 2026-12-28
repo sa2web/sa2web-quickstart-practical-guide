@@ -1,0 +1,28 @@
+# Glossar
+
+## Login und Ressourcen
+
+| Name | Bedeutungen im Handbuch |
+| --- | --- |
+| Plattformkonten | Login-Nutzer-Identität. Administratoren erhalten Menüberechtigungen nach Rollen in der Admin-Schnittstelle |
+| Webbrowser-Konto | Geschäftskontoaufzeichnungen für verwandte Websites, Kontoklassifizierungen und Browser-Instanzen |
+| Klassifizierung von Websites / Konto-Klassifizierung | Der erste organisiert die Website, während der zweite zwischen Geschäftskonten unterscheidet, die unter derselben Website zugeordnet werden können. Klassifizieren Sie Konten mit dem Domainnamen entlang der Schnittstelle |
+| Browserbeispiel / Fenster | Eine Instanz bietet eine laufende Umgebung, und eine Instanz kann mehrere Fenster haben. Das Schließen von Fenstern hat andere Wirkungen als das Löschen von Instanzen |
+| Arbeitsräume | Bindende Geschäftsangaben in einer bestimmten Browserumgebung, siehe [Arbeitsplatzmanagement](05-multi-account.qmd) |
+| Inhalte der Zusammenarbeit / Verbindungen zur Zusammenarbeit | Inhalte bestimmen, welche Projekte zugänglich sind, Links bieten Zugang und Zugangskontrolle für Besucher |
+
+## Netzwerk und Zugang
+
+| Name | Wo man wählen kann |
+| --- | --- |
+| Browser-System | Der Benutzer bedient Sa2web über einen nativen Browser, der Browser-Instanzen in einer kontrollierten Umgebung ausführt und auf Geschäftswebsites zugreift. "Browser System Menu" bezieht sich auf das Menü in der Werkzeugleiste über der Geschäftsseite. |
+| Cloud-Browse | Geben Sie die Adresse oder das Schlüsselwort auf der Startseite ein |
+| Proxy-Server für Cloud-Browsen | Gemeinsame Agent-Serverknoten, die von den Benutzern auf der Homepage ausgewählt wurden |
+| Webseiten-Agent-Server | Der Administrator hat auf die bezeichnete Methode auf [Webseitenkonfiguration](12-sites-inner-sites-config.qmd) zugegriffen |
+| Isolieren Sie das Netzwerk / wechseln Sie zum Proxy-Server | Die erste nutzt instancesunabhängige Netzwerkumgebungen, die zweite für die Verbindung der Ziel-Exporte, siehe mehr [Netzwerkweg](16-network.qmd) |
+
+## Inhalt und Aufgaben
+
+- [Die Lieblingsspielzeug](https://www.sa2web.com/docs/en/user/favorites) Speichern von Links oder Inhalten. [Dokumenten- und Medienbibliotheken](https://www.sa2web.com/docs/en/user/library) Unterschieden nach Quelle und Wiederverwendung von Dateien. [Wissensbasis](21-knowledge.qmd) Erstellen Sie einen Index für Informationen, Abrufe und Fragen.
+- [Arbeitsfluss](19-workflow.qmd) Aufzeichnen und bearbeiten Sie die Betriebsschritte. [Automatisierung](19-workflow.qmd) Sortieren von Ausführungsfolge, Eingabe und Zeitplan.
+- [AI ist ein AI Agent.](20-agent.qmd) Akzeptieren Sie Benutzer Aufgaben. [WebAgents](22-webagents.qmd) Koordiniert mehrere AI Agenten um ein Ziel. [AI Nutzer von Agenten](https://www.sa2web.com/docs/en/admin/users#agent) ist die Art des Kontos, die von externen Agenten von AI zur Verbindung von Plattformen verwendet wird.

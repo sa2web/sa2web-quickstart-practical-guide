@@ -1,0 +1,31 @@
+# Zieladressen schützen
+
+Wenn ein Lieferant das Bestellsystem über einen Kooperationslink öffnet, wo kann er den Original URL noch sehen? Vergleichen Sie den gleichen Benutzer und bestellen Sie vor und nach der Änderung. Verwenden Sie einen Test URL ohne vorübergehende Ausweise. Erfassen Sie den Hostname und halten Sie die vollständigen Anmeldelinks aus Screenshots.
+
+## Rekordleistung vor dem Start
+
+Öffnen Sie vom Benutzerportal zum Testplatz einen Link zu den Daten, auf die immer wieder zugegriffen werden kann. Überprüfen Sie die lokale Adressleiste, die Remote-Toolbar und die Details auf der Seite. Nach der Buchpraxisseite ist nur das Anfragenformular verfügbar und überprüfen Sie die Details, wenn Sie eintreten, bitte ändern Sie die Teststelle mit einem internen Link.
+
+## Änderung der Standortkonfiguration
+
+1. In "Site-Management → Site-Listen" finden Sie die Teststelle.
+2. Öffnen Sie die "Site-Konfiguration" und finden Sie die verschlüsselte URL in den Basis-Einstellungen, den ursprünglichen Wert zu erinnern. Speichern Sie es, nachdem Sie es aktiviert haben, und öffnen Sie die Konfigurationsbestätigungs-Einstellung immer noch.
+3. Schließen Sie das ursprüngliche Testfenster, betreten Sie erneut das Benutzerportal und wiederholen Sie die vorherige Operation.
+
+![URL Verschlüsselungsoptionen in den Grundinstellungen der Website](/images/encrypt-url-checked.png){#fig-encrypt-url-checked}
+
+## Die Ergebnisse jeder Überprüfung
+
+| Überprüfungsort | Erwartetes Ergebnis | Wenn nicht wie erwartet |
+|---|---|---|
+| Fernbedienungsleiste und Links zu Details | Die ursprüngliche Zieladresse wird nicht direkt angezeigt | Überprüfen Sie, ob sich die Website geändert hat oder noch in der alten Sitzung ist |
+| In-Station-Sprungen und Log-ins | Ich war noch auf der Seite, die ich erwartet hatte. | Erfassen Sie die fehlgeschlagenen Sprungschritte und replizieren Sie die ursprüngliche Konfiguration |
+| Text und Downloaddateien | Suche nach Quellstationsnamen | Die amtliche Inhalte und die Dokumentation sind getrennt zu behandeln, siehe [Set der Seite-Steuerung](12-sites-inner-sites-config.qmd). |
+
+![Wie die Steueradresse nach dem erneuten Eintrag angezeigt wird](/images/encrypted-url.png){#fig-encrypted-url}
+
+Entwickler können auch einen detaillierten Link aus dem nativen Entwickler-Tool auswählen, um die Adressen in der Link-Eigenschaft zu vergleichen.
+
+![Überprüfen Sie die Link-Eigenschaften auf der Seite](/images/encryped-url-hrefs.png){#fig-encryped-url-hrefs}
+
+Schließlich bestätigt die Neuaufzeichnung des Out-of-Group-Kontos, dass die Bestellungen noch nicht sichtbar sind. URL Verschlüsselung ändert die Gruppenberechtigung oder die Geschäftsberechtigungen der Website selbst nicht. Wenn für diese Übung ein Kooperationslink erstellt wird, wird der Link nach dem Testen ausgesetzt und auf die Standard-Wiederherstellungsstelle gesetzt.

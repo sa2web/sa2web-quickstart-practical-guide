@@ -1,0 +1,188 @@
+# Comparar anúncios de dois sites com o WebAgents
+
+Antes de começar, escolha um anúncio claramente datado de cada um dos dois locais de teste. Mantenha os títulos originais, datas e links de origem. Quando a tarefa terminar, verifique cada coluna contra as suas anotações. Cuidado com anúncios com o mesmo título atribuído ao site errado.
+
+WebAgents trabalhar de acordo com os seus objetivos, alcance de acesso e requisitos de aceitação. O agente gerente é responsável pelo planejamento, atribuição e decisão do próximo passo. Quando uma página web é necessária para ser operada, o sistema abre os sites autorizados e sessões de forma passo a passo, executada por um agente web temporário. Cada passo é um processo de conversão, avanço e acesso aos registos dos resultados que foram preservados para o mesmo objetivo.
+
+| O que quero fazer | Selecionar |
+| --- | --- |
+| Leia ou opere páginas web remotas atuais | [O AI é um agente do AI.](20-agent.qmd) |
+| Realizar a mesma tarefa de uma página especificada de cada vez, ou executá-la em um processo fixo | [Tarefas e fluxos de trabalho cronometrados](https://www.sa2web.com/docs/en/ai/tasks#schedule) |
+| Dado um objetivo de resultado, o sistema coordena, executa e revisa vários sites conforme necessário | WebAgents |
+
+## Como é que vários agentes AI conseguem o mesmo objetivo?
+
+O último anúncio para os dois sites é uma comparação dos dois. Basta criar um alvo, especificar dois sites a que é permitido acessar e escrever o conteúdo que o formulário final irá conter.
+
+| Estágio | Quem é que vai fazer isso? | O que verificar neste caso |
+| --- | --- | --- |
+| Planejamento | Agente de Gestão | Identificar as duas fontes dentro do âmbito autorizado do trabalho de demarcação direcionado |
+| Leia a página web | Agente Web Temporário | Cada utilizador utiliza uma sessão no site designado para ler o título, data e fonte do anúncio |
+| Resumo | Agente Gerente Configure trabalho de acompanhamento | Gerar tabelas, manter fontes e marcar campos faltantes de resultados salvos |
+| Aceitação | Verificações de resultados do sistema por objectivos e normas de aceitação | Ambos os sites têm registos, títulos e datas que correspondem à página original |
+
+Um objetivo pode ser executado em várias rodadas, e cada rodada pode conter múltiplas tarefas. Os dois sites podem ser utilizados para avançar nas suas tarefas de leitura, e os resultados estão prontos para as necessidades dos dois sites. A ordem de execução real também é influenciada pelas instâncias disponíveis do navegador, sessões e listas de compartilhamento e compartilhamento.
+
+## Abre e encontre a entrada
+
+1. O administrador seleciona **Abilitação de serviços AI** (interface **Ativar AI** ) no **Gestão de AI → Configuração de gateway AI** e salva. Prepara um modelo de geração para um agente AI que possa ser utilizado, de acordo com as credenciais de verificação [Instruções de configuração de gateway](20-agent.qmd) e com a autorização do modelo.
+2. No **Gerenciamento de grupos de utilizadors → Lista de grupos de utilizador → Autenticação**, **O AI é um agente do AI.** e **Permitido o uso de WebAgents** são concedidos simultaneamente ao grupo de utilizadores-alvo. Confirmação adicional dos sites, espaços de trabalho, navegação em nuvem e permissões de chat.
+3. Salvado em **AI Gestão → WebAgents Gestão → Configuração de agente gerente** **Listações partilhadas e compartilhadas**. Quando você precisa executar as etapas da página web, confirme que existem navegadores que podem abrir o site de destino online. Os exemplos utilizados são baseados em registos e sessões existentes.
+4. Após o login do utilizador, o menu de cabeçalho é inserido no canto inferior esquerdo da página inicial **WebAgents**. O endereço da página é `/app/agent-goals`.
+
+Após a desativação do serviço AI, a interface de gestão **WebAgents Gestão** será cinzenta e exibida como um aviso de desativação. A página inicial do utilizador oculta a entrada e o acesso direto ao endereço original retornará à página inicial. Após a reabilitação, a entrada é restaurada conforme autorizado atualmente.
+
+## Crie um objetivo
+
+### Selecionar sites e contas
+
+Clique no **Novo objetivo**. Digite `{{` no campo de entrada ou clique no ícone **Insira o local** na parte inferior esquerda. Continua a escrever para filtrar pelo nome. Para este exercício, selecione o espaço de trabalho **Sala de Notícias A** primeiro, depois o site **Tabela de aviso B** SaaS. Substituir os seus próprios locais de teste.
+
+![Insertar espaço de trabalho, sites SaaS, sites internos e navegação em nuvem no menu do site](/images/v2/webagents-picker-en.png)
+
+Os sites inseridos através de um selector são automaticamente adicionados ao alcance de acesso deste alvo. A colher diretamente o nome do site ou outros objetivos do prompt não concederá permissão. Se tiver várias contas no mesmo site, verifique os nomes e contas do espaço de trabalho. Depois de remover a última etiqueta de um site, o sistema remove as permissões que são automaticamente adicionadas à etiqueta.
+
+::: {.callout-warning}
+**Guardar e executar**
+
+Os agentes da web podem enviar operações da web diretamente ao alvo. A primeira prática recomenda o uso de contas de testes apenas de leitura para escrever claramente operações não autorizadas. Não introduzir palavra-passes, códigos de validação ou tokens no prompt.
+:::
+
+### Tente executar um alvo trans-estação
+
+Comece com alvos de leitura apenas no local de ensaio. Use um selector para inserir duas etiquetas web e, em seguida, ajuste as seguintes instruções de acordo com o diretório real do site.
+
+```text
+Abre [test Workspace A] e [test SaaS website B] respectivamente para ver os respectivos diretórios de anúncios.
+O título do último anúncio para cada disco. A página é registrada tal como era quando foi mostrada a hora.
+O site é uma coleção de formulários internos que indicam de que site cada registo vem.
+Se não houver anúncio ou não houver prazo, notifique-se no resumo. Só os resultados internos são salvos.
+```
+
+No diagrama abaixo, as duas etiquetas vermelhas representam os sites selecionados, e o ícone do deslizador ao lado **2** indica que dois recursos alvo foram autorizados. A primeira prática mantém o **Corra uma vez.** e o modelo-alvo e a intensidade de pensamento são usados por padrão. O modelo selecionável depende do [Autorização do modelo de agente AI utilizado](https://www.sa2web.com/docs/en/ai/platform) e a intensidade do pensamento depende da capacidade do modelo.
+
+![O alvo de anúncio entre sites foi inserido em duas etiquetas de site, e o método de execução é executar uma vez](/images/v2/webagents-compose-en.png)
+
+### Preencha os critérios de aceitação e comece
+
+Clique no ícone do deslizador abaixo da caixa de entrada para abrir **Autorização, normas e orçamento** (Access, Critérios e Orçamento).
+
+1. Verifique se os dois locais de ensaio foram selecionados. Os sites citados no prompt não podem cancelar diretamente a seleção removendo primeiro a etiqueta correspondente.
+2. No número **Normas de aceitação**, escreva um requisito verificável para cada carta. Quando deixado em branco, o sistema usa os primeiros 4.000 caracteres do texto-alvo como padrão padrão. Os objectivos mais longos sugerem que os critérios-chave sejam listados separadamente.
+3. Está também disponível em inglês e francês. **Ciclo de verificação** Deixar em branco e clicar depois de verificar o orçamento acumulado. **Salve os Objetivos**. Se quiser executar apenas uma vez, confirme que a caixa de entrada abaixo ainda mostra apenas uma execução.
+
+Neste caso, podem ser utilizados os três seguintes critérios de aceitação.
+
+```text
+Os dois sites estão na mesma linha, cada um com uma página fonte.
+O título e a data da página são preservados, e a data da publicação não é mostrada.
+Escreva claramente sem aviso prévio, escreva claramente quando não for acessível e não adivinhe o conteúdo.
+```
+
+![Foram selecionados dois sites, cada um preenchendo uma série de normas de resultados de verificação, deixando em branco o ciclo de verificação, com o orçamento acumulado no fundo.](/images/v2/webagents-options-en.png)
+
+Após a armazenagem, procure pelo nome ou número em **Meu objetivo** (e.g. `GOAL-000001` ). Quando for necessária a adição, revisão ou restauração de informações ao alvo suspenso, podem ser reduzidas a **A ser processada** : O primeiro passo é verificar o [Execução e aceitação](https://www.sa2web.com/docs/en/ai/webagents#activity) para obter os resultados do ensaio e decidir se é possível a verificação do ciclo.
+
+### Regras de navegação na nuvem
+
+Ao selecionar um navegador em nuvem, selecione uma conexão direta do selector de site, uma instância de um servidor proxy disponível no navegador em nuvem ou um navegador web isolado autorizado, e preencha o endereço de início completo HTTP ou HTTPS. No **Autorização, normas e orçamento** é preenchida pelo menos uma entrada **Regras de navegação na nuvem**, uma para cada linha. As regras usam o denominador comum.
+
+| Exemplo de regras | Intervalo de correspondência |
+| --- | --- |
+| `https://docs.example.com/notices/*` | Especifica caminho a partir de `/notices/` sob o hospedeiro |
+| `https://*.example.com/news/*` | Subdomínios correspondentes e caminhos especificados. Adicione um artigo separado para visitar pessoalmente `example.com` |
+| `*` | Permite que todos os endereços HTTP ou HTTPS sejam validados pelo sistema. A regra deve ser preenchida numa única linha. |
+
+As regras de navegação em nuvem aplicam-se a rotas de navegação em cloud selecionadas. Espaço de trabalho, saltos dentro de sites SaaS e sites internos ao longo das definições do site e acesso às sessões atuais.
+
+Por exemplo, a página de início é `https://docs.example.com/notices/index.html` e a página de detalhes é `https://docs.example.com/notices/18.html` e uma regra no gráfico seguinte pode cobrir ambas as páginas. Se você clicar no anúncio para saltar para o mesmo host `/articles/18.html`, adicione-o separadamente `https://docs.example.com/articles/*`. Preencha o linker em **Regras da nuvem URL** e o endereço de partida ainda preencherá o endereço específico.
+
+![As regras para a navegação na nuvem permitem apenas os caminhos de notificação abaixo do docs.example.com](/images/v2/webagents-cloud-en.png)
+
+32 regras podem ser preenchidas no máximo. Não incluir fichas de consulta ou pontos nas regras. Quando o salto for rejeitado, verifique os protocolos, hospedeiros, portas e caminhos da página de destino real, e adicione o intervalo necessário.
+
+### Estabelecer ciclos e orçamentos
+
+Para verificar o anúncio uma vez por hora, clique no botão do relógio e preencha o **Ciclo de verificação** `60` para confirmar que o modo de execução muda a cada 60 minutos. Quando se construem novos alvos, a palavra "prompte" é usada a cada 60 minutos: o início da curva também identificará o ciclo. Recomenda-se adicionar apenas os anúncios recém-admissos após a montagem da roda, sem a nova marcação do cilindro inalterado e indicando se é necessário notificar novamente.
+
+| Postos orçamentais | Como compreender | Verifique primeiro quando o volume for alto |
+| --- | --- | --- |
+| - É um bom trabalho. | O número de vezes que uma tarefa é executada. Uma rodada pode incluir várias páginas web de programação, leitura e revisão | Repetido re-testing, solicitações para verificar vários sites uma vez |
+| Modelo de chamadas | Podem ser executados vários modelos solicitados ao mesmo tempo | A página procura o âmbito, as condições de julgamento e as condições de encerramento |
+| Títulos | Gestor e Agente Web compartilhar para gravar a quantidade real de chamadas devolvidas | Seja uma página completa, um longo pedaço de papel ou uma grande quantidade de história |
+
+**Orçamento acumulado** O primeiro é o uso da roda. **Orçamento adicional para cada rodada** O número de tiros pode ser limitado ao máximo dos respectivos limites cumulativos. Os números abaixo são apenas um exemplo, sendo que o valor inicial real é atribuído pelo administrador.
+
+![O máximo acumulado é de 32 execuções, 128 chamadas de modelo e 256000 tokens, com cada rodada limitada a 8, 24 e 48000 respectivamente](/images/v2/webagents-budget-en.png)
+
+Por exemplo, 32 execuções cumulativas permitidas foram usadas 29 vezes. Mesmo que a nova rodada seja até 8 vezes, só restam 3 vezes. O modelo de pedido emitido pode resultar no uso real de tokens exceder o limite. Os objectivos do ciclo são a replicação dos resultados do trabalho que ainda é válido e a reabastecimento do trabalho que tenha expirado ou que falte conforme necessário.
+
+### Envio de notificações e pedidos de revisão
+
+Digite `[[` na mensagem de destino ou de suplemento, procure o destinatário pelo nome de utilizador, apelido ou nome de grupo e selecione **Enviar notificações** ou **Solicitação de revisão**. A mensagem está claramente escrita no aviso e se é necessário esperar a revisão. O utilizador também pode selecionar a operação primeiro e depois procurar o destinatário.
+
+- **Enviar notificações** O próximo passo é enviar uma mensagem de chat normal e continuar.
+- **Solicitação de revisão** Durante a sessão será gerada uma carta de revisão. Dependendo das etapas da revisão, os resultados serão esperados e o conteúdo aprovado pela revisão será utilizado após a aprovação. Quando a recusa, o prazo ou a permissão forem alterados, o cartão e a página de execução serão verificados.
+
+Utilize as pessoas ou grupos autorizados a receber este conteúdo. Para mais informações sobre as autorizações e as notificações de sessões criadas, ver [Chats no aplicação](18-chat.qmd) e [Alertas de mensagens e solução de problemas](18-chat.qmd).
+
+## Visualizar execução e aceitação
+
+Abra o alvo recém-salvado e veja **Planejamentos e elementos de trabalho** (Plan e trabalho). A seguir, um exemplo da aplicação. O planeamento e a leitura do espaço de trabalho A foram concluídos e o site B ainda está em funcionamento. O lado direito mostra a primeira roda, que foi usada em três execuções e sete chamadas modelo.
+
+![A página de execução mostra duas das três tarefas concluídas, o site B está em execução e o lado direito mostra as rodadas e o uso cumulativo](/images/v2/webagents-exec-en.png)
+
+**Verifique a fonte e veja o resumo ao receber.** O primeiro passo é iniciar duas páginas web, que são o site de controlo, o original e a data do anúncio. Se o site B voltar à página de login, a conta será reiniciada. O utilizador não pode ler o log e a interface de utilizador sem aviso prévio e deve registar os logs separadamente para evitar que o log-in seja considerado errado como não atualizado.
+
+- **Planejamentos e elementos de trabalho** A primeira fase do projecto será a planeamento, as operações na web, o processamento interno e a revisão. Os passos são ver as ferramentas que foram gravadas, devolver e receber informações. Quando o modelo fornece conteúdo de pensamento que pode ser exibido, pode ser visualizado na chamada de modelo correspondente. Clique no **Atenção** para selecionar as etapas a serem processadas.
+- Quando os passos da página web são executados, uma prévia em tempo real aparece se um item de trabalho foi criado que pode ser compartilhado. Arraste ajuste de borda, clique em previsão para abrir uma página compartilhada na nova página de tag. Apenas envie links para pessoas que tenham o direito de ver a página atual.
+- **Resultados e evidências** Fonte e resultado verificáveis. Os campos que exigem provas baseadas na web devem ser mantidos na página original. Para escrever um resumo, reescrever ou formatar a conversão num pedido de entrega posterior, o sistema pode conservar a evidência original e, em seguida, processar o resultado.
+- Quando você escrever uma página da Web que é explicitamente solicitada, verifique a resposta do site para esta etapa. Se precisar publicar uma revisão, escreva quais páginas visitar, quais campos verificar e como terminar quando não estiver disponível. Quando encontrar uma incerteza de retorno ou uma ruptura de janela, verifique o estado real do local alvo e decida se o fazer novamente. O conteúdo enviado, publicado ou enviado é registado no sítio web de destino. Se for necessário retirar, por favor, processá-lo no local de destino.
+
+Após a página de tag do utilizador ser fechada, a interface do administrador pode continuar a ser sintonizada. As páginas web funcionam usando instâncias de navegador e sessões eficazes. Quando a instância está offline ou reiniciada, o sistema recicla recursos de acordo com o estado de funcionamento e reorganiza o trabalho retornable de acordo com as condições de recuperação. Reabra o alvo para ver os registos e acompanhamento.
+
+## Adicionar pedidos, pausa e parada
+
+| Ação | Como utilizar |
+| --- | --- |
+| **Após a próxima rodada** (Seguir) | Na execução, a mensagem é enviada como um suplemento, que é classificado por padrão após a rodada atual e exibido acima da caixa de entrada. Uma vez concluído o objetivo único, podem ser inseridos requisitos adicionais sob o objetivo original, combinando os resultados da rodada anterior para iniciar a próxima rodada. A sequência de requisitos complementares para os objectivos do ciclo é tratada durante a programação subsequente |
+| **Ajustar a roda corrente** (Steer) | Clique na mensagem a tratar ao lado da mensagem complementar **Ajustar a roda corrente**. Após a retirada do item de trabalho em curso e a publicação da lista, o sistema reorganiza o trabalho inacabado de acordo com os novos requisitos, citando resultados verificados. |
+| **Re-exercício conforme previsto originalmente** | Após a realização do objetivo único, é aberta uma nova rodada, conforme solicitado na página de detalhes. Registos históricos mantidos, juntamente com o orçamento acumulado restante |
+| **Correr instantaneamente** | O alvo cíclico pode ser ativado com antecedência na página de detalhes enquanto espera a próxima verificação |
+| **Suspensa / restaurada** | Após a suspensão, pare de continuar a agendar. Após a conclusão da autorização, orçamento ou informação, pode continuar num estado de recuperação permitido |
+| **Parar a tarefa de um agente da web AI** | Em **Planejamentos e elementos de trabalho** parar uma tarefa da web a ser executada. Outras etapas independentes ainda abertas |
+| **Parem o Objetivo** | Terminar o calendário de acompanhamento do objectivo e solicitar uma retirada no caminho. Uma cópia pode ser criada usando **Copie o objetivo** quando uma tarefa precisa ser resetada de acordo com o mesmo pedido |
+
+### Como escolher o próximo passo
+
+- **Compare datas após o fim desta rodada**. Os anúncios recém-lançados indicam qual atualização está a ser enviada para o site. Mantenha o vapor na próxima rodada, e deixe a roda terminar a coleção primeiro.
+- **Found the wrong round of the exam**. Envie uma mensagem para ver apenas o anúncio do sistema, puxe o link da campanha de marketing e clique no link ao lado da mensagem de fila para ajustar o esboço atual. As operações concluídas da página web não serão revogadas como resultado.
+- **Adding a third site**. As mensagens adicionais só podem se referir a sites autorizados pelo alvo atual. Ao expandir, use o modelo para modificar o modelo ou copie o modelo-alvo para verificar novamente o site, o ciclo e o orçamento. A cópia é executada de forma independente e requer a re-confirmação da autorização, sem herdar os resultados dos objectivos originais.
+- **Pode continuar mais tarde.**. Primeira pausa e espera pelo fim da operação. O alvo não pode ser restaurado depois de ser parado.
+
+A palavra-alvo é de 12.000 caracteres ou mais, enquanto o suplemento requer 4.000 caracteres ou menos.
+
+## Gestão e acompanhamento
+
+Digite a interface de administração **AI gestão → WebAgents gestão**. Cada bloco usa permissões de função de administrador independentes.
+
+| Blocos | Permissões de função | Operações de gestão executáveis |
+| --- | --- | --- |
+| **Lista de objetivos** | WebAgents Gestão | Selecione pelo utilizador ID e status. Acesso a elementos de trabalho detalhados, execução de registos de histórico e gestão, suspensão ou suspensão de objetivos conforme necessário |
+| **Configuração do agente de gerenciamento** | Configuração do agente de gerenciamento | Estabelecer o orçamento padrão para novos objectivos, o número de propostas para cada plano, o número máximo de falhas para cada item de trabalho e adicionar instruções adicionais para cada fase. A nova aquisição utiliza a mais recente estratégia após o lançamento |
+| **Listações partilhadas e compartilhadas** | Configurações de execução de agente | Modificado no topo do **Configuração do agente de gerenciamento**. Os nomes e nomes são compartilhados com o agente de mão, o agente de fluxo de trabalho e as atribuições oportunas. Após a redução do contingente, a liberação gradual da ocupação está a ser implementada. |
+| **Agente que realiza o controlo** | Agente que realiza o controlo | Veja o número de ocupações e possibilidades, trabalho a ser obtido, total de instâncias on-line, backup e **Execução e restauração de registos**. Monitorar as atualizações das páginas atuais a cada 15 segundos |
+
+A lista-alvo, os detalhes do alvo e os registos de execução e recuperação podem ser alterados para 10, 20 ou 50 itens por página. Ao visualizar o registo, o número de destino, o número do item de trabalho e o número de execução são usados para ver os passos que o utilizador vê.
+
+## Perguntas frequentes
+
+| Sintoma | O que verificar primeiro |
+| --- | --- |
+| Não consigo encontrar um menu WebAgents ou gerenciar página cinza | O portal AI está ativado? Os utilizadores precisam ter tanto as permissões de agente AI como de WebAgents. |
+| Sites não podem ser selecionados, passos de página não podem alinhar ou entrar | Verifique autorização de grupo de utilizadors, servidores proxy selecionados ou rotas de isolamento, instâncias de navegador on-line, nomes compartilhados e status de login de contas do site |
+| Promover regras de endereço de navegação em nuvem para ser vazio ou não combinado | As novas regras, protocolos, hospedeiros, portas e caminhos estão a ser verificados. Use um selector de site para confirmar a rota e endereço de partida |
+| Não apresentação ou aceitação de resultados | O passo de falha é verificar campos ou evidências faltantes. O formato dos campos a citar, a origem da página e as datas, moedas, unidades, etc. Rationalizar os campos desnecessários e restringir a faixa de pesquisa |
+| Indicação de um orçamento acumulado ou esgotado | Na visão geral da execução, veja o uso acumulativo e atual da roda, confirme o prazo de execução, ligue o modelo ou o token e ajuste em **Configurações orçamentais**. O modelo de utilização do agente gerente e os passos web estão ambos incluídos no orçamento-alvo |
+| Pronto para atingir o limite de chamada de modelo de execução única | O limite atual é de 128 chamadas por rodada. Primeiro, restringir o intervalo de tarefas do mesmo passo, escrever a localização e as condições de parada, e, em seguida, retomar a execução |
+| Não há progresso ou risco de representação após o reinicio do processo | São controladas as operações anteriores e subsequentes do mesmo item de trabalho em **Execução e restauração de registos**. A revisão do site e o conteúdo real da ação escrita são verificados antes de decidir se restaurar ou restaurar o site |

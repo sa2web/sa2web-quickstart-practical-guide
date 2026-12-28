@@ -1,0 +1,31 @@
+# Proteger las URL de destino
+
+Cuando un proveedor abre el sistema de pedidos a través de un enlace de colaboración, ¿dónde puede ver el original URL? Comparar el mismo usuario y ordenar antes y después del cambio. Utilice una prueba URL sin credenciales temporales. Graba el nombre del host y mantenga los enlaces completos de inicio de sesión fuera de las capturas de pantalla.
+
+## Rendimiento récord antes del lanzamiento
+
+Desde el portal de usuario hasta el sitio de ensayo, abra un enlace a los detalles a los que se pueda acceder repetidamente. Compruebe la barra de direcciones local, la barra de herramientas remota y los detalles de la página. Siguiendo la página de práctica del libro, sólo está disponible el formulario de consulta, y compruebe los detalles cuando se entre, por favor cambie el sitio de prueba con un enlace interno.
+
+## Modificar la configuración del sitio
+
+1. En "Gestión del sitio → Listas de sitios" se puede encontrar el sitio de prueba.
+2. Abre la "Configuración del sitio" y encuentra el URL encriptado en las configuraciones básicas, recuerde el valor original. Guardarlo después de activarlo y volver a abrir la configuración de confirmación de configuración todavía está allí.
+3. Cierre la ventana de prueba original, vuelva a entrar en el portal de usuario y repita la operación anterior.
+
+![URL Opciones de cifrado en las configuraciones básicas del sitio](/images/encrypt-url-checked.png){#fig-encrypt-url-checked}
+
+## Los resultados de cada verificación
+
+| Verificación de la ubicación | Resultado esperado | Si no es lo esperado |
+|---|---|---|
+| Barras de herramientas remotas y enlaces a los detalles | La dirección de destino original no se muestra directamente | Compruebe si el sitio ha cambiado o sigue en la sesión anterior |
+| Salto en la estación y inicio de sesión | Aún de vuelta a la página que esperaba | Graba los pasos de salto fallidos y replica la configuración original |
+| Textos de página y archivos de descarga | Buscar los nombres de las estaciones de origen | El contenido oficial y la documentación deben tratarse por separado, véase [Configuración de controles de página](12-sites-inner-sites-config.qmd). |
+
+![Cómo mostrar la dirección de control después de la reentrada](/images/encrypted-url.png){#fig-encrypted-url}
+
+Los desarrolladores también pueden seleccionar un enlace detallado de la herramienta de desarrollo nativa para comparar las direcciones en la propiedad de enlace.
+
+![Compruebe las propiedades del enlace en la página](/images/encryped-url-hrefs.png){#fig-encryped-url-hrefs}
+
+Por último, el re-registro de la cuenta fuera del grupo confirma que las entradas de pedidos aún no son visibles. URL el cifrado no cambiará la autorización de grupo o los permisos de negocio del sitio en sí. Si se crea un enlace colaborativo para este ejercicio, el enlace se suspende después de la prueba y se establece en el sitio de recuperación predeterminado.

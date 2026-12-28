@@ -1,0 +1,113 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - labs/orders.html
+
+book:
+  title: "Sa2web Schnellstart und Praxisleitfaden"
+  subtitle: "Zweite Auflage · Vom ersten Auftrag zur Automatisierung mit KI-Agenten"
+  author: "Alex Mercer"
+  date: today
+  cover-image: images/cover.png
+  favicon: images/favicon.svg
+  site-url: "https://www.sa2web.com/"
+  search: true
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - part: "Teil 1 · Bereitstellung und Anwendungszugriff"
+      chapters:
+        - chapters/01-install-deploy.qmd
+        - chapters/02-cloud-browser.qmd
+        - chapters/03-saas-browser.qmd
+        - chapters/04-collaboration.qmd
+        - chapters/05-multi-account.qmd
+        - chapters/06-inner-sites.qmd
+        - chapters/07-users-permissions.qmd
+    - part: "Teil 2 · Zugriffsschutz und Anpassung"
+      chapters:
+        - chapters/08-target-url-protection.qmd
+        - chapters/09-watermark.qmd
+        - chapters/10-record-replay.qmd
+        - chapters/11-mcp.qmd
+        - chapters/12-sites-inner-sites-config.qmd
+        - chapters/13-site-customization.qmd
+    - part: "Teil 3 · Entwicklung und Authentifizierung"
+      chapters:
+        - chapters/14-script-api.qmd
+        - chapters/15-passkey.qmd
+    - part: "Teil 4 · Netzwerk, Datenschutz und Zusammenarbeit"
+      chapters:
+        - chapters/16-network.qmd
+        - chapters/17-dlp.qmd
+        - chapters/18-chat.qmd
+    - part: "Teil 5 · Automatisierung und Agenten"
+      chapters:
+        - chapters/19-workflow.qmd
+        - chapters/20-agent.qmd
+        - chapters/21-knowledge.qmd
+        - chapters/22-webagents.qmd
+    - part: "Teil 6 · Betrieb und Anhänge"
+      chapters:
+        - chapters/23-operations.qmd
+        - chapters/a-troubleshooting.qmd
+        - chapters/b-glossary.qmd
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles/sa2web.scss]
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-copy: true
+    code-overflow: wrap
+    link-external-newwindow: true
+    smooth-scroll: true
+  pdf:
+    documentclass: scrbook
+    babel-lang: german
+    classoption: "provide=*"
+    pdf-engine: xelatex
+    filters:
+      - filters/pdf-code.lua
+    include-in-header: styles/preamble.tex
+    toc: true
+    number-sections: true
+    #fig-pos: 'H'
+    header-includes: |
+      \usepackage{graphicx}
+      \usepackage{eso-pic}
+
+
+      \AtBeginDocument{
+        \thispagestyle{empty}
+        \AddToShipoutPictureBG*{
+          \AtPageLowerLeft{
+            \includegraphics[width=\paperwidth, height=\paperheight]{images/cover.pdf}
+          }
+        }
+        \null\newpage
+      }
+    geometry:
+      - top=22mm
+      - bottom=24mm
+      - left=22mm
+      - right=22mm
+  docx:
+    toc: true
+    number-sections: true
+    filters:
+      - filters/docx-layout.lua
+  epub:
+    toc: true
+    number-sections: true
+    css: styles/epub.css
+
+lang: de
+crossref:
+  fig-title: "Abbildung"
+  tbl-title: "Tabelle"
+execute:
+  freeze: auto

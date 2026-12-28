@@ -1,78 +1,133 @@
-# Bật Đa tài khoản (Multi-Workspace Browsing)
+# Chuyển tài khoản nghiệp vụ bằng không gian làm việc
 
-## Mục tiêu
+Nếu cùng một khách hàng phải chuyển đổi rõ ràng giữa hai cửa hàng, tạo ra một không gian thử nghiệm, tương ứng. Mỗi không gian ghi lại tên cửa hàng, tài khoản và ví dụ trình duyệt.
 
-Sử dụng không gian làm việc (workspace) để quản lý tài khoản kinh doanh cố định, môi trường trình duyệt cố định và truy cập cộng tác đa user.
+Mỗi không gian làm việc mở một môi trường trình duyệt cố định. Trên trang **Orders**, tạo **Day shift** cho ca ngày và **Night shift** cho ca đêm. Gắn mỗi ca với một phiên trình duyệt riêng.
 
-Khi cùng một trang cần nhiều tài khoản hoặc danh tính, hãy tạo nhiều không gian làm việc cho trang đó. Khi user frontend vào các không gian làm việc khác nhau, họ thực tế đang dùng môi trường trình duyệt từ xa và tài khoản khác nhau.
+Chỉ cần tạo Workspace trước [Đăng ký trang web](03-saas-browser.qmd) và không cần phải tạo ra phân loại tài khoản SaaS trước. Nếu bạn muốn hệ thống phân bổ tài khoản kinh doanh cho người dùng theo phân loại, hãy xem [Trang SaaS](03-saas-browser.qmd):
 
-## Kế hoạch Không gian làm việc
+## Pre-configuration
 
-Bạn có thể chia không gian làm việc theo khu vực, dòng nghiệp vụ, cửa hàng hoặc khách hàng, ví dụ:
+Trang này là ví dụ về hai phiên của hệ thống đặt hàng. Mỗi lớp học vào buổi sáng và buổi tối sử dụng một ví dụ trình duyệt. Người quản lý đăng nhập trang web của doanh nghiệp trong trình duyệt tương ứng, và mở cửa cho hai nhóm riêng. Các hình ảnh dưới đây sử dụng các dữ liệu ví dụ sau đây:
 
-```text
-Thương mại điện tử Mỹ A
-Thương mại điện tử Mỹ B
-Thương mại điện tử EU C
-```
+| Không gian làm việc | ID trình duyệt | Nhóm | Mục tiêu xác minh |
+| --- | --- | --- | --- |
+| Day shift | `orders01` | Day team | Chỉ thấy Day shift trong Orders. Khi mở, kiểm tra tài khoản ca ngày. |
+| Night shift | `orders02` | Night team | Chỉ thấy Night shift trong Orders. Khi mở, kiểm tra tài khoản ca đêm. |
 
-Điều này cho phép các không gian làm việc khác nhau đăng nhập cùng một trang với tài khoản khác nhau và tránh xung đột tài khoản.
+- Trong [Danh mục và trang web](03-saas-browser.qmd) xác nhận có một hệ thống đặt hàng của Apple trong phân loại Apple trong dịch vụ khách hàng, mà địa chỉ có thể truy cập từ môi trường trình duyệt mục tiêu.
+- Trong [Quản lý máy và trình duyệt](02-cloud-browser.qmd) chuẩn bị ví dụ, ghi lại địa chỉ máy và ID trình duyệt. Các trường hợp tương ứng được chọn khi các lớp khác nhau cần phải đăng nhập tự do.
+- Người quản trị cần phải xóa quyền xóa danh sách Workspace. Mở trang web kinh doanh từ giao diện quản lý cũng cần phải có quyền đăng nhập và quản lý Workspace, các thành viên quản lý và quyền quản lý nhóm người dùng tương ứng cần được ủy quyền. Có thể kiểm tra tại [Danh sách quyền hạn](https://www.sa2web.com/docs/vi/admin/users#admins-and-roles).
 
-## Tạo Không gian làm việc
+## Tạo và bật Workspace
 
-Điều kiện tiên quyết: trang đã được tạo và bạn có quyền **Quản lý không gian làm việc**.
+### Tìm trang web liên quan
 
-Đi đến:
+Nhập vào **Quản lý trang web → danh sách Workspace** và tìm kiếm theo tên trang web hoặc địa chỉ web. Ví dụ như `Orders`, tìm `https://orders.example.com/` dòng, click vào các dòng màu xanh trong hàng Workspace.
 
-```text
-Quản lý không gian làm việc > Danh sách không gian làm việc
-```
+![Không gian làm việc trong giờ và giờ tối của trang Orders trong danh sách Workspace, thêm màu xanh lá cây để thêm không gian](/images/v2/workspaces-list-en.png)
 
-Danh sách không gian làm việc hiển thị, như hình @fig-workspace-list.
+Chữ hình hiển thị danh sách sau khi tạo. Các nhãn màu xanh cho thấy cắm bật cắm, và các nhãn màu xám cho thấy cốc ngừng sử dụng cắm. Một dòng có thể có nhiều không gian, và mỗi tên bên cạnh có nút hoạt động riêng của mình. Khi lần đầu tiên thêm vào, bạn chỉ cần tìm các dòng chữ + chữ trên trang web.
 
-![Sa2web workspace list](/images/workspace-list.png){#fig-workspace-list}
+### Đền tên và gắn máy duyệt
 
-Sau khi chọn trang, nhấn nút "![](/images/add-workspace.png){width=40px}" để mở hộp thoại thêm không gian làm việc, như hình @fig-add-workspace-dialog.
+![Tạo Day shift cho trang web 12, chọn trình duyệt orders01 đang chạy và bật](/images/v2/workspaces-add-en.png)
 
-![Sa2web add workspace](/images/add-workspace-dialog.png){#fig-add-workspace-dialog}
+| Trường | Ví dụ | Làm thế nào để lấp đầy |
+| --- | --- | --- |
+| Website ID (tạm dịch: SITE ID) | `12` | Các trang web được chọn từ trang trước sẽ tự động được đưa vào, chỉ đọc. Nếu bạn chọn website sai, hãy quay lại danh sách và chọn lại |
+| Workspace Name | `Day shift` | Cần thiết, người dùng sẽ hiển thị tên này ở đầu tiên. Sử dụng tên của các nhóm, dự án hoặc cửa hàng có thể phân biệt |
+| Navigator | `192.0.2.10:9000 (orders01) - running` | Phải chọn. Kiểm tra địa chỉ, cổng, ID trình duyệt và trạng thái hoạt động, đặc biệt là chú ý đến nhiều trường hợp trên cùng một máy tính |
+| Status | Active | Khi xây dựng, máy bơm được cố định ngừng hoạt động. Chọn động trên |
 
-Nhập tên không gian làm việc, chọn thể hiện trình duyệt và lưu.
+Nhấp vào "Họ" để lưu "Họ", quay lại danh sách, kiểm tra tên và trạng thái không gian. Đưa thêm giờ trễ, vẫn cần nhấn vào + + từ dòng trong hệ thống đặt hàng, điền `Night shift` và chọn `orders02`.
 
-Sau khi lưu, nhấn nút "![](/images/login.png){width=20px}" để vào trang đăng nhập và truy cập của không gian làm việc đó, sau đó đăng nhập trang mục tiêu, như hình @fig-workspace-list2.
+::: {.callout-warning}
+**Kiểm tra quyền cho toàn bộ trạm trước khi thêm không gian**
 
-![Sa2web workspace list after adding workspace](/images/workspace-list2.png){#fig-workspace-list2}
+Các nhóm người dùng đã được cấp phép cho toàn bộ trang web, và không gian mới cũng nằm trong phạm vi quyền hạn. Nếu bạn muốn đăng nhập và kiểm tra doanh nghiệp trước, hãy thay đổi nhóm người dùng liên quan thành không gian chỉ có quyền hiện tại. Không chỉ dựa vào việc cắm xe để cách ly không gian chưa mở.
+:::
 
-## Cấp quyền Nhóm
+### Đăng nhập trang web kinh doanh
 
-Cấp quyền không gian làm việc cho user kinh doanh trong nhóm.
+1. Tìm thẻ Bạch Dương và Nhóm Bạch Dương, click vào thẻ này để đăng nhập vào thẻ Bạch Hải. Các liên kết địa chỉ trong danh sách sẽ mở địa chỉ trực tiếp, và hãy sử dụng nút đăng nhập của riêng Workspace để xác minh môi trường gắn kết.
+2. Kết thúc đăng ký kinh doanh và xác minh cần thiết trong trình duyệt mở. mở tài liệu cá nhân của trang web kinh doanh, kiểm tra tên người dùng, tổ chức hoặc cửa hàng và xác nhận có thể xem nội dung cần thiết cho lớp học.
+3. Thiết lập trang, truy cập từ cùng Workspace để kiểm tra cuộc họp có còn hiệu quả không. Theo các bước tương tự, xác minh không gian giờ, xác nhận hai không gian sử dụng danh tính dự kiến của riêng mình.
 
-Đi đến:
+Tên Workspace chỉ được sử dụng để xác định các cửa hàng. Thay đổi tên chỉ đọc chữ không thay đổi quyền hoạt động trong hệ thống đặt hàng. Khi bạn chỉ cần đọc truy cập, hãy sử dụng tài khoản có quyền đọc-chỉ trên trang web của doanh nghiệp.
 
-```text
-Quản lý nhóm > Không gian làm việc
-```
+## Nhóm người dùng cho phép và xác minh
 
-Điều này mở trang cấp quyền không gian làm việc, như hình @fig-workspace-group.
+Nhập vào **Quản lý nhóm → Danh sách nhóm** để tìm các nhóm nhóm, click vào các nhóm người dùng để thêm thành viên và lưu. Trở lại danh sách nhóm người dùng, nhấp vào nút Workspace của cùng nhóm, tìm hệ thống đặt hàng theo tên trang web hoặc địa chỉ.
 
-![Sa2web workspace authorization](/images/workspace-group.png){#fig-workspace-group}
+### Chỉ mở không gian chỉ định
 
-Nếu bạn chọn **Chọn tất cả không gian làm việc** ở góc trên bên phải của một trang, cả không gian làm việc hiện có và tương lai dưới trang đó đều được cấp quyền cho nhóm hiện tại. Nếu bạn chỉ muốn công khai một số không gian làm việc, hãy chọn riêng lẻ.
+Nhóm trắng chỉ cần `Day shift`. Nếu ban đầu là quyền toàn bộ trang web, hãy xóa "Tất cả các không gian được chọn" ở góc trên bên phải của trang web, chọn riêng `Day shift` và giữ `Night shift` không được chọn, và nhấp vào "Save" bên dưới trang.
 
-Khi user vào trang chủ Sa2web, các không gian làm việc xuất hiện, như hình @fig-workspace-access. Mở rộng trang và nhấn **Truy cập** để mở không gian làm việc tương ứng.
+![Nhóm trắng chỉ chọn Day shift, Night shift không được chọn, góc trên bên phải không mở toàn bộ quyền đặt](/images/v2/workspaces-group-en.png)
 
-![Sa2web workspace access](/images/workspace-access.png){#fig-workspace-access}
+Nhóm lớp tối chỉ được chọn `Night shift` theo cách tương tự. Nhóm cần sử dụng nhiều không gian được chỉ định, có thể được chọn từng người. Khi sửa đổi kết quả nhiều trang, trước khi chuyển mã trang hoặc tìm kiếm các trang khác, hãy lưu trang hiện tại và quay lại kiểm tra.
 
-## Cô lập Mạng
+### Open Workspace toàn bộ trạm
 
-Khi các tài khoản khác nhau cần môi trường mạng khác nhau, hãy kết hợp:
+Nếu một nhóm cần truy cập **Tất cả các không gian hiện có và tiếp theo** dưới hệ thống đặt hàng, hãy chọn "Tất cả các không gian được chọn" ở góc trên bên phải của trang web và lưu lại. Dưới đây là một cách để mô tả một cách khác để cấp phép với cùng một nhóm. Nếu bạn chỉ cần truy cập vào nhóm trống, hãy giữ lại cài đặt của phần trước.
 
-- Proxy Cloud Browser.
-- Mạng cô lập Cloud Browser.
-- Thể hiện trình duyệt và cấu hình khác nhau.
+![Select All Workspaces trong góc trên bên phải để chọn Orders](/images/v2/workspaces-all-en.png)
 
-## Danh sách Kiểm tra Chấp nhận
+**Làm thế nào để phân biệt hai loại ủy quyền?** Nhấp vào "Tất cả các không gian được chọn" sau đó, các lựa chọn của các không gian đơn lẻ dưới đây sẽ được xóa và hệ thống sẽ lưu giữ quyền cho một toàn bộ trạm. Khi tất cả các không gian hiện có trong từng lựa chọn, góc trên bên phải cũng có thể hiển thị đã được chọn, nhưng các không gian vẫn được giữ trong các lựa chọn, hệ thống lưu giữ các quyền từng mục. Khi tiếp theo thêm không gian, phạm vi truy cập của hai người sẽ khác nhau.
 
-- [ ] Mỗi không gian làm việc ánh xạ đúng tài khoản.
-- [ ] User chỉ thấy không gian làm việc được cấp quyền.
-- [ ] Cấu hình trình duyệt và mạng khớp kỳ vọng.
-- [ ] Trạng thái đăng nhập có thể dùng liên tục.
+### Đăng bằng từ đầu người dùng
+
+1. Login với nhóm trắng [Người dùng thông thường](07-users-permissions.qmd)  `https://<APP_DOMAIN>/app/login` để tìm được các dịch vụ khách hàng (Workspace).
+2. Nhấp vào order system card để mở danh sách. Đảm nhận chỉ hiển thị `Day shift` và một bộ môi trường hiển thị `Browser-orders01`. Nhấp vào mũi tên truy cập vào mũi tên bên phải của dòng.
+3. Kiểm tra danh tính đăng nhập thực tế và hoạt động có thể được thực hiện trên trang web kinh doanh. Sau đó, bạn đăng nhập riêng vào tài khoản của nhóm đêm, xác nhận hiển thị `Night shift` và `Browser-orders02`.
+
+![Trang chủ của người dùng mở Orders sau khi hiển thị Day shift và Browser-orders01, bên phải là access arrows](/images/v2/workspaces-home-en.png)
+
+Nếu cùng một người dùng thấy hai lối vào, hãy kiểm tra người dùng đã tham gia **Tất cả nhóm người dùng**. Một nhóm chỉ chọn lớp trắng, một nhóm khác cho phép cả trạm hoặc giờ tối, người dùng vẫn có thể thấy hai không gian. Các thông tin về việc đăng nhập lại sau khi điều chỉnh được xác minh, xem chi tiết [Quản lý nhóm](07-users-permissions.qmd):
+
+## Cấu hình và bảo trì hàng ngày
+
+| Thao tác | Trường hợp sử dụng |
+| --- | --- |
+| Pencil edit pencil | Thay đổi tên không gian, kết nối trình duyệt hoặc trạng thái bật. Save trước khi xác minh tên không gian đang được chỉnh sửa |
+| Đường xe định vị | Điều chỉnh các server đại diện, vùng thời gian, từ nhạy cảm, chặn địa chỉ và các thiết lập Script trong không gian. Chỉ cần điều chỉnh một lần, và kiểm tra nhập cảnh phù hợp |
+| Biểu tượng phát hành xanh | Xem phiên Workspace đã được khởi động để ghi lại |
+| Red Peel Scrape Tray | Tẩy sạch dữ liệu trình duyệt trong không gian. Thông báo cho người dùng lưu công việc trước khi hoạt động, xác nhận không gian và trường hợp, và kiểm tra lại trạng thái đăng nhập sau khi hoàn thành |
+| `</>` Quản lý API tùy chỉnh của cục cục cột | Xem và duy trì tên API của không gian, đường trang, thời gian qua và trạng thái bật. Không cần thiết thiết lập không gian mở lần đầu tiên |
+| Green Arrows Login | Nhập vào môi trường trình duyệt tương ứng, đăng nhập trang web kinh doanh hoặc kiểm tra cuộc họp từ phía người quản trị |
+| Thùng rác đỏ loại bỏ thùng rác | Xóa quyền của Workspace và các nhóm người dùng riêng biệt của nó. Khi vẫn được trích dẫn [Nội dung hợp tác](04-collaboration.qmd) cần phải xử lý các trích dẫn trước |
+
+### Thay thế ví dụ về trình duyệt
+
+Ví dụ, nhóm trắng phải chuyển từ `orders01` sang `orders03`. Trước tiên ghi lại ID trình duyệt gốc, xác nhận các trường hợp mới có thể truy cập hệ thống đặt hàng và sắp xếp việc lưu trữ cho người dùng trong nhóm. Thiết lập không gian trống, chọn các ví dụ mới và lưu lại. Không giả định trạng thái đăng nhập của trường hợp gốc sẽ tự động di chuyển.
+
+Trước tiên, kiểm tra danh tính doanh nghiệp của các trường hợp mới từ giao diện quản lý login và nhập vào, sau đó cho phép người dùng trong nhóm trắng tái nhập, xác nhận môi trường hiển thị `Browser-orders03` và các nhóm cuối vẫn đang sử dụng `orders02`. Nếu [Setting website update](https://www.sa2web.com/docs/vi/admin/sites#refresh), đồng thời kiểm tra xem địa chỉ cập nhật có sẵn trong môi trường mới không.
+
+### Lấy lại quyền truy cập
+
+Khi chỉ hủy truy cập một nhóm, bạn sẽ xóa và lưu các quyền tương ứng trong workspace của nhóm. Nếu trước đó là quyền toàn bộ trang, bạn phải xóa "Tất cả các không gian được chọn" và chọn không gian vẫn cần được giữ lại. Khi chỉ gọi toàn bộ thành viên khác, bạn phải xác minh mối quan hệ nhóm người dùng của thành viên đó để tránh ảnh hưởng đến người dùng khác.
+
+**Không sử dụng không gian sẽ không xóa quyền nhóm người dùng.** Khi lên kế hoạch offline, hãy kiểm tra quyền của toàn bộ trang web, quyền riêng biệt và tham khảo hợp tác, và xác minh lại với người dùng gốc. Không thay thế quyền tái chế bằng cách xóa dữ liệu.
+
+## Ghi và phát lại
+
+1. Nhấp vào khung cấu hình thay thế trong không gian mục tiêu, mở ra khung cấu hình cao cấp (Advanced Config).
+2. Cấp vào hộp để lưu trữ hộp định vị. Quay vào trang config để xác nhận trạng thái chuyển động.
+
+![Động cơ ghi lại trong cấu hình Workspace cao cấp đã được bật](/images/v2/workspaces-config-en.png)
+
+3. Cho phép người dùng thử nghiệm được ủy quyền mở Workspace mới từ đầu, hoàn thành một truy vấn và kết thúc cuộc họp.
+4. Quay lại danh sách Workspace, nhấp vào biểu tượng phát hành xanh trong thẻ tương ứng, xác minh hồ sơ theo lượt truy cập và thời gian. Chi tiết về hoạt động xem [Ghi và phát lại](10-record-replay.qmd).
+
+## Câu hỏi thường gặp
+
+| Hiện tượng | Cố gắng kiểm tra |
+| --- | --- |
+| Không tìm thấy Workspace | Quá trình quản lý danh sách theo tên trang web hoặc tìm kiếm địa chỉ. Ví dụ: tìm kiếm `Orders` trước, và sau đó vào mục tìm kiếm `Day shift` |
+| Không thể thêm Workspace | Xem tên, ID trang web và lựa chọn trình duyệt. Đảm bảo không đủ công suất để xác minh [Giấy phép](https://www.sa2web.com/docs/vi/appendix/license) số lượng workstation được cho phép |
+| Người quản lý nhìn thấy không gian nhưng không có nút đăng nhập | Kiểm tra xem vai trò quản trị viên có quyền đăng nhập riêng của WORKSPACE |
+| Không có lối vào ở đầu người dùng | xác nhận website thuộc về một loại hiệu quả, kiểm tra trạng thái không gian, thành viên user group và tài liệu ủy quyền, và mở website tương ứng |
+| Môi trường trình duyệt đúng, nhưng danh tính kinh doanh không đúng | Kiểm tra vào cửa sổ đăng nhập của không gian xem cuộc họp hiện tại đã hết hạn, tài khoản đã được chuyển đổi hoặc xóa, và đăng nhập lại tài khoản kinh doanh chính xác |
+| Nhóm khác cũng có thể thấy được thêm không gian | Kiểm tra xem có phải toàn bộ nhà ga đã được cấp phép không. Nếu giới hạn phạm vi, chuyển sang cấp phép và xác nhận từng người |
+| Hiển thị tài nguyên đang được sử dụng khi xóa | Tìm các dự án hợp tác tham khảo không gian này, xác định cách di chuyển hoặc giải phóng liên kết |

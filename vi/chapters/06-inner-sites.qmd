@@ -1,77 +1,94 @@
-# Bật Truy cập Trang Nội bộ (Inner Site Access)
+# Kết nối trang web nội bộ
 
-## Mục tiêu
+Thực hành với một hệ thống đơn công nhân địa phương. Trước tiên kiểm tra tên miền và kết nối trên mạng trong instance trình duyệt, sau đó cho hai nhân viên đăng nhập và xác nhận đơn công việc mà họ thấy.
 
-Cho phép nhân viên truy cập ERP, CRM, hệ thống đơn hàng hoặc admin console nội bộ qua Sa2web.
+Các trang web nội bộ được sử dụng để mở cho người dùng được chỉ định hệ thống kinh doanh nội bộ của doanh nghiệp. Ví dụ, sau khi nhân viên dịch vụ khách hàng đăng nhập SA2WEB, mở trong hệ thống hệ thống bên trong vỏ `Help Desk` và vào danh sách đơn công việc. Người quản lý kiểm soát nhập thông qua nhóm người dùng, và hệ thống đơn vẫn quyết định các đơn mà người dùng có thể xem hoặc xử lý theo tài khoản kinh doanh đã đăng nhập thực tế.
 
-Mỗi user frontend có hồ sơ trình duyệt từ xa độc lập cho trang nội bộ. Nếu user A truy cập và đăng nhập trang nội bộ, user B sẽ không kế thừa trạng thái đăng nhập của user A khi truy cập cùng trang nội bộ. Dữ liệu trình duyệt của họ vẫn được cô lập.
+## Điều kiện tiên quyết
 
-## Xác nhận Khả năng truy cập Mạng
+- Người quản trị có quyền quản lý danh sách trang web nội bộ của Google và các nhóm người dùng tương ứng.
+- Trong [Máy và trình duyệt](02-cloud-browser.qmd) xác nhận rằng ít nhất một ví dụ mạng thông thường đang ở trạng thái `running`.
+- xác nhận các node trình duyệt có thể phân tích và truy cập vào hệ thống đơn, dịch vụ đăng nhập thống nhất và địa chỉ nhảy trở lại sau khi đăng nhập. Các máy tính quản trị có thể mở trang web và chỉ chứng minh mạng của máy tính có sẵn.
 
-URL trang nội bộ phải có thể truy cập từ môi trường triển khai hoặc nút trình duyệt.
+**Ví dụ về trình duyệt liên quan như thế nào?** Khi người dùng thường xuyên truy cập vào trang web nội bộ từ đầu, hệ thống sẽ phân bổ hoặc tái sử dụng các ví dụ của trình duyệt mạng thông thường đang hoạt động. Không cần phải cho biết ID Chrome khi thêm trang web. Nếu có nhiều máy ứng cử, hãy kiểm tra DNS, đường dẫn và chính sách truy cập nội bộ riêng biệt để tránh chỉ một số người dùng mới có thể mở trang.
 
-Sa2web không thay thế kết nối mạng nền tảng. Nút trình duyệt vẫn cần điều kiện định tuyến, đường hầm intranet, DNS, tường lửa và ACL cần thiết để truy cập hệ thống nội bộ.
+## Thêm website nội bộ
 
-## Thêm Trang Nội bộ
+Nhập vào **Quản lý trang web → Danh sách trang web nội bộ** và nhấp vào Add Site. Sau đây là một đoạn chụp bằng tiếng Anh sử dụng dữ liệu ví dụ, hãy thay thế địa chỉ của bạn với địa chỉ thực tế của doanh nghiệp.
 
-Đi đến:
+![Thêm tên, địa chỉ, trình chiếu và Logo của Help Desk](/images/v2/inner-sites-add-en.png)
 
-```text
-Quản lý trang > Danh sách trang nội bộ
-```
+| Trường | Cách điền |
+| --- | --- |
+| Name | Bắt buộc, ví dụ `Help Desk`. Sử dụng tên dễ nhận dạng người dùng và không thể đổi tên với các trang web nội bộ đã có |
+| URL | Bắt buộc, ví dụ `https://help.intra.example/tickets`. Đơn đầy đủ chứa các giao thức, các cổng cần thiết và đường lối vào, không thể sử dụng URL đã đăng ký lần nữa |
+| Introduction | Chọn, chỉ định mục đích nhập khẩu, ví dụ: nộp đơn xin việc làm, xem tiến trình xử lý |
+| Logo | Tùy chọn, click vào nút để tải lên ảnh. Các giao diện đề xuất kích thước là 200 x 100 pixel |
 
-Mở danh sách trang nội bộ Sa2web, như hình @fig-inner-site-list.
+Nhấp vào Submit và trở lại danh sách tìm kiếm theo tên hoặc URL. Hệ thống lấy địa chỉ nguồn từ URL (Origin). Trong ví dụ này, Origin là `https://help.intra.example`, và đường dẫn `/tickets` chỉ xuất hiện trong URL. Nếu sử dụng một cổng không mặc định, ví dụ `:8443`, hãy kiểm tra địa chỉ nguồn cũng bao gồm cổng đó.
 
-![Sa2web inner site list](/images/inner-site-list.png){#fig-inner-site-list}
+![Địa chỉ nhập, địa chỉ nguồn và nút hoạt động của Help Desk trong danh sách các trang web nội bộ](/images/v2/inner-sites-list-en.png)
 
-Nhấn **Thêm trang** để mở hộp thoại thêm trang nội bộ, như hình @fig-add-inner-site-dialog.
+Nhấp vào bút chì để sửa đổi thông tin cơ bản, nhấp vào bánh xe để truy cập vào cấu hình trang web. Hình trên `Help Desk` đã mở ghi âm, do đó hiển thị nút phát hành màu xanh lá cây. Các trang web mới chưa mở bản ghi sẽ không hiển thị nút này.
 
-![Sa2web add inner site](/images/add-inner-site-dialog.png){#fig-add-inner-site-dialog}
+## Configure Page Behavior
 
-Điền:
+### Basic Set
 
-- Tên.
-- URL.
-- Mô tả.
-- Logo.
+Kiểm tra tên và URL của trang web ở đầu trang cấu hình, và điều chỉnh theo yêu cầu kinh doanh. Nhập vào lần đầu tiên đề nghị kiểm tra đăng nhập, truy vấn, chỉnh sửa và gửi trước khi mở các hạn chế truy cập từng lần. Sau khi sửa đổi, click vào Save the button, mở lại website để xác minh.
 
-## Cấp quyền Nhóm
+![Cần tạo các thiết bị trong thiết lập cơ bản của website, in-water, copy print restrictions và dịch cache](/images/v2/inner-sites-basic-en.png)
 
-Cấp quyền trang nội bộ cho user kinh doanh trong nhóm.
+| Yêu cầu | Hoạt động và xác minh |
+| --- | --- |
+| Điện thoại truy cập hệ thống kinh doanh máy tính để bàn | Nếu bạn muốn, bạn có thể chọn chỉ sử dụng phiên bản máy tính để bàn hoặc sử dụng thiết bị mô hình và mô hình. Kiểm tra các hộp đăng nhập, danh sách các công việc và nút gửi có hoạt động tốt không |
+| Định danh người truy cập | Mở dấu nước hoặc dấu mù khi cần. Sử dụng người dùng bình thường để truy cập lại trang và kiểm tra hiệu ứng hiển thị |
+| Hạn chế sao chép, in hoặc chỉnh sửa | Tùy theo yêu cầu. Khi dịch vụ khách hàng cần phải điền vào đơn xin việc, bật lệnh cấm trước khi chỉnh sửa để xác minh nhập và gửi liệu có bị ảnh hưởng hay không. |
+| Chia sẻ dịch vụ web cache | Người dùng cùng một trang web có thể sử dụng bản dịch cùng một văn bản. Nếu trang có nội dung không nên chia sẻ, giữ kín |
 
-Đi đến:
+### Đăng nhập chung với trang web của bên thứ ba
 
-```text
-Quản lý nhóm > Trang nội bộ
-```
+Nếu hệ thống đơn công trình nhảy đến `https://login.intra.example` để hoàn thành chứng nhận và quay lại trang đơn công việc, hãy kiểm tra cài đặt chuyển đổi trong trang web của bên thứ ba. Chụp dưới đây để mô tả cách bảo trì bằng tay.
 
-Mở trang cấp quyền trang nội bộ, như hình @fig-inner-site-group.
+1. Tháo bỏ tùy chọn tự động chuyển đổi các trang web bên thứ ba.
+2. Đăng vào địa chỉ web đầy đủ của dịch vụ đăng nhập, nhấp vào "Tăng" và xác nhận địa chỉ web xuất hiện trong danh sách dưới đây, sau đó lưu cấu hình.
+3. Từ đầu người dùng, bạn sẽ truy cập lại hệ thống đơn vị, đăng nhập và xác nhận việc quay lại danh sách đơn vị. Nếu trang đăng nhập mở cửa sổ mới, đồng thời kiểm tra số lượng cửa sổ và cài đặt siêu thời gian trong cấu hình cao cấp.
 
-![Sa2web inner site authorization](/images/inner-site-group.png){#fig-inner-site-group}
+![Quá trình tự thêm địa chỉ của dịch vụ đăng nhập thống nhất và xác minh danh sách các trang web bên thứ ba](/images/v2/inner-sites-third-en.png)
 
-Chọn trang nội bộ cần cấp quyền, sau đó nhấn **Lưu**.
+Chỉ cần các node trong trình duyệt phải truy cập hệ thống kinh doanh thông qua máy chủ đại diện mới có thể configure máy chủ đại lý trong các thiết lập máy chủ đại sứ. Nếu các dịch vụ đăng nhập và hệ thống công việc chạy trên mạng khác nhau, hãy kiểm tra các máy chủ đại diện một lần để vượt qua danh sách và kết quả phân tích của hai tên miền. Khi cần điều chỉnh đầu yêu cầu, chặn URL hoặc thêm Script vào trang, có thể tham khảo các thiết lập tương ứng trong [Cấu hình trang web](12-sites-inner-sites-config.qmd).
 
-Sau cấp quyền, user có thể nhấn **Vào** trong khu vực **Hệ thống nội bộ** của frontend, như hình @fig-inner-site-access.
+### Mở ghi âm và phát lại
 
-![Sa2web inner site access](/images/inner-site-access.png){#fig-inner-site-access}
+Mở "High Configuration", chọn "Record and replay" và lưu lại. Để người dùng thử nghiệm mở một session mới, thực hiện các truy vấn, và sau đó đóng cửa sổ.
 
-## Đường đi Làm việc Từ xa Điển hình
+![Đăng ký chuyển đổi tái phát trong cấu hình cao, cửa sổ mới vượt quá thời hạn và số cửa sổ tối đa](/images/v2/inner-sites-replay-en.png)
 
-```text
-Trình duyệt bình thường của nhân viên
-    ->
-Sa2web
-    ->
-Môi trường chạy trình duyệt phía doanh nghiệp
-    ->
-ERP / CRM / backend nội bộ
-```
+Nếu bạn chỉ muốn ghi lại truy cập của một nhóm cụ thể, bạn có thể đặt ghi lại ở [Quyền nhóm người dùng](https://www.sa2web.com/docs/vi/admin/groups#feature-permissions). Kiểm tra lý do tại sao vẫn có các bản ghi lại, đồng thời xác minh các chiến lược của thiết lập trang web và nhóm người dùng. Xem [Ghi và phát lại](10-record-replay.qmd).
 
-Với đường đi này, thiết bị nhân viên không cần kết nối trực tiếp tới trang nội bộ và địa chỉ hệ thống nội bộ không cần bị công khai.
+## Nhóm người dùng cho phép truy cập và người dùng
 
-## Danh sách Kiểm tra Chấp nhận
+1. Vào **Quản lý nhóm → Danh sách nhóm**, tìm nhóm dịch vụ khách hàng `Support`, nhấp vào nút User Query để xác nhận người dùng đang thử nghiệm trong nhóm.
+2. Trở lại danh sách nhóm người dùng và nhấp vào trang web nội bộ của nhóm. Tìm kiếm theo tên hoặc địa chỉ, xác minh Origin và toàn bộ đường lối vào.
+3. Chỉ chọn `Help Desk` và lưu lại. Cổng nhân viên `Employee Portal` trong biểu đồ không được chọn và nhóm này sẽ không được quyền cổng nhân viên thông qua điều này.
 
-- [ ] Nút trình duyệt có thể truy cập URL nội bộ.
-- [ ] User được cấp quyền thấy trang nội bộ.
-- [ ] User không được cấp quyền không thấy.
-- [ ] Thiết bị bên ngoài không cần kết nối trực tiếp tới trang nội bộ.
+![Nhóm hỗ trợ chỉ chọn các trang web trong Help Desk](/images/v2/inner-sites-group-en.png)
+
+4. Để người dùng được ủy quyền tươi mới đầu tiên hoặc đăng nhập lại, tìm trong vùng sạc hệ thống trong sạc `Help Desk` và nhấp vào sạc. Nếu hệ thống kinh doanh yêu cầu đăng ký, hãy sử dụng tài khoản kinh doanh tương ứng để hoàn thành chứng nhận.
+
+## Kiểm tra kết quả
+
+- Người dùng trong nhóm mở một biểu mẫu có quyền xem, kiểm tra đăng nhập và nhảy, trang chi tiết và phụ kiện có hợp lý không.
+- Nhận vào tài khoản không được phép từ bất kỳ nhóm nào trên trang web, xác nhận không thấy lối vào.
+- Khi cần hủy bỏ truy cập toàn bộ nhóm, hãy xóa và lưu trong "trang web nội bộ" của nhóm. Nếu chỉ có người dùng cá nhân điều chỉnh, hãy kiểm tra [Quan hệ giữa các thành viên user group](07-users-permissions.qmd) để tránh ảnh hưởng đến các thành viên khác.
+
+## Câu hỏi thường gặp
+
+| Hiện tượng | Cách khắc phục |
+| --- | --- |
+| Đề xuất tên hoặc URL đã tồn tại khi lưu | Tìm tên và URL đầy đủ trong danh sách trang web nội bộ. Nếu chỉ cần cập nhật nhập gốc, chỉnh sửa trực tiếp đã có hồ sơ |
+| Người dùng không thấy lối vào | Kiểm tra nhóm người dùng của người dùng và các trang web nội bộ được lưu giữ trong nhóm. Kiểm tra xem có sao cho phép sai trên trang web SaaS |
+| Mẹo `No running browser instance` | Kiểm tra xem danh sách trình duyệt có các ví dụ mạng thông thường đang hoạt động không. Người dùng thường có thể gặp cảnh báo này khi chỉ chạy các ví dụ mạng cách ly |
+| Một số người dùng có thể mở và người khác có thể vượt quá thời gian | Đánh giá các ví dụ thực tế sử dụng trong danh sách cửa sổ, so sánh các đường mạng của máy tính tương ứng đến trang web kinh doanh và dịch vụ đăng nhập |
+| Không có trang hoặc nhảy lại sau khi đăng nhập thành công | Kiểm tra địa chỉ nguồn, trang web của bên thứ ba, máy chủ đại diện vượt qua các giới hạn danh sách và cửa sổ mới để xác nhận dịch vụ đăng nhập sẽ quay lại địa chỉ kinh doanh thực tế |
+| Khi xóa, báo hiệu nội dung hợp tác đang được sử dụng | Trước tiên kiểm tra tham chiếu ở [Quản lý cộng tác](04-collaboration.qmd). Chỉ cần dừng truy cập vào một nhóm, bạn có thể hủy bỏ quyền cho nhóm |

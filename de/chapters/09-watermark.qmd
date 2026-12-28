@@ -1,0 +1,23 @@
+# Wasserzeichen einrichten und prüfen
+
+Wasserzeichen-Einstellungen unterscheiden sich zwischen dem Bestellsystem und dem Cloud-Browsen. Versuchen Sie zuerst eine Zugangsmethode und wiederholen Sie die Prüfung mit der anderen.
+
+## Setzen Sie überprüfbare Text
+
+Geben Sie die grundlegende Konfiguration der System-Einstellungen ein, füllen Sie `$UID · $DATETIME` im Wasserzeichentext aus und speichern Sie es. Die erste ist die Benutzernummer, die zweite ist das Datum und die Zeit. Vermeiden Sie die Hinzufügung einer Mobiltelefonnummer oder eines Geschäftsworts in das Wasserzeichen.
+
+![Wasserzeichentext und Speicherknopfen in der grundlegenden Konfiguration](/images/system-settings-watermark.png)
+
+## Überprüfen Sie die beiden Eingänge getrennt.
+
+1. Öffnen Sie die Zielkonfiguration in der Site-Liste oder der internen Site-Liste und aktivieren Sie das klare Wasserzeichen, das dunkle Wasserzeichen und speichern Sie nach Bedarf in den Grundinstellungen.
+2. Lassen Sie die beiden autorisierten Benutzer die Bestellseite wieder öffnen. Überprüfen Sie, ob die Wasserzeichennummer mit dem aktuellen Besucher übereinstimmt, auch wenn sie ein Geschäftskonto teilen.
+3. Überprüfen Sie die Cloud-Browse- und Wasserzeichenoptionen in "Distributed Management → Distributed List → Authentication". Verwenden Sie den gleichen Benutzer, um den Test URL von der Startseite aus einzugeben, um die Anzeige in den Cloud-Browsern zu überprüfen.
+
+![Wasserzeichen der Website](/images/site-with-watermark.png)
+
+![Überprüfungen der Eingabe der Cloud-Browse, um Ergebnisse anzuzeigen](/images/cloud-browser-watermark.png)
+
+## Überprüfungsergebnisse und Beschränkungen
+
+Die Augenaufnahme kann nur das sichtbare Wasserzeichen überprüfen. Wenn die Option fehlt, überprüfen Sie zuerst die Lizenz und die Administratorberechtigungen. Das Wasserzeichen hilft, die Quelle des Bildes zu verfolgen und kann das Foto nicht stoppen. Wenn Sie die Kopier-, Klebe- oder Datei-Ausgänge überprüfen möchten, lesen Sie weiter [DLP Praxis](17-dlp.qmd).

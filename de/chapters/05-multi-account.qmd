@@ -1,0 +1,133 @@
+# Mit Arbeitsbereichen zwischen Konten wechseln
+
+Wenn ein Support-Agent zwischen zwei Geschäften wechseln muss, erstellen Sie für jeden einen Test-Work-Space. Aufzeichnen Sie den Speichernamen, das Konto und die Browserinstance in jedem Arbeitsplatz. Sie wechseln zweimal hin und her und überprüfen jedes Mal den auf der Website gezeigten Laden.
+
+Ein Arbeitsbereich öffnet eine festgelegte Browserumgebung. Erstellen Sie auf der Website **Orders** die Arbeitsbereiche **Day shift** für die Tagschicht und **Night shift** für die Nachtschicht. Weisen Sie jedem eine eigene Browserinstanz zu.
+
+Erstellen Sie Workspace zuerst [Eintragte Stelle](03-saas-browser.qmd) und keine SaaS-Konto-Klassifizierung ist erforderlich. Für die Zwecke der systematischen Zuweisung von Geschäftsrechnungen an Benutzer, siehe [SaaS-Sites](03-saas-browser.qmd):
+
+## Vorkonfiguriert
+
+Diese Seite enthält ein Beispiel für zwei Klassen von Ordnungssystemen. In den Tag- und Abendstunden benutzt jeder Nutzer eine Browser-Instanz. Administratoren loggen sich in dem entsprechenden Browser auf die Unternehmenswebsite ein und eröffnen dann den Zugriff auf die beiden Gruppen. Der folgende englische Screenshot verwendet folgende Beispieldaten.
+
+| Arbeitsräume | Browser ID | Gruppe | Überprüfungsziele |
+| --- | --- | --- | --- |
+| Day shift | `orders01` | Day team | Unter Orders ist nur Day shift sichtbar. Prüfen Sie nach dem Öffnen das Konto der Tagschicht. |
+| Night shift | `orders02` | Night team | Unter Orders ist nur Night shift sichtbar. Prüfen Sie nach dem Öffnen das Konto der Nachtschicht. |
+
+- In [Kategorien und Standorte](03-saas-browser.qmd) wurde bestätigt, dass das Bestellsystem unter der Kategorie "Kunden-Service-Codes" konfiguriert wurde und dass die Adresse aus der Zielbrowserumgebung zugegriffen werden kann.
+- Bereiten Sie ein Beispiel in [Maschinen- und Browsermanagement](02-cloud-browser.qmd) vor und notieren Sie die Maschinenadresse und Browser ID. Wählen Sie die entsprechenden Instanzen aus, wenn verschiedene Klassen eine unabhängige Login-Umgebung benötigen.
+- Administratoren müssen die Arbeitsplatz-Listungsberechtigungen entfernen. Geschäftswebsites müssen auch von der Admin-Schnittstelle mit einem Block von Loginberechtigungen für Workspace und Benutzergruppenverwaltungsberechtigungen für Adminmitglieder und Autorisierungsanforderungen geöffnet werden. Überprüfbar mitten in [Liste der Berechtigungen](https://www.sa2web.com/docs/en/admin/users#admins-and-roles).
+
+## Erstellen und aktivieren Sie Arbeitsplatz
+
+### Suchen Sie die entsprechende Website
+
+Geben Sie **Webseitenverwaltung → Arbeitsplatzliste** ein und suchen Sie nach Website-Namen oder Adresse. Finden Sie beispielsweise in `Orders` die Zeile `https://orders.example.com/` und klicken Sie auf grüne Spalte + Spalte in der Spalte Arbeitsplatz.
+
+![Bestellungen in den Arbeitsräumenlisten des Weiß- und Abendraums der Website, grüner Plus für die Zugabe von Raum](/images/v2/workspaces-list-en.png)
+
+Das Diagramm zeigt eine Liste der erschaffenen. Das blaue Etikett steht für "Aktiviert" und das graue Etikett für "ausgeschaltet". Die gleiche Zeile kann mehrere Räume haben, mit ihrem eigenen Betriebsknopf neben jedem Namen.
+
+### Füllen Sie den Namen aus und binden Sie den Browser
+
+![Day shift für Website 12 erstellen, den laufenden Browser orders01 wählen und den Arbeitsbereich aktivieren](/images/v2/workspaces-add-en.png)
+
+| Feld | Beispielwert | Wie man die Stelle ausfüllt |
+| --- | --- | --- |
+| - Die Website ID | `12` | Die Website wird vom Benutzer automatisch von der vorherigen Seite eingegeben und kann nur gelesen werden. Wenn Sie die falsche Seite ausgewählt haben, geben Sie die Liste zurück und wählen Sie erneut |
+| Name des Arbeitsplatzes | `Day shift` | Wenn erforderlich, wird der Benutzervorteil diesen Namen anzeigen. Es wird empfohlen, einen Namen zu verwenden, der zwischen Klassen, Projekten oder Geschäften unterscheidet |
+| Navigator | `192.0.2.10:9000 (orders01) - running` | Das liegt an dir. Überprüfen Sie Adressen, Ports, Browser IDs und Betriebsstatus, insbesondere indem Sie mehrere Instanzen auf demselben Gerät berücksichtigen |
+| Das ist das erste Mal, dass ich das sehe. | Aktiviert | Die Standardvorgabe ist "Inactive" bei neuer Erstellung. |
+
+Klicken Sie auf die Taste, um nach dem Speichern der Taste wieder auf die Liste zu gehen, und überprüfen Sie den Namen und den Status des Raumes. Wenn Sie späte Schichten hinzufügen, klicken Sie immer noch auf die Zeile "A" + "A" des Bestellsystems, füllen Sie `Night shift` aus und wählen Sie `orders02` aus.
+
+::: {.callout-warning}
+**Überprüfen Sie die Genehmigung der gesamten Station, bevor Sie Platz hinzufügen**
+
+Der neu erstellte Raum ist auch im Rahmen der Genehmigung, wenn die gesamte Website einer Benutzergruppe lizenziert wurde. Wenn Sie die Registrierung und Überprüfung des Unternehmens abschließen möchten, ändern Sie bitte die entsprechende Benutzergruppe in einen vorhandenen, nur zugelassenen, bestimmten Bereich. Verlassen Sie sich nicht ausschließlich auf die Verwendung eines Schlauchs, um uneröffnete Räume zu isolieren.
+:::
+
+### Loggen Sie sich auf die Geschäftswebsite ein
+
+1. Finden Sie das Yellow-Bell-Bell-Tag und klicken Sie auf den grünen Pfeil im Tag, um sich anzumelden. Der Adresslink in der Liste öffnet die Adresse direkt und überprüft die verbindliche Umgebung mit der Login-Taste Workspace.
+2. Vollständige Geschäftsregistrierung und notwendige Überprüfung in einem offenen Browser. Öffnen Sie das Business-Website-Profil, überprüfen Sie den Benutzernamen, die Organisation oder den Speicher und bestätigen Sie, dass Sie den für die Klasse erforderlichen Inhalt sehen können.
+3. Schließen Sie die Seite und geben Sie den gleichen Arbeitsplatz ein, um zu überprüfen, ob die Sitzung noch gültig ist. Die gleichen Schritte werden befolgt, um den späten Schichtraum zu überprüfen und die beiden Räume mit Hilfe ihrer jeweiligen erwarteten Identitäten zu bestätigen.
+
+Arbeitsräume werden nur zur Identifizierung von Einträgen verwendet. Wenn der Name geändert wird, um nur den Code zu lesen, werden die Betriebsberechtigungen im Bestellsystem nicht geändert. Wenn Sie nur Besuche lesen müssen, verwenden Sie bitte die Geschäftswebsite für ein Konto mit nur-lesen-Zulassungen.
+
+## Benutzergruppenberechtigung und -verifizierung
+
+Geben Sie **Gruppenführung → Gruppeliste** ein und finden Sie den Gruppen-Tab, klicken Sie auf den Benutzer-Tab, um Mitglieder hinzuzufügen und zu speichern. Kehren Sie zur Benutzergruppe-Liste zurück, klicken Sie auf die Registerkarte Arbeitsplatz derselben Gruppe und finden Sie das Bestellsystem nach Website-Namen oder Adresse.
+
+### Nur bestimmte Räume öffnen
+
+Die weiße Gruppe braucht nur `Day shift`. Wenn es ursprünglich eine vollständige Website-Authorisation war, löschen Sie zunächst die "Alle ausgewählten Bereiche" in der oberen rechten Ecke der Website, wählen Sie dann separat `Day shift` aus und lassen Sie `Night shift` unentschlossen und klicken Sie unterhalb der Seite auf "Speichern".
+
+![Weiße Gruppe nur ausgewählt Tagsschicht, Nachtsschicht nicht ausgewählt, oberrechts Ecke nicht geöffnet Vollstation Genehmigung](/images/v2/workspaces-group-en.png)
+
+Die Abendgruppe wählt ebenfalls nur `Night shift` aus. Wenn eine Gruppe mehrere spezifizierte Räume benötigt, kann sie einzeln ausgewählt werden. Bei der Änderung der Ergebnisse mehrerer Seiten speichern Sie die aktuelle Seite, bevor Sie zum Seitencode wechseln oder nach anderen Websites suchen, und geben Sie dann den Check erneut ein.
+
+### Öffnen Sie den gesamten Arbeitsplatz der Station
+
+Wenn eine Gruppe unter dem Bestellsystem auf **Alle bestehenden und nachfolgenden Ergänzungen** zugreifen muss, wählen Sie alle Arbeitsplätze in der oberen rechten Ecke der Website aus und speichern Sie sie. In der folgenden Tabelle wird eine andere Genehmigungsmethode in derselben Gruppe dargestellt. Bitte behalten Sie die Einstellungen im vorherigen Abschnitt für einen leeren Klassenbesuch.
+
+![Wählen Sie alle Arbeitsplätze in der rechten oberen Ecke von Bestellungen aus, und das Kontrollkästchen für jeden Arbeitsplatz wird frei sein.](/images/v2/workspaces-all-en.png)
+
+**Wie unterscheiden Sie zwischen den beiden Genehmigungen?** Nach dem Klick auf "Alle Raum wählen" wird die Auswahl der einzelnen Bereiche unten gelöscht und das System speichert eine gesamte Stationsberechtigung. Die oberrechte Ecke jeder Option kann auch zeigen, dass alle vorhandenen Räume ausgewählt wurden, aber jeder Raum bleibt in der Option und das System behält die einzelnen Berechtigungen. Die beiden haben bei der Zugabe neuer Räume einen anderen Zugangsspielraum.
+
+### Überprüfung vom Benutzer-Frontend
+
+1. Loggen Sie sich in die weiße Gruppe [Regelmäßiger Benutzer](07-users-permissions.qmd) `https://<APP_DOMAIN>/app/login` ein und finden Sie den Kundenservice-Server ((Workspace).
+2. Klicken Sie auf die Bestellsystemkarte, um die Liste zu öffnen. Die Bestätigung ist nur `Day shift` und die Umgebung `Browser-orders01` angezeigt. Klicken Sie auf die rechte Linie, um auf den Pfeil zuzugreifen.
+3. Überprüfen Sie die tatsächliche Login-Identität und die operative Verfügbarkeit von Geschäftswebsites. Die Konten der Gruppe werden dann unabhängig eingeloggt und bestätigt, dass die Nummern `Night shift` und `Browser-orders02` sind.
+
+![Im Portal zeigt Orders die Einträge Day shift und Browser-orders01 mit einem Pfeil zum Öffnen rechts](/images/v2/workspaces-home-en.png)
+
+Wenn der gleiche Benutzer zwei Eintragungen sieht, überprüfen Sie, ob der Benutzer hinzugefügt wurde. **Alle Benutzergruppen**. Eine Gruppe wählte nur eine leere Klasse, während die andere Gruppe eine volle Station oder eine späte Schicht zugewiesen hatte, und Benutzer konnten immer noch zwei Räume sehen. Nach der Überprüfung des Registrierungsprotokolls der Anpassung siehe [Gruppenmanagement](07-users-permissions.qmd).
+
+## Konfiguration und tägliche Wartung
+
+| Aktion | Verwendungsfälle |
+| --- | --- |
+| Schreibfläche und Schreibflächenbearbeitung | Ändern Sie den Raumnamen, binden Sie einen Browser oder aktivieren Sie den Status. Speichern Sie den Namen des bearbeitenden Raumes vor der Überprüfung |
+| Turboladerkonfiguration | Anpassen Sie den Proxy-Server, die Zeitzone, sensible Wörter, Adressabschluss und Script-Einstellungen im Raum. Es wird empfohlen, nur einen Punkt pro Zeit anzupassen und aus dem entsprechenden Eingang zu überprüfen |
+| Grüne Spiel-Ikonen | Siehe die zum Wiedergeben aufgezeichneten Workspace-Sitzungen |
+| Rot-Haut-Scrub-Filter zur Reinigung des Datenfilters | Reinigen Sie die Browserdaten im Raum. Benachrichtigen Sie den Benutzer, die Arbeit vor dem Betrieb zu speichern, Räume und Instanzen zu bestätigen und den Logstatus nach Abschluss zu überprüfen |
+| `</>` Kontrolle der API | Die API Namen, Seitenwege, Zeitunterbrechungen und aktiviertem Status des Raumes. |
+| Eintritt in die Website | Auf der Seite des Administrators, auf die Browserumgebung zugreifen, sich auf die Geschäftswebsite anmelden oder Sitzungen überprüfen |
+| Rotes Müll kann den Müll entfernen | Entfernen Sie die Berechtigungen von Workspace und seinen separaten Benutzergruppen. Referenzen müssen zuerst verarbeitet werden, wenn sie noch zitiert werden [Inhalte der Zusammenarbeit](04-collaboration.qmd) |
+
+### Browserinstance ersetzen
+
+So sollte beispielsweise der weiße Band von `orders01` auf `orders03` wechseln. Erstens, registrieren Sie den ursprünglichen Browser ID, bestätigen Sie, dass neue Instanzen auf das Bestellsystem zugreifen können und sorgen Sie für einen leeren Benutzer, um Arbeit zu speichern. Bearbeiten Sie den Leerplatz und speichern Sie ihn nach der Auswahl neuer Instanzen. Nehmen Sie nicht an, dass der Login-Status der ursprünglichen Instanz automatisch migriert.
+
+Das Login-Gateway überprüft den Geschäftsstatus der neuen Instanz aus der Admin-Schnittstelle und ermöglicht dann die Wiese wieder einzugeben, was bestätigt, dass die Umgebung angezeigt wird `Browser-orders03` und die späte Band immer noch verwendet wird `orders02`. Wenn [Standort, der zeitlich aktualisiert wird](https://www.sa2web.com/docs/en/admin/sites#refresh) es möglich ist zu überprüfen, ob die aktualisierte Adresse in der neuen Umgebung verfügbar ist.
+
+### Wiederherstellen des Zugriffs
+
+Nur wenn auf eine Gruppe zugegriffen wird, ist der Arbeitsplatz der Gruppe autorisiert und gespeichert. Wenn die gesamte Website zuvor autorisiert wurde, wird die "All Space Selection" gelöscht und der verbleibende Raum ausgewählt. Nur wenn alle anderen Mitglieder aufgerufen werden, überprüfen Sie die Benutzergruppenbeziehungen dieses Mitglieds, um andere Benutzer nicht zu beeinflussen.
+
+**Die Benutzergruppe-Autorisation wird nicht aus dem Nicht-Nutzungsplatz entfernt.** Wenn Sie planen, offline zu gehen, überprüfen Sie bitte die Autorität der gesamten Website, die individuelle Autorität und die Zusammenarbeit mit dem ursprünglichen Benutzer. Verwenden Sie die Datenentfernung nicht, um die Recyclingberechtigungen zu ersetzen.
+
+## Aufnahme und Wiedergabe
+
+1. Klicken Sie auf den Tab TurboConfiguration im Zielbereich und schließen Sie den Advanced Config frei.
+2. Öffnen Sie das Register- und Wiedergabe-Tab, klicken Sie auf das Speichern-Tab. Gehen Sie zur Konfigurationsseite, um den Status zu bestätigen.
+
+![Aufnahme-Releaserschalter in Workspace Advanced-Konfiguration aktiviert](/images/v2/workspaces-config-en.png)
+
+3. Lassen Sie autorisierte Testnutzer einen neuen Arbeitsplatz von vorne öffnen, eine Abfrage ausfüllen und eine Sitzung beenden.
+4. Kehren Sie zur Arbeitsplatzliste zurück, klicken Sie auf das grüne Spiel-Symbol im entsprechenden Tag und überprüfen Sie die Aufzeichnungen nach Besucher und Zeit. Für Einzelheiten siehe [Aufnahme und Wiedergabe](10-record-replay.qmd).
+
+## Häufig gestellte Fragen
+
+| Symptome | empfohlene Kontrollen |
+| --- | --- |
+| Nicht nach Arbeitsplatz suchen | Verwalten Sie Listen nach Website-Namen oder Adresssuche. Zum Beispiel suchen Sie zuerst nach `Orders` und dann nach der Bar `Day shift` |
+| Ich kann keinen Arbeitsplatz hinzufügen. | Überprüfen Sie den Namen, die Website ID und die Browser-Auswahl. Überprüfen Sie, wie viele Arbeitsplätze erlaubt sind, wenn die Kapazität unzureichend ist [Lizenz](https://www.sa2web.com/docs/en/appendix/license) |
+| Administratoren können den Raum ohne Anmeldung sehen | Überprüfen Sie, ob die Administrator-Rolle unabhängige Arbeitsplatz-Eintragungsberechtigungen hat |
+| Keine Benutzerinput auf dem Frontend | Bestätigen Sie die Gültigkeit der Klassifizierung der Website, überprüfen Sie den Status des Raumes, der Benutzergruppenmitglieder und die Berechtigungsunterlagen und öffnen Sie dann die entsprechende Website |
+| Die Browserumgebung ist korrekt, aber die Geschäftsidentität ist falsch | Überprüfen Sie die Login-Eingabe aus dem Raum, um zu sehen, ob die aktuelle Sitzung abgelaufen ist, das Konto gewechselt oder gelöscht wurde und sich erneut in das richtige Geschäftskonto einloggen |
+| Andere Gruppen können den neuen Raum sehen | Überprüfen Sie, ob die gesamte Station zugelassen ist. Wenn der Anwendungsbereich begrenzt ist, wechseln Sie zur individuellen Genehmigung und Überprüfung. |
+| Anzeige der Ressourcen, die bei Löschung verwendet werden | Finden Sie Kooperationsprojekte, die den Raum beziehen und bestätigen, wie Sie nach den Operationen migrieren oder trennen |

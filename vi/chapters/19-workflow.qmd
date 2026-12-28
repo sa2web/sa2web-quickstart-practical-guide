@@ -1,0 +1,365 @@
+# Ghi quy trình và xây dựng tác vụ tự động
+
+Quy trình sẽ điền mã đơn hàng, nhấn Tra cứu, chờ và đọc tiêu đề. Ghi với A100, chạy lại với B200. Nếu cả hai lần đều trả về A100, hãy kiểm tra bước nhập và trích xuất dù quy trình đã chạy xong.
+
+Trước tiên chạy lại trên một trang, đổi mã đơn và kiểm tra kết quả. Sau đó thêm quy trình đã lưu vào tác vụ tự động để đồng nghiệp tra cứu từ biểu mẫu. Cả hai bài đều không cần AI.
+
+::: {.callout-warning}
+**Chạy lại sẽ thao tác trực tiếp trên trang**
+
+Nhấp chuột khi ghi, chạy từng bước và chạy lại toàn bộ đều có thể thay đổi dữ liệu. Dùng tài khoản thử và tắt các bước gửi biểu mẫu, thanh toán, nhắn tin. Dừng quy trình không thể hoàn tác thao tác trang đã nhận.
+:::
+
+## Đặt sẵn tài khoản và trang
+
+1. Người quản lý kiểm tra quyền nhóm người dùng tại [Quản lý nhóm](07-users-permissions.qmd). **Ghi quy trình** Nó được sử dụng để ghi lại, chỉnh sửa và lưu trữ, **Tự động hoạt động** và được sử dụng cho việc đặt lại và thực hiện. Để hoàn thành bài tập này, bạn cần hai quyền.
+
+2. Đăng đơn theo hướng dẫn, mở nó từ lối vào được cấp phép của chương 3. A100 Và làm mới lại. Chờ tra cứu Ồ, hãy đảm bảo rằng cửa sổ hiện tại được kiểm soát bởi chính bạn.
+
+3. Để mở thêm menu bên cạnh địa chỉ hệ thống trình duyệt, chọn **Quy trình** (Workflow). Biểu tượng có thể treo để xem mục đích. Đưa ra các tấm sơn và điều chỉnh kích thước của các bên. Khi trình duyệt hỗ trợ, bạn có thể vẽ trong hình ảnh để giữ bảng xếp hạng ở trên trang.
+
+Khi ghi lại, hệ thống ghi lại trang web khởi động. Các dòng công việc của trang web này được phân loại theo tên miền chủ sở hữu có thể đăng ký, ví dụ như `news.example.com` và `www.example.com` có thể được nhập `example.com`. IP, localhost hoặc các cửa hàng nhập cảnh không mặc định phải xác minh địa chỉ thực tế. Có thể tìm thấy dòng công việc trong danh sách, không có nghĩa là tất cả các trang mà tài khoản hiện tại có thể truy cập nó.
+
+## Đăng ký một tìm kiếm
+
+1. Nhấp vào góc trên bên trái của bảng điều khiển **Red Circle** để bắt đầu ghi lại dòng công việc mới. Nếu cần lưu lại các thay đổi, hãy lưu lại trước. Để tăng thêm hoạt động cho dòng công việc hiện có, hãy sử dụng [Add button bên cạnh bước](https://www.sa2web.com/docs/vi/automation/workflow#record-here).
+
+2. Nhập `A100` vào **Mã đơn hàng**, nhấn **Tra cứu**. Dừng ghi khi thấy **A100 Yêu cầu trả hàng**. Không ghi tài khoản thật hoặc mã xác minh.
+3. Kiểm tra bắt đầu hướng dẫn, điền, nhấp vào ba bước. Nếu nhiều ghi không liên quan, hãy dừng ghi, kiểm tra và xóa các bước dư thừa.
+
+## Cần xác định các biến nhập, địa phương và xuất
+
+Nhấp vào khu vực tương ứng trên bảng lưu lượng công việc **Thêm biến**. Trong ví dụ này, xây dựng ba biến, và các loại đều chọn văn bản.
+
+| Khu vực | Variable key | Mục đích |
+| --- | --- | --- |
+| Nhập biến | `keyword` | Đang chọn phải. Mỗi lần chạy được người dùng điền hoặc tự động nhập. |
+| Biến động địa phương | `firstTitle` | Tự lưu lại văn bản của trang web được lấy lại để đọc cho các bước tiếp theo |
+| Biến đầu ra | `title` | Các kết quả được nhận cho người gọi cần phải thực hiện động tác động động mạch để đưa ra các biến động mạch để cho phép người gọi |
+
+Đánh ra **Input variables**, điền vào **Key** với `keyword`, chọn loại **Text** và chọn **Required**.
+
+![Định dạng từ khóa biến văn bản](/images/v2/workflow-input-en.png)
+
+Các nút biến đổi bắt đầu bằng chữ cái, tiếp theo có thể sử dụng chữ cái, số và đường dọc, dài tối đa 64 ký tự. Không thể đổi tên trong cùng một khu vực. **Tên** Bạn có thể viết vào một ngôn ngữ dễ đọc, ví dụ như tiếng Trung để tìm kiếm từ khóa. Không tạo các biến nhập khi không có các tham số bên ngoài.
+
+## Các bước chỉnh sửa và kết quả
+
+Một dòng được chọn, thay đổi trong **Thuộc tính bước**. Nhấp vào **Thêm các bước** sẽ được đưa vào các tùy chọn bên dưới. Các bước trước có thể được sử dụng trực tiếp kết quả ghi lại, chờ, lấy và xuất thường cần phải được thêm bằng tay.
+
+| Thứ tự | Hành động | Element Selector | Nguồn và vị trí nhận giá trị |
+| --- | --- | --- | --- |
+| 1 | [Quản lý](https://www.sa2web.com/docs/vi/appendix/workflow-actions#navigate) | Không có | Địa chỉ tìm kiếm đầu tiên của trang lưu trữ |
+| 2 | [Điền](https://www.sa2web.com/docs/vi/appendix/workflow-actions#fill) | `#keyword` | Chuyển đổi từ cố định được ghi vào thành âm để nhập biến, chọn `keyword` |
+| 3 | [Nhấp](https://www.sa2web.com/docs/vi/appendix/workflow-actions#click) | `#search` | Không cần giá trị |
+| 4 | [Chờ các yếu tố](https://www.sa2web.com/docs/vi/appendix/workflow-actions#waitFor) | `.result-title` | Chờ kết quả đầu tiên xuất hiện, giá trị không còn |
+| 5 | [Trích xuất văn bản](https://www.sa2web.com/docs/vi/appendix/workflow-actions#extractText) | `.result-title` | Đặt biến nhận giá trị hoặc biến đầu ra là `firstTitle` |
+| 6 | [Biến đầu ra](https://www.sa2web.com/docs/vi/appendix/workflow-actions#emitOutput) | Không có | Nguồn chọn biến địa phương `firstTitle` và mục tiêu điền `title` |
+
+Chọn bước 2 **Fill**: Thấp vào hộp tìm kiếm trong **Element selectors** và chọn **Input variable** và chọn `keyword` trong **Value source**.
+
+![Bước điền sẽ nhập các từ khóa biến được gắn vào hộp tìm kiếm #keyword](/images/v2/workflow-fill-en.png)
+
+**Kết quả thu thập sẽ không tự động được chuyển tiếp xuống.** Bước 5 đặt kết quả vào dòng công việc, và bước 6 đưa nó cho người gọi.
+
+Chọn bước 6 **Emit output**: **Value source** sẽ được đặt là **Local variable**, chọn `firstTitle` và điền **Destination variable** vào `title`.
+
+![Đặt local variable firstTitle vào output variable title](/images/v2/workflow-bind-en.png)
+
+Sau khi truy vấn thành công, chỉ tạo ra một trang theo sách `.result-title` Sử dụng trên nhiều website kết quả `.result-title:nth(1)` Chọn thứ nhất. `.result-title` - Đúng vậy.
+
+## Định hướng, lưu và chỉnh sửa lại một bước
+
+1. Trở lại trang bắt đầu dự kiến, điểm **Một bước**, điền vào từ khóa và thực hiện. Mỗi lần kiểm tra các hoạt động thực tế, các yếu tố và thay đổi trên trang được chọn. Nếu có bước nào thành công sau một bước, điều chỉnh sẽ bị tạm dừng và chỉnh sửa điểm **Ngừng lại**.
+2. Điểm **Replay**, biến nhập được thay đổi thành `B200`. Đảm bảo trang hiển thị kết quả mới, và kết quả `title` giống như tiêu đề đầu trang web. Nếu thấy tiêu đề cũ, nên chờ để đánh dấu kết thúc truy vấn này, và lấy kết quả.
+3. Điểm **Bảo tồn**, nhập tên duy nhất, chẳng hạn như "Query Order Title".
+
+## Kiểm tra với mã đơn hàng khác
+
+Trong các biến đầu vào, hãy điền vào các giá trị trong bảng dưới đây. Mỗi lần bạn xem kết quả trên trang trước, sau đó xem kết quả workflow và tìm ra các bước không phù hợp lần đầu tiên.
+
+| Nhập `keyword` | Trang web hiển thị | Điều cuối cùng cần phải kiểm tra |
+|---|---|---|
+| A100 | A100 Yêu cầu trả hàng · Đã nhận hàng | `title` = A100 Yêu cầu trả hàng |
+| B200 | B200 Tiến độ giao hàng · Đang vận chuyển | `title` = B200 Tiến độ giao hàng |
+| Z999 | Không tìm thấy đơn hàng | Bước 6 cơ bản sẽ có thời gian chờ tiêu đề. Đừng đưa ra đầu ra trước đó cho các bước tiếp theo. |
+
+![Sau khi truy vấn trang tập sách B200, tiêu đề và trạng thái được cập nhật theo số lệnh](/images/v2/order-lab-B200.png)
+
+Nếu B200 vẫn hiển thị A100, hãy xem bước 2 có giữ được giá trị cố định hay không. Nếu trang đã thay đổi nhưng đầu ra không thay đổi, hãy kiểm tra bước 5 của `firstTitle` và bước 6 của `title`.
+
+![Sau khi truy vấn Z999, chỉ có Không tìm thấy đơn hàng gợi ý trong vùng kết quả](/images/v2/order-lab-Z999.png)
+
+**Tập luyện tiến bộ** . Trang bài tập này được cập nhật ngay khi nhấp vào truy vấn. Đợi không điều kiện cho bước 4 để thay đổi thành ốp nếu có `.result-title` ốp. Trong khi thành lập một chi nhánh, bạn sẽ giữ lấy và xuất, nếu không bạn sẽ trực tiếp xuất từ chữ cố định Không tìm thấy đơn hàng đến `title`. Tái khai thác 3 nhóm đầu vào. Các trang web thực sự không đồng bộ cũng phải chờ đợi cuộc khảo sát kết thúc trước khi các trang web chưa tải được sẽ bị kết luận sai lầm là không có kết quả.
+
+## Đưa câu hỏi cho một người thực thi khác
+
+Chỉ khi người dùng thử nghiệm khác có địa điểm mục tiêu và quyền tự động hóa hoạt động, thì người dùng sẽ sử dụng tài khoản này lần thứ hai.
+
+Một tự động hóa có thể chứa nhiều dòng công việc, một nút dòng công việc có thể liên kết nhiều nguồn lực thực hiện. Ví dụ: đọc một tiêu đề và chữ chính xác từ trang web, và lấp đầy cùng một văn bản trong hai Workspace. **Các kết nối quyết định khi nào có thể thực hiện, các tham số nhập được chuyển giao và người thực hiện quyết định sử dụng tài khoản nào để thực hiện.**
+
+| Làm gì | Nhập khẩu | Các quyền cần thiết |
+| --- | --- | --- |
+| Tạo, điều chỉnh dòng công việc | Hệ thống trình duyệt → [Quy trình](https://www.sa2web.com/docs/vi/automation/workflow) | Các quyền lưu lượng làm việc ghi lại của nhóm người dùng, quyền tự động chạy |
+| Cấu hình các nút, lưu bản thảo và phát hành | Chữ giao diện quản lý → Quản lý tự động → Danh sách thiết kế tự động | Quyền tự động thiết kế danh sách cho vai trò quản trị viên |
+| Định hành người thực hiện, quản lý kế hoạch và xem hoạt động | Chữ giao diện quản lý → tự động hóa quản lý → danh sách tự động hóa | Quyền tự động danh sách các vai trò quản trị viên |
+| Sử dụng tài nguyên của riêng bạn | Trang chủ người dùng → Nhấp vào tên người dùng → Đăng tự động | Quyền tự động hoạt động của nhóm người dùng |
+| Xem ảnh chụp nhanh của các bước, đặt số lượng giữ lại hoặc hủy bỏ | Quá trình quản lý giao diện → Quá trình tự động → Quá phiên bản lưu lượng làm việc | Các phiên bản của công việc được cấp phép riêng trong quản lý tự động của quyền quản lý |
+
+Người quản lý có thể thiết kế tự động hóa, nhưng không có nghĩa là người thực hiện có tài khoản mục tiêu. Không cần phải buộc nhóm người dùng khi thiết kế, kiểm tra quyền nhóm người dùng hiện tại của người thực hiện khi chạy, trang web, workspace, mạng và quyền chức năng. Các công ty có quyền truy cập vào AI, chat hoặc thư viện truyền thông cũng phải có quyền tương ứng.
+
+## Tự động hóa mới
+
+1. Nhấp vào **Danh sách thiết kế tự động** Tạo biểu tượng tự động làm nét mới, và điền tên và thông báo. Các hộp chỉnh sửa có thể được tối đa hóa, biểu tượng bị treo để xem tên.
+2. Điểm **Thêm workflow**, tìm kiếm theo tên hoặc tên miền đầu tiên, chọn phiên bản workflow đã được lưu giữ.
+3. Chọn node, mở **Setting node → Cần nguồn**. Để thực hành, chọn một tài khoản thử nghiệm đã đăng nhập hoặc Workspace, kiểm tra nhập cảnh phù hợp với trang web khởi đầu khi ghi lại.
+4. Thích mở **Tự động nhập các tham số** và xác nhận có các tham số văn bản `keyword`. Trở lại các nút, xác nhận dòng làm việc trong các node nhập các tham số trong các node map `keyword` và thực hiện các input tự động `keyword`.
+5. mở **Các tham số đầu ra tự động**, nhấp vào phím thêm phím đầu ra, đặt tên các tham số `searchTitle`, chọn nút nguồn để truy vấn, và chọn dòng công việc để xuất `title`.
+6. Nhấp vào **Lưu bản thảo**, trong danh sách xác minh phiên bản và trạng thái của bản thảo, nhấp vào **Phát hành**. Đảm nhận đã được bật trong danh sách tự động, tiếp theo [Chạy ngay lập tức](https://www.sa2web.com/docs/vi/automation/management#run): Các mục tiêu sẽ được xem trong các chi tiết hoạt động để trả về mục tiêu tương ứng.
+
+Luôn lưu lượng công việc sau khi được thiết kế. Bản thảo tự động chỉ được sử dụng để chỉnh sửa và chạy bằng cách sử dụng phiên bản phát hành. Một tự động hóa cho phép 1 x 30 nút, hỗ trợ nhiều nút khởi động. Đường đứng bên trái trên tấm tranh chỉ ảnh hưởng đến thiết kế.
+
+Nhấp vào nút **Search for a guide** trong tab, bên phải **Node settings** để xác minh tên và phiên bản workflow.
+
+![English Edition Workflow sắp xếp các tấm và thiết lập nút](/images/v2/automation-design-en.png)
+
+## Chạy ngay lập tức
+
+1. Các công cụ tự động hóa đã được phát hành và được kích hoạt trong **Đồ tự động**. Người quản lý chọn dòng này **Người thực hiện** và click vào biểu tượng chạy. Người dùng thông thường sử dụng danh tính của mình khi đăng nhập từ menu tên người dùng.
+2. Đánh giá người thực hiện trên bảng điều hành và điền vào các biến. Ví dụ về câu hỏi trên chỉ cần điền `keyword`:
+3. Điểm **Preview Execution Scope**, kiểm tra các nguồn thực hiện từng lần, đặc biệt là toàn bộ Workspace, nhiều tài khoản đăng và thông báo trò chuyện nhóm. Preview được sử dụng để xác minh mục tiêu, không cần phải đặt nút thử nghiệm trên trang web kinh doanh.
+4. Để giữ "sắp thời gian thực hiện" không được chọn, điểm **Thực hiện ngay lập tức**. • Bước trình duyệt điều chỉnh đầu máy chủ, mở các liên kết truy cập tương ứng trong cửa sổ thực hiện riêng và chạy workflow. • Bước tiếp tục sau khi tắt bảng quản lý. • Bước dừng cần phải dừng. •
+
+Trong biểu đồ dưới đây, người thực hiện là `publisher`, từ tìm kiếm là `Installation guide`. Điểm đầu **Preview execution** phạm vi kiểm tra, xác nhận và tiếp tục **Run now**.
+
+![Các phiên bản tiếng Anh sẽ chạy ngay các trình điều hành, từ tìm kiếm và nút xem trước trong bảng](/images/v2/automation-run-en.png)
+
+Khi làm điều đó, hãy thay đổi người thực hiện trong chụp thành người dùng thử nghiệm được ủy quyền, thay đổi từ tìm kiếm thành `B200`. Trong chi tiết hoạt động, xác nhận tự động hóa `searchTitle` là B200 Tiến độ giao hàng cục cục cục. Nếu nút phát ra `title` chính xác và tự động phát ra trống, hãy kiểm tra đầu tiên node nào của node được gắn vào phiên bản nào của node.
+
+## Các kỹ năng chỉnh sửa workflow
+
+Một lần replay đầu tiên thành công, bạn chỉ cần xem xét các bổ sung, điều chỉnh các loại biến và các yếu tố phức tạp định vị.
+
+Khi gặp chuột di chuyển vào, menu mở ra, đặt chỉ số vào menu trong khi ghi lại, nhấn **Alt + Shift + H** ghi lại tạm dừng, và sau đó nhấp vào mục phụ. Di chuyển của chuột thông thường không được ghi lại theo từng bước. Chuyển sẽ ghi lại vị trí, chỉ để nút vào cửa ra mắt, bạn có thể xác nhận một bước nếu nhấp chuột tự động có thể tự động cuộn đến mục tiêu.
+
+Khi mở [Mã hóa URL](12-sites-inner-sites-config.qmd), các địa chỉ của trang web đang hoạt động của các máy chủ đầu tư và các giá trị cố định của các hoạt động di chuyển cho thấy địa chỉ mã hóa. Sử dụng địa chỉ được tạo ra trong cửa sổ hiện tại khi chỉnh sửa. Hệ thống sử dụng địa chỉ trả lại để phù hợp và thực hiện các trang web trước khi lưu và tái đặt, không đếm mã hóa hoặc coi địa chỉ trang kiểm soát của trình duyệt bên ngoài là mục tiêu kinh doanh.
+
+### New build, Add and Suspend tiếp tục
+
+| Địa điểm | Sử dụng |
+|---|---|
+| Vòng tròn đỏ ở góc trên bên trái | ghi lại một workflow mới |
+| Các bước bên cạnh các điểm đỏ cộng với màu xanh | Đọc thêm: |
+| Những hình ba hình xuất hiện sau khi tạm dừng | Tiếp tục ghi lại |
+
+Dưới đây là một biểu đồ cho thấy dòng công việc sau khi chờ đợi, khai thác và xuất khẩu. Sau bước 2 được chọn, hãy nhấn vào **Steps (6)** điểm đỏ bên cạnh, nghĩa là bạn có thể thêm vào trước khi nhấp vào tìm kiếm.
+
+![Tiếng Anh của công cụ workflow và 6 bước, đã được chọn Fill #keyword](/images/v2/workflow-steps-en.png)
+
+**Ví dụ về bản ghi** Giả sử trang tìm kiếm có một hộp kéo theo phân loại và bị bỏ chọn phân loại khi ghi lại. Để hoàn thành hoạt động này giữa các phím nhập từ khóa phím và phím click phím tìm kiếm, chỉ cần ghi lại bước bị bỏ lỡ.
+
+1. Đặt trang web sẵn sàng cho các từ khóa đã được điền đầy đủ, chưa click tìm kiếm. Các bước được chọn chỉ quyết định vị trí, trang web sẽ không tự động quay lại.
+2. Trong danh sách các bước, chọn **Đơn đầy các từ khóa** và click bên cạnh số bước **Đỏ đếm màu xanh** và chọn phân loại trên trang web.
+3. Nhấp **Kết thúc ghi âm**. Đảm nhận các bước để điền vào các từ khóa → Chọn phân loại → Nhấp vào tìm kiếm, đặt lại và lưu lại sau khi kiểm tra.
+
+Để thêm vào vào cuối, chọn bước cuối cùng và nhấn vào nút bổ sung tương tự. Để tự động configure động tác, nhấp vào các bước nhấp nhánh, nhấp nhấp vào một số chữ riêng ở bên phải nhất của dòng tiêu đề **Thêm các bước**).
+
+### Chọn loại biến
+
+| Loại workflow | Đặt gì | Ví dụ |
+| --- | --- | --- |
+| Văn bản `text`,HTML `html` | Nội dung thông thường, văn bản chính thức với định dạng | Các tiêu đề bằng văn bản, hình ảnh bằng HTML |
+| Số `number` Bull `boolean` | Số lượng, điều kiện | `3`, `true` không viết giá trị Bull thành chuỗi |
+| Tài liệu `file`, nhiều tài liệu `files` | Quý vị tài liệu được tạo bởi hệ thống | Bìa, danh sách phụ kiện. Chọn thông qua thư viện truyền thông hoặc thiết bị địa phương |
+| JSON `json` | Cấu trúc đối tượng, dịch vụ | `{"name":"Manual","count":2}` |
+| Phòng `array` | Một tập hợp giá trị được đọc bằng cách nhấn dấu | `["Manual","News"]` , có thể thêm hoặc xóa các mục trong bộ sưu tập địa phương |
+| Bảng tính `table` | Các nhóm cấu thành hàng | `[["Name","Count"],["Manual","2"]]` |
+
+Các biến tệp có thể hạn chế tên mở rộng hoặc loại MIME, ví dụ như `.pdf,image/png`: Các bước tải lên trang là buộc các biến tệp, không thể viết đường dẫn tệp địa phương. Các loại kiểm soát khác nhau trong [Tự động hóa biểu đồ hoạt động](https://www.sa2web.com/docs/vi/automation/management#inputs).
+
+### Cách định vị các yếu tố
+
+Bạn có thể truy cập đường [Chọn các yếu tố để lấy locator](https://www.sa2web.com/docs/vi/ai/agent#locators) trong menu trang. Cố gắng chọn ID ổn định hoặc thuộc tính kinh doanh càng tốt. "Element selector" trong workflow không cần phải thêm dấu phồng đôi trong AI agent prompt cho mỗi lần bạn viết một ứng cử viên.
+
+```text
+#search
+button[data-action="search"]
+xpath://button[@name="search"]
+```
+
+Chỉ có dòng trước không bị đánh để thử một dòng tiếp theo. Trầm lẫn ngữ pháp, mục tiêu không duy nhất hoặc không phù hợp với các đặc điểm của các yếu tố khi ghi lại, sửa đổi dòng. XPath sẽ trả về các yếu tố, để đọc thuộc tính, hãy lấy thuộc tính của nó bằng cách khác. Trong khung nội tại hoặc Shadow DOM, mục tiêu sẽ điền vào khung hoặc máy chủ từ bên ngoài và định vị các yếu tố nội bộ trong các lĩnh vực đường tương ứng.
+
+- `.item:nth(2)` Các phần tử tương ứng thứ hai được lấy theo thứ tự tài liệu, có thể vượt qua các node của cha. CSS `:nth-child(2)` được đánh giá theo vị trí dưới mỗi node cha.
+- `.item:nth(2):p` lấy nguyên tố cha thứ hai, `:p2` chuyển lên hai tầng. Các đoạn sau được thực hiện theo thứ tự viết.
+- Click, fill and single value extraction là mục tiêu duy nhất. Để lấy toàn bộ chữ cái hoặc thuộc tính, sử dụng [Nhóm nhận kết quả hàng loạt](https://www.sa2web.com/docs/vi/appendix/workflow-actions#extractAttribute).
+
+### Cách chọn nguồn giá trị
+
+| Nguồn giá trị | Cách viết và áp dụng |
+| --- | --- |
+| Giá trị cố định | Không nhập biến. Các khung giá trị thông thường có thể phân tích JSON, ví dụ như `true` được sử dụng để chọn. |
+| Nhập biến | Do đó, các loại này được chọn trực tiếp `keyword` và giữ cho các loại của chúng. Không nhập biểu hiện trong nút biến |
+| Biến động địa phương | Quý vị đã tham khảo kết quả của các bước trước đó như `firstTitle` |
+| Template Expression | Viết văn bản, đọc các trường hoặc tính toán số lượng. Nhập các biến vào nút chọn cục bằng cục |
+| JavaScript | Không truy cập DOM trang dựa trên `inputs` và `locals` tính toán và trả lại giá trị |
+| Không thiết lập | Các tham số dịch vụ tùy chọn không chuyển giá trị. Parameter cần thiết vẫn phải được configure |
+
+Các mẫu được sử dụng đơn số `input`, `local`. Dưới đây là bốn giá trị độc lập, các biến cần được tuyên bố trước. Phân tích phụ bắt đầu từ 0.
+
+```text
+Kết quả đầu tiên cho “${input.keyword}” là ${local.firstTitle}
+${input.price * input.quantity}
+${(input.count + 2) / 3}
+${local.rows[0].title}
+```
+
+Bốn phép tính yêu cầu số hoạt động là con số, chỉ viết một biểu thức khi nhận số. Các mẫu không thể gọi phương pháp đối tượng. Các nguồn giá trị JavaScript cần được thay đổi khi sắp xếp văn bản, đặt tên cho các biến số nhiều trong môi trường cách ly và hiển nhiên trả lại kết quả.
+
+```js
+return inputs.keyword.trim().replace(/\s+/g, ' ')
+```
+
+Để đọc hoặc vận hành các yếu tố từ trang web hiện tại, hãy sử dụng các yếu tố độc lập [Thực hiện JavaScript](https://www.sa2web.com/docs/vi/appendix/workflow-actions#executeJavaScript):
+
+### sửa đổi các quy trình đã được lưu trữ
+
+Tiếp theo, bạn mở "thời gian công việc của trang web" từ **Danh sách workflow** trong hộp tựa đề, tìm kiếm theo tên, xoay trang, tải vào điểm **Đạo diễn**.
+
+| Những thay đổi cần làm | Thao tác |
+| --- | --- |
+| Thêm vào giữa hoặc cuối | Bước trước của vị trí được chọn, click bên cạnh số bước **Đỏ đếm màu xanh**. Xem [Ví dụ về bản ghi](https://www.sa2web.com/docs/vi/automation/workflow#record-here) |
+| Điều chỉnh thứ tự | Ngừng ghi lại hoặc đặt lại, kéo tay cầm hoặc văn bản bước sang vào dòng màu xanh dương. Đánh giá kéo hoặc điểm khởi đầu vòng xoay sẽ di chuyển toàn bộ khối, và dấu chấm cuối không thể kéo một mình |
+| Tạm thời nhảy | Chọn "Deny this step". Nếu các bước tiếp theo phụ thuộc vào các biến mà nó đã viết, hãy điều chỉnh phụ thuộc trước. |
+| Không có | Bấm xóa sau khi dừng biểu tượng sẽ xóa tất cả các bước và lưu lại phiên bản để giữ lại trước |
+
+Nếu bạn thấy sự xung đột phiên bản, hãy giữ lại sửa đổi của mình trước khi mở lại xác minh phiên bản mới nhất. Nếu điều chỉnh không thành công, bạn có thể sửa đổi và lưu trực tiếp. Gặp quyền hoặc thực hiện lỗi, xem [Kiểm tra theo triệu chứng](https://www.sa2web.com/docs/vi/automation/management#troubleshooting).
+
+## Từ một câu hỏi duy nhất đến nhiều mục tiêu
+
+### Chọn để thực hiện tài nguyên
+
+| Cách chọn | Trường hợp sử dụng | Pre-Check Running |
+| --- | --- | --- |
+| Định tài nguyên, nhiều tùy chọn | SaaS cố định, trang web nội bộ, Workspace hoặc cửa hàng duyệt web trên đám mây | Tên miền, tài khoản, mạng và trạng thái đăng nhập của trang web. Duyệt trên đám mây dọc theo kết nối trực tiếp của người thực hiện, máy chủ đại diện hoặc quyền riêng biệt mạng |
+| Toàn bộ Workspace của người điều hành | Đưa ra Workspace theo người thực hiện trên một trang web | Nhận chọn trang web trước. Các thay đổi ủy quyền có thể thay đổi số lượng mục tiêu tiếp theo, và nhiệm vụ theo thời gian cũng cần được chú ý |
+
+Trong trường hợp này, chỉ chọn **Example / Newsroom** dưới **Workspaces**, để truy vấn chỉ được thực hiện một lần.
+
+![Thử nghiệm được chọn từ danh sách tài nguyên để thực hiện Workspace](/images/v2/automation-resources-en.png)
+
+Cùng một nút chọn hai Workspace, và các chi tiết chạy sẽ liệt kê hai điều hành riêng biệt. Nếu chỉ muốn kiểm tra một lần, hãy đặt kiểm tra vào một node trên đường dẫn của mục tiêu duy nhất, để tránh gửi yêu cầu kiểm tra một khi cho mỗi Workspace.
+
+## Xếp nối và lập trình lập trình
+
+Từ các nút trên bên phải của đường tròn màu xanh kéo đến các nút bên trái của đường trón dưới, bạn có thể nhấn vào hai cổng. Xem liên kết được chọn **Đường bộ phân tích liên kết** hoặc xem các nút downstream được chọn **Nhập các tham số**. Không thể kết nối với bản thân hoặc tạo ra sự phụ thuộc vòng lặp. Phân tích lại cùng một số dữ liệu, sử dụng trong workflow [Chuyển động vòng lặp](https://www.sa2web.com/docs/vi/appendix/workflow-actions#control):
+
+Ví dụ, thu thập các kết quả workflow `headline` và `body`, một output workflow khác `section` và quản lý các trình biên tập giao diện yêu cầu phải điền vào ba đầu vào. Đầu tiên, hai dòng lên nối với các vỏ chứa bản thảo, và sau đó đặt từng vỏ chứa vỏ chứa phác thảo.
+
+| Đăng vào bản thảo | Nguồn giá trị | Source node | Các tham số đầu ra | Cách truyền tải |
+| --- | --- | --- | --- | --- |
+| `title` (Dân văn) | Xuất khẩu | Thu thập bài viết | `headline` | Đơn giá trị |
+| `content`(HTML) | Xuất khẩu | Thu thập bài viết | `body` | Đơn giá trị |
+| `category` (Dân văn) | Xuất khẩu | Tìm mục tiêu | `section` | Đơn giá trị |
+
+Trong trường hợp này, hai dòng trên đều có một mục tiêu. Các con đường điền bản thảo phải chờ hai nút đặt trước, không thể dùng một dây nối để thay thế ba đầu vào. Nếu mục tiêu được cố định, bạn có thể xóa tìm các node mục tiêu và thay đổi `category` thành giá trị cố định. Nếu chạy, chọn lại mục tiêu, thay đổi vào đầu vào tự động.
+
+**Không thấy khi cần xuất** kiểm tra dòng chảy trên trong các thông tin về phiên bản workflow trước khi xác định các biến đầu ra được báo cáo, và xem có tương ứng hay không `emitOutput` và kiểm tra các loại dòng chảy dưới và cách truyền tải. Sau khi thêm các sản phẩm mới, lưu lưu dòng công việc và cắt các nút thiết kế sang phiên bản mới. Các biến địa phương không thể đọc trực tiếp qua các nút.
+
+### Cách chọn khi có nhiều kết quả lên
+
+| Cách truyền tải | Làm thế nào để phù hợp | Ví dụ |
+| --- | --- | --- |
+| Đơn giá trị | Tự động chọn khi chỉ có một kết quả tải lên. Định nghĩa nguồn truy cập khi có nhiều kết quả | Đọc một bản thảo từ tài khoản được chỉ định và phân phối cho hai tài khoản |
+| Kết quả của cùng một nguồn | Các phần mềm chạy dòng chảy xuống đọc kết quả của các nguồn tương ứng dòng chảy lên | AWorkspace sử dụng liên kết bản thảo A, B sử dụng B. Hai bên nên có mục tiêu phù hợp |
+| Kết quả tổng hợp tất cả các nguồn | Đưa nhiều kết quả cho các input của bộ có thể nhận được | Nhiều tiêu đề được chuyển đến các nhóm, kết quả cấu trúc có thể được tổng hợp bằng các biểu mẫu hoặc JSON, file hoặc nhiều file `files` |
+
+Nếu mục đích chỉ là chờ đợi việc tải lên được hoàn thành, thì chỉ có thể kết nối. Để đưa kết quả của một nút như là kết quả cuối cùng của toàn bộ tự động hóa, chọn các nút nguồn và các nút đầu ra khác ở **Các tham số đầu ra tự động**.
+
+## Thiết kế bảng điều hành
+
+Các đầu vào của các nút khởi điểm sẽ tự động được tổng hợp, và các tham số cùng tên và loại có thể được chia sẻ. Khi tên khác nhau, các đầu vào của các nút khác nhau có thể được lập bản đồ cho cùng một tham số tự động. Các nút cũng có thể chọn thêm thạch để tự động nhập thạch cố định hoặc thạch mặc định hoặc bỏ thạch. Các yêu cầu cần phải có nguồn để sử dụng.
+
+Ví dụ này đặt các ký tự tham số **Key** là `keyword`, cho thấy nhãn **Label** được đặt là `Search term`. Chọn **Required** và hủy chọn **Multiline** để hiển thị một hộp tìm kiếm đơn hàng cần thiết khi chạy.
+
+![tự động nhập tên, loại và thiết lập bắt buộc của các từ khóa đối số](/images/v2/automation-inputs-en.png)
+
+| Loại | Configuration in Design | Làm thế nào để điền khi chạy |
+| --- | --- | --- |
+| Văn bản | Đơn đặt tên và nhãn của các đối số. Các tiêu đề ngắn loại bỏ "Multi-line text" và chọn nó bằng chữ chính thức. | Khung văn bản đơn hoặc vùng văn bản. Các tài liệu có thể được cài đặt hoặc viết bằng AI bên dưới các vùng văn bản |
+| Rich Text | Chọn HTML | Đăng ảnh và video, kích thước và sắp xếp trong SunEditor |
+| Số, giá trị bull | Set the default value for type matches | Khung số, khung chọn lại |
+| Đơn, nhiều file | Các loại file được cho phép để điền, nhiều loại có thể được phân chia bằng dấu chấm, hạn chế số lượng file | Điểm tải lên, sẵn sàng hoàn thành các tài liệu như thư viện truyền thông hoặc thiết bị địa phương trong hộp chọn nguồn tài liệu |
+| Bảng, tổ chức | Sử dụng các tập hợp JSON phù hợp với loại | Mô hình mẫu `[["ID","Title"],["1","Notice"]]` , mô hình số `["A","B"]` |
+| Các tham số JSON hiện có | Các danh sách kiểu đối số mới được xây dựng không cung cấp JSON | Đăng nội dung có cấu trúc hợp pháp bằng trình biên tập JSON |
+
+Các giá trị mặc định không cung cấp, không cần phải điền `null`. Số `0` và giá trị Bull `false` là giá trị hiệu quả. Các đầu vào nhạy cảm không thể lưu trữ các giá trị mặc định. Sau khi xóa nút hoặc thay đổi một số tham số thành đầu ra dòng chảy, kiểm tra các hàm xóa không tham khảo các hàm đầu vào, tránh việc chạy các biểu mẫu vẫn yêu cầu lấp đầy lại.
+
+- **Vật liệu** Có thể chọn [Thu thập văn bản](https://www.sa2web.com/docs/vi/user/favorites) và [Các tài liệu văn bản trong thư viện truyền thông](https://www.sa2web.com/docs/vi/user/library), và trình chỉnh sửa văn bản giàu có cũng có thể chọn HTML. Nhận mục bên trái, nhập sau khi kiểm tra xem trước. Các mục nhập vào các vùng văn bản ở dưới đây, và các mục nhập vào tài liệu là các công cụ.
+- **AI viết lại** Dựa trên tiếng Pháp hiện tại, **Tạo bài viết dựa trên cơ sở dữ liệu kiến thức** cần có sẵn [Cơ sở tri thức](21-knowledge.qmd). Chấp nhận nguồn, nội dung và phương tiện kiểm tra trước.
+- **File** Bạn có thể chọn từ các bảng xếp hạng hoặc danh sách. Cho phép loại ảnh hưởng đến các tài liệu có thể nhìn thấy. Sau khi chuyển người thực thi, phải kiểm tra lại xem các phụ lục và phương tiện truyền thông chính thức có thể truy cập không.
+- **Video** Đặt mục tiêu để tải lên. Các dòng công việc thiết kế được tăng lên sau khi dán HTML [Tải video lên HTML](https://www.sa2web.com/docs/vi/appendix/workflow-actions#uploadVideos):
+
+## Tiếp tục thực hiện
+
+Trong cùng một bảng điều hành, chọn **Thực hiện đúng thời gian**, chọn cách thực hiện, điền vào thời gian thực hiện lần đầu tiên trong tương lai, kiểm tra vùng thời gian và đặt số **Bảo tồn**.
+
+| Yêu cầu | Cách thực hiện | Khoảng cách tối thiểu | Khoảng cách lớn nhất |
+| --- | --- | --- | --- |
+| Chỉ thực hiện tại thời gian nhất định | Thực hiện một lần | Không đầy | Không đầy |
+| Một lần mỗi giờ | Fixed interval | 60 | 60 |
+| 30 phút 45 phút một lần | Fixed interval | 30 | 45 |
+
+Ví dụ: 30 x 45 phút dưới đây. Chọn **Fixed interval**, khoảng cách nhỏ nhất được điền `30` và khoảng cách lớn nhất được đi vào `45`. Hãy chọn thời gian thực hiện lần đầu tiên trong tương lai theo thời gian thực tế.
+
+![Thời gian, thời gian và khoảng cách thực hiện lần đầu tiên trong bảng thực hiện thời gian](/images/v2/automation-schedule-en.png)
+
+Đơn vị này được đánh dấu bằng cách ghi vào **Total minutes** và tuân thủ các giá trị tối thiểu được hiển thị trên bảng. Giới hạn tối đa không thể thấp hơn giới hạn thấp. Mỗi lần điều chỉnh được chọn lại trong khoảng cách tiếp theo, tính theo thời gian điều chỉnh này. Một vòng kế hoạch tương tự vẫn đang được thực hiện, nhưng lần này sẽ không được khởi động một lần nữa. Trong dòng công việc [Chờ ngẫu nhiên](https://www.sa2web.com/docs/vi/appendix/workflow-actions#sleep) chỉ tạm dừng thực hiện tại, đơn vị theo giây.
+
+Nhập vào **Đồ tự động → Tiếp tục thực hiện** xem người thực hiện, thời gian thực hiện tiếp theo và gần đây, có thể chỉnh sửa hoặc xóa chương trình. Chương trình đã lưu lại phiên bản tự động và các thông tin nhập vào thời điểm đó. Sau khi bản mới được phát hành, kiểm tra kế hoạch và lưu lại nếu cần. Xóa chương trình sẽ không ngừng hoạt động đã bắt đầu. Việc kiểm tra thời gian không thành công có thể tạm dừng chương trình và lưu lại sau khi xử lý lỗi.
+
+## Đọc và thực hiện bản đồ và lịch sử trong thời gian thực
+
+- **Thực hiện biểu đồ thực tế** Xuất hiện các đường tương ứng khi có hoạt động đang chạy. Nhiều hoạt động có thể được phân biệt theo ID hoạt động. Sau khi mở, hãy xem liên kết dựa vào các phụ thuộc phía trước và sau, nhấp vào các mục tiêu vị trí của nút, xác minh mục tiêu, bước hiện tại, bản tóm tắt hành động, lỗi và đầu ra.
+- **Lịch sử** Các biểu tượng chỉ xem lịch sử tự động hóa. Trang **Chạy lịch sử** có thể truy cập vào tự động hóa, hỗ trợ tìm kiếm, quét trang và xem chi tiết. Các bảng web được phân bổ riêng biệt không được liệt kê ở đây.
+- **Thực hiện liên kết chia sẻ cửa sổ** Chứng minh cho người quản trị dưới mục thực hiện các hoạt động có liên kết sẵn. Sau khi mở, bạn có thể kiểm tra xem trang đang chờ đăng nhập hoặc kiểm tra hay không. Các cửa sổ có thể chứa dữ liệu kinh doanh và chỉ được cung cấp cho người có quyền. Các thông tin có thể được xuất JSON hoặc CSV.
+
+| Trạng thái | Bước tiếp theo |
+| --- | --- |
+| Định `QUEUED` | Đợi cho các bộ điều hành nhận được. Xem trạng thái trực tuyến và tài nguyên có sẵn của trình duyệt khi xếp hàng liên tục |
+| Đang hoạt động `RUNNING` | Xem hoạt động hiện tại. hiển thị các máy tính chờ dòng công việc khởi động máy tính chưa bắt đầu thực hiện bước đầu tiên |
+| Đợi người dùng `WAITING_FOR_USER` | mở chat check hoặc assist card, xử lý theo yêu cầu |
+| Thành công, thành công một phần, thất bại hoặc bỏ qua | Kiểm tra từng mục tiêu và sự phụ thuộc trên, ghi lại các điểm thất bại và mục tiêu thành công |
+| Bị hủy, bị hủy hoặc quá thời | Kiểm tra các hoạt động được nhận trên trang web, xác định liệu có viết chưa hoàn thành |
+| Cần kiểm tra `NEEDS_REVIEW` | Hành động đã được gửi, kết quả chưa chắc chắn. Cho phép kiểm tra trang web của doanh nghiệp và quyết định liệu có phải chạy thêm |
+
+### Chỉ để hoàn thành mục tiêu thất bại
+
+Ví dụ: A, B trong hai Workspace chỉ có thất bại của B. Trước tiên, kiểm tra xem liệu bản thảo đã được tạo ra hay không để ngăn chặn việc viết lại. Khi chạy ban đầu, mở các lệnh thực hiện của B, nếu hiển thị **Run this workflow**, và tái thực hiện các lệnh thực thi từ dòng làm việc của mục tiêu này sau khi xác nhận **Bước đầu tiên**. Sử dụng các đầu vào của người thực hiện và các đầu vào này, tạo ra các hồ sơ độc lập.
+
+Từ việc kiểm tra, hãy xem kết quả kiểm tra máy chạy bằng tay, và click vào máy quay lại. Thêm chạy thành công sẽ không tự động chạy lại các dòng chảy khác. Nếu kết quả vẫn cần được giao, bạn sẽ tự chạy theo dòng chảy tương ứng trong phiên bản gốc, sử dụng các kết quả thành công sau khi cập nhật. Nếu bạn muốn thay đổi phiên bản đầu vào, người thực hiện hoặc dòng công việc, hãy khởi động lại từ danh sách tự động.
+
+## Quản lý phiên bản và lưu trữ
+
+| Thao tác | Ảnh hưởng |
+| --- | --- |
+| Xem phiên bản workflow | Trong phiên bản lưu lượng truy cập của Google, hãy tìm kiếm Google theo tên và chỉ ra các biểu tượng chi tiết. Các bước tìm kiếm bên trái, xác minh định vị trí bên phải, các tham số và điều kiện. Variable page tab cho thấy tuyên bố về phiên bản này. Các bài viết được chỉnh sửa trở lại bảng lưu lượng web |
+| Đổi tên | Bàn chữ bên cạnh tên điểm, bằng cách nhập hoặc lưu vào dấu chấm, Esc xóa. Tên phải là duy nhất, dài nhất là 128 ký tự. Tên đổi ảnh hưởng đến các phiên bản hiển thị không thay đổi ID phiên bản và đã bị ràng buộc |
+| Set số lượng lưu giữ | Tự mặc định lưu trữ tối đa 3 phiên bản cho mỗi workflow. Cứu cài đặt sẽ xóa các phiên bản không được trích dẫn dư thừa. Các phiên bản tự động, lập trình hoặc trích dẫn lịch sử sẽ được giữ lại thêm |
+| Phiên bản bị hủy bỏ | Ngăn chặn việc sử dụng phiên bản này tiếp tục được thực hiện. Đánh giá trước các tự động hóa và chương trình tham khảo, thay đổi cho phiên bản có sẵn khi cần |
+| Update Automation | Chọn phiên bản mới của dòng công việc trên các nút, kiểm tra nguồn lực và lập trình lập trình, lưu bản thảo và phát hành. Chỉ cần lưu trữ trên Web sẽ không thay thế các nút tự động đã được phát hành |
+| Ngừng sử dụng, lưu trữ và khôi phục | Tạm dừng hoạt động mới có thể ngừng sử dụng cắm. Lưu lại lịch sử sau khi đăng ký. Trong danh sách tự động thiết kế, các loại sơn đã được ghi danh, và các loại sương được khôi phục, vẫn còn trong trạng thái ngừng sử dụng sau khi khôi phục và cần phải được bật thay thế |
+
+## Kiểm tra theo triệu chứng
+
+| Phản ứng hoặc mã lỗi | Kiểm tra trước |
+| --- | --- |
+| Không tìm thấy menu workflow `WORKFLOW_ACCESS_DENIED` | Đăng nhập hiện tại, ủy quyền nhóm người dùng, kết nối, quyền kiểm soát. Sự khác biệt giữa quyền hạn trong menu quản trị viên và khả năng thực thi |
+| `AUTOMATION_TARGET_DENIED`, `AUTOMATION_WINDOW_TARGET_MISMATCH` | Liệu người thực hiện có thể mở cửa tự động được chọn, Workspace thực tế, tài khoản và mạng có phù hợp với các nút hay không |
+| `WORKFLOW_ORIGIN_DENIED` | Kiểm tra ghi lại trang khởi đầu, địa chỉ di chuyển và chuyển hướng đăng nhập. Một trang web kinh doanh khác có thể ghi lại dòng công việc riêng biệt và kết nối trong tự động hóa |
+| `WORKFLOW_INVALID_VARIABLE`, `WORKFLOW_UNKNOWN_OUTPUT` | Kiểm tra các nút biến, loại, vùng tham chiếu, kiểm tra xem liệu các biến phát ra sao cho thấy sao cho ra sao đã được tuyên bố |
+| `AGENT_STALE_REF_TAKE_SNAPSHOT` | Trang được chuyển đổi hoặc không đồng bộ cập nhật thay thế các yếu tố. Các biểu tượng đặc trưng của trang mới trước khi hành động, kiểm tra lại bộ chọn |
+| `WORKFLOW_TARGET_PRIVATE`, `DLP_BLOCKED` | Kiểm tra mục tiêu có phải là một yếu tố bảo mật, xác định [Sao chép, chỉnh sửa và chiến lược tài liệu](17-dlp.qmd): Tải lên các biến sử dụng file và chuyển động tải lên |
+| `WORKFLOW_NOT_RUNNING` | xác nhận việc đã dừng lại, bị cắt hoặc đã xảy ra thất bại trước đó. Đánh giá kết quả trang web và đặt lại từ trang đầu đúng |
+| Vẫn sử dụng nội dung cũ | Kiểm tra phiên bản lưu trữ dòng làm việc, phiên bản thiết kế nút, phiên bản phát hành tự động, phiên bản liên kết dự án theo thời gian |
+
+Để lưu lại ID chạy, mục tiêu, phiên bản workflow, bước và mã lỗi khi kiểm tra. Cài đặt thông tin nhạy cảm như tài khoản, văn bản chính thức, chia sẻ liên kết trước khi cung cấp ảnh chụp hoặc xuất kết quả. Ví dụ về các thiết lập hệ điều hành: [Thu thập, kiểm tra và phát hành qua các trạm](https://www.sa2web.com/docs/vi/automation/examples).

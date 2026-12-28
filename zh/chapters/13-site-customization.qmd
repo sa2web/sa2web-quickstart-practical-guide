@@ -1,136 +1,122 @@
-# 定制站点 {#sec-site-customization}
+# 联调脚本与发布插件
 
-## 目标
+先在测试订单页给标题加上可识别的标记。发布前导出原配置，记录脚本匹配范围。验收时另开一张不应命中的页面，确认标题未变。
 
-使用站点高级配置中的脚本,或者站点插件下的脚本，可以将站点里的页面、以及数据和接口，进行隐藏、删除和改写。
+**一次配置，多端使用。** 例如，客服团队希望在订单页突出显示逾期订单。管理员只需把插件导入订单系统，客服人员通过 SA2WEB 在电脑、手机或平板上打开该站点，就能看到相同的提示，无需逐台安装扩展。
 
-## 1. 站点高级配置
+与传统的 Chrome 扩展相比，SA2WEB 站点插件在**跨设备部署和统一维护**上更有优势。脚本随站点在浏览器系统中加载，即使用户的手机浏览器不支持安装桌面版 Chrome 扩展，也能使用这些功能。管理员在站点统一更新插件，用户重新打开站点即可使用新版。
 
-进入：
+## 插件能做什么
 
-```text
-站点管理 > 站点列表 > 配置
+| 能力 | 应用示例 |
+| --- | --- |
+| 增强页面 | 定位订单行、标记逾期订单、添加操作提示，或隐藏与当前业务无关的控件。 |
+| 辅助表单操作 | 等待表单加载，预填常用字段，检查必填项，并提示用户核对后提交。 |
+| 处理接口数据 | 读取已配置的请求头和响应头，改写匹配接口返回的 JSON，让页面按业务需要展示数据。 |
+| 处理实时消息 | 转换 SSE 事件流文本、处理 WebSocket 发送数据，或读取收到的消息。 |
+| 复用站点配置 | 把多条脚本、页面控制规则、第三方站点列表和需要记录的头部名称导出为一个 JSON 文件，在其他站点或环境中复用。 |
+
+只需修改一个站点时，可以直接在[站点配置](https://www.sa2web.com/docs/zh/admin/site-config#脚本配置)中添加脚本。需要按业务身份区分行为时，可在 [SaaS 帐户分类或账号](03-saas-browser.qmd)、[工作空间](05-multi-account.qmd)或[内部站点](06-inner-sites.qmd)中单独配置。已有插件 JSON 时，可直接[导入站点](https://www.sa2web.com/docs/zh/admin/scripts-plugins#publish)。
+
+## 下载编辑器并编写脚本
+
+前往 [Sa2web Plugin Editor 项目主页](https://github.com/sa2web/sa2web-plugin-editor)，打开 [Releases 下载页](https://github.com/sa2web/sa2web-plugin-editor/releases)，展开 **Assets**，下载适用于开发电脑的编辑器发行包。只有编写和联调插件的人员需要安装编辑器。
+
+打开编辑器，在 **Name** 中填写 `OrdersDemo`，**Version** 填 `1.0.0`，**Description** 填 `Mark the orders page`。可以先在本地编写脚本，联调时再填写令牌和测试地址。以下示例给订单页标题加上 `[Demo]`，方便直接判断脚本是否生效。
+
+### 示例：给订单页标题加上测试标记
+
+在脚本配置区填写脚本名称 `Mark orders`，勾选 **Page Script**。将匹配 URL 设为业务页面前缀 `https://orders.example.com/orders/`，选择器填 `h1`。这里填写的是**业务网站地址**，与联调时使用的 SA2WEB 用户中心地址不同。测试前请换成真实页面前缀并确认页面有对应标题。
+
+在代码区输入以下内容，点击 **Add**。编辑已有脚本时点击 **Save**。代码编辑器支持输入 `api.` 查看[脚本 API](14-script-api.qmd) 提示。
+
+```js
+const title = document.querySelector('h1');
+if (title && !title.textContent.startsWith('[Demo] ')) {
+  title.prepend('[Demo] ');
+}
 ```
 
-有关于脚本的配置和术语包括：
+该脚本只修改当前页面显示的标题。重复执行时不会重复添加标记。需要处理接口或事件流时，按下表选择类型。
 
-| 配置 | 用途 |
-|---|---|
-| 请求头 / 响应头 | 供脚本读取指定 Header |
-| 页面脚本 | 选中`Page Script`，则是针对页面内容进行操作，如DOM、表单、按钮、跳转、页面增强 |
-| SSE 脚本 | 选中`SSE script` 则脚本是用于改写服务端事件流 |
-| 普通接口拦截 | 当上面两项都未选中，则脚本是用于普通接口改写，改写非 SSE 接口响应 body |
+| 脚本类型 | 编辑器选项 | 编写要点 |
+| --- | --- | --- |
+| 页面脚本 | 勾选 Page Script | 匹配页面 URL，可填写 CSS 或 XPath 选择器。 |
+| SSE / WebSocket 脚本 | 取消 Page Script，再勾选 SSE Script | 匹配连接地址，同步处理数据。WebSocket 接收消息时，返回值不会替换原消息。 |
+| 普通接口响应脚本 | 两项都不勾选 | 匹配接口 URL，返回完整的响应正文字符串。 |
 
-## 2. 脚本与插件
+匹配规则、参数和示例见[站点配置中的脚本说明](https://www.sa2web.com/docs/zh/admin/site-config#脚本配置)。尽量使用明确的 URL 前缀或 `exact:` 精确匹配，避免在无关页面执行。
 
-操作路径：
+## 在管理后台开启联调
 
-1. 在站点列表点击“管理插件”；
-2. 创建插件；
-3. 填写名称、版本、备注和关联站点；
-4. 上传插件或进入配置；
-5. 新增脚本；
-6. 设置匹配 URL、脚本类型、selector 和内容；
-7. 用测试账号验证。
+先在 SA2WEB 管理后台[创建目标站点](03-saas-browser.qmd)。联调账号需要「站点列表」权限，并能从用户前端访问要测试的业务页面。
 
-脚本也可用于账号类型、工作空间 和内部站点。
+1. 进入 **站点管理 → 站点列表**，在目标站点行点击「管理插件」，打开 **Plugin Management**。
+2. 在 **Plugin name for online debugging** 中输入 `OrdersDemo`，点击 **Create debug plugin**（创建调试插件）。系统创建版本为 `1.0.0` 的调试插件，并自动生成调试令牌。
+3. 立即复制令牌。`Debug only` 表示该插件仅供调试会话使用，`Enabled` 表示已启用在线调试。普通访问者不会加载这份调试插件。
 
-## 3. 页面敏感内容控制
+![英文版插件管理页面，OrdersDemo 行显示 Debug only、Enabled、Generate token 和 Revoke](/images/v2/plugin-management-en.png)
 
-适合：
+已有正式插件时，也可以在该行点击 **Generate token**（生成令牌）。调试会话使用同步后的调试稿，其他会话继续使用该插件的正式配置。
 
-- 隐藏价格；
-- 隐藏客户隐私字段；
-- 移除不允许员工操作的按钮和区域；
-- 针对某些 URL 隐藏页面区域。
-- 改写某个页面区域
+::: {.callout-warning}
+**调试令牌只显示一次**
 
-目标站点改版后 selector 可能失效，需要回归测试。
+重新生成令牌会使旧令牌失效，并清空服务器上的旧调试稿。点击 **Revoke**（撤销）也会清除令牌和调试稿，正式配置保持不变。请保留本地草稿，使用新令牌后重新同步。
+:::
 
+## 填写令牌并验证脚本
 
-## 页面脚本工具
+回到编辑器，将后台生成的令牌粘贴到 **Debug token**，在 **Test URL** 中填写 SA2WEB 用户中心地址。核对下图中的设置，尤其注意插件名称必须与后台一致。
 
-目前网页上编写脚本不方便测试，可以去github上下载官方提供的脚本编辑器，项目地址为https://github.com/sa2web/sa2web-script-editor。
+![英文版 Sa2web Plugin Editor 的插件名称、调试令牌、版本、描述、测试地址和启动按钮](/images/v2/plugin-editor-en.png)
 
+| 字段 | 示例及用途 |
+| --- | --- |
+| Name | `OrdersDemo`，须与生成令牌的插件名称完全一致，注意大小写。 |
+| Debug token | 粘贴上一步复制的调试令牌。仅在线联调需要。 |
+| Version | `1.0.0`，导出时必填，对应 JSON 的 `ver`。 |
+| Description | `Mark the orders page`，导出时必填，对应 `remark`。 |
+| Test URL | `https://app.example.com/app/index`，填写 **SA2WEB 用户中心**的 HTTP(S) 地址。登录后必须进入同源的 `/app/index`。 |
 
-下载后解压安装文件，然后点击`sa2web.exe`就可以启动脚本编辑器，如 @fig-sa2web-script-editor 所示。
+1. 点击 **Launch**。编辑器保存本地草稿并打开测试窗口。若尚未登录，使用具有站点列表权限的管理员账号登录。
+2. 窗口进入与 Test URL 同源的 `/app/index` 后，编辑器按插件名称和令牌同步当前配置。同步成功后窗口会重新载入测试地址，并短暂显示成功提示。
+3. 在该窗口中打开目标站点，进入订单页，确认标题出现一次 `[Demo]`。再打开不匹配的页面，确认标题未改变。
+4. 从普通浏览器会话打开同一页面，确认没有出现调试标记。修改脚本后，再次点击 **Launch** 同步新版。重新启动会关闭上一次测试窗口，请先保存窗口中的工作。
 
-![Sa2web 脚本编辑器](/images/sa2web-script-editor.png){#fig-sa2web-script-editor}
+编辑器自动保存本地草稿，其中包含测试地址和调试令牌。测试窗口使用独立的持久会话，可能保留登录状态。在共用设备上完成联调后，请退出账号、撤销令牌并清空编辑器中的令牌字段。
 
+## 导出插件并导入目标站点
 
-以下将以两个示例来演示功能。
+**Launch 只同步调试稿。** 要让普通用户使用插件，需要把验证过的配置发布到目标站点。
 
-## 示例1：将官网顶部导航栏背景变成珊瑚色
+1. 在编辑器中填写名称、版本和描述，检查脚本列表。点击 **Export Plugin**，得到 `名称_版本.json`。启动或导出时，编辑器会自动提交已填写名称或代码的当前脚本草稿。若只填了代码，请先补上脚本名称。
+2. 检查导出文件。顶层包含 `name`、`ver`、`remark` 和 `content`。编辑器不会导出调试令牌或测试地址，但脚本和敏感词会随配置导出，请检查是否包含不应分发的数据。
+3. 回到 **站点管理 → 站点列表 → 管理插件**，核对目标站点，点击 **Upload Plugin**（上传插件），选择扩展名为 `.json` 的文件。
+4. 核对插件名称、版本和描述，撤销不再使用的调试令牌。用普通用户账号通过 SA2WEB 分别在电脑和手机上重新打开订单页。两端标题都应出现一次 `[Demo]`，其他页面不应出现标记。
 
-1、URL栏输入`https://www.sa2web.com`;
+如果电脑端正常、手机端未生效，请先检查手机是否跳转到了不同域名或路径，再核对移动版标题是否仍为 `h1`。如有差异，可在同一插件里为移动版添加单独的匹配规则。
 
-2、选中`Page script`，表示该脚本是操作页面内容的脚本;
+[查看示例插件 OrdersDemo_1.0.0.json](https://www.sa2web.com/docs/zh//examples/OrdersDemo_1.0.0.json)。该示例由编辑器导出，仅匹配示例域名。请先修改匹配地址，在测试站点验证。
 
-3、`CSS/XPath selector`中，输入`*`,表示当页面出现匹配的元素时，将会执行下面的脚本;
+::: {.callout-warning}
+**上传会新增一条插件记录**
 
-4、脚本框中输入以下JavaScript代码，如 @fig-script-background 所示：
-```JavaScript
-// Please write your code here...
-//Execute the event listener function when the header element appears on the page.
-api.dom.addConnectListener("header",()=>{
-      //Find the header element on the page
-      const header=api.dom.querySelector(document,"header")
-      //Change the background color of the header element to lightcoral
-      header.style.backgroundColor='lightcoral';
-});
-```
+系统会加载目标站点下所有适用插件。上传同名或更高版本的 JSON 不会自动替换旧记录。更新前请保留旧版文件，检查重复的 URL 规则。只需修改现有正式配置时，可点击该行的齿轮「修改配置」，修改后点击「保存配置」。该操作直接更新正式内容。
+:::
 
-![Sa2web 改变背景色脚本](/images/script-background.png){#fig-script-background}
+### 备份和回退
 
-点击`Run Script` 按钮来测试脚本，将打开左边的网站然后执行脚本，如 @fig-script-editor-run-script 所示：
+- 修改前从插件配置页导出旧版 JSON，记录所属站点和版本。备份正式插件时，确认导出的是正式配置。
+- 若只需撤回调试稿，点击「撤销」，重新打开站点验证。
+- 若新上传的插件与旧版重复，核对名称、版本和创建时间后，仅删除新增的错误记录。若旧版已移除，再上传备份并用普通会话复测。
 
-![Sa2web 测试脚本结果](/images/script-editor-run-script.png){#fig-script-editor-run-script}
+## 常见问题
 
-达到预期后，将上面的内容复制到页面上，如 @fig-edit-script-on-page 所示：
-
-![Sa2web 填写到站点高级配置页面上](/images/edit-script-on-page.png){#fig-edit-script-on-page}
-
-点击`Add`按钮，然后再点击`Save Config`按钮后，用户登录前面访问该站点，导航栏将变为珊瑚色,如 @fig-official-change-background 所示。
-
-![Sa2web 前端访问结果](/images/official-change-background.png){#fig-official-change-background}
-
-## 示例2：在官网中间显示访问次数
-
-这个示例主要用api.user里的api用于显示存取数据功能，且是永久存储在数据库里。现在这个示例用于官网站点页面计数显示，如 @fig-script-add-page-count 所示：
-```JavaScript
-api.dom.addConnectListener('body',async (con)=>{
-    if(window!=window.top) return;
-    if(window.isCounted){
-     return;
-    }
-    window.isCounted=true;
-    //Count page views by current site only
-    await api.user.incr('counter',1,true,false,false);
-    //Get page views by current site only
-    const ret=await api.user.get('counter',true,false,false);
-    document.body.insertAdjacentHTML('beforeend',`<div style='position: fixed;background-color:red;color:white;left:50%;top:50%;width:100px;height:100px;line-height:100px;text-align:center;font-size:50px'>
-    ${ret.value}</div>`)
-})
-```
-![Sa2web 添加统计访问次数脚本](/images/script-add-page-count.png){#fig-script-add-page-count}
-
-点击添加和点击保存1分钟后，在Sa2web前端访问该站点，将会在页面中间显示红框，红框里显示页面访问次数，每访问或者刷新一次都会增加1次，如 @fig-script-page-count 所示。
-
-![Sa2web 页面统计效果](/images/script-page-count.png){#fig-script-page-count}
-
-
-当然api.user下的api远不止这些，还可以按账号，按设备存取数据。具体的API 请参考 @sec-script-api 。
-
-以上2个示例，只是演示了定制目标站点的一些最基本的功能，你也可通过其它API，如api.http下的api与企业系统深度集成,以提供更好的体验。
-
-## 4. `window.api`
-
-页面脚本和普通接口拦截脚本可以使用：
-
-```ts
-window.api
-```
-
-主要包含 `user`、`dom`、`utils` 、`config` 和 `header()`相关的api。
-
-完整接口见 @sec-script-api。
+| 现象 | 检查方法 |
+| --- | --- |
+| Launch 一直等待 | 核对测试窗口登录后的协议、域名和端口是否与 Test URL 相同，路径是否为 `/app/index`。 |
+| 提示名称或令牌无效 | 核对插件名称及大小写，确认令牌来自同一条记录且未被重新生成或撤销。 |
+| 提示配置过大 | 后台限制调试配置序列化后的长度为 200 万个字符。清理多余脚本、内嵌大段数据或重复规则后再试。 |
+| 同步成功但页面没有变化 | 确认从调试窗口进入了插件所属站点，检查页面实际网址、选择器及脚本类型。 |
+| 页面效果出现两次 | 检查站点自身的脚本、多个正式插件和当前调试稿是否重复添加了同一规则。 |

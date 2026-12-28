@@ -1,144 +1,255 @@
-# Bật Cloud Browser (Trình duyệt đám mây)
+# Kết nối Keeper và bật duyệt web trên đám mây
 
-## Mục tiêu
+Đăng ký một máy chủ chủ chạy Keeper vào Control Panel và cho nó khởi động một instance trình duyệt có tên `orders01`. **Danh sách máy** trả lời: "Có máy chủ nào có thể chạy máy trình duyệt" và **Danh sách trình duyệt** trả lời: "Cái máy chủ nào đang chạy máy chủ". Sau đó, kiểm tra hai bảng này sẽ giúp phân biệt các lỗi kết nối và lỗi trường hợp.
 
-Hoàn thành luồng cơ bản **máy -> thể hiện trình duyệt -> Cloud Browser người dùng** để người dùng có thể mở trình duyệt từ xa từ frontend Sa2web.
+Trong bản chụp tiếng Anh, Machine cho thấy máy, Navigator cho thấy ví dụ trình duyệt, và Chrome ID cho thấy ID trình duyệt. Xét bằng cách sử dụng biểu hiện `team_a_01`, và khi làm việc, hãy điền `orders01` một cách thống nhất. Nếu bạn đã có một ví dụ có sẵn, hãy ghi lại ID của nó, và viết sau cùng sử dụng ID này.
 
-Cloud Browser tạo hồ sơ trình duyệt từ xa riêng biệt cho từng môi trường truy cập dựa trên người dùng, proxy và mạng cô lập.
+## Điều kiện tiên quyết
 
-Ví dụ, sau khi User A truy cập và đăng nhập trang web qua Cloud Browser, User B sẽ không kế thừa trạng thái đăng nhập của User A khi truy cập cùng trang web. Cookie, phiên và dữ liệu trình duyệt khác của họ vẫn được cô lập với nhau.
+- Nếu sử dụng Docker Compose, hãy thực hiện thư mục cài đặt `docker compose ps` để xác nhận dịch vụ đã được khởi động. Việc triển khai đầu tiên vẫn cần được hoàn thành [Đăng ký giấy phép](https://www.sa2web.com/docs/vi/appendix/license).
+- Người quản lý có thể truy cập **Quản lý trình duyệt → Danh sách máy** và **Quản lý trình duyệt → Danh sách trình duyệt**:
+- Máy mục tiêu đã khởi động Keeper, và dịch vụ quản lý có thể truy cập vào IP và cổng của nó. Các cổng được sử dụng khi triển khai [Cài đặt và nâng cấp](01-install-deploy.qmd):
 
-Tương tự, ngay cả với cùng một user, nếu User A truy cập cùng trang web qua Proxy A và Proxy B, hai môi trường truy cập sẽ dùng hồ sơ trình duyệt riêng biệt. Cookie, phiên và dữ liệu trình duyệt khác của họ vẫn được cô lập và không được chia sẻ giữa hai môi trường.
+## Đưa Order01 vào hoạt động
 
-## Thêm Máy
+### Thêm máy
 
-Đi đến:
+1. Nhập vào **Quản lý trình duyệt → Danh sách máy** và nhấp vào "Thiết thêm máy tính".
+2. Đơn đầy các cổng IP và Keeper của máy tính mà dịch vụ quản lý có thể truy cập. Cổng mặc định là `6061` và có thể được lấp đầy trong phạm vi `1` đến `65535`. Đã được triển khai, hãy kiểm tra các cổng thực tế. Các IP và port cùng nhau chỉ được thêm một lần.
+3. Khi lưu, dịch vụ quản lý sẽ truy cập trạng thái máy và gọi Keeper để kết nối giao diện, tự động truy cập phiên bản được xây dựng. Trở lại danh sách xác minh IP, cổng và phiên bản tích hợp. Khi chọn để chạy máy, bạn có thể tham khảo bộ nhớ trống, bộ nhớ tổng thể, số lượng lõi và tải CPU.
+
+![Thêm máy tính, điền vào địa chỉ IP và cổng của Keeper](/images/v2/machines-machine-add-en.png)
+
+**Cách chọn máy**
+
+Tìm kiếm theo IP hoặc CPU trong danh sách máy tính. Trong biểu đồ dưới đây, máy có 4 CPU cốt lõi, 8 GiB trong bộ nhớ là 6 GiB trống. Khi chuẩn bị để thêm các trường hợp, hãy nhìn vào bộ nhớ trống và tải CPU trong thời gian cao nhất của hoạt động, sau đó khởi động một trường hợp mở trang thường xuyên, so với sự thay đổi tài nguyên. Các cuộc họp video và các trang đa thẻ có thể chiếm nhiều nguồn lực hơn một trang tĩnh đơn lẻ.
+
+![Phiên bản trong danh sách máy tính, bộ nhớ trống, bộ nhớ tổng thể, số lượng lõi và tải CPU](/images/v2/machines-machine-en.png)
+
+Trong cửa sổ chỉnh sửa của máy tính, IP chỉ đọc. Nếu chỉ có một thay đổi cổng, hãy nhấp vào edit cổng để cập nhật cổng và lưu lại. Nếu bạn thay đổi IP khác, hãy thêm một máy mới và tạo ví dụ cho nó.
+
+### Tạo ví dụ về trình duyệt
+
+Nhập vào **Quản lý trình duyệt → Danh sách trình duyệt**, nhấp vào "Thiết thêm" và nhấn vào "Tập bảng".
+
+| Trường | Cách điền |
+| --- | --- |
+| Máy | Máy chạy theo IP và các cổng chọn trong các trường hợp. |
+| Phiên bản trình duyệt | Tầm chọn phiên bản được xây dựng trong máy tính. Các phiên bản khác có thể được trả về bởi Keeper của máy. Sau khi chuyển máy, hãy kiểm tra lại phiên bản. |
+| ID trình duyệt | Hệ thống duy nhất chỉ sử dụng chữ cái, số và đường dọc, ví dụ như `orders01`. Không có không gian, tiếng Trung và các ký tự liên kết. |
+| Mô hình mạng | Các mạng thông thường sử dụng mạng chủ nhà. Khi cần thiết lập riêng cho các ví dụ DNS và Export Proxy Server, chọn [Mạng cô lập](16-network.qmd): |
+
+Khi kiểm tra lần đầu tiên, chọn `192.168.10.20:6061` vừa được thêm vào, giữ lại "Built-in Version" (tạm dịch: phiên bản được xây dựng) và điền vào `orders01`, trong khi mô hình mạng chọn "Thường mạng" (tạm nghĩa: mạng chủ). Nếu có nhiều máy trong hộp tải dùng cùng một IP, hãy kiểm tra cảng cùng lúc.
+
+![Thêm trình duyệt, chọn máy tính, phiên bản trong và mạng thông thường, và điền vào team_a_01](/images/v2/machines-browser-add-en.png)
+
+Sau khi chọn cách mạng, hãy điền vào các khe cổng mạng tích cực duy nhất trong hệ thống, DNS và các máy chủ đại diện xuất khẩu. Động cơ chuyển tiếp khi cần máy chủ đại diện hai cấp. Tên miền phải được kết nối trực tiếp có thể được thêm vào trong các dòng sau tên miền của máy chủ đại diện. Ví dụ chi tiết xem [Mạng cô lập và proxy trung chuyển](16-network.qmd):
+
+Khi bạn click vào tạo file, tình trạng khởi đầu của trường hợp là `stopped`. Các plugin edit trong danh sách có thể thay đổi phiên bản và thiết lập mạng, xác định ID máy và trình duyệt khi tạo.
+
+::: {.callout-warning}
+**Hãy ghi lại cấu hình ban đầu trước khi bạn cắt mạng thông thường**
+
+Sau khi chuyển từ mạng cách ly sang mạng thông thường và lưu lại, hệ thống sẽ đặt vị trí khe cổng mạng thành 0, loại bỏ các cấu hình DNS và máy chủ đại diện của mạng cách ly trong trường hợp này. Khi bật lại mạng cách ly, cần phải điền lại.
+:::
+
+### khởi động và tiếp cận kinh doanh
+
+Trong danh sách trình duyệt, theo ví dụ tìm kiếm ID, IP hoặc phiên bản của trình duyệt, nhấp vào nút khởi động và xác nhận trạng thái trở thành `running`. Sau khi các phiên bản đã chạy đã sửa đổi mạng hoặc chuyển đổi, hãy xác nhận không có người dùng đang hoạt động, sau đó nhấp vào nút dừng nhấp và chờ trạng thái thay đổi `stopped` để khởi động lại.
+
+![Các trường hợp mạng thông thường đã dừng lại trong danh sách trình duyệt và các trường hợp mạng cách ly đang hoạt động](/images/v2/machines-browser-en.png)
+
+Hai ví dụ trong biểu đồ cho thấy các lối vào hoạt động khác nhau.
+
+- **team_a_01** Sử dụng mạng thông thường, các khe được hiển thị là `0`. Tình trạng là `stopped`, click vào nút Green Triangle bên phải để khởi động. xác nhận dòng này biến thành `running` và được xác minh hoạt động sau đó.
+- **team_b_01** Sử dụng mạng cách ly, các khe là `2`. Nhấp vào "Network Details" để xem cấu hình mạng. Các hình chữ đỏ bên phải được sử dụng để dừng các trường hợp, và rác rác được sử dụng cho việc xóa các trường hợp.
+
+## Đây là bước tiếp theo
+
+Trở lại danh sách trình duyệt, tìm kiếm `orders01`. Tôi không thể thấy được việc ghi lại được. Tìm được xác minh sau khi xác minh máy tính, phiên bản trong, mạng thông thường và trạng thái `running`. Khi trạng thái vẫn còn là `stopped`, hãy xem hướng dẫn khởi động trang và sổ nhật ký Keeper của chương 1.
+
+- **Chỉ được phép truy cập hệ thống đặt hàng** Đăng thẳng đến [Chương 3](03-saas-browser.qmd) và liên kết các ví dụ đã chạy với tài khoản trình duyệt trang web Không cần mở truy cập vào bất kỳ địa chỉ web nào cho khách hàng
+- **Nhân viên cần phải tự nhập địa chỉ** : tiếp tục bài tập sau đây để xác minh việc duyệt đám mây bằng một nhóm thử nghiệm riêng biệt.
+- **Nhân viên tự chọn cửa hàng** - Đăng ký trang web của chương 3 trước, và đi đến [Chương 5](05-multi-account.qmd) để kết nối workspace.
+
+## Khởi mở đám mây để thử nghiệm người dùng
+
+Tạo và kích hoạt người dùng thử nghiệm riêng `surf01` trong "User Management → User List" và vào "Groups Management → Group List" để tạo nhóm thử nghiệm và nhấp vào "User" để tham gia vào tài khoản. Mở quyền trong nhóm và chọn Cloud Browse and Save. Nếu cần xác định xuất khẩu, phân bổ proxy hoặc cách ly các instance mạng. Chỉ cần người dùng SaaS có thể vượt qua quyền duyệt đám mây.
+
+Nhập vào session `https://<APP_DOMAIN>/app/login` bằng trình duyệt độc lập và chọn đường theo cách sau đây:
+
+Tải duyệt đám mây phù hợp với địa chỉ đích tự xác định. Sử dụng ưu tiên khi cần đăng ký trước danh tính kinh doanh [Nhập doanh nghiệp được cấp phép](https://www.sa2web.com/docs/vi/user/site-access):
+
+## Chọn đường dẫn và mở địa chỉ
+
+1. Nhập vào trang đầu tiên của người dùng, mở menu nút bên cạnh hộp tìm kiếm. Nếu không có menu, hãy kiểm tra cho người quản lý [Quyền duyệt trên đám mây](07-users-permissions.qmd).
+2. Chọn kết nối trực tiếp, thẻ máy chủ đại diện được ủy quyền hoặc ví dụ trong các cổng mạng cách ly trong đám mây. Trước khi xác minh các tùy chọn hiện tại trên thiết bị chia sẻ, trình duyệt có thể giữ lại các tùy chọn trước đó.
+3. Nhập toàn bộ địa chỉ, ví dụ như `https://example.com/`: Nếu website đề nghị, xác nhận không chọn kết quả khác, và nhấn lại. Khi cần mở một gợi ý, bạn có thể sử dụng nút chọn hướng xuống để quay lại xe.
+4. Đảm bảo trang mục tiêu sau khi vào cửa sổ mới. Khi chuyển đường, truy cập được khởi động lại từ trang đầu tiên và xác nhận xuất khẩu bằng các trang thử nghiệm được cung cấp bởi tổ chức.
+
+## Làm thế nào để hộp tìm kiếm xử lý các đầu vào
+
+| Nhập | Hành vi dự kiến |
+| --- | --- |
+| Kết quả của trang web đã được chọn | Mở cửa vào doanh nghiệp |
+| Địa chỉ HTTP hoặc HTTPS đầy đủ | Truy cập trực tiếp đến mục tiêu |
+| `example.com` | Đánh giá tự động HTTPS khi được nhận dạng là tên miền |
+| Từ khóa thông thường | Được configure cho người quản trị [Search Engine](https://www.sa2web.com/docs/vi/admin/search-engines) |
+
+Các tên chủ sở hữu ngắn nội bộ và địa chỉ của cảng được đề xuất viết toàn bộ giao thức. Các từ tìm kiếm có thể được gửi đến dịch vụ tìm kiếm bên ngoài, nhưng đừng nhập lệnh, thông tin khách hàng hoặc chứng chỉ trong liên kết nội bộ.
+
+## Cần phải đăng nhập lại sau khi chuyển đường
+
+Các trình duyệt đám mây phân biệt dữ liệu của trình duyệt theo người dùng và đường dẫn. Sau khi chuyển đổi máy chủ đại diện hoặc cách ly các trường hợp, Cookie và bộ nhớ địa phương trong đường gốc sẽ không di chuyển theo đó. Khi cần tiếp tục công việc của mình, hãy kiểm tra tài khoản và các nút được chọn trước đó để mở địa chỉ mục tiêu.
+
+## Các nút không phù hợp với dự kiến
+
+- Chỉ có khi kết nối thẳng, kiểm tra [Quyền đại lý thông thường](https://www.sa2web.com/docs/vi/admin/cloud-proxy) và [Quyền phân lập mạng](https://www.sa2web.com/docs/vi/admin/isolated-network#access), tương ứng. Hai phân phối riêng biệt.
+- Định danh địa chỉ mở, kiểm tra tính khả thi của các mẫu tìm kiếm và dịch vụ tìm kiếm khi tìm kiếm từ khóa thất bại.
+- Khi các trang web kinh doanh khác với các trang web trên đám mây, hãy kiểm tra [Setting website server đại diện của riêng bạn](12-sites-inner-sites-config.qmd) và đừng chỉ đánh giá tùy chọn trang đầu tiên.
+
+## Định dạng cửa sổ máy tính và trang từ xa
+
+Sau khi vào từ [Ứng dụng](https://www.sa2web.com/docs/vi/user/site-access) hoặc [Duyệt web trên đám mây](https://www.sa2web.com/docs/vi/user/cloud-browser), xác định hai tầng của vùng hoạt động. Trang Tag và tải về của nền tảng quản lý trình duyệt trực tuyến, các công cụ từ xa trong trang quản lý trang web kinh doanh hiện tại.
+
+Trong hình dưới đây, các vùng có trang được dán ở trên thuộc về trình duyệt máy tính, và một dòng dưới đây cho thấy địa chỉ trang web từ xa. Trong biểu đồ, môi trường trình bày nội dung có giấy chứng nhận, trước khi thực sự sử dụng [Configure Certificate Trust](https://www.sa2web.com/docs/vi/appendix/internalcert).
+
+![Tải trên đám mây mở kết quả tìm kiếm, bên dưới các sợi chỉ địa chỉ địa phương cho thấy các sợi sợi chỉ định định hướng web từ xa](/images/v2/cloud-browser.png)
+
+## Navigation and Windows
+
+- Sử dụng các thiết bị từ xa để chuyển đổi bản ghi truy cập. Tới thiệu hoặc lưu trước khi rời khỏi biểu mẫu. Khi gặp phải quá thời gian nộp, hãy kiểm tra hồ sơ kinh doanh trước khi quyết định xem liệu có phải thử lại hay không để tránh nộp lại.
+- Địa chỉ của bạn có thể được chỉnh sửa khi nhập toàn bộ địa chỉ của bạn. Các trang web có thể ẩn địa chỉ, hiển thị địa chỉ mã hóa hoặc hạn chế truy cập. Khi cần phải truy cập lại, bạn có thể mở cửa chính từ trang đầu.
+- Khi web yêu cầu mở cửa sổ mới, hãy xác minh địa chỉ đích trong lời khuyên. Nếu không thấy trang, hãy kiểm tra các trang thẻ khác và các gợi ý cửa sổ nổ trên máy tính. Nếu login skip vẫn không thành công, hãy kiểm tra bởi người quản lý [Setting New Windows và trang web bên thứ ba](12-sites-inner-sites-config.qmd).
+
+## Đánh giá nội dung trên cùng một trang
+
+Từ các menu menu của các công cụ từ xa, chọn menu để phân tích màn hình. Chuyển các tiêu đề bảng để điều chỉnh vị trí, xác định điểm nhấn nằm ở trang nào, và xoay hoặc nhập. Các trình duyệt hỗ trợ hình ảnh cũng có thể di chuyển bảng tính đến cửa sổ riêng. Sau khi kiểm tra kết thúc, hãy tắt màn hình phân chia và quay lại trang gốc.
+
+Nếu không có màn hình chia sẻ, hãy quay lại cửa sổ gốc mở từ trang đầu. Các người tham gia chia sẻ, các trang trong màn hình chia sẻ và các cửa sổ thực hiện AI agent hoặc workflow không cung cấp liên kết truy cập này.
+
+Màn hình phân chia để điều chỉnh cách hiển thị. Để đổi danh tính doanh nghiệp, hãy quay lại trang đầu tiên của người dùng để chọn mục nhập doanh nghiệp tương ứng.
+
+### Bài tập: Đánh giá đơn đặt hàng và đơn công việc
+
+Giữ trang gốc, mở màn hình phân vùng, kéo chiều rộng điều chỉnh cạnh màn hình. Trong màn hình phân vùng mở một hồ sơ thử nghiệm khác của cùng một trang web, xác minh số lệnh ở cả hai bên. Trong màn hình chia không có liên kết truy cập màn hình phân vùng nữa. Nếu sử dụng hình ảnh, quay lại cửa sổ gốc, hãy kiểm tra trang và nhập trọng tâm một lần nữa.
+
+## Thêm menu
+
+| Thao tác | Cách sử dụng |
+| --- | --- |
+| Lưu địa chỉ hoặc văn bản | mở [Yêu thích](https://www.sa2web.com/docs/vi/user/favorites), xác minh phạm vi cá nhân hoặc chia sẻ |
+| Cắt một khu vực | Chọn phạm vi chọn của khung sau khi chụp. Trích dẫn văn bản [Screening](https://www.sa2web.com/docs/vi/ai/browser) |
+| Đọc trang ngoại ngữ | Open [Dịch trang](https://www.sa2web.com/docs/vi/ai/browser) và Cắt lại bản gốc nếu cần |
+| Phục hồi hoạt động | Đảm bảo được quyền ghi âm và mở [Quy trình](19-workflow.qmd) |
+
+Các nút chọn trong bảng chụp có thể xác định các yếu tố trang để chụp. Dưới đây là một vùng báo cáo đã được chọn, click vào vùng chụp ảnh và kiểm tra trước khi chọn và quyết định xem liệu nó có được lưu lại hay không.
+
+![Các phần tử báo cáo được chọn trong cửa sổ chụp, bên phải cung cấp nút chọn lại](/images/v2/browser-capture-en.png)
+
+Sử dụng mã hóa để sao chép chia sẻ liên kết, đóng trang có thông tin riêng tư, kiểm tra người nhận trước khi mã hóa. Người tham gia chia sẻ có thể thấy những thay đổi trên trang hiện tại. Khi cần phải phân bổ vào riêng cho khách truy cập, người quản lý hãy tạo [Liên kết hợp tác](04-collaboration.qmd).
+
+## Khi trang không phản hồi
+
+Hãy xem liệu có tùy chọn tài liệu, xác nhận hoặc gợi ý bảo mật nào để che phủ trang. ghi lại hoạt động và thời gian cuối cùng, kiểm tra xem các trang web khác có hoạt động tốt không. Có tự động hóa để xem trạng thái thực hiện trước khi hoạt động trong cùng một cửa sổ, không cần phải nhấn lại. Nhiều cửa sổ cùng lúc xem thời gian Canton [Kiểm tra kết nối](https://www.sa2web.com/docs/vi/operations/troubleshooting#tcp-tuning):
+
+## Đọc và vận hành: Điều chỉnh các trường hợp hiện có
+
+Các nội dung sau đây được xem để bảo vệ các ví dụ đã được tải lên.
+
+## Cài đặt trình duyệt
+
+Để bảo trì các hệ thống, thương hiệu và mẫu điện thoại có thể chọn, hãy xem [Môi trường trình duyệt và mô phỏng thiết bị](https://www.sa2web.com/docs/vi/admin/browser-environment).
+
+Nhấp vào các dòng cài đặt của các trường hợp hoạt động của các biểu tượng của các biểu đồ của các biểu hiện để mở cài đặt trình duyệt. Để chuyển đổi phiên bản chạy bộ trên máy, hãy quay lại danh sách và nhấp vào nút Edit. Các phiên bản trong trong này là các phiên bản trong môi trường trình duyệt.
+
+Ví dụ, các trang kinh doanh cần phải hiển thị tiếng Anh và báo cáo được xác minh theo giờ Bắc Kinh. Khi mở config, xác nhận ID trong tiêu đề là `team_a_01`, tìm kiếm `Shanghai` trong cài đặt vùng thời gian và chọn vùng thời gian tương ứng, trong ngôn ngữ chọn `American English (en-US)`. Sau khi lưu và khởi động lại, mở một bản ghi nhận xác minh kết quả hiển thị thời gian đã biết. Nếu tài khoản của trang web cũng đặt ngôn ngữ hoặc giờ, hãy xác minh cùng.
+
+![Thiết lập trình duyệt của team_a_01 với giờ tại Shanghai và ngôn ngữ là tiếng Anh Mỹ](/images/v2/machines-config-en.png)
+
+| Configuration | Sử dụng và chú ý |
+| --- | --- |
+| Các phiên bản lõi, hệ điều hành, thương hiệu và thương hiệu | Chọn theo yêu cầu tương thích của trang web mục tiêu. Các thương hiệu thay đổi sẽ làm sạch phiên bản thương hiệu gốc, cần phải chọn lại. |
+| Mẫu điện thoại, vùng thời gian và ngôn ngữ | Chọn thiết bị và khu vực theo cảnh truy cập. Các vùng thời gian hỗ trợ tìm kiếm, cũng có thể đặt lại cho vùng thời gian địa phương. |
+| Khởi động các tham số, thư mục tạm thời và thư mục kho | mở các hàm cấu hình cao cấp, kích thước của các nút để duy trì các tham số khởi động. Các đường dẫn thư mục nên được sử dụng trên máy chạy các ví dụ. |
+| Số phần cứng | Chỉ cho phép số, và khi tạo ví dụ, bạn sẽ điền vào ID trình duyệt là hai trường. |
+| Thích ứng thẻ ảnh tích hợp, tăng tốc phần cứng và tối ưu hóa rendering trang | Điều chỉnh hiệu ứng theo phần cứng máy và trang hiển thị. Chỉ cần thay đổi một điểm mỗi lần, hãy sử dụng cùng một trang so sánh. |
+| Địa chỉ dịch vụ DoH | Các trình duyệt được sử dụng để cấu hình DNS trên HTTPS. Nhiều địa chỉ được phân biệt bằng không gian hoặc dấu chấm tiếng Anh, không sử dụng DoH. Địa chỉ DNS của mạng cách ly và đường bộ máy chủ đại diện được đặt trong hộp biên tập quầy. |
+
+Sau khi mở Advanced Config, bạn nhập tên và giá trị của các đối số, và click Added To Add To Add to the parameter. Dưới đây là các tùy chọn Chrome cho mục, tăng tốc phần cứng và rendering. Khi trang kiểm tra hiển thị bất thường, hãy ghi lại giá trị gốc trước khi kiểm tra, để dễ dàng khôi phục sau khi kiểm tra.
+
+![Các tùy chọn khởi động, thư mục kho lưu trữ, tăng tốc phần cứng, tối ưu hóa rendering và xóa các nút dữ liệu trình duyệt trong cấu hình cao cấp](/images/v2/machines-advanced-en.png)
+
+Nhấp vào Save the Edge sau khi sửa đổi. Sau khi điều chỉnh các tham số khởi động, dừng và khởi động lại các ví dụ, xác minh lại cấu hình.
+
+### Xóa dữ liệu trình duyệt
+
+::: {.callout-important}
+**Không thể phục hồi**
+
+Khi mở hộp thoại cao cấp, nhấp chuột vào hộp thoại để xóa hộp thoại dữ liệu trình duyệt và xác nhận, hệ thống sẽ ngay lập tức đóng trang của trường hợp, xóa trạng thái đăng nhập, lưu trữ dữ liệu trình điều khiển. Trước khi hoạt động, hãy kiểm tra ID trình duyệt và thông báo cho người dùng sử dụng ví dụ này lưu lại. Chỉ cần khởi động lại, hãy sử dụng các loại thuốc trong danh sách để dừng thuốc và thuốc để khởi động thuốc.
+:::
+
+Các trường hợp khi thực hiện xóa phải ở trạng thái `running` và phiên bản engine hỗ trợ chức năng này. Sau khi hoàn thành, mở lại trang kinh doanh và đăng nhập lại nếu cần.
+
+## Quản lý phiên bản trình duyệt
+
+Nhấp vào **Quản lý trình duyệt → Danh sách trình duyệt** để quản lý phiên bản trình duyệt. Đây là một gói chạy được lưu trữ bởi dịch vụ quản lý. Danh sách phiên bản trong cửa sổ chỉnh sửa ví dụ được xuất phát từ máy cụ thể, và các phiên bản có thể tạm thời khác nhau.
+
+1. xác nhận rằng dịch vụ quản lý có thể truy cập các dịch vụ được cấp phép và có quyền đọc và viết cho danh mục hướng dẫn `app.keeperbase`.
+2. Tìm phiên bản cần thiết, kiểm tra trạng thái của engine và client. Nhấp vào nút tải về gói bổ sung bị thiếu hoặc được cập nhật, chờ tiến bộ hoàn thành và nhấp vào nút tươi mới.
+3. Đợi các nút đồng bộ, quay lại ví dụ chỉnh sửa danh sách trình duyệt, chọn phiên bản mục tiêu và lưu lại. Tạo lại các ví dụ và xác minh trang kinh doanh.
+
+![Engine chưa tải xuống trong quản lý phiên bản, client có cập nhật và cả hai gói đều là ví dụ mới nhất](/images/v2/machines-versions-en.png)
+
+Ví dụ, trong biểu đồ `v2.0.1`, engine cho thấy máy tính chưa tải về máy tính, client cho thấy máy có update. Nhấp vào dòng này để kiểm tra trạng thái hai hàng sau khi tải xuống các dòng. Để cho phép `team_a_01` sử dụng phiên bản này, cuối cùng bạn cũng phải chọn `v2.0.1` trong cửa sổ edit file của ví dụ này. Các gói chạy tải xuống sẽ không tự động chuyển các ví dụ từ phiên bản plugin được cài đặt vào phiên bản được xác định.
+
+Các trang quản lý phiên bản sẽ hiển thị tên phiên bản, trạng thái engine, trạng thái khách hàng và các hoạt động tải xuống. Trạng thái có nghĩa là:
+
+| Trạng thái | Ý nghĩa |
+| --- | --- |
+| Không tải xuống | Dịch vụ cấp phép đã trả lại phiên bản này, nhưng `app.keeperbase` không có gói chạy kiểu tương ứng trong danh mục địa phương |
+| Có cập nhật | Có một gói chạy phiên bản này ở địa phương, nhưng phiên bản xây dựng trên dịch vụ cấp phép cao hơn |
+| Đã được cập nhật | Một phiên bản xây dựng địa phương lớn hơn hoặc bằng với phiên bản xây nên mà dịch vụ giấy phép trả lại, hoặc một phiên bản địa phương không xuất hiện trong danh sách trả lại dịch vụ giấy tờ trả lại |
+
+Khi tải xuống, hệ thống sẽ thực hiện các nhiệm vụ tải xuống trên sợi dây điều khiển và hiển thị tiến độ tải xuống trên trang. Các quá trình tải về hỗ trợ chuyển tiếp gián đoạn, các tài liệu tạm thời sẽ được lưu lại trước khi được lưu vào danh mục tạm thời. Sau khi tải xong, chuyển đến thư mục `app.keeperbase/<VERSION_NAME>/`. Phong trào này sẽ xóa các gói chạy cùng loại từ thư mục phiên bản cũ trước khi di động, tránh giữ nhiều client hoặc engine package trong cùng một phiên bản.
+
+Tên tập tin gói chạy phổ biến là:
 
 ```text
-Quản lý trình duyệt > Quản lý máy
+client_<version>_<buildVersion>.tar.gz
+engine_<version>_<buildVersion>.tar.gz
 ```
 
-Nhấn **Thêm máy** và điền:
+`version` là tên của phiên bản trình duyệt, `buildVersion` là phiên bản xây dựng. Hệ thống sẽ xác định tên miền của file theo loại: `client` cho thấy client trình duyệt, `engine` cho thấy engine trình duyệt.
 
-| Trường | Khuyến nghị |
-|---|---|
-| Địa chỉ IP | IP riêng của máy chủ triển khai Sa2web hiện tại |
-| Cổng | Mặc định `7000` |
+## Keeper Interface
 
-Sau khi lưu, quay lại danh sách máy và xác nhận trạng thái máy bình thường, như hình @fig-add-machine.
+Dịch vụ quản lý cung cấp các giao diện truy vấn và tải xuống phiên bản keeper bên ngoài, để sử dụng các nút tự động của engine và client. Các giao diện này cần phải mang theo các token JWT được sử dụng trong giao diện.
 
-![Sa2web add machine](/images/add-machine.png){#fig-add-machine}
+| Giao diện | Mô tả |
+| --- | --- |
+| `GET /internal/navi/keepers` | Từ `app.keeperbase` thu thập các gói chạy địa phương, trả lại phiên bản, loại, xây dựng phiên bản và tên tệp |
+| `GET /internal/navi/downKeeper?version=<version>&type=<type>` | Tải xuống các gói chạy địa phương cho các phiên bản và loại đã được xác định, hỗ trợ HTTP Range Downloader |
 
-## Thêm Trình duyệt
+Các nút engine sẽ lập tức yêu cầu `/internal/navi/keepers` và kiểm tra `keeperBag.config.enginePath` các tài liệu `BUILD` trong danh mục phiên bản tương ứng dưới đây. Nếu phiên bản xây dựng địa phương thấp hơn phiên bản xây nên của engine mà kết nối kết nối trả lại, hoặc không có phiên bản này địa phương, hãy gọi `/internal/navi/downKeeper` tải xuống gói engine và dập xuống engine directory.
 
-Đi đến:
+Các node client cũng sẽ yêu cầu thời gian `/internal/navi/keepers` và kiểm tra `/var/sa/caddy/client` các tài liệu `BUILD` trong danh mục phiên bản tương ứng dưới đây. Nếu phiên bản xây dựng tại địa phương thấp hơn phiên bản xây nên của client mà kết nối dịch vụ trả về, hoặc không có phiên bản này tại địa phương, hãy gọi `/internal/navi/downKeeper` tải xuống gói client và dỡ lên thư mục client.
 
-```text
-Quản lý trình duyệt > Danh sách trình duyệt
-```
+## Kiểm tra kết quả
 
-Nhấn **Thêm Navigator**, như hình @fig-add-browser, và điền:
+- Chuyển đổi phiên bản trong danh sách máy tính, kiểm tra phiên bản máy tính, mô hình mạng và trạng thái hoạt động của các ví dụ trong danh sách trình duyệt.
+- Sử dụng người dùng thông thường được ủy quyền để mở cửa hàng thực tế, xác minh trang và đăng nhập. Các trường hợp cách ly có thể nhấp vào các chi tiết mạng để xem IP, DNS và máy chủ đại diện bên trong, và nhấn [Thử xác minh hiệu quả](https://www.sa2web.com/docs/vi/admin/isolated-network#verify) để xác minh thực tế xuất khẩu.
 
-| Trường | Khuyến nghị |
-|---|---|
-| Máy | Chọn máy vừa thêm |
-| Phiên bản trình duyệt | Dùng phiên bản trình duyệt tích hợp |
-| ID trình duyệt | Nhập ID dễ nhận biết, ví dụ `chrome100` |
+Ví dụ: một trang web SaaS, một tài khoản trình duyệt trang web được kiểm tra trước khi có ID liên kết là `orders01`. Để cho người dùng được ủy quyền mở trang web từ đầu người dùng, đồng thời kiểm tra cửa sổ mở tại **Quản lý trình duyệt → Danh sách cửa sổ**. Nếu người dùng thấy lối vào nhưng đã nhập vào một tài khoản kinh doanh sai, hãy ưu tiên xác minh mối quan hệ liên kết của tài khoản trình duyệt trang web với các trường hợp, để tránh sai lầm dữ liệu đăng nhập của các trường hợp khác.
 
-Chọn chế độ mạng theo tình huống của bạn:
+## Câu hỏi thường gặp
 
-| Chế độ | Mô tả |
-|---|---|
-| Host Network | Dùng mạng cục bộ của máy chủ. Có thể cấu hình proxy HTTP/SOCKS5. Phù hợp cho tình huống truy cập chung |
-| Isolated Network | Tạo môi trường mạng độc lập cho trình duyệt này. DNS, UDP, WebRTC và lưu lượng khác được接管. Phù hợp cho yêu cầu cô lập mạng mạnh hơn |
-
-Nếu chọn **Isolated Network**, bạn cần cấu hình proxy mạng cho trình duyệt hiện tại. Proxy được cấu hình ở nơi khác trong hệ thống, như proxy cấp trang, sẽ được nối chuỗi trên proxy mạng này.
-
-Sau khi lưu, nhấn khởi động trình duyệt. Khi trạng thái thành `Running`, thể hiện trình duyệt có thể được điều phối, như hình @fig-browser-status.
-
-![Sa2web add browser](/images/add-browser.png){#fig-add-browser}
-
-![Sa2web browser status](/images/browser-status.png){#fig-browser-status}
-
-## Cấu hình Trình duyệt
-
-Trong danh sách trình duyệt, nhấn nút "![](/images/wrench.png){width=20px}" để mở trang cấu hình trình duyệt.
-
-Cài đặt thường dùng bao gồm:
-
-- Phiên bản kernel.
-- Hệ điều hành.
-- Thương hiệu trình duyệt.
-- Phiên bản trình duyệt.
-- Mô hình điện thoại di động.
-- Múi giờ.
-- Ngôn ngữ.
-
-![Sa2web browser configuration](/images/browser-config.png){#fig-browser-config}
-
-Để biết chi tiết cấu hình hoàn chỉnh hơn, xem phần cấu hình thể hiện trình duyệt trong @sec-sites-inner-sites-config, "Cấu hình Trang và Trang nội bộ".
-
-## Tạo và Cấp quyền Nhóm
-
-Đi đến:
-
-```text
-Quản lý nhóm
-```
-
-Thêm nhóm mới, ví dụ `demo`, như hình @fig-group-management. Sau đó mở cấu hình user cho nhóm và thêm user test vào nhóm. Khi test lần đầu, bạn có thể chỉ có user `system`, hãy thêm nó vào nhóm và lưu, như hình @fig-group-users.
-
-![Sa2web group management](/images/group-management.png){#fig-group-management}
-
-![Sa2web group users](/images/group-users.png){#fig-group-users}
-
-Tiếp theo, mở **Quyền hạn (Privileges)** và chọn tính năng cần thiết cho nhóm `demo`. Để xác thực tối thiểu, chọn ít nhất **Cloud Browser** và lưu, như hình @fig-group-privileges.
-
-Nếu bạn dùng mạng cô lập trước đó, cũng hãy đi đến:
-
-```text
-Cloud Browser Isolated Networks (Mạng cô lập Cloud Browser)
-```
-
-Chọn trình duyệt vừa tạo, ví dụ `chrome100`, và lưu, như hình @fig-group-privileges-isolated.
-
-![Sa2web group privileges](/images/group-privileges.png){#fig-group-privileges}
-
-![Sa2web isolated network authorization](/images/group-privileges-isolated.png){#fig-group-privileges-isolated}
-
-## Xác thực Frontend Người dùng
-
-Mở frontend người dùng:
-
-```text
-https://<APP_DOMAIN>/
-```
-
-Bạn cũng có thể mở trực tiếp trang đăng nhập:
-
-```text
-https://<APP_DOMAIN>/app/login
-```
-
-Đăng nhập bằng user được cấp quyền. Sau khi vào frontend, bạn sẽ thấy hộp tìm kiếm và nhập URL gần giữa trên cùng trang, với bộ chọn proxy và mạng ở gần đó.
-
-Nếu bạn cấu hình mạng cô lập, trước tiên chọn trình duyệt được cấp quyền trong menu thả xuống mạng, ví dụ `chrome100`. Sau đó nhập từ khóa hoặc URL vào hộp nhập:
-
-```text
-demo
-https://www.sa2web.com
-```
-
-Nếu tab mới mở và duyệt web hoạt động bình thường, Cloud Browser đã sẵn sàng, như hình @fig-cloud-browser.
-
-![Sa2web Cloud Browser](/images/cloud-browser.png){#fig-cloud-browser}
-
-## Danh sách Kiểm tra Chấp nhận
-
-- [ ] Máy đã được thêm với cổng `7000`.
-- [ ] Trình duyệt đã được thêm và ở trạng thái `Running`.
-- [ ] User đã được thêm vào đúng nhóm.
-- [ ] Nhóm đã được cấp quyền **Cloud Browser**.
-- [ ] Nếu dùng mạng cô lập, nhóm đã được cấp quyền cho trình duyệt tương ứng.
-- [ ] Frontend người dùng có thể mở Cloud Browser.
-- [ ] Trình duyệt từ xa có thể truy cập trang test.
+| Hiện tượng | Cách khắc phục |
+| --- | --- |
+| Thêm máy không thành công hoặc không có phiên bản được xây dựng | Kiểm tra IP và các cổng lặp lại, xác nhận trạng thái Keeper và kết nối giao diện từ môi trường mà dịch vụ quản lý đang sử dụng. |
+| Tạo ví dụ thất bại | Kiểm tra xem ID trình duyệt có lặp lại hay chứa các ký tự bất hợp pháp không. Các mạng cách ly cũng kiểm tra xem các cổng đã được chiếm đóng bởi các ví dụ trên các máy khác hay không. |
+| Vẫn hiển thị sau khi khởi động `stopped` | Cần truy vấn lại ID, xác minh trạng thái Keeper của máy và bộ nhớ có sẵn. Nếu bạn đã chuyển phiên bản, hãy xem máy có cung cấp phiên bản mục tiêu và nếu cần thiết hãy chuyển lại để xác minh phiên bản gốc. |
+| Các trang có thể mở nhưng các trường hợp tách biệt xuất hiện không phù hợp với dự kiến | Kiểm tra ID trình duyệt thực sự sử dụng, các khe cắm mạng và các máy chủ đại diện xuất khẩu, kiểm tra xem tên miền mục tiêu có cố gắng vượt qua các quy tắc không. Cứu lại cài đặt và tái xác minh các trường hợp. |
+| Các phiên bản của dịch vụ quản lý đã được tải xuống và vẫn không thể chọn trong các ví dụ | xác định máy tính được chọn đúng, kiểm tra các nút có thể truy cập vào hai giao diện bên trong trên và cấu hình JWT đúng không. Tự đồng bộ mở lại cửa sổ chỉnh sửa. |
+| Ví dụ đã hoạt động và người dùng vẫn không thấy lối vào | Kiểm tra quyền cấp phép nhóm người dùng, phân bổ tài khoản trang web hoặc trạng thái bật Workspace. Khi bạn cần kiểm tra việc chiếm đóng các trường hợp, bạn có thể xem cửa sổ hiện tại trong danh sách cửa sổ. |

@@ -1,0 +1,900 @@
+# Справочник по API скриптов {#sec-script-api}
+
+Эта глава организована API. Если вы новичок в использовании скриптов страниц, попробуйте упражнение ниже в тестовой среде от [Глава 13](13-site-customization.qmd). Для справки, используйте таблицу, чтобы перейти на нужный интерфейс.
+
+| Операции, которые должны быть завершены | Узнайте в этой главе |
+|---|---|
+| Поиск запросов, ожидание результатов, добавление предложений на страницу | `api.dom`, `api.utils` |
+| Прочитайте конфигурацию или сохраните данные для текущих пользователей | `api.config`, `api.user` |
+| Запрос бизнес-интерфейс, проверка заголовка запроса, который был зафиксирован | `api.http`, `api.header` |
+| Поиск базы знаний, перевод или идентификация изображений | База знаний, вопросы и ответы и веб-контент, браузер AI |
+| Уведомление указанного счета или отправка сообщений группе | Уведомления на сайте, скрипты страницы чат API |
+
+## Прочитайте только заголовки заказа, которые вы только что увидели
+
+Вручную найдите A100 на учебной странице, затем выполните код в среде скриптов страницы. Он только читает результат и не запускает поиск. При открытии HTML напрямую в локальном браузере объект `window.api` недоступен.
+
+```js
+const heading = window.api.dom.querySelector(document, '.result-title')
+console.log(heading ? heading.textContent.trim() : 'No readable order title')
+```
+
+В консоли появится «A100 Заявка на возврат». Найдите Z999 и повторите запуск. Ожидается «No readable order title». Если элемент не найден, проверьте результат, селектор и фрейм. Если `api` не определён, проверьте среду выполнения.
+
+## Окружающая среда на интерфейсе
+
+PageScript может быть использован для чтения конфигураций, отправки HTTP запросов, вызова на заказ API, управления пользовательскими данными, управления DOM, использования общих инструментов для вызова и чтения записанных головок запросов и головок ответа через `window.api` с использованием AI, баз знаний, уведомлений на месте и чатов.
+
+PageScript и Общий интерфейс InterceptionScript могут быть использованы `window.api`. SSE Script гарантирует только вход `data` и обычно не зависит от `window.api`.
+
+```ts
+interface Window {
+  api: {
+    ai: AiApi;
+    notifications: NotificationApi;
+    user: UserApi;
+    chat: ChatApi;
+    http: HttpApi;
+    config: Record<string, unknown> | undefined;
+    dom: DomApi;
+    utils: UtilsApi;
+    header(headerName: string, isRequestHeader: boolean): Promise<string | string[] | null>;
+  };
+}
+```
+
+## `api.config`
+
+Прочитайте настройку настройки в среде Script сайта.
+
+```ts
+config: Record<string, unknown> | undefined
+```
+
+Пример:
+
+```js
+const apiBase = api.config?.apiBase;
+```
+
+## `api.http`
+
+`api.http` Предоставление инструментов запроса HTTP для пользовательского сценария. `api.http.ajax` Фактический запрос будет выполняться в основном процессе браузера и, следовательно, не ограничивается стратегией страницы CORS.
+
+### `api.http.ajax(options)`
+
+Отправьте HTTP запрос.
+
+```ts
+ajax(options: {
+  url: string;
+  method?: string;
+  data?: any;
+  headers?: Record<string, string>;
+  timeout?: number;
+  dataType?: 'json' | 'text' | 'html' | 'arrayBuffer';
+  contentType?: string;
+  processData?: boolean;
+}): Promise<{
+  ok: boolean;
+  status: number;
+  statusText: string;
+  data?: any;
+  error?: string;
+  timeout?: boolean;
+}>
+```
+
+| Обязательное решение | Тип | По умолчанию | Описание |
+| --- | --- | --- | --- |
+| `url` | строка | - | Запрошенное URL. |
+| `method` | строка | `GET` | Метод HTTP. |
+| `data` | любой | - | Запросить данные. `GET` и `HEAD` Запрос будет последовательно упорядочен в строку запросов; другие методы будут записываться в орган запроса. |
+| `headers` | `Record<string, string>` | `{}` | Запроси голову. |
+| `timeout` | номер | - | Время отключения, единицы миллисекунд. Это только больше `0`. |
+| `dataType` | `'json' \| 'text' \| 'html' \| 'arrayBuffer'` | `json` | Как реагировать на анализ. |
+| `contentType` | строка | `application/x-www-form-urlencoded; charset=UTF-8` | Тип содержания запрашиваемого органа. |
+| `processData` | Булевая | `true` | Независимо от того, будет ли он автоматически секвенирован `data`. При установке на `false` вводить `data` непосредственно в качестве запроса. |
+
+Внеоплачиваемость:
+
+| Поле | Тип | Описание |
+| --- | --- | --- |
+| `ok` | Булевая | HTTP 2xx отвечает на `true`; аналитическая ошибка, ошибка HTTP, времяпрепроводная, приостановка или ошибка сети - `false`. |
+| `status` | номер | Код состояния HTTP: `0` указывает на время, приостановку или неисправность сетевого слоя. |
+| `statusText` | строка | HTTP - текст статуса; если не HTTP не удается, он отмечен как `timeout`, `abort` или `error`. |
+| `data` | любой | Данные ответа после успешного анализа. |
+| `error` | строка | Сообщения об ошибке при решении ошибки или неисправности HTTP. |
+| `timeout` | Булевая | Просьба о выпуске времени была `true`, когда выпуск был приостановлен из-за конфигурации. |
+
+Пример:
+
+```js
+const ret = await api.http.ajax({
+  url: 'https://example.com/api/profile',
+  method: 'GET',
+  dataType: 'json',
+  timeout: 10000
+});
+
+if (ret.ok) {
+  console.log(ret.data);
+}
+```
+
+```js
+const ret = await api.http.ajax({
+  url: 'https://example.com/api/items',
+  method: 'POST',
+  contentType: 'application/json',
+  data: { name: 'demo' }
+});
+```
+
+### `api.http.invokeApi(apiName, postData)`
+
+По имени, администратор звонков в пользовательской конфигурации API интерфейса администратора (известный как пользовательский API API в интерфейсе). Он подходит для открытия указанной страницы во время уже загруженной сессии, ожидания отрезента страницы, а затем возвращения требуемых данных в скрипт вызова. Известен адрес HTTP, который можно использовать для отправки запроса напрямую, `api.http.ajax`.
+
+```ts
+invokeApi(apiName: string, postData?: unknown): Promise<unknown>
+```
+
+| Параметры | Описание |
+| --- | --- |
+| `apiName` | Единственное универсальное название, которое сохраняется в интерфейсе администратора, различающее между большими и малыми шрифтами, e.g `help_ticket_count` |
+| `postData` | - Не обязательно. Объект, массив, строка, номер, значение буль или `null`. Ввод при исключении `null`. Прямое перенаправление объекта, предварительный вызов `JSON.stringify` позволит целевому сценарию получать строки |
+
+При вызове система открывает временное окно в экземпляре браузера, который уже работает, загружает конфигурированную страницу, а затем выполняет администраторский `execute(params)`. В этом случае приемник `params` `postData` не автоматически отправляет эти параметры в качестве форм на целевое место. Система закрывает временное окно после выполнения и сохраняет первоначальную постоянную сессию. Звонить в Скрипт прямо, чтобы вернуть значение через `await` без необходимости перечитывать его снова `.data`.
+
+#### Выберите аккаунт или сайт для запуска API
+
+Администратор вводит **Управление сайтом** и нажимает `</>` на икону на целевой строке, управляя настройкой API ). Если у вас есть несколько учетных записей на одном и том же сайте, подтвердите статус входа в бизнес-аккаунт, который вы хотите использовать.
+
+| Где управлять | Обстановка браузера, используемая API |
+| --- | --- |
+| [Список сайтов SaaS](03-saas-browser.qmd) | Выбранные аккаунты веб-браузера и связанные с ними браузерные экземпляры |
+| [Перечень рабочих мест](05-multi-account.qmd) | Выберите браузерный экземпляр, связанный с рабочим пространством, и сессию в этом пространстве |
+| [Перечень внутренних объектов](06-inner-sites.qmd) | Используйте внутреннюю сессию веб-сайта этого пользователя для вызова обычной сетевой инстанции, в которой пользователи неоднократно или распределены |
+
+Подтвердите случай, прежде чем позвонить в [Список браузеров](02-cloud-browser.qmd) на `running` и страница проверки может быть открыта в соответствующей сессии. Звонок API не автоматически запускает инстанции или завершает бизнес-логины для пользователей.
+
+::: {.callout-warning}
+**Определить диапазон данных предварительного проверки**
+
+В текущей версии аутентифицированные пользователи могут позвонить на любой задействованный пользовательский API через доверенный Script. Дозволы меню для управления вводом и разрешения группы пользователей для сайта не могут быть использованы для ограничения того, кто может позвонить на API. Идентификация звонка происходит из окна вызывания, который введен в `userId` и не может быть изменен. Проверьте параметры, операции и поля возвращения, разрешенные Script, особенно при использовании совместного делового счета, чтобы избежать возвращения учетных данных, содержания полной страницы или не связанной с этим информации о клиентах.
+:::
+
+Следующий пример показывает, как создать API для чтения только на внутреннем сайте `Help Desk` для статистического измерения количества работ, которые в настоящее время указаны на странице. Скриншот на английском языке с использованием примерных данных. Чтобы найти сайт, нажмите на синюю икону `</>` справа.
+
+![Управлять настройками API икон в строке Help Desk в списке внутренних веб-сайтов](/images/v2/invoke-api-entry-en.png)
+
+Подтвердите, что всплывающее окно называется **Управление настройками APIs · Help Desk** и нажмите кнопку для добавления настройки API. Вот список текущих сайтов APIs, имена, которые проверяются в системе.
+
+![Откройте список пользовательских запросов API впервые нажмите на добавление настройки API](/images/v2/invoke-api-empty-en.png)
+
+#### Заполните имя, путь страницы и время отсрочки
+
+| Поле | Заполните этот пример | Конфигурация |
+| --- | --- | --- |
+| Название API | `help_ticket_count` | Начиная с алфавита, он может содержать только буквы, цифры и меньшие буквы, длиной до 128 символов. |
+| Путь страницы | `/tickets` | Длина страницы - 2048 символов. Одно открытие `/` не может заполнить полный адрес, `//` - открытый адрес или обратный ход склона |
+| время отпуска | `30000` | Введите значение от 1 до 600000 миллисекунд. По умолчанию 30000. Включая создание окон, загрузку страниц, выполнение сценариев и передачу результатов |
+| Активация | Выбранные | После сбережения можно назвать его по имени. На этапе подготовки вы можете отменить выбор и включить сценарий после проверки. |
+| JavaScript | Полная функция в следующем разделе | Должно быть, до миллиона символов. Резервное имя функции `execute`, поддержка асинхронного ожидания |
+
+Например, когда вход на веб-сайте `https://help.intra.example/portal/home`, заполнение `/tickets` откроет `https://help.intra.example/tickets`. Если рабочий лист на самом деле находится по номеру `/portal/tickets`, заполните полный путь, содержащий `/portal`.
+
+![Добавьте help_ticket_count, заполните пути страницы, время, состояние включенного и JavaScript](/images/v2/invoke-api-form-en.png)
+
+#### Используйте скрипт для написания целевой страницы
+
+Структура HTML рабочего листа и журналов впервые определяется на целевом месте. Примеры регулярных переченьных нагрузок: `data-ready="true"`, когда они завершены, причем каждая строка имеет один ID и статус. При фактическом использовании, пожалуйста, измените значения селектора и статуса в соответствии с рабочей страницей.
+
+```html
+<section id="tickets" data-ready="true">
+  <div data-ticket-id="1" data-state="open"></div>
+  <div data-ticket-id="2" data-state="closed"></div>
+  <div data-ticket-id="3" data-state="open"></div>
+</section>
+```
+
+Следующая функция вставляется в входное поле интерфейса администратора **JavaScript**, заменяя пример `return params`. Здесь `document` это относится к рабочему листу в временном окне. Код выполняется в отдельной среде, читаемой на странице DOM и не может полагаться на Node.js, глобальную переменную или конец вызова в основной среде страницы. `window.api`.
+
+```js
+async function execute(params) {
+  const state = params?.state ?? 'open'
+  if (!['open', 'closed'].includes(state)) return { error: 'INVALID_STATE' }
+  for (let i = 0; i < 50; i++) {
+    const list = document.querySelector('#tickets[data-ready="true"]')
+    if (list) {
+      return { state, count: list.querySelectorAll(`[data-ticket-id][data-state="${state}"]`).length }
+    }
+    await new Promise(resolve => setTimeout(resolve, 100))
+  }
+  return { error: 'LIST_NOT_READY' }
+}
+```
+
+Максимальный объем запроса сценария составляет около 5 секунд. Список возвращается, когда заказ загружен, но не квалифицирован. `count: 0`. Если вы не всегда можете найти готовый тег, верните `LIST_NOT_READY` для различения между пустыми списками, журналами скачки и медленной загрузкой страниц. Разделенный или виртуальный список только статистические записи в текущем DOM.
+
+Нажмите на "Сохранить" и вернитесь в список, чтобы проверить имя, путь, время и **Включено**. Если вам нужно остановить звонок, прямо отмените окно включения кнопки. Нажмите на "Редактировать", чтобы изменить сценарий и обновить все звонки в синхронной последовательности после изменения имени.
+
+![Запишите строку help_ticket_count для показа пути, 30 000 миллисекундный отсрочки, включите поле и редактируйте кнопку удалить](/images/v2/invoke-api-saved-en.png)
+
+#### Звоните и проверьте в скрипте страницы
+
+Запустите следующий код в среде Скрипта на странице [Скрипты и плагины](https://www.sa2web.com/docs/ru/admin/scripts-plugins#debug). Основная среда обычной веб-страницы не введена в SA2WEB `window.api`. Код вызова заполняется функцией управления интерфейсом выше.
+
+```js
+async function showTicketCount() {
+  try {
+    const result = await window.api.http.invokeApi('help_ticket_count', {
+      state: 'closed'
+    })
+    if (result.error) {
+      console.warn('Unfinished work statistics', result.error)
+      return
+    }
+    console.log(result.state, result.count)
+  } catch (error) {
+    console.error('Customized API Calling for failure', error.code, error.message)
+  }
+}
+
+showTicketCount()
+```
+
+Используя три примерных рабочих листа выше, можно проверить параметры и возвращаемые значения отдельно.
+
+| Режим вызова | Ожидаемое значение возврата |
+| --- | --- |
+| `await api.http.invokeApi('help_ticket_count')` | `{"state":"open","count":2}` |
+| `await api.http.invokeApi('help_ticket_count', { state: 'closed' })` | `{"state":"closed","count":1}` |
+| `await api.http.invokeApi('help_ticket_count', { state: 'bad' })` | `{"error":"INVALID_STATE"}` |
+
+`INVALID_STATE` и `LIST_NOT_READY` являются оперативными результатами функций активного возвращения примера, которые проверяются по окончании вызова `result.error`. Если функция выбросит исключение, страница не может быть открыта или вызвана времяпрепровождение, Обещание будет отклонено и введено `catch`.
+
+#### Проверка кодов ошибок
+
+| `error.code` | Метод проверки |
+| --- | --- |
+| `API_NOT_FOUND` | Копируйте имена из списка, проверьте размер, формат символов и переименовать их или удалять |
+| `API_DISABLED` | Посмотрите в поле с включением в списке API для учетной записи или веб-сайта |
+| `UNAUTHORIZED` | Убедитесь, что текущий пользователь входит в систему и запускайте звонки из действительного окна системы браузера |
+| `API_UNAVAILABLE` | Проверяйте состояние текущих инстанций, связывание счетов и связь с сервисом. Внутренние веб-сайты также нуждаются в наличии общих сетевых экземпляров |
+| `API_WINDOW_FAILED` | Проверьте, может ли целевой экземпляр создать окно и просмотреть журнал браузера для соответствующего времени |
+| `API_NAVIGATION_FAILED` | Откройте адрес целевой группы в той же бизнес-среде, проверьте адреса сайта, пути, сети и прокси-серверы |
+| `API_TIMEOUT` | Проверьте время загрузки страниц и условия ожидания. Установите ограниченное количество ожиданий для скрипта и резервируйте время для навигации и результата возврата |
+| `API_EXECUTION_FAILED` | Исключения от названия функции, синтаксиса и операции. Первый шаг - подтвердить вход с помощью `async function execute(params) { return params }` и затем постепенно восстановить работу страницы |
+| `API_RESULT_INVALID` | Значение последовательности JSON ясно возвращается. Преобразовать узел DOM в требуемый текст или свойство, чтобы избежать возвращения `undefined`, `BigInt` или циркулирующих ссылок |
+
+## `api.user`
+
+`api.user` Используется для чтения и записи данных, связанных с пользователем во время выполнения скрипта.
+
+Общие параметры:
+
+| Параметры | Тип | По умолчанию | Описание |
+| --- | --- | --- | --- |
+| `site` | Булевая | `false` | Сохранение сайта отдельно. |
+| `account` | Булевая | `false` | Если счет разбит. |
+| `did` | Булевая | `false` | Сохранение устройства отдельно. |
+
+### `api.user.put(name, value, site, account, did)`
+
+Сохранить указанное значение ключа.
+
+```ts
+put(
+  name: string,
+  value: string,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<{ status: boolean }>
+```
+
+Пример:
+
+```js
+await api.user.put('token', 'abc123');
+```
+
+### `api.user.get(name, site, account, did)`
+
+Прочитайте указанные ключевые значения.
+
+```ts
+get(
+  name: string,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<{ value: string | null, status: boolean }>
+```
+
+Пример:
+
+```js
+const ret = await api.user.get('token');
+console.log(ret.value);
+```
+
+### `api.user.remove(name, site, account, did)`
+
+Удалите указанное значение ключа.
+
+```ts
+remove(
+  name: string,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<{ status: boolean }>
+```
+
+Пример:
+
+```js
+await api.user.remove('token');
+```
+
+### `api.user.incr(name, step, site, account, did)`
+
+Добавьте числовое значение указанного клавиша по длине шага. Ключ создается, когда ключ отсутствует, и присваивается как `step`.
+
+```ts
+incr(
+  name: string,
+  step?: number,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<{ status: boolean, value: number | string }>
+```
+
+Пример:
+
+```js
+const ret = await api.user.incr('count', 1);
+console.log(ret.value);
+```
+
+### `api.user.decr(name, step, site, account, did)`
+
+Шаг за шагом уменьшается количество указанных ключей. Ключ создается, когда ключ отсутствует, и присваивается как `step * -1`.
+
+```ts
+decr(
+  name: string,
+  step?: number,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<{ status: boolean, value: number | string }>
+```
+
+Пример:
+
+```js
+const ret = await api.user.decr('count', 1);
+console.log(ret.value);
+```
+
+### `api.user.startsWith(prefix, site, account, did)`
+
+Найдите все ключевые имена, чтобы указать данные, которые начинают перевод.
+
+```ts
+startsWith(
+  prefix: string,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<Array<{ name: string, value: string }>>
+```
+
+Пример:
+
+```js
+const items = await api.user.startsWith('cache:');
+```
+
+### `api.user.countAll(name, site, account)`
+
+Статистический номер записей для указания ключевых имен.
+
+```ts
+countAll(
+  name: string,
+  site?: boolean,
+  account?: boolean
+): Promise<{ value: number, status: boolean }>
+```
+
+Пример:
+
+```js
+const ret = await api.user.countAll('token');
+console.log(ret.value);
+```
+
+### `api.user.sumAll(name, site, account)`
+
+Статистическая сумма численных значений соответствующего ключевого названия.
+
+```ts
+sumAll(
+  name: string,
+  site?: boolean,
+  account?: boolean
+): Promise<{ value: number, status: boolean }>
+```
+
+Пример:
+
+```js
+const ret = await api.user.sumAll('score');
+console.log(ret.value);
+```
+
+## `api.dom`
+
+`api.dom` Он предоставляет DOM запроса, оценки видимости, возможности прослушивания подключения, прослушивания размера и создания слоя охвата.
+
+Поддерживается выборчик:
+
+| Письменный код | Описание |
+| --- | --- |
+| `.button.primary` | CSS селектор. |
+| `xpath://div[@id="app"]` | XPath селектор. |
+| `.dialog:p` | Вернет элементы-обусловляющие в соответствие с элементами. |
+| `.dialog:p2` | Верните элемент-материн элемента на верхние два уровня. |
+| `.header:bottom` | В методе границы слоя удалите элемент-мишень ниже границы. |
+| `.sidebar:right` | В методе границы слоев, возьмите правую границу элемента-цели. |
+
+### `api.dom.createMutationObserver`
+
+Создание и кэш `MutationObserver`. Если `ele[bindStr]` уже существует, он вернется непосредственно к уже существующему наблюдателю.
+
+```ts
+createMutationObserver(
+  ele: Element,
+  bindStr: string,
+  childList: boolean,
+  subtree: boolean,
+  attributes: boolean,
+  characterData: boolean,
+  fn: (mutations: MutationRecord[]) => void
+): MutationObserver
+```
+
+Пример:
+
+```js
+api.dom.createMutationObserver(
+  document.body,
+  '__bodyObserver__',
+  true,
+  true,
+  false,
+  false,
+  (mutations) => console.log(mutations)
+);
+```
+
+### `api.dom.querySelector`
+
+Задайте вопрос о первом совпадении.
+
+```ts
+querySelector(doc: Document, cssOrXPathSelector: string): HTMLElement | null
+```
+
+Пример:
+
+```js
+const el = api.dom.querySelector(document, 'xpath://button[contains(.,"Submitted")]');
+```
+
+### `api.dom.querySelectorAll`
+
+Запроси все соответствующие элементы.
+
+```ts
+querySelectorAll(doc: Document, cssOrXPathSelector: string): HTMLElement[]
+```
+
+Пример:
+
+```js
+const buttons = api.dom.querySelectorAll(document, 'button.primary');
+```
+
+### `api.dom.isVisible`
+
+Судить, находятся ли элементы в видимой пересечной зоне.
+
+```ts
+isVisible(ele: HTMLElement): Promise<boolean>
+```
+
+Пример:
+
+```js
+if (await api.dom.isVisible(el)) {
+  console.log('visible');
+}
+```
+
+### `api.dom.getVisibleRect`
+
+Укажите прямоугольный регион элемента.
+
+```ts
+getVisibleRect(ele: HTMLElement): Promise<DOMRectReadOnly>
+```
+
+Пример:
+
+```js
+const rect = await api.dom.getVisibleRect(el);
+console.log(rect.left, rect.top, rect.width, rect.height);
+```
+
+### `api.dom.getConnectListeners`
+
+Доступ к списку текущих подключенных мониторов.
+
+```ts
+getConnectListeners(): Array<{
+  querySelector: string;
+  callback: (isConnected: boolean) => void;
+  isConnected?: boolean;
+}> | undefined
+```
+
+Пример:
+
+```js
+api.dom.addConnectListener('.modal', () => {});
+console.log(api.dom.getConnectListeners());
+```
+
+### `api.dom.addConnectListener`
+
+Контроль за тем, появляется ли целевой элемент в документе или исчезает из документа.
+
+```ts
+addConnectListener(
+  cssOrXPathSelector: string,
+  callback: (isConnected: boolean) => void
+): void
+```
+
+Пример:
+
+```js
+api.dom.addConnectListener('.dialog', (isConnected) => {
+  console.log('dialog:', isConnected);
+});
+```
+
+### `api.dom.removeConnectListener`
+
+Удалить подключенный монитор, соответствующий выбранному селектору.
+
+```ts
+removeConnectListener(cssOrXPathSelectors: string[]): void
+```
+
+Пример:
+
+```js
+api.dom.removeConnectListener(['.dialog', '.toast']);
+```
+
+### `api.dom.addResizeListener`
+
+Этот метод и два метода покрытия слоя ниже `createObserver` являются дефолтными `true` и `delayTime` являются дефолтом 500 миллисекунд. Для каждого отдельного связывания используются различные методы. `bindWindowStr`.
+
+Прислушайтесь к изменениям в размерах и положении элементов. Когда элемент отсутствует, получается обратная связь. `new DOMRect(0, 0, 0, 0)`.
+
+```ts
+addResizeListener(
+  cssOrXPathSelector: string,
+  bindWindowStr: string,
+  callback: (rect: DOMRect) => void,
+  createObserver?: boolean,
+  delayTime?: number
+): ResizeObserver | (() => void)
+```
+
+Пример:
+
+```js
+api.dom.addResizeListener('.target', '__targetResize__', (rect) => {
+  console.log(rect.width, rect.height);
+});
+```
+
+### `api.dom.createOverlayBy`
+
+Создать фиксированный слой покрытия позиционирования, который следует за элементом-целью в видимой области.
+
+```ts
+createOverlayBy(
+  cssOrXPathSelector: string,
+  bindWindowStr: string,
+  createObserver?: boolean,
+  delayTime?: number,
+  fn?: (rect: DOMRectReadOnly) => void
+): HTMLElement
+```
+
+Пример:
+
+```js
+const overlay = api.dom.createOverlayBy('.target', '__overlay__');
+overlay.style.border = '2px solid #f00';
+overlay.style.pointerEvents = 'none';
+overlay.style.zIndex = '999999';
+```
+
+### `api.dom.createOverlayByBorder`
+
+Создайте фиксированный слой покрытия по четырем краям. Каждая сторона может быть цифровым значением пикселя или селектором. Границу селектора можно сочетать с `:top`, `:right`, `:bottom`, `:left` с указанием, какую сторону использовать.
+
+```ts
+createOverlayByBorder(
+  bindWindowStr: string,
+  top: string | number,
+  right: string | number,
+  bottom: string | number,
+  left: string | number,
+  createObserver?: boolean,
+  delayTime?: number
+): HTMLElement
+```
+
+Пример:
+
+```js
+const panel = api.dom.createOverlayByBorder(
+  '__centerPanel__',
+  'header:bottom',
+  20,
+  'footer:top',
+  '.sidebar:right'
+);
+panel.style.background = 'rgba(0,0,0,.08)';
+```
+
+## `api.utils`
+
+### `api.utils.wait(fn, timeoutMs, intervalMs)`
+
+Функция синхронизированного состояния выполняется немедленно, а затем проверяется по умолчанию каждые 100 миллисекунд, пока не будет возвращено истинное значение. Когда функция условий выбросит аномалию, Promise отклонит ее.
+
+```ts
+wait(
+  fn: () => boolean,
+  timeoutMs: number,
+  intervalMs?: number
+): Promise<void>
+```
+
+Выброшенный после супер-времена `Error("Timeout: function did not return true in time.")`.
+
+Пример:
+
+```js
+await api.utils.wait(
+  () => !!api.dom.querySelector(document, '.ready'),
+  10000,
+  200
+);
+```
+
+### `api.utils.runScript(code, callback)`
+
+На текущей странице синхронизируется аутентифицированный код JavaScript как функциональный объект. Пожалуйста, напишите прямо при девальвации `return`: Если это удастся, позвоните в `callback(result, null)` и верните результат выполнения. Когда происходит синхронная аномалия, производится звонок `callback(null, error)` и аномалия возвращается к объекту.
+
+```ts
+runScript(
+  code: string,
+  callback?: (result: any, error: Error | null) => void
+): any
+```
+
+```js
+const title = api.utils.runScript('return document.title');
+console.log(title);
+```
+
+## `api.header(headerName, isRequestHeader)`
+
+Прочитайте заголовок запроса или заголовок ответа в системе записи браузера.
+
+```ts
+header(
+  headerName: string,
+  isRequestHeader: boolean
+): Promise<string | string[] | null>
+```
+
+| Параметры | Тип | Описание |
+| --- | --- | --- |
+| `headerName` | строка | Используйте заголовок запроса или название заголовка ответа, которое идентично по размеру записи. |
+| `isRequestHeader` | Булевая | `true` Прочитайте главу запроса, `false` Прочитайте гласу ответа. |
+
+Примечание:
+
+- Зарегистрированы только заголовки запросов или ответов, добавленных к конфигурации сайта.
+- Заголовок запроса поступает из системы браузера при отправке запроса.
+- Заголовок ответа - это заголовок, который получает система браузера при ответе.
+- Глава ответа может возвращать строку строки.
+
+Пример:
+
+```js
+const cookie = await api.header('cookie', true);
+const setCookie = await api.header('set-cookie', false);
+```
+
+## База знаний запросов и веб-страниц
+
+PageScript использует `window.api` для вызова следующих методов, сокращенных в примере как `api` : Пожалуйста, подтвердите, что текущий счет получил [Разрешения браузера AI](20-agent.qmd) и имеет соответствующие разрешения на чтение и письмо для целевой цели [База знаний](21-knowledge.qmd) перед ее использованием. `knowledgeBase` Заполните базу знаний ID.
+
+| Метод | Цель |
+| --- | --- |
+| `api.ai.ask({ knowledgeBase, question, context })` | Спросите указанную библиотеку. `question` - проблема, `context` - вариант дополнительного контекста. Также написано `api.ai.ask(knowledgeBase, question, context)` |
+| `api.ai.askStream({ knowledgeBase, question, context }, options)` | Получить ответы и ссылки с источника. Выпущенные `context` и `options` |
+| `api.ai.reply({ text, knowledgeBase })` | Проект ответа был подготовлен в соответствии с поступившим `text`. Обходить `knowledgeBase` или пропускать пустую строку для получения читаемой базы знаний текущего счета |
+| `api.ai.writableKnowledgeBases()` | Вернет массивы `bases`, каждая из которых содержит `id` и `name`, для которых пользователь выбирает собирать цели |
+| `api.ai.capturePage({ knowledgeBase, text, title, url })` | Доступ к официальному тексту, названию и исходным адресам HTTP (S), предоставленным Script, в записываемую библиотеку. Прочитайте результаты подтверждения `text`. То же самое библиотека возвращается, когда тот же оригинальный доступен `duplicate: true` |
+
+Следующая функция показывает ответ в параграфах, возвращая полный текст и ссылки после завершения. Первое, что нужно сделать, это создать `const controller = new AbortController()` и ввести `controller.signal` и позвонить `controller.abort()` когда пользователь перестанет задавать вопросы.
+
+```js
+async function askWithSources(knowledgeBase, question, output, signal) {
+  output.textContent = ''
+  const result = await api.ai.askStream(
+    { knowledgeBase, question },
+    {
+      signal,
+      onDelta(text) { output.append(text) },
+      onSources(sources) {
+        console.log(sources.map(s => [s.citation, s.filename]))
+      }
+    }
+  )
+  return result
+}
+```
+
+Каждый из источников ссылки `sources` содержит справочный номер `citation`, документ ID `documentId`, отрывок ID `chunkId`, имя файла `filename` и оригинальный вырывок `text`. Если `degraded` - `true` извлечение повреждено, пожалуйста, проверьте источник, прежде чем ответить.
+
+Перед сбором пользователи могут подтвердить целевую библиотеку и правильный текст. `capturePage` Для записи в базу знаний требуется, чтобы Script извлекал текст, который должен быть сохранен.
+
+```js
+async function saveSelection(knowledgeBase) {
+  const text = window.getSelection()?.toString().trim()
+  if (!text) return
+  const { bases } = await api.ai.writableKnowledgeBases()
+  if (!bases.some(base => base.id === knowledgeBase)) return
+  return api.ai.capturePage({
+    knowledgeBase, text, title: document.title, url: location.href
+  })
+}
+```
+
+## Просмотрчик AI
+
+Порождение, перевод, признание и методы ответов на вопросы возвращают обещание. После успешного прочтения официального языка из `result.text`, `model` и `provider` он может быть пропущен. Призыв к отказу используется для обнаружения аномалий `try/catch` и может быть отличен в соответствии с `error.code` недозволенным, ограниченным потоком и т.д.
+
+### Выход текста и потока
+
+| Метод | Цель |
+| --- | --- |
+| `api.ai.generate({ prompt, context })` | Создать текст до `prompt`. `context` Оригинальное, подлежащее обработке |
+| `api.ai.translate(text, target)` | Переводить текст на язык. Также передаваемое `{ text, target }`, например `{ text: 'Ready', target: 'zh' }` |
+| `api.ai.generateStream`, `api.ai.translateStream`, `api.ai.replyStream` | Первый предмет запроса на передаваемые контрмеры, второй - варианты передаваемого потока |
+
+`api.ai.askStream` Вышеуказанный текстовый поток и поток распознавания изображений в контексте разделяют три варианта. `onDelta(text)` В этом новом дополнении поступил только текст, `onSources(sources)` поступил справочный список, `signal` поступил запрос, и для отмены запроса использовался запрос. Когда завершается выполнение обещания, `result.text` включается полный текст и добавляется непосредственно в предварительный просмотр.
+
+Каждая рамка страницы может обрабатывать до 4 одновременных запросов потокового потока. Вышеперечисленный лимит получается `AI_RATE_LIMITED`, более 140 секунд получается `AI_MODEL_TIMEOUT`, а активно отмененный `AI_CANCELLED`. Когда страница `pagehide` запускается, незавершенные потоки удаляются.
+
+### Познание и генерация изображений
+
+`api.ai.ocr({ image, prompt })` экстрактный текст, `api.ai.analyze({ image, prompt })` описание или анализ изображений. `prompt` Выпущен. `image` Поддержка адресов HTTP (S), данных изображений URLs или `Blob` и использование форматов PNG, JPEG или WebP, не более 8 МиБ. Использование упрощенных звонков `api.ai.ocrStream(request, options)` или `api.ai.analyzeStream(request, options)`. Вход `ocrLayout: true` может запросить информацию о макете, но все равно читать выход модели из `result.text`.
+
+Чтобы отобрать выбранный текст на оригинале, звоните по телефону `api.ai.showOcr(element)` для нажатия страницы. В текущем документе содержится `img` или `canvas` элемента, которые загружены и все еще подключены, в общей сложности 16 миллионов пикселей. Первое - телефон всегда переидентифицируется. Возвращенный `text` в алфавитном порядке, причем `blocks` содержит `text` и `box` элемента каждый. Координаты расположены в `[left, top, right, bottom]`, с верхним левым углом оригинала в качестве отправной точки, а продольная ось объединена в 0×1000.
+
+```js
+const image = document.querySelector('img.receipt')
+if (image?.naturalWidth) {
+  const { text, blocks } = await api.ai.showOcr(image)
+  console.log(text, blocks.length)
+}
+```
+
+`api.ai.generateImage({ prompt, context, size, n, quality, outputFormat })` Для этого требуется возможность создания изображений. Только `prompt` требуется. Модель доступна в различных размерах и материалах, в том числе: `n` 1×4, `outputFormat` `png` `jpeg` или `webp` в зависимости от модели. Полученный массив `images` содержит `base64`, `contentType` и опциональный `revisedPrompt`. Первое доступное изображение `'data:' + image.contentType + ';base64,' + image.base64` показывает `image`, из которых `result.images[0]` взято из.
+
+### Распознавание речи и аудиозапись
+
+| Метод | Вход и выход |
+| --- | --- |
+| `api.ai.recognize({ audio, language })` | `audio` Видео доступно для загрузки на 20 МиБ. Возвращение к распознаванию текста `text` |
+| `api.ai.recognizeRecorded(audio, language)` | `audio` Оригинальная строка Base64 является записью данных, и префикс URL удаляется. Оба метода идентификации могут либо обходить автоматическое обнаружение `language`, либо вводить 2×3 битный языковой код в небольшом масштабе, например `zh` |
+| `api.ai.dictation(request)` | Управлять сеансами в режиме реального времени, следуя порядку |
+
+1. Звоните `api.ai.dictation({ type: 'start', language: 'zh' })` и сеанс IDs из результата `dictation.sessionId`.
+2. Отправление по блоку `{ type: 'audio', sessionId, audio }`, `audio` Это 24 kHz одноканальный PCM16LE аудио Base64 строка. Действующий временный текст заменяется `dictation.partial?.text`.
+3. Передайте `{ type: 'commit', sessionId }` и прочитайте последние `text` и `dictation.itemId` пункта. В конце сессии используется `finish` и в конце заседания используется `cancel` и оба передаются `sessionId`.
+
+## Уведомления внутри приложения
+
+`api.notifications.send(request)` Пользователь может отправить уведомление на указанный счет, и получателю не нужно открывать чат. Вернутся `{ ok: true, id, recipientCount }` на успех. Обещание отклоняется и может быть проверено в случае неудачи. `error.code`.
+
+| Параметры | Описание |
+| --- | --- |
+| `usernames` | Пользователь должен ввести 1 ton100 действительных пользовательских имен. Повторяю отчеты, доставленные только один раз. Если учетная запись не существует, отключена или совпадает только с учетом, вся отправка не работает |
+| `title`, `content` | Название должно быть заполнено в 160 символов. Официальный текст не более 10 000 символов |
+| `type`, `targetPath` | По умолчанию набирайте `BUSINESS`. Допускаемые пути в приложении могут быть указаны, например, `/app/index`. Показывать детали уведомления только при пропуске маршрутов |
+| `expiresAtMs`, `requestId` | Выбранные миллисекунды Unix времени истечения срока действия и запрос идентификации. Перепробовать одно и то же уведомление с использованием того же идентификатора и запрашиваемого содержания, а также новые события с использованием нового идентификатора |
+
+```js
+async function notifyOwner(username, eventId) {
+  return api.notifications.send({
+    usernames: [username],
+    title: 'Report generated',
+    content: 'Please visit the workspace to see it.',
+    targetPath: '/app/index',
+    requestId: eventId
+  })
+}
+```
+
+## PageScript Чат API
+
+PageScript используется `window.api.chat` и WinConfig pageScript используется `api.chat`. Отправитель определяется учетной записью, принадлежащей к окну системы браузера, и Script не может указать других отправителей. Перед использованием приложения, пожалуйста, подтвердите, что задний конец движения и управления поддерживают интерфейс чата и использовались в качестве аккаунта окна. [Откройте чат](https://www.sa2web.com/docs/ru/chat/admin#permissions).
+
+| Метод | Как использовать |
+| --- | --- |
+| `isEnabled()` | Спросите, открыт ли текущий счет для чата. Запрос о неудаче необычен и не может быть расценен без открытия соответственно |
+| `listConversations({ before, limit })` | Прочитай свою сессию, а не заметку. На каждой странице есть 50 элементов по умолчанию, с 1 до 100 элементов, а на следующей странице `before` проходит последний пункт на этой странице `id` |
+| `send({ username, content, clientMessageId })` | Частный чат с уникальным именем пользователя и установка встречи, когда это необходимо |
+| `send({ groupName, content, clientMessageId })` | Отправьте в группу, которая была добавлена согласно [Шесть уникальных групповых имен](https://www.sa2web.com/docs/ru/chat/groups#identity) |
+
+Тема разговора `type` - `PRIVATE` или `GROUP`. Название дисплея `name` может быть прозвищем. При отправке выбирается только один из `username` и `groupName`, и `id` или `groupId` не могут быть вызваны в качестве адреса отправки. `memberCount` `unreadCount` и `muted` указывают количество нечитаемых членов и запрет на выступление.
+
+Следующий пример определяет функцию отправки. При совершении вызова вводится единственный номер проверенного названия группы и бизнес-события. Первая сессия подтверждает цель, и группе или человеку запрещено отправлять.
+
+```js
+async function notifyGroup(groupName, eventId) {
+  const chat = window.api.chat
+  if (!(await chat.isEnabled())) throw new Error('Current account not open for chat')
+
+  const limit = 50
+  let before
+  while (true) {
+    const page = await chat.listConversations({ before, limit })
+    const group = page.find(item => item.type === 'GROUP' && item.groupName === groupName)
+    if (group) {
+      if (group.muted) throw new Error('Current accounts in the group have been banned')
+      return chat.send({
+        groupName: group.groupName,
+        content: 'The inspection is complete.',
+        clientMessageId: eventId
+      })
+    }
+    if (page.length < limit) throw new Error('The group chat that is not accessible')
+    before = page[page.length - 1].id
+  }
+}
+```
+
+Официальный текст не пустой, с максимальной численностью 2000 символов. Первым из них было успешное возвращение `id`, `conversationId` и `clientMessageId`. Звонок должен зафиксировать аномалии, проверить разрешения на учетную запись, членство, запрещенные речи и диапазон сообщений агента.
+
+`clientMessageId` Выпущен, автоматически генерируется по умолчанию. Если бизнес должен перепробовать, до первой подачи генерировать и сохранить 8×64-битный буквный, цифровный, ускоренный или строчный идентификатор символов. После сверхчаса используется один и тот же идентификатор, цель и правильное написание, чтобы избежать повторного отправления. Разные события используют разные идентификаторы.

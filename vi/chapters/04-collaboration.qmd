@@ -1,107 +1,140 @@
-# Bật Liên kết Cộng tác (Collaboration Link)
+# Chia sẻ liên kết cộng tác với khách
 
-## Mục tiêu
+Các trang thử nghiệm của chương 3 tạo ra một liên kết ngắn hạn, tự đóng vai khách truy cập mở nó. Lần đầu tiên chỉ thêm một dự án không chứa dữ liệu thực, bỏ thứ tự.
 
-Tạo liên kết truy cập được kiểm soát cho user tạm thời, nhà thầu hoặc khách hàng để họ truy cập trang được chỉ định mà không cần tài khoản thông thường.
+Sau khi có một dự án thử nghiệm thứ hai, hãy thay đổi thứ tự dự án và lần truy cập đầu tiên.
 
-## Tạo Nội dung Cộng tác
+Đặt trang web và Workspace của khách truy cập vào một nội dung hợp tác và phân phối qua liên kết. **Danh sách dự án** quyết định lượt truy cập của khách truy cập trên trang chính, **Lần đầu tiên truy cập dự án** quyết định trang nào họ truy cập trước khi mở một liên kết.
 
-Đi đến:
+Khi có nội dung hợp tác, nó có thể trực tiếp [Định hướng dự án](https://www.sa2web.com/docs/vi/admin/collaboration#item-order)  [Tạo liên kết](https://www.sa2web.com/docs/vi/admin/collaboration#first-item), hoặc [Tạm dừng truy cập](https://www.sa2web.com/docs/vi/admin/collaboration#link-access).
 
-```text
-Quản lý nội dung cộng tác > Danh sách nội dung cộng tác
-```
+## Điều kiện tiên quyết
 
-Tạo bộ sưu tập nội dung cộng tác, như hình @fig-create-collaboration-content, và điền số bộ sưu tập, tiêu đề và thời hạn hiệu lực.
+- Các dự án quản lý cần phải có quyền chọn nhị phân trong danh sách nội dung cộng tác. Tạo và quản lý liên kết cũng cần quyền tạo danh sách liên kết hợp tác.
+- Các loại thuốc này được chuẩn bị theo yêu cầu [Trang web và tài khoản trình duyệt](03-saas-browser.qmd)  [Không gian làm việc](05-multi-account.qmd), hoặc [Trang nội bộ](06-inner-sites.qmd). Một nội dung có thể được sử dụng kết hợp với ba loại dự án.
 
-![Sa2web create collaboration collection](/images/create-collaboration-content.png){#fig-create-collaboration-content}
+## Tạo nội dung hợp tác và thêm các dự án
 
-Nhấn nút "![](/images/plus.png){width=20px}" để thêm trang SaaS cộng tác và danh mục tài khoản trang, như hình @fig-add-collaboration-content. Một bộ sưu tập nội dung cộng tác có thể chứa nhiều danh mục tài khoản trang.
+1. Log in **Quản lý nội dung cộng tác → Danh sách nội dung cộng đồng**, click vào Thêm Thêm Thấm.
+2. Đơn đầy tiêu đề, nhập số hoặc nhấp vào phím tạo ra số phím. Số ngày được điền với giá trị lớn hơn 0 ((được mặc định là 30 ngày), trạng thái chọn các dòng chữ, khi yêu cầu, hãy điền vào thông tin nội dung, và nhấp vào các dòng chữ gửi. Số được tạo ra và được cố định sau khi nó được tạo ra, sau đó có thể chỉnh sửa tiêu đề, ngày, trạng thái và nội dung bằng cách nhấp chuột.
+3. Nhấp vào các dòng động cơ hoạt động của các động cơ trong dòng động cơ tương ứng **+(đã thêm các dự án)**. Nhóm và trang web được chọn trước, sau đó nhấn bảng chọn thứ cuối cùng và gửi. Thử thêm nhiều dự án sau khi lặp lại bước này.
 
-![Sa2web add collaboration SaaS site](/images/add-collaboration-content.png){#fig-add-collaboration-content}
+| Loại | Chọn gì | Môi trường đăng nhập nào |
+| --- | --- | --- |
+| SaaS | Định dạng trang web và tài khoản, ví dụ: ứng dụng dịch vụ khách hàng | Sử dụng phân loại này để phân bổ cho các tài khoản trang web của khách truy cập và trình duyệt của họ. |
+| Không gian làm việc | Website và Workspace, ví dụ: Phép hợp tác thiết kế vỏ | Sử dụng trình duyệt được kết nối với Workspace. Workspace phải được bật và kết nối trình duyệt. |
+| Hệ thống nội bộ | Các trang web nội bộ và các trang web truy cập danh tính, ví dụ như báo cáo chỉ đọc tài khoản | Sử dụng cuộc đăng nhập của người dùng được chọn trên trang web nội bộ này. |
 
-Danh sách nội dung cộng tác hiển thị như hình @fig-collaboration-content-list.
+Ví dụ như giao diện tiếng Anh: Khi thêm hệ thống nội bộ cho nội dung cộng tác **Partner Portal**, chọn trang web báo cáo **Reports** tại **Select Site** và chọn `reportviewer` tại **Access as**. Đây là danh tính được sử dụng khi truy cập hệ thống báo cáo.
 
-![Sa2web collaboration content list](/images/collaboration-content-list.png){#fig-collaboration-content-list}
+![Tiếp tục thêm vào cửa sổ dự án, chọn hệ thống nội bộ Reports và truy cập Reportviewer danh tính](/images/v2/collaboration-access-en.png)
 
-## Tạo Liên kết Cộng tác Tiêu chuẩn
+::: {.callout-warning}
+**Chọn danh tính truy cập của trang web nội bộ**
 
-Đi đến:
+Chỉ có người dùng hoặc quản trị viên có quyền truy cập trang web được bật và có quyền truy nhập thông qua nhóm người dùng. Các cộng tác viên sẽ chia sẻ các cuộc họp đăng ký của người dùng được chọn, và việc rút khỏi các cuộc họp trên trang web cũng ảnh hưởng đến những người chia sẻ cuộc họp. Các tài khoản đặc biệt phù hợp với phạm vi quyền hợp tác được đề xuất.
+:::
 
-```text
-Quản lý nội dung cộng tác > Danh sách liên kết cộng tác
-```
+## Định hướng dự án
 
-Nhấn nút "![](/images/add-collaboration-url.png){width=80px}" để mở hộp thoại thêm liên kết cộng tác, như hình @fig-add-collaboration-url-dialog.
+Trong **Quản lý nội dung cộng tác → Danh sách nội dung cộng đồng** tìm mục tiêu bằng số hoặc tiêu đề. Quá trình thực hiện trực tiếp trên dòng này **Items** không cần phải mở cửa sổ edit blast.
 
-Trong hộp thoại, chọn:
+![SaaS, Workspace và hệ thống nội bộ trong danh sách dự án. Mỗi dự án có tay kéo bên trái, bên phải có mũi tên xuống và nút xóa.](/images/v2/collaboration-items.png)
 
-- Bộ sưu tập nội dung cộng tác.
-- Thể hiện trình duyệt.
-- Trang cộng tác ban đầu để mở.
-- Đường dẫn trang cộng tác, phải bắt đầu bằng `/`.
-- Có bật mật khẩu truy cập cộng tác không.
+- **Kéo** Nhấn tay cầm hình điểm bên trái của dự án, kéo đến vị trí mục tiêu, nhìn thấy đường dẫn màu xanh lá cây và thả ra.
+- **Di chuyển từng phần** Nhấp vào ↑ ở bên phải để di chuyển con đũa hoặc ↓ di chuyển con cái, mỗi lần di chuyển một người. Chỉ có một dự án không hiển thị các điều khiển thứ tự.
+- **Xác nhận kết quả** Mỗi lần di chuyển sẽ tự động lưu lại. Chờ nút phục hồi sẵn sàng và tiếp tục hoạt động. Các dự án mới được xếp vào cuối các thứ tự mặc định, và mở lại danh sách vẫn có thể thấy thứ tự được lưu giữ.
 
-![Sa2web add collaboration link](/images/add-collaboration-url-dialog.png){#fig-add-collaboration-url-dialog}
+Ví dụ, nếu bạn di chuyển phần thứ ba trong biểu đồ vào hộp Reports hai lần, khách truy cập sẽ thấy đầu vào báo cáo của nội dung này trong hộp Collaboration System sau khi họ tươi lại trang chủ. Liên kết đã được xác định lần đầu tiên truy cập vào trang web Design Team sẽ mở Workspace.
 
-Sau khi thêm, liên kết xuất hiện trong danh sách liên kết cộng tác, như hình @fig-collaboration-url-list.
+Nếu người quản lý khác đã sửa đổi nội dung này, trang sẽ cho thấy các mục hoặc thứ tự đã thay đổi. Đặt lại danh sách chờ, kiểm tra nội dung mới nhất và di chuyển.
 
-![Sa2web collaboration link list](/images/collaboration-url-list.png){#fig-collaboration-url-list}
+::: {.callout-warning}
+**Xóa các dự án sẽ ảnh hưởng đến các liên kết đã có**
 
-Trong danh sách, nhấn nút "![](/images/link.png){width=20px}" để copy liên kết cộng tác vào clipboard. Sau đó bạn có thể gửi cho user tạm thời, nhà thầu hoặc khách hàng.
+Nhấp vào màu đỏ × và xác nhận xóa, hệ thống sẽ xóa một lần để đặt các tài liệu liên kết cộng tác thông thường và siêu của các mục truy cập đầu tiên cho dự án. Để điều chỉnh thứ tự, hãy sử dụng tay cầm hoặc mũi tên.
+:::
 
-Nhấn nút "![](/images/key.png){width=20px}" để bật truy cập bằng mật khẩu và xem mật khẩu của liên kết. Sau khi user tạm thời mở liên kết, họ phải nhập mật khẩu để tiếp tục, như hình @fig-collaboration-url-password.
+## Tạo liên kết và thiết lập dự án truy cập đầu tiên
 
-![Sa2web collaboration link with password input](/images/collaboration-url-password.png){#fig-collaboration-url-password}
+Đăng nhập **Collaborate Content Management → Danh sách liên kết hợp tác** và chọn vào tùy thuộc vào số lượng khách truy cập.
 
-Nhấn nút "![](/images/unlock.png){width=20px}" để tắt truy cập bằng mật khẩu.
+| Loại | Tạo lối vào | Cách truy cập |
+| --- | --- | --- |
+| Liên kết hợp tác thông thường | Nhấp vào URL để thêm URL cộng tác | `/url/<uid>` Đáp ứng với một tài khoản hợp tác, phù hợp để gửi riêng cho một khách truy cập. |
+| Siêu cộng tác liên kết | Nhấp vào URL của Super Collaboration quản lý → thêm | `/urls/<collSn>` Có thể phân phối cho nhiều người. Đơn vị này được tạo ra bằng cách tạo ra tài khoản hợp tác theo tên. |
 
-Định dạng liên kết cộng tác tiêu chuẩn:
+1. **Chọn nội dung cộng tác.** Tìm nội dung mục tiêu theo số và tiêu đề. Khi tạo liên kết, hệ thống đặt dịch vụ theo số lượng các ngày liên kết của nội dung cho tài khoản hợp tác. Sau đó, thay đổi số ngày nội dung sẽ không tự động điều chỉnh thời gian tài khoản đã có.
+2. **Kiểm tra trình duyệt.** Khi tạo liên kết thông thường, nếu có tùy chọn lọc trình duyệt nhị phân, bạn có thể giữ cho nhị phân không chỉ định nhị phân hoặc chỉ định ví dụ. Danh sách chỉ cung cấp trình duyệt mà tất cả các chương trình SaaS đều có danh mục tài khoản. Workpace và hệ thống nội bộ theo môi trường truy cập của riêng mình.
+3. **Chọn nhóm người dùng người dùng.** Trong khi giữ các tùy chọn mặc định, hệ thống sử dụng các tùy chọn đã được cấu hình [Nhóm cộng tác mặc định](https://www.sa2web.com/docs/vi/admin/settings#collaboration-group). Định nghĩa các nhóm khác cần quyền quản lý nhóm người dùng. Tài khoản hợp tác cũng sẽ được quyền tài nguyên được chọn bởi nhóm, và hãy kiểm tra trước khi phân phối [Phân quyền nhóm](07-users-permissions.qmd) để tránh mở thêm tài nguyên không liên quan.
+4. **Thiết lập các dự án truy cập và đường đi đầu tiên.** Sau khi chọn dự án, bạn có thể điền vào các đường trong trạm bắt đầu với một `/` đơn vị, ví dụ: chọn vỏ Reports và điền vào `/reports/monthly`. Không nên điền vào địa chỉ web đầy đủ hoặc địa chỉ bắt đầu bằng `//`. Sử dụng lối vào dự án khi để đường trống. Các dự án truy cập lần đầu tiên phải là nội dung hợp tác hiện tại.
+5. **Đăng và sao chép các liên kết.** Nhấp vào tùy chọn "Tạo phép truy cập mật khẩu" và "Tạo cuộc trò chuyện" theo yêu cầu. Sau khi bật mật khẩu, hệ thống sẽ hiển thị mật khẩu được tạo khi gửi.
 
-```text
-https://<APP_DOMAIN>/url/<uid>
-```
+Một nội dung có thể tạo ra nhiều liên kết, mỗi liên kết chỉ định các mục đích và đường đi đầu tiên khác nhau. Việc điều chỉnh thứ tự dự án sẽ không thay đổi mục truy cập đầu tiên đã được chọn.
 
-Liên kết cộng tác tiêu chuẩn phù hợp cho một user, truy cập một lần hoặc phân phối quy mô nhỏ.
+Nếu bạn có thể xem menu cá nhân sau khi đăng nhập, bạn có thể nhấp vào link của tôi và sao chép địa chỉ truy cập của mình. Khi cần phải truy cập vào cùng một tài khoản lần nữa, hãy sử dụng liên kết cá nhân để tránh phân phối các thông tin nhập cá nhân như là các siêu liên kết được chia sẻ bởi nhiều người.
 
-## Liên kết Cộng tác Siêu cấp (Super Collaboration Link)
+## Quản lý liên kết đã được phân phối
 
-Nếu một liên kết cần hỗ trợ nhiều user truy cập cùng lúc hoặc theo lô, dùng liên kết cộng tác siêu cấp:
+| Yêu cầu | Hoạt động và ảnh hưởng |
+| --- | --- |
+| Đưa một liên kết bình thường | Nhấp vào các liên kết liên kết đối tác của các liên kết để truy cập vào các chuyển đổi liên kết và xác nhận. Hệ thống tắt liên kết, đồng thời cố gắng đóng cửa sổ duyệt web của tài khoản hợp tác tương ứng. |
+| Đặt lại toàn bộ truy cập | Tháo gỡ siêu liên kết trong URL của Super Collaboration. Tất cả các liên kết phụ đều bị hạn chế cùng một lúc, và danh sách liên kết thông thường cho thấy các liên kết siêu siêu đã bị tắt. Để khôi phục truy cập, đầu tiên bật siêu liên kết, sau đó kiểm tra chuyển đổi và thời hạn của các liên kết phụ. |
+| Tăng số lượng | Các liên kết siêu đã được chỉnh sửa, chuyển số lượng thạch thành tổng số mới. Ví dụ: từ 10 thành 15 sẽ thêm 5 nhân vật. Số lượng không thể giảm. |
+| Thay đổi hoặc xóa mật khẩu | Nhấp vào nút đặt lại mật khẩu và lưu mật khẩu mới, hoặc nhấp vào nút xóa mật khẩu và xác nhận xóa mật khẩu xác minh. |
 
-```text
-https://<APP_DOMAIN>/urls/<collSn>
-```
+Nếu hệ thống nhắc đến một cửa sổ chưa xác nhận đã đóng, liên kết đã bị tắt. Hãy truy cập vào danh sách cửa sổ mở để kiểm tra các cửa sổ liên quan và xác nhận rằng cuộc họp đang được sử dụng đã bị đóng.
 
-Trong danh sách liên kết cộng tác, nhấn nút "![](/images/super-collaboration-url.png){width=90px}" để mở trang liên kết cộng tác siêu cấp.
+## Quyền trò chuyện của người dùng cộng tác
 
-Nhấn **Thêm** để mở hộp thoại thêm liên kết cộng tác siêu cấp, như hình @fig-add-super-collaboration-url. Bạn có thể cấu hình:
+Khi tạo liên kết cộng tác thông thường hoặc siêu, bạn có thể chọn "Bắt đầu trò chuyện" và quyết định cho phép tìm kiếm người dùng hay không. Bạn có thể cài đặt một cuộc trò chuyện cá nhân trong biểu mẫu liên kết khi bạn cần được một người được chỉ định tiếp đón khách. Các bước cụ thể được xem tại [Tích hợp liên kết trò chuyện](https://www.sa2web.com/docs/vi/chat/admin#guests). Trước khi mời khách tham gia nhóm hiện tại, hãy kiểm tra số [Các phụ kiện lịch sử và hình ảnh cho người mới xem](https://www.sa2web.com/docs/vi/chat/groups#history).
 
-- Bộ sưu tập nội dung cộng tác.
-- Số lượng user cộng tác được phép truy cập.
-- Trang cộng tác ban đầu để mở.
-- Đường dẫn trang cộng tác, phải bắt đầu bằng `/`.
-- Có bật mật khẩu truy cập cộng tác không.
+## Kiểm tra trước khi phân phối
 
-![Sa2web add super collaboration link](/images/add-super-collaboration-url-dialog.png){#fig-add-super-collaboration-url}
+Có thể được cung cấp theo yêu cầu [Thông tin sử dụng của khách](https://www.sa2web.com/docs/vi/user/collaboration).
 
-Sau khi thêm, liên kết xuất hiện trong danh sách liên kết cộng tác siêu cấp, như hình @fig-super-collaboration-url-list.
+- Tên miền và chứng chỉ được sử dụng liên kết có thể được mở bởi người truy cập bên ngoài.
+- Kiểm tra danh tính truy cập của các tài khoản SaaS, Workspace và trang web nội bộ, xác nhận khách truy cập sẽ chỉ thấy nội dung mong đợi.
+- Số lượng liên kết, lưu trữ và phạm vi sử dụng phù hợp với yêu cầu kinh doanh.
+- Sử dụng thiết bị kiểm tra để mở liên kết, xác nhận nhảy, đăng nhập và tải trình duyệt bình thường.
 
-![Sa2web super collaboration link list](/images/super-collaboration-url-list.png){#fig-super-collaboration-url-list}
+## Kiểm tra kết quả
 
-Liên kết cộng tác siêu cấp phù hợp cho phân phối hàng loạt, giao hàng cho khách hàng, sự kiện và tình huống tương tự.
+- mở liên kết cộng tác thông thường hoặc siêu, xác minh các dự án và đường đi truy cập lần đầu tiên.
+- Tới thiệu trang chủ của người dùng, kiểm tra hệ thống cộng tác của Google để xem các dự án có sẵn trong cùng nội dung có được xếp hạng theo mong đợi không. Truy cập vào các dự án và kiểm tra môi trường đăng nhập.
+- Các chức năng sao chép liên kết tạo ra địa chỉ truy cập dưới tên miền hiện tại.
+- Các liên kết bị tắt hoặc hết hạn nên bị từ chối đăng nhập. Sau khi sử dụng tên của siêu liên kết, khách truy cập mới không thể nhận tài khoản nữa.
 
-## Danh sách Kiểm tra Trước khi Xuất bản
+## Câu hỏi thường gặp
 
-- [ ] Liên kết mở bình thường.
-- [ ] Chỉ công khai các trang cần thiết.
-- [ ] Loại tài khoản đúng.
-- [ ] Chính sách truy cập mật khẩu phù hợp với tình huống hiện tại.
-- [ ] Thời gian hết hạn và số lượng user cho phép đúng.
+**Tại sao trang chủ người dùng bị thiếu một dự án?**
 
-## Danh sách Kiểm tra Chấp nhận
+Đảm bảo liên kết hợp tác đã được bật, dịch vụ đã bắt đầu và chưa hết hạn. Workspace cần được bật và kết nối trình duyệt. Các trang web nội bộ cũng cần kiểm tra xem tài khoản của các ứng viên truy cập danh tính của các trang web vẫn được bật và [Nhóm người dùng](07-users-permissions.qmd) liệu có quyền truy cập vào trang web đó không.
 
-- [ ] Liên kết mở bình thường.
-- [ ] Chỉ các trang cần thiết được công khai.
-- [ ] Loại tài khoản chính xác.
-- [ ] Chính sách mật khẩu phù hợp.
-- [ ] Thời hạn và số lượng user cho phép chính xác.
+**Tại sao không có trình duyệt có thể chọn trong các liên kết thông thường?**
+
+Nếu tất cả các dự án là Workspace hoặc hệ thống nội bộ, không cần phải chỉ định trình duyệt trong liên kết. Nếu có nhiều dự án SaaS, kiểm tra xem tài khoản được phân loại tương ứng có liên kết với các ví dụ trình duyệt chung không. Không có ví dụ chung, biểu mẫu sẽ không hiển thị tùy chọn trình duyệt.
+
+**Tại sao Workspace có thể mở và SaaS không?**
+
+Cả hai có thể sử dụng các ví dụ trình duyệt khác nhau. Nhập vào trang web quản lý → danh sách các trang web SaaS để tìm các tài khoản thuộc phân loại tài khoản tương ứng, kiểm tra xem các ví dụ bị ràng buộc có sẵn hay không. Nhấp vào nút Edit khi cần chuyển đổi, chọn trình duyệt và gửi. Chuyển đổi không di chuyển phiên đăng nhập của trường hợp gốc, nếu cần thiết hãy đăng nhập lại trong trường hợp mới.
+
+Sau khi nhận được lời mời, hãy kiểm tra tên miền và tên người gửi. Các liên kết có thể trực tiếp đại diện cho danh tính truy cập của bạn, hãy lưu riêng.
+
+## Lần đầu tiên truy cập
+
+1. Mở liên kết đầy đủ trong trình duyệt máy tính. `/url/` Path mở tương ứng với một tài khoản hợp tác, `/urls/` Path mở được sử dụng cho nhiều người để có được tên truy cập.
+2. Nếu trang yêu cầu truy cập mật khẩu, hãy sử dụng mật khẩu khác của người mời. Không cần phải điền mật khẩu của trang web kinh doanh mục tiêu.
+3. Đánh giá các dự án và đường dẫn mở lần đầu tiên theo hướng dẫn vào trang. Nếu bạn quay lại trang đầu tiên, hãy tìm mục trong hộp thư hệ thống cộng tác và nhấp vào hộp thư. Khi có nhiều dự án, hãy chọn các dự án đã được phân bổ khác trong danh sách trở lại.
+4. Ví dụ như menu đầu như cung cấp link của tôi, click Copy and Save. Tiếp theo, bạn sẽ sử dụng link cá nhân để quay lại tài khoản của mình. Đừng chuyển các liên kết cá nhân cho những người khác.
+
+## Khi không thể truy cập
+
+| Hiện tượng | Hãy mời người dùng kiểm tra |
+| --- | --- |
+| Superlink không có tên sẵn | Số lượng đã được phân bổ và liệu cần thêm số lượng hay không |
+| Đã được sử dụng và giờ báo hiệu bị lỗi | Thời gian phục vụ, chuyển đổi truy cập vào các liên kết cá nhân và siêu liên kết cấp cao |
+| Hiển thị trang sai khi truy cập | Lần đầu tiên truy cập dự án, đường bộ trong nhà và tài khoản kinh doanh mục tiêu |
+| Mở một dự án và thất bại | Tương ứng với trạng thái Workspace, quyền trang web nội bộ hoặc trạng thái đăng nhập SaaS |
+
+Khi tìm kiếm sự giúp đỡ, cung cấp tên dự án, lời nhắc nhở sai và thời gian xảy ra, che giấu danh tính cá nhân trong liên kết. Người quản lý có thể kiểm tra theo [Collaborate Link Maintenance](https://www.sa2web.com/docs/vi/admin/collaboration#link-access) từng lần.

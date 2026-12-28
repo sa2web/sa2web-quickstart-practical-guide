@@ -1,0 +1,122 @@
+# Skripte prüfen und Erweiterungen veröffentlichen
+
+Hinzufügen eines Unterscheidungsmarkers zum Titel der Test-Bestellseite. Vor der Veröffentlichung exportieren Sie die ursprüngliche Konfiguration und registrieren Sie die Übereinstimmungsregeln des Skripts. Öffnen Sie eine andere Seite außerhalb des Anwendungsbereichs und überprüfen Sie, ob der Titel unverändert bleibt.
+
+**Einmalige Konfiguration, Mehrfachverwendung.** Zum Beispiel möchte das Kundendienstteam verspätete Bestellungen auf der Bestellseite hervorheben. Die Administratoren können nur Plugins in das Bestellsystem importieren und das Kundendienstpersonal kann auf ihren Computern, Mobiltelefonen oder Tablets über SA2WEB auf die Website zugreifen, um die gleichen Tipps zu sehen, ohne eine Schritt-für-Schritt-Erweiterung installieren zu müssen.
+
+Die SA2WEB Webseitenplugins haben einen größeren Vorteil gegenüber der traditionellen Chrome-Erweiterung bei **Einheitliche Aufrechterhaltung und Einheitliche Instandhaltung über die Geräte hinweg**. Das Script wird mit Websites im Browsersystem geladen, was bedeutet, dass der mobile Browser des Benutzers die Installation der Desktop-Version der Chrome-Erweiterung nicht unterstützt, aber auch diese Funktionen nutzen kann. Der Administrator integriert das Plugin und die Benutzer können die Website mit der neuen Version wieder öffnen.
+
+## Was können Plugins tun
+
+| Fähigkeiten | Beispiel der Anwendung |
+| --- | --- |
+| Verstärken Sie die Seite | Legen Sie Bestelllinien auf, markieren Sie veraltete Bestellungen, fügen Sie Betriebsinhalte hinzu oder verbergen Sie Kontrollen, die nicht mit aktuellen Geschäften zusammenhängen. |
+| Beförderter Formularbetrieb | Warten Sie, bis das Formular geladen ist, füllen Sie die häufig verwendeten Felder vor, überprüfen Sie die erforderlichen Elemente und bitten Sie den Benutzer, nach der Überprüfung einzufüllen. |
+| Verarbeitung von Schnittstellendaten | Lesen Sie den konfigurierten Anfrage- und Antwort-Header, schreiben Sie die von der entsprechenden Schnittstelle zurückgegebene JSON neu und lassen Sie die Seite die Daten anzeigen, die das Unternehmen benötigt. |
+| Echtzeitnachrichten verarbeiten | Konvertieren Sie den Text des Ereignisstroms SSE, verarbeiten Sie die Daten WebSocket zum Versenden oder Lesen der empfangenen Nachrichten. |
+| Wiederverwendung der Standortkonfiguration | Exportieren Sie mehrere Skripte, Seitenkontrollregeln, Listen von Websites von Drittanbietern und die Namen der Überschriften, die in eine Datei JSON aufgenommen werden müssen, und replizieren Sie diese auf anderen Websites oder Umgebungen. |
+
+Wenn eine Website modifiziert wird, können Sie ein Skript direkt zu [Webseitenkonfiguration](https://www.sa2web.com/docs/en/admin/site-config#script-configuration) hinzufügen. Wenn das Verhalten durch die Geschäftsidentität unterschieden werden muss, kann es separat in [SaaS-Konto-Klassifizierung oder -Konto](03-saas-browser.qmd), [Arbeitsräume](05-multi-account.qmd) oder [Internere Standorte](06-inner-sites.qmd) konfiguriert werden. Die JSON Plugins sind direkt verfügbar, wenn sie verfügbar sind. [Importe auf die Website](https://www.sa2web.com/docs/en/admin/scripts-plugins#publish).
+
+## Laden Sie den Editor herunter und schreiben Sie das Skript
+
+[Sa2web Plugin Editor Projekt-Hausseite](https://github.com/sa2web/sa2web-plugin-editor), öffnen Sie [Veröffentlichungen Download-Seite](https://github.com/sa2web/sa2web-plugin-editor/releases), entfaltet **Vermögenswerte** und laden Sie die Editor-Distributionspakete für die Entwicklung von Computern herunter. Nur diejenigen, die Plugins schreiben und tun, müssen einen Editor installieren.
+
+Öffnen Sie den Editor und füllen Sie **Name**, `OrdersDemo` **Version** `1.0.0`, **Beschreibung** `Mark the orders page` aus. Sie können das Skript lokal schreiben und die Token und Testadressen ausfüllen, wenn Sie sich anschließen. Fügen Sie die folgenden Beispiele in den Titel der Bestellseite `[Demo]` hinzu, um direkt festzustellen, ob ein Skript in Kraft ist.
+
+### Beispiel: Fügen Sie Testtags zum Titel der Bestellseite hinzu
+
+Geben Sie im Bereich der Schriftkonfiguration den Schriftnamen `Mark orders` ein und wählen Sie **Seite-Skript** aus. Die entsprechende URL ist vor der Geschäftsseite auf `https://orders.example.com/orders/` und der Auswählger auf `h1` gesetzt. Dies ist **Adresse der Geschäftswebsite**, die sich von der bei der Anrufung verwendeten Benutzerzentrumadresse SA2WEB unterscheidet. Bevor Sie testen, scrollen Sie bitte vor der tatsächlichen Seite und bestätigen Sie, dass die Seite einen entsprechenden Titel hat.
+
+Geben Sie im Codebereich Folgendes ein, indem Sie auf **Hinzufügen** klicken: Klicken Sie auf **- Ich habe es nicht getan.**, wenn das Skript bereits zum Bearbeiten verfügbar ist. Code-Editor unterstützt Eingabe `api.` Siehe Tipps [Schrift API](14-script-api.qmd).
+
+```js
+const title = document.querySelector('h1');
+if (title && !title.textContent.startsWith('[Demo] ')) {
+  title.prepend('[Demo] ');
+}
+```
+
+Das Skript ändert nur den Titel, der derzeit auf der Seite angezeigt wird. Bei wiederholter Ausführung wird keine wiederholte Kennzeichnung hinzugefügt. Wenn Sie eine Schnittstelle oder einen Ereignisstrom verarbeiten müssen, klicken Sie auf den im folgenden Tabelle ausgewählten Typ.
+
+| Typ des Drehbuchs | Redaktionsoptionen | Schreibpunkte |
+| --- | --- | --- |
+| PageScript | Wählen Sie das Schriftbild | Die URLs kann so ausgerichtet werden, dass der CSS- oder XPath-Selektor ausgefüllt wird. |
+| SSE / WebSocket Schrift | Löschen Sie das Schriftbuch und wählen Sie SSE Schriftbuch | Die Anschlüsse der Verbindungen zu vergleichen, die Datenverarbeitung zu synchronisieren. Wenn WebSocket eine Nachricht erhält, ersetzt der Rückgabewert die ursprüngliche Nachricht nicht. |
+| Gemeinsames Schnittstellenreaktionsschrift | Beide sind nicht ausgewählt. | Passen Sie die Schnittstelle URL an, um eine vollständige Antwort auf die richtige Textfolge zurückzugeben. |
+
+Für die Übereinstimmungsregeln, Parameter und Beispiele siehe [Schriftbeschreibung in der Konfiguration der Website](https://www.sa2web.com/docs/en/admin/site-config#script-configuration). Versuchen Sie, so weit wie möglich ein klares Präfix URL oder eine genaue Übereinstimmung `exact:` zu verwenden und vermeiden Sie die Ausführung auf nicht verwandten Seiten.
+
+## Öffnen Sie den Verbindungsmodus in der Admin-Schnittstelle
+
+Zuerst [Erstellen Sie eine gezielte Website](03-saas-browser.qmd) in der Admin-Konsole SA2WEB. Verknüpfte Konten benötigen die Erlaubnis, eine Website-Liste zu scannen und können von der Vorderseite des Benutzers auf die zu testen Geschäftsseite zugreifen.
+
+1. Zugriff auf **Webseitenverwaltung → Liste der Webseiten** und öffnen Sie **Pluginverwaltung** durch Klicken auf die Plug-in-Leiste des Steueransieltabels auf der Ziel-Website.
+2. Geben Sie in **Plugin-Name für die Debug-Online-Auflösung** `OrdersDemo` ein und klicken Sie auf **Erstellen Sie ein Debug-Plugin** (erstellen Sie ein Modellierungsplugin). Das System erstellte eine Version des Modulationsplugins `1.0.0` und erzeugte automatisch die Modulationsbefehle.
+3. Kopieren Sie die Token sofort. `Debug only` zeigt an, dass das Plugin nur für Modellierungssitzungen gedacht ist, `Enabled` zeigt an, dass Online-Modellierung aktiviert ist. Der regelmäßige Besucher wird dieses Modulationsplugin nicht laden.
+
+![Die englische Version der Plugin-Admin-Seite, OrdersDemo, zeigt nur Debug, Enabled, Generate token und Revoke](/images/v2/plugin-management-en.png)
+
+Das offizielle Plug-in ist verfügbar, wenn Sie auf den Link **Erstellen Sie Token** (Generation von Token) klicken. Die Sitzung wurde mit synchronisierten Modulen modelliert, während die anderen Sitzungen weiterhin die formelle Konfiguration des Plugins verwendeten.
+
+::: {.callout-warning}
+**Nur eine Anzeige der Debug-Token**
+
+Die Wiedergenerierung von Token deaktiviert die alten Token und löscht die alten Vorlagen auf dem Server. Der Klick auf **Aufhebung** (Abbruch) entfernt auch die Token und das Interview, und die formelle Konfiguration bleibt unverändert. Bitte behalten Sie den lokalen Entwurf und synchronisieren Sie ihn nach Verwendung der neuen Token.
+:::
+
+## Füllen Sie die Token aus und überprüfen Sie das Skript
+
+Gehen Sie zurück zum Editor und fügen Sie das von der Admin-Schnittstelle generierte Token in **Debug-Token** ein und füllen Sie die Benutzerzentrum-Adresse SA2WEB in **Prüfung URL** aus. Überprüfen Sie die Einstellungen im folgenden Diagramm, insbesondere indem Sie darauf achten, dass der Name der Plugins mit der Admin-Schnittstelle übereinstimmen muss.
+
+![Der Sa2web Plugin Editor ist ein Plugin mit dem Namen, Debug-Tab, Version, Beschreibung, Testadresse und Startknopf](/images/v2/plugin-editor-en.png)
+
+| Feld | Beispiele und Verwendungszwecke |
+| --- | --- |
+| Name | `OrdersDemo` Der Name des Plug-ins, das das Token erzeugt, muss vollständig mit dem Namen des Tokens übereinstimmen und die Größe beachten. |
+| Debug-Token | Kleben Sie eine Kopie des nächsten Schritts des Demo-Befehls. Nur eine Online-Verbindung ist erforderlich. |
+| Version | `1.0.0`, die bei der Ausfuhr ausgefüllt werden muss, entsprechend JSON `ver`. |
+| Beschreibung | `Mark the orders page`, muss bei der Ausfuhr ausgefüllt werden, entsprechend `remark`. |
+| Prüfung URL | `https://app.example.com/app/index` und füllen Sie **SA2WEB Benutzerzentrum** die HTTP (S) Adresse: Nach der Anmeldung muss die gleiche Quelle eingegeben werden. `/app/index`. |
+
+1. Klicken Sie auf **Start**. Der Herausgeber speichert den lokalen Entwurf und öffnet das Testfenster. Wenn Sie sich noch nicht angemeldet haben, melden Sie sich mit den Berechtigungen für die Auflistung von Websites in das Administratorkonto an.
+2. Sobald das Fenster mit der gleichen Quelle wie der Test URL, `/app/index` eingegeben wird, synchronisiert der Editor die aktuelle Konfiguration mit dem Namen und den Token der Plugins. Nach erfolgreicher Synchronisierung wird das Fenster zur Prüfadresse neu geladen und kurz die Erfolgs-Anforderung angezeigt.
+3. Öffnen Sie in diesem Fenster die Ziel-Website und gehen Sie auf die Bestellseite, um zu bestätigen, dass der Titel einmal angezeigt wird. `[Demo]`. Öffnen Sie die unvergleichliche Seite erneut und bestätigen Sie, dass der Titel unverändert ist.
+4. Öffnen Sie die gleiche Seite aus einer normalen Browser-Sitzung und bestätigen Sie, dass es kein Modulations-Tag gibt. Nach der Änderung des Skripts klicken Sie erneut auf **Start** um die neue Version zu synchronisieren. Neustart schließt das Testfenster, speichert die Arbeit zuerst im Fenster.
+
+Der Editor speichert automatisch den lokalen Entwurf, der die Prüfadresse und den Testordern enthält. Das Prüffenster verwendet unabhängige, dauerhafte Sitzungen, die den Log-in-Status behalten können. Nach der Verbindung zum geteilten Gerät ziehen Sie bitte Ihr Konto zurück, deaktivieren Sie das Token und leeren Sie das Tokensfeld im Editor.
+
+## Exportieren und importieren Sie Plugins auf die Zielstelle
+
+**Starten Sie nur synchronisierte Testantriebe.** Um es den normalen Benutzern zu ermöglichen, die Plugins zu verwenden, müssen überprüfte Konfigurationen auf der Zielstelle veröffentlicht werden.
+
+1. Füllen Sie den Namen, die Version und die Beschreibung des Redakteurs aus und überprüfen Sie die Schriftliste. Klicken Sie auf **Export-Plugin** und rufen Sie `Name_VERSION.json` an. Bei der Ausführung oder Export wird der Editor automatisch die aktuellen Schriftentwürfe mit dem Namen oder Code eingegeben. Bitte füllen Sie den Code aus und fügen Sie den Namen des Schreibschreibens hinzu.
+2. Überprüfen Sie die ausgeführten Dateien. Die obere Schicht enthält `name`, `ver`, `remark` und `content`. Der Editor exportiert die Befehlszeile oder die Testadresse nicht, aber das Skript und die sensiblen Wörter werden nach Konfiguration exportiert. Bitte prüfen Sie, ob es Daten enthält, die nicht verbreitet werden sollten.
+3. Gehen Sie zurück zu **Die folgenden Seiten verlinken zu den folgenden Seiten:**, überprüfen Sie die Zielseite, klicken Sie auf **Plugin hochladen** (Upload Plugins) und wählen Sie eine Erweiterung namens `.json`.
+4. Überprüfen Sie den Namen, die Version und die Beschreibung des Plugins und entfernen Sie die Debug-Tabs, die nicht mehr verwendet werden. Die Bestellseite wird unter PC und Mobiltelefone unter SA2WEB mit dem normalen Benutzerkonto wiedereröffnet. Die Überschriften sollten an beiden Enden angezeigt werden, wenn `[Demo]` und andere Seiten nicht markiert sind.
+
+Wenn das Computerend normal ist, das mobile End nicht funktioniert, überprüfen Sie, ob das Telefon auf verschiedene Domain-Namen oder Pfade gesprungen ist und überprüfen Sie, dass der mobile Version-Titel immer noch `h1` ist. Wenn Unterschiede auftreten, können in der mobilen Version im gleichen Plugin separate Übereinstimmungsregeln hinzugefügt werden.
+
+[Beispielerweiterung OrdersDemo_1.0.0.json ansehen](https://www.sa2web.com/docs/examples/OrdersDemo_1.0.0.json). Der Export aus dem Editor gilt nur für die Beispieldomain. Passen Sie die Adresse an und testen Sie die Erweiterung auf einer Testseite.
+
+::: {.callout-warning}
+**Uploads hinzufügen ein neues Plugin-Record**
+
+Das System lädt alle entsprechenden Plugins auf die Ziel-Website ein. Das Upload von JSON mit demselben Namen oder höher ersetzt nicht automatisch alte Aufzeichnungen. Bitte behalten Sie die alte Version der Akte vor der Aktualisierung und überprüfen Sie die wiederholten URL-Regeln. Die aktuelle Konfiguration kann geändert werden, indem Sie auf den Turbo-Lader des Tabs klicken, um die Konfigurationsleiste zu ändern, und dann auf die Konfigurations-Leiste speichern. Diese Operation aktualisiert direkt den offiziellen Inhalt.
+:::
+
+### Sicherung und Sicherung
+
+- Die ursprüngliche Version von JSON wurde vor der Modifikation von der Plugin-Konfigurationsseite exportiert und registriert die Websites und Versionen. Bei der Sicherung der offiziellen Plugins ist die Bestätigung des Exports die offizielle Konfiguration.
+- Wenn Sie die Demo abheben möchten, klicken Sie auf die Abheberknopf und öffnen Sie die Website-Verifizierung erneut.
+- Wenn die neu hochgeladenen Plugins mit der alten Version dupliziert werden, überprüfen Sie den Namen, die Version und den Zeitpunkt der Erstellung, löschen Sie nur die neu hinzugefügten Fehlerregister. Wenn die alte Version entfernt wurde, laden Sie die Sicherung auf und replizieren Sie sie in der regulären Sitzung.
+
+## Häufig gestellte Fragen
+
+| Symptome | Überprüfungsmethode |
+| --- | --- |
+| Der Start wartet | Überprüfen Sie, ob das Protokoll, der Domainname und der Port nach dem Anmelden im Testfenster mit dem Test URL identisch sind und dass der Weg `/app/index` ist. |
+| Einladung von Namen oder Token ungültig | Überprüfen Sie den Namen und die Größe der Plugins und bestätigen Sie, dass die Token aus demselben Datensatz stammen und nicht reproduziert oder widerrufen wurden. |
+| Aufforderung zu konfigurieren zu groß | Die Steuerungsplattform beschränkt die Länge der Modulationskonfigurationssequenzierung auf 2 Millionen Zeichen. Versuchen Sie es erneut, nachdem Sie die überschüssigen Skripte, eingebettete Big Data oder Wiederholungsregeln gelöscht haben. |
+| Synchronisierung ist erfolgreich, aber die Seite ist unverändert | Bestätigen Sie den Zugriff auf die Plug-in-Website aus dem Debug-Fenster, überprüfen Sie die tatsächliche Adresse, den Auswähl- und Skripttyp der Seite. |
+| Seiteneffekte erscheinen zweimal | Überprüfen Sie, ob die Website selbst in mehreren offiziellen Plugins und aktuellen Demo-Versionen wiederholt dieselben Regeln hinzugefügt hat. |

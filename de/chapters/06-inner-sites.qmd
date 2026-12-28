@@ -1,0 +1,94 @@
+# Eine interne Website anbinden
+
+Verwenden Sie ein internes Ticketing-System für diese Übung. Teste die Auflösung und die Konnektivität von DNS aus dem Netzwerk der Browserinstance. Dann melden Sie sich als zwei verschiedene Mitarbeiter an und vergleichen Sie die Tickets, die jeder sehen kann.
+
+Internere Websites werden verwendet, um das interne Geschäftssystem eines Unternehmens für bestimmte Benutzer zu öffnen. Zum Beispiel, nachdem sich das Kundendienstpersonal bei SA2WEB Sie öffnen es in der Systembox im Inneren der Box. `Help Desk` und die Arbeitsliste eingeben. Der Administrator kontrolliert die Eingabe über die Benutzergruppe, und das Arbeitsbestellsystem entscheidet immer noch, welche Arbeitsbestellungen der Benutzer auf der Grundlage des tatsächlichen angemeldeten Geschäftskontos anzeigen oder verarbeiten kann.
+
+## Voraussetzungen
+
+- Administratoren haben das Recht, Benutzergruppenlisten und entsprechende Benutzergruppenberechtigungen auf der Website zu verwalten.
+- In [Maschinen und Browser](02-cloud-browser.qmd) bestätigen Sie, dass mindestens eine normale Netzwerkinstance im Zustand von `running` ist.
+- Bestätigen Sie, dass der Browserknoten das Workflow-System, den Unified Login Service und die Bounce-Adresse nach dem Anmelden durchsuchen und zugreifen kann. Der Administrator kann eine Webseite öffnen und nur nachweisen, dass das Netzwerk auf dem Server verfügbar ist.
+
+**Wie sind Browser-Instanzen miteinander verbunden?** Wenn ein normaler Benutzer von der Front-End aus auf eine interne Website zugreift, wird das System die normale Instanz des Webbrowsers im Betrieb zuweisen oder wiederverwenden. Sie müssen beim Hinzufügen einer Website keinen Chrome ID angeben. Wenn Sie mehrere Kandidatenmaschinen haben, überprüfen Sie die interne DNS, Routing- und Zugriffsrichtlinien separat, um zu vermeiden, dass nur wenige Benutzer auf die Seite zugreifen können.
+
+## Hinzufügen von internen Standorten
+
+Gehen Sie auf **Webseitenverwaltung → Liste der internen Webseiten** und klicken Sie auf "Add Site". Der folgende englische Screenshot verwendet Stichprobendaten, ändern Sie bitte die Adresse zur tatsächlichen Geschäftsadresse.
+
+![Hinzufügen des Namens, der vollständigen Adresse, des Profiles und des Logos des Help Desk-Workflow-Systems](/images/v2/inner-sites-add-en.png)
+
+| Feld | Wie man die Stelle ausfüllt |
+| --- | --- |
+| Name | Zwingend, z.B. `Help Desk`. Benutzen Sie Benutzer erkennbare Namen und ändern Sie nicht die Namen bestehender interner Websites |
+| URL | Zwingend, z.B. `https://help.intra.example/tickets`. Füllen Sie die Adresse aus, die das Protokoll, die notwendigen Ports und die Zugangspfaden enthält, und können die registrierte URL nicht wiederholen |
+| Das ist das erste Mal, dass ich das sehe. | Auswählbar, mit Angabe des Zwecks des Zugangslinks, wie z.B. "Ein Auftrag über die Bearbeitung einreichen, den Fortschritt der Verarbeitung sehen" |
+| Logo | Auswählbar, klicken Sie auf die Taste, um das Bild hochzuladen. Empfohlene Größe der Schnittstelle von 200 x 100 Pixeln |
+
+Klicken Sie auf Absenden und kehren Sie nach Namen oder nach Suche nach URL zurück. Das System extrahiert die Quelladresse aus der URL (Origin). Die Herkunft ist `https://help.intra.example` und die Wege `/tickets` sind nur in der URL zu finden. Wenn Sie einen nicht vorgegebenen Port verwenden, z. B. `:8443`, überprüfen Sie bitte, ob die Quelladresse auch den Port enthält.
+
+![Die Eingabeadresse, die Quelladresse und die Betriebsbutton des Helpdesks in der Liste der internen Websites](/images/v2/inner-sites-list-en.png)
+
+Klicken Sie auf den Stift, um die Grundinformationen zu ändern, klicken Sie auf den Turbo-Ladegerät, um auf die Website-Konfiguration zuzugreifen. Das Graph above `Help Desk` ist geöffnet, so dass die grüne Play-Taste angezeigt wird. Die neu erstellte Website zeigt die Schaltfläche nicht an, wenn sie noch nicht aufgezeichnet ist.
+
+## Konfiguration des Seitenverhaltens
+
+### Grundanforderungen
+
+Überprüfen Sie den Namen der Website und URL oben auf der Konfigurationsseite und passen Sie ihn entsprechend den Anforderungen des Unternehmens an. Es wird empfohlen, zuerst Zugriffe zu überprüfen, Logins, Anfragen, Bearbeitungen und Einreichungen, und dann Zugriffsschränkungen einzeln zu öffnen. Klicken Sie auf den gespeicherten Link und öffnen Sie die Website-Verifizierung erneut.
+
+![Simulation, Wasserzeichen, Kopierdruckbeschränkungen und Übersetzungscaches in den Grundinstellungen der internen Website](/images/v2/inner-sites-basic-en.png)
+
+| Anforderung | Betrieb und Überprüfung |
+| --- | --- |
+| Mobilfunkzugriff auf Desktop-Geschäftssysteme | Das Modell kann nur in der Desktop-Version verwendet werden oder mit dem Gerät simuliert und ausgewählt werden. Überprüfen Sie die Log-Fächern, Aufgabenlisten und Absenden-Taste, um zu sehen, ob sie richtig funktionieren |
+| Identifizierung von Besuchern | Öffnen Sie das Wasserzeichen oder das blinde Wasserzeichen, falls erforderlich. Wieder auf die Seite mit regelmäßigen Benutzern einreisen, um die Anzeigeffekte zu überprüfen |
+| Beschränken Sie das Kopieren, Drucken oder Bearbeiten | Wählen Sie nach Bedarf aus. Wenn der Kundendienst ein Arbeitsformular ausfüllen muss, aktivieren Sie eine vorher verbotene Bearbeitung, um zu überprüfen, ob Eingabe und Einreichung beeinträchtigt werden. |
+| Teilen Sie den Übersetzungscache der Webseite | Benutzer derselben Website können dieselben Übersetzungen von Text verwenden. Halten Sie die Seite geschlossen, wenn sie Inhalte enthält, die nicht geteilt werden sollten |
+
+### Einheitliche Login- und Websites von Dritten
+
+Wenn das Workbook-System auf `https://login.intra.example` springt, um die Zertifizierung abzuschließen und dann auf die Workbook-Seite zurückkehrt, überprüfen Sie bitte die Konvertierungseinstellungen im Webbrowser eines Drittanbieters. Das folgende Diagramm zeigt, wie man das Handbuch pflegt.
+
+1. Löschen Sie die Option "Site von Drittanbietern automatisch umzuwandeln".
+2. Geben Sie die vollständige Adresse des Login-Dienstes ein, klicken Sie auf den Button "Zugeben", bestätigen Sie, dass die Adresse in der folgenden Liste angezeigt wird und speichern Sie die Konfiguration.
+3. Von der Front-End des Benutzers, wieder in das Workstation-System eingeben, die Anmeldung abschließen und bestätigen, dass Sie zur Workstation-Liste zurückkehren. Wenn die Login-Seite ein neues Fenster öffnet, überprüfen Sie die Anzahl der Fenster und die Zeitunterbrechungseinstellungen in der fortgeschrittenen Konfiguration.
+
+![Fügen Sie manuell die Adresse des einheitlichen Login-Dienstes hinzu und überprüfen Sie die Liste der Websites von Drittanbietern](/images/v2/inner-sites-third-en.png)
+
+Nur wenn Browserknoten über den Proxy-Server auf das Geschäftssystem zugreifen müssen, tun Sie die Proxy-Servers im Proxy-Setup-Box. Wenn der Logging-Dienst und das Arbeitsplatzsystem auf verschiedenen Netzwerken ausgeführt werden, überprüfen Sie den Proxy-Server einzeln, um die Liste und die Ergebnisse der beiden Domainnamen zu umgehen. Wenn Sie den Anfrageheader anpassen, die URL blockieren oder ein Seiten-Skript hinzufügen, wenden Sie sich an die entsprechenden Einstellungen in [Webseitenkonfiguration](12-sites-inner-sites-config.qmd).
+
+### Aufnahme und Wiedergabe offen
+
+Öffnen Sie Advanced Configuration, wählen Sie Aufzeichnung und Wiedergabe aus und speichern Sie das Fenster. Lassen Sie den Testnutzer eine neue Sitzung öffnen, Abfragen ausführen und so weiter. Kehren Sie zur internen Webseitenliste zurück, klicken Sie auf den grünen Play-Button und suchen Sie nach Aufzeichnungen nach Besucher und Zeit des Besuchs.
+
+![Wiedergabe von Aufzeichnungen in einer hochrangigen Konfiguration, Umschalten, neuer Fensterzeit und maximaler Anzahl von Fenstern](/images/v2/inner-sites-replay-en.png)
+
+Wenn Sie nur den Zugriff einer bestimmten Gruppe aufnehmen möchten, können Sie die Aufnahme in [Benutzergruppenberechtigungen](https://www.sa2web.com/docs/en/admin/groups#feature-permissions) einstellen. Überprüfen Sie, warum es immer noch Aufnahmen gibt, während Sie die Einstellungen der Website und die Benutzergruppen-Strategie überprüfen. Siehe [Aufnahme und Wiedergabe](10-record-replay.qmd).
+
+## Benutzergruppenberechtigung und Benutzerzugriff
+
+1. Geben Sie **Gruppenführung → Gruppeliste** ein und finden Sie die Kundendienstgruppe `Support` und klicken Sie auf die Benutzerknopf, um zu bestätigen, dass der Benutzer in der Gruppe ist.
+2. Kehren Sie zur Benutzergruppe-Liste zurück und klicken Sie auf die interne Website der Gruppe. Suchen Sie nach Namen oder Adressen, überprüfen Sie den Ursprung und vollständigen Zugangspfad.
+3. Wählen Sie nur `Help Desk` aus und speichern Sie es. Das Portal für Arbeitnehmer `Employee Portal` im Diagramm wird nicht ausgewählt und dieser Gruppe wird nicht die Erlaubnis erteilt, über diese Bestimmung auf das Portal für Arbeitnehmer zuzugreifen.
+
+![Unterstützungsgruppen wählen nur die interne Website des Helpdesks aus](/images/v2/inner-sites-group-en.png)
+
+4. Um die autorisierten Benutzer das Frontend zu aktualisieren oder sich erneut anzumelden, finden Sie den Standardbereich des Systems im Plugin `Help Desk` und klicken Sie auf das Plugin, um das Plugin einzugeben. Wenn das Geschäftssystem eine Registrierung erfordert, muss die Zertifizierung mit dem entsprechenden Geschäftskonto ausgefüllt werden.
+
+## Überprüfen Sie das Ergebnis
+
+- Der Benutzer in der Gruppe öffnet ein Arbeitsformular, das zu sehen ist, überprüft das Login und das Jump-in, Detailsseite und Anhänge sind normal.
+- Bitte bestätigen Sie, dass Sie den Eintrag nicht mit einem Konto gesehen haben, das von keiner Gruppe zugelassen wurde.
+- Wenn Sie den gesamten Zugriff der Gruppe widerrufen müssen, löschen Sie die Auswahl und speichern Sie sie in der "internen Website" der Gruppe. Wenn nur einzelne Benutzer abgestimmt sind, überprüfen Sie [Beziehungen zur Benutzergruppe](07-users-permissions.qmd), um andere Mitglieder nicht zu beeinflussen.
+
+## Häufig gestellte Fragen
+
+| Symptome | Fehlerbehebungsschritte |
+| --- | --- |
+| Name oder URL bereits vorhanden, wenn er gespeichert wurde | Suchen Sie nach Namen und vollständigen URLs in den internen Webseitenlisten. Direktbearbeitungsunterlagen, wenn nur die ursprüngliche Eingabe aktualisiert wird |
+| Benutzer können den Eingang nicht sehen | Überprüfen Sie die Benutzergruppe und die internen Websites, die für die Gruppe gespeichert sind. Überprüfen Sie, ob die Berechtigung auf der SaaS-Website-Seite falsch ist |
+| Tipp `No running browser instance` | Überprüfen Sie, ob in der Browserliste normale Netzwerkinstanzen ausgeführt werden. Der normale Benutzer kann diesen Anruf immer noch auftreten, wenn isolierte Netzwerk-Instanzen ausgeführt werden |
+| Einige Nutzer können sich öffnen, andere können eine Auszeit einlegen. | Überprüfen Sie die tatsächliche Nutzung der Instanz in der Fensterliste und vergleichen Sie die entsprechenden Netzwerkwege der Maschine mit der Geschäftswebsite und den Login-Diensten |
+| Seite leer oder zurückschalten nach erfolgreichem Login | Überprüfen Sie die Quell-Adressen, Websites von Dritten, Proxy-Server, die eine Liste und neue Fensterbeschränkungen umgehen, um zu bestätigen, dass der Login-Service zur tatsächlichen Geschäftsadresse zurückkehrt |
+| Bei der Löschung wird sofortiger Kollaborationsinhalte verwendet | Überprüfen Sie zuerst die Referenz in [Zusammenarbeit zu verwalten](04-collaboration.qmd). Löschen der Gruppenberechtigung nur, wenn eine Gruppe gestoppt wird |

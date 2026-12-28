@@ -1,74 +1,69 @@
-# スクリプトAPIの使用 {#sec-script-api}
+# スクリプト API リファレンス {#sec-script-api}
 
-## 目標
+この章は,インターフェースを順序に整理します. ページの脚本に初めて接触し,最初に[図書 13](13-site-customization.qmd)の接続環境で以下の小練習を完了します.
 
-Sa2webページスクリプトと標準インターフェースインターセプションスクリプトで利用可能な `window.api` 機能を説明し、サイト設定、内部サイト設定、アカウント設定、プラグインスクリプトでのスクリプトをより確実に書けるようにする。
-
-スクリプトAPIには5つの主要カテゴリがあります：
-
-| API | 目的 |
+| 完成したい操作 | 検索する |
 |---|---|
-| `api.config` | カスタム設定を読み取り；現在はコラボレーションリンク下でのみ有効 |
-| `api.http` | ページCORS制限をバイパスしてHTTPリクエスト送信 |
-| `api.user` | ユーザー、サイト、アカウント、デバイスでスコープされたデータの読み書き |
-| `api.dom` | DOMクエリ、可視性チェック、要素変更リスニング、オーバーレイ作成 |
-| `api.utils` | 条件待機とページ内JavaScript実行 |
-| `api.header()` | 記録されたリクエストまたはレスポンスヘッダーを読み取り |
+| 検索ボックス,結果を待て,ページに提示を追加 | `api.dom`、`api.utils` |
+| 設定または保存のデータを読み取る | `api.config`、`api.user` |
+| ビジネスインターフェースを要求し,記録されたリクエストヘッドを確認 | `api.http`、`api.header` |
+| 知識基盤を查る,翻訳する,画像を識別する | 知識ベース 質問と回答 ウェブ収録 ブラウザ AI |
+| 指定されたアカウントを通知するか,グループにメッセージを送信する | サイト内通知,ページ脚本チャット API |
 
-ページスクリプトと標準インターフェースインターセプションスクリプトは `window.api` を使用可能。SSEスクリプトは `data` が渡されることのみ保証され、通常 `window.api` に依存しない。
+## 練習: 注文の見出しを読み取るだけで
 
-## 全体構造
+ページの手動查询を本で練習する A100 ページの脚本環境から下記コードを実行します. ページを読みのみ,質問を行わない. 普通の本土ブラウザは,直接HTMLを開くときにプラットフォームが挿入されない. `window.api` 。
 
-スクリプト内では `api` を直接使用するか、`window.api` 経由でアクセス可能：
+```js
+const heading = window.api.dom.querySelector(document, '.result-title')
+console.log(heading ? heading.textContent.trim() : '読み取れない注文タイトル')
+```
+
+調節輸出では A100 返品申請 が表示される.Z999の代わりに再実行すると,読み取れない注文タイトルが表示されます.要素が確認できない場合は,ページが実際に表示されたことを確認し,選択器と脚本が実行されているページの を確認します.`api`が定義されていない場合は,実行環境をチェックします.
+
+## インターフェースの環境
+
+ページ脚本は、AI、知識庫、サイト内通知と会話、配置を読み、 HTTP 要求を送信、カスタマイズされた API を呼び、ユーザーデータを管理、DOM を操作、通用ツールを呼び、記録されたリクエストヘッドと応答ヘッドを読み、利用できる`window.api`.
+
+ページスクリプトと普通インターフェイス遮断スクリプトが使用可能である`window.api`.SSE Scriptは、入力を保証するのみ`data`であり、通常は`window.api`に依存しない。
 
 ```ts
 interface Window {
   api: {
+    ai: AiApi;
+    notifications: NotificationApi;
     user: UserApi;
-    config: Record<string, unknown>;
+    chat: ChatApi;
     http: HttpApi;
+    config: Record<string, unknown> | undefined;
     dom: DomApi;
     utils: UtilsApi;
-    header(headerName: string, isRequestHeader: boolean): Promise<string | string[] | undefined>;
+    header(headerName: string, isRequestHeader: boolean): Promise<string | string[] | null>;
   };
 }
 ```
 
-例：
-
-```js
-const apiBase = api.config.apiBase;
-const userToken = await api.user.get('token');
-const submit = api.dom.querySelector(document, 'button[type="submit"]');
-const profile = await api.http.ajax({ url: `http://192.168.1.111:8080/profile` });
-```
-
-::: {.callout-tip}
-スクリプトではSa2webの `api.dom` クエリツールを推奨。CSSセレクタとXPathセレクタの両方をサポートし、複雑なビジネスページでは `document.querySelector()` 単独より適している。
-:::
-
 ## `api.config`
 
-`api.config` はサイトスクリプト環境からカスタム設定を読み取ります。
+WebサイトScript環境のカスタマイズ配置を読み取る。
 
 ```ts
-config: Record<string, unknown>
+config: Record<string, unknown> | undefined
 ```
 
 例：
 
 ```js
-const apiBase = api.config.apiBase;
-const featureEnabled = api.config.featureEnabled === true;
+const apiBase = api.config?.apiBase;
 ```
 
 ## `api.http`
 
-`api.http` はユーザースクリプト用のHTTPリクエストツールを提供。`api.http.ajax` はブラウザメインプロセスで実際のリクエストを実行するため、ページのCORSポリシーによる制限を受けません。
+`api.http`HTTP リクエストツールをユーザースクリプトに提供します。`api.http.ajax`ブラウザのメインプロセスで実際の要求を実行するので、ページのCORS戦略に制限されない。
 
 ### `api.http.ajax(options)`
 
-HTTPリクエストを送信。
+HTTP 要求を送信する。
 
 ```ts
 ajax(options: {
@@ -90,31 +85,29 @@ ajax(options: {
 }>
 ```
 
-パラメータ：
+| オプション | 種類 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `url` | string | - | URLを要求する。 |
+| `method` | string | `GET` | HTTP方法。 |
+| `data` | any | - | データ要求。`GET`と`HEAD`要求は、查询文字列に序列化され、他の方法では、要求体に書き込まれます。 |
+| `headers` | `Record<string, string>` | `{}` | 要求ヘッド。 |
+| `timeout` | number | - | 超時間、単位ミリ秒。大小で`0`のみ有効です。 |
+| `dataType` | `'json' \| 'text' \| 'html' \| 'arrayBuffer'` | `json` | 応答解析方式。 |
+| `contentType` | string | `application/x-www-form-urlencoded; charset=UTF-8` | コンテンツタイプを要求する。 |
+| `processData` | boolean | `true` | 自動序列化かどうか`data`.`false`で設定すると`data`を直接リクエストボディとして入力します。 |
 
-| オプション | 型 | デフォルト | 説明 |
-|---|---|---|---|
-| `url` | `string` | - | リクエストURL。 |
-| `method` | `string` | `GET` | HTTPメソッド。 |
-| `data` | `any` | - | リクエストデータ。`GET` と `HEAD` リクエストはクエリ文字列にシリアライズ。他のメソッドはリクエストボディに書き込み。 |
-| `headers` | `Record<string, string>` | `{}` | リクエストヘッダー。 |
-| `timeout` | `number` | - | ミリ秒単位のタイムアウト。`0` より大きい場合のみ有効。 |
-| `dataType` | `'json' \| 'text' \| 'html' \| 'arrayBuffer'` | `json` | レスポンスパースモード。 |
-| `contentType` | `string` | `application/x-www-form-urlencoded; charset=UTF-8` | リクエストボディContent-Type。 |
-| `processData` | `boolean` | `true` | `data` を自動シリアライズするか。`false` の場合、`data` を直接リクエストボディとして渡す。 |
+返信値:
 
-戻り値：
+| フィールド | 種類 | 説明 |
+| --- | --- | --- |
+| `ok` | boolean | HTTP 2xxは`true`；パンチスラエラー、HTTPエラー、超タイム、停止またはネットワークエラーは`false`. |
+| `status` | number | HTTP状態コード。`0`超時、停止、ネットワーク層の失敗を表します。 |
+| `statusText` | string | HTTP状態テキスト;非HTTPが失敗すると`timeout`、`abort`または`error`. |
+| `data` | any | 解析成功後応答データ。 |
+| `error` | string | 解析失敗または非HTTP失敗時の誤ったメッセージ。 |
+| `timeout` | boolean | 配置による超時間停止の際には、要求が`true`. |
 
-| フィールド | 型 | 説明 |
-|---|---|---|
-| `ok` | `boolean` | HTTP 2xx レスポンスで `true`。パースエラー、HTTPエラー、タイムアウト、アボート、ネットワークエラーで `false`。 |
-| `status` | `number` | HTTPステータスコード。`0` はタイムアウト、アボート、ネットワークレイヤー失敗。 |
-| `statusText` | `string` | HTTPステータステキスト。非HTTP失敗の場合は `timeout`、`abort`、`error`。 |
-| `data` | `any` | パース済みレスポンスデータ。 |
-| `error` | `string` | パース失敗または非HTTP失敗のエラーメッセージ。 |
-| `timeout` | `boolean` | 設定タイムアウトでリクエストがアボートされた場合 `true`。 |
-
-GETリクエスト例：
+例：
 
 ```js
 const ret = await api.http.ajax({
@@ -129,8 +122,6 @@ if (ret.ok) {
 }
 ```
 
-POSTリクエスト例：
-
 ```js
 const ret = await api.http.ajax({
   url: 'https://example.com/api/items',
@@ -138,36 +129,160 @@ const ret = await api.http.ajax({
   contentType: 'application/json',
   data: { name: 'demo' }
 });
+```
 
-if (!ret.ok) {
-  console.warn(ret.status, ret.error || ret.statusText);
+### `api.http.invokeApi(apiName, postData)`
+
+管理界面配置のカスタマイズされたAPIに管理者が呼び出すのは。既得のログインセッションで指定されたページを開く、ページの染色を待つ、そして必要なデータを呼び出しScriptに返すのに適しています。既知のHTTPインターフェースアドレスは、直接のリクエストを送信するときにのみ使用できます`api.http.ajax`.
+
+```ts
+invokeApi(apiName: string, postData?: unknown): Promise<unknown>
+```
+
+| パラメーター | 説明 |
+| --- | --- |
+| `apiName` | 管理インターフェースが保存されている全局の唯一の名前、文字を大きく区別する、例えば`help_ticket_count` |
+| `postData` | 選択可能。対象、アレンジ、文字列、数字、ブル値、または`null`.省略時に入力`null`.直接送信対象が可用で、事前に呼び出し`JSON.stringify`により、目標スクリプトが文字列を受け取ります |
+
+呼び出し時に、システムは実行されているブラウザの例で一時的なウィンドウを開き、配置されたページをロードし、実行管理者が書いた`execute(params)`.`params`受信`postData`では、これらのパラメータを自動的に表として目標サイトに提出しない。実行終了後、システムが一時的な窓を閉じて、元の恒久的なセッションを保持します.Scriptを呼び出し、直して`await`を通して返値を得る。再読み`.data`が不要である。
+
+#### APIを実行するアカウントまたはウェブサイトを選択
+
+管理者が入力**ウェブサイト管理**、目標行での操作列をクリック`</>`アイコン(管理カスタマイズされたAPI) ⋅。サイトに複数のアカウントがある場合は、どのビジネスアカウントを利用したいか確認します。
+
+| 入口管理 | APIを使用するブラウザ環境 |
+| --- | --- |
+| [SaaSサイトリスト](03-saas-browser.qmd) | 選択されたWebサイトブラウザアカウントと関連ブラウザ事例 |
+| [ワークスペースリスト](05-multi-account.qmd) | ワークスペースに縛られたブラウザの例とそのスペースのセッションを選択 |
+| [内部サイトリスト](06-inner-sites.qmd) | ユーザの内部サイトセッションを利用する、ユーザがリサイクルまたは分配を実行する通常のネットワーク事例 |
+
+呼び出し前に[ブラウザリスト](02-cloud-browser.qmd)の確認例は`running`で、対応セッションで検証事業ページを開ける。呼び出し APIは、例を自動起動したり、ユーザの代わりにビジネスログインしたりしません。
+
+::: {.callout-warning}
+**前確認データ範囲を有効にする**
+
+現在のバージョンでは、認証されたユーザーが信頼性の高い脚本を通じて任意の有効なカスタマイズされたAPIを呼び出すことを許可します。管理入口のメニュー権限とウェブサイトユーザーグループ権限は、APIを誰に呼び出すことができるかを制限するものではありません。呼び出しの自認は、呼び出しの開始ウィンドウから送信され`userId`、自認を変更できない。特に共有事業アカウントを使用する際には、証明書、全ページコンテンツ、または無関係顧客情報を返却しないために、Scriptが許可するパラメータ、操作、返信フィールドをチェックしてください。
+:::
+
+以下は、内部サイト`Help Desk`で読み込みのみのAPIを作成し、現在のページ指定状態を統計する作業單数を示します。英語で例データを使ってスクリープする。ウェブサイトを検索するには、右側の青い`</>`アイコンをクリックしてください。
+
+![内部サイトリストの Help Desk 行管理のカスタマイズされた APIアイコン](/images/v2/invoke-api-entry-en.png)
+
+確認のボタンウィンドウは、タイトルを**Manage Custom APIs · Help Desk**で、クリックしてカスタマイズされたAPIを追加します。サイトの APIがリストされているのは、この名前がシステム全体で繰り返しチェックされる。
+
+![サポートデスクのカスタム API のリストを初めて開くには、Add Custom API をクリックしてください](/images/v2/invoke-api-empty-en.png)
+
+#### 名前,ページ経路,タイムアウトを記入する
+
+| フィールド | 例を記入する | 配置説明 |
+| --- | --- | --- |
+| パーソナライズされたAPI名 | `help_ticket_count` | 文字から始まる文字は文字、数字、下行のみで、最大128文字で |
+| ページパス | `/tickets` | 根目録から解析すると、最大2048文字です。単一`/`で開くと、完全なアドレスが記入できない、`//`開くアドレスまたは反斜め |
+| 超時間 | `30000` | 単位はミリ秒で、1~600000の範囲で、デフォルトでは30000です。ウィンドウを作成、ページを読み込み、スクリプトを実行、結果を送信 |
+| 起動する | 選択 | 保存後,名前で呼び出す.準備段階では選択を削除し,スクリプトを検証した後,再起動できます. |
+| JavaScript | 下記の完全な関数 | 必須,最大1百万文字. 函数名 `execute` を保留し,異性待機をサポートする. |
+
+例えば、サイトへの入力が`https://help.intra.example/portal/home`であるとき、記入`/tickets`が開きます`https://help.intra.example/tickets`.単一ページが実際に位置している場合は`/portal/tickets`、を含む完全な経路を記入してください`/portal`.
+
+![help_ticket_count の追加画面でページパス、タイムアウト、有効状態、JavaScript を設定](/images/v2/invoke-api-form-en.png)
+
+#### 目的ページの実行脚本を作成する
+
+目標サイトで確認する作業单列と記録行 HTML構造。リストの読み上げが完了したときに約定する例は`data-ready="true"`、各行には単行本 IDと状態がある。選択器と状態値を実用に使用する場合、事業ページに変更してください。
+
+```html
+<section id="tickets" data-ready="true">
+  <div data-ticket-id="1" data-state="open"></div>
+  <div data-ticket-id="2" data-state="closed"></div>
+  <div data-ticket-id="3" data-state="open"></div>
+</section>
+```
+
+管理インターフェース**JavaScript**の入力ボックスを、以下の関数を粘着して、デフォルトの`return params`を置き換える例。ここで`document`は一時的なウィンドウの作業单ページを指します。コードは隔離環境で実行され、ページ DOM を読み取ることができるが、Node.js、ページ主環境の全局変数または呼び出し端に依存できない`window.api`.
+
+```js
+async function execute(params) {
+  const state = params?.state ?? 'open'
+  if (!['open', 'closed'].includes(state)) return { error: 'INVALID_STATE' }
+  for (let i = 0; i < 50; i++) {
+    const list = document.querySelector('#tickets[data-ready="true"]')
+    if (list) {
+      return { state, count: list.querySelectorAll(`[data-ticket-id][data-state="${state}"]`).length }
+    }
+    await new Promise(resolve => setTimeout(resolve, 100))
+  }
+  return { error: 'LIST_NOT_READY' }
 }
 ```
 
+スクリプトの最大回路は約5秒です。リストは完成したが条件を満たしていない作業の順番を読み込みで返します`count: 0`.始終の準備標識が見つからない場合は、空きリスト、ログインジャンプ、ページローディングを区別するために、返信`LIST_NOT_READY`を参照してください。ページ分別または仮想ロールリストは、現在のDOMの記録のみを統計する。
+
+"保存"をクリックすると,リストに戻り,名前,経路,タイムアウト,および **Enabled**を確認します.呼び出しを一時停止する場合,その行を選択する有効ボックスを直接削除します. "編集"をクリックするとスクリプトを変更し,呼び出しの名前を変更した後,すべての呼び出しを同期的に更新する必要があります.
+
+![保存された後,help_ticket_count行列の路径,30000m2のタイムアウト,有効框,編集削除ボタンを表示](/images/v2/invoke-api-saved-en.png)
+
+#### ページスクリプトで呼び出し、検証
+
+[スクリプトとプラグイン](https://www.sa2web.com/docs/ja/admin/scripts-plugins#debug)のページのスクリプト環境で以下のコードを実行します。普通のウェブページの主な環境はSA2WEBが注入されていない`window.api`.呼び出しコードと管理インターフェース関数をそれぞれ記入する。
+
+```js
+async function showTicketCount() {
+  try {
+    const result = await window.api.http.invokeApi('help_ticket_count', {
+      state: 'closed'
+    })
+    if (result.error) {
+      console.warn('工人統計が未完成', result.error)
+      return
+    }
+    console.log(result.state, result.count)
+  } catch (error) {
+    console.error('定番 API 失敗を呼ぶ', error.code, error.message)
+  }
+}
+
+showTicketCount()
+```
+
+上記の3つの例表を使って,パラメータと返値を個別に検証できます.
+
+| 呼び出し方式 | 期待値返点 |
+| --- | --- |
+| `await api.http.invokeApi('help_ticket_count')` | `{"state":"open","count":2}` |
+| `await api.http.invokeApi('help_ticket_count', { state: 'closed' })` | `{"state":"closed","count":1}` |
+| `await api.http.invokeApi('help_ticket_count', { state: 'bad' })` | `{"error":"INVALID_STATE"}` |
+
+`INVALID_STATE`と`LIST_NOT_READY`は、例関数が主動的に返される事業結果であり、端末のチェックを呼び出す`result.error`.函数が異常を投げ出したら、ページが開けず、超時を呼び出すことができなければ、Promiseは拒否され、この時点で入力されます`catch`.
+
+#### 誤ったコードでチェック
+
+| `error.code` | チェック方法 |
+| --- | --- |
+| `API_NOT_FOUND` | リストからコピーされた名前、文字のサイズ、文字の形式を確認し、名前変更または削除かどうかを確認する |
+| `API_DISABLED` | アカウントやウェブサイトのカスタマイズされた API リストの有効チェックボックスをチェック |
+| `UNAUTHORIZED` | 現在のユーザーがログインしたことを確認し、有効なブラウザシステムウィンドウからScriptを呼び出す |
+| `API_UNAVAILABLE` | 実行状態、アカウントの結合と管理サービスの接続性を検証する事例。内部サイトには通常のネットワーク例が利用可能である |
+| `API_WINDOW_FAILED` | 対象例がウィンドウを作成し、その時間に関するブラウザエンジン日記を見るかどうかをチェック |
+| `API_NAVIGATION_FAILED` | 同じビジネス環境でターゲットアドレスを開き、ウェブサイトアドレス、パス、ネットワーク、代理サーバーを確認 |
+| `API_TIMEOUT` | ページの読み込み時間と待機条件をチェックします.Scriptに限られた待機数を設定し、ナビゲーションと返信結果のために予約する |
+| `API_EXECUTION_FAILED` | 機能の名前、語法、実行時に異常をチェックする。確認参数を最初に使用し、ページ操作を段階的に復元する`async function execute(params) { return params }` |
+| `API_RESULT_INVALID` | 明らかに JSON の順序化値に戻す.DOMノードを必要なテキストまたは属性に変換して返信`undefined`、`BigInt`または循环引用を避ける |
+
 ## `api.user`
 
-`api.user` はスクリプト実行中のユーザー関連データを読み書き。異なるディメンションでストレージスコープを分離可能。
+`api.user`スクリプトの実行過程でユーザー関連データを読み書きに使用する。
 
-一般的なパラメータ：
+一般参数:
 
-| パラメータ | 型 | デフォルト | 説明 |
-|---|---|---|---|
-| `site` | `boolean` | `false` | サイトで分離するか |
-| `account` | `boolean` | `false` | サイトアカウントまたはワークスペース名で分離するか |
-| `did` | `boolean` | `false` | デバイスで分離するか |
+| パラメーター | 種類 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `site` | boolean | `false` | サイトを分割するか。 |
+| `account` | boolean | `false` | 分帳が保存されているか。 |
+| `did` | boolean | `false` | デバイスの保存を分けるかどうか。 |
 
-ディメンション推奨：
+### `api.user.put(name, value, site, account, did)`
 
-| シナリオ | 推奨事項 |
-|---|---|
-| 同じユーザーのデータをサイト間で共有 | `site=false` |
-| 各サイトでデータを独立して保存 | `site=true` |
-| 同じサイト下の異なるアカウントを分離 | `account=true` |
-| 同じユーザーを異なるデバイスで分離 | `did=true` |
-
-### `api.user.put()`
-
-キー値ペアを保存。
+指定したキー値を保存します。
 
 ```ts
 put(
@@ -183,12 +298,11 @@ put(
 
 ```js
 await api.user.put('token', 'abc123');
-await api.user.put('draft:lastOrderId', 'A-1001', true, true);
 ```
 
-### `api.user.get()`
+### `api.user.get(name, site, account, did)`
 
-指定キーを読み取り。
+指定されたキー値を読み取る。
 
 ```ts
 get(
@@ -203,14 +317,12 @@ get(
 
 ```js
 const ret = await api.user.get('token');
-if (ret.status && ret.value) {
-  console.log(ret.value);
-}
+console.log(ret.value);
 ```
 
-### `api.user.remove()`
+### `api.user.remove(name, site, account, did)`
 
-指定キーを削除。
+指定されたキー値を削除します。
 
 ```ts
 remove(
@@ -225,12 +337,11 @@ remove(
 
 ```js
 await api.user.remove('token');
-await api.user.remove('draft:lastOrderId', true, true);
 ```
 
-### `api.user.incr()`
+### `api.user.incr(name, step, site, account, did)`
 
-指定キーの数値をステップ分増加。キーが存在しない場合は作成。
+指定キーの数値をステップ長に追加します。キーは存在しないときにキーを作成し、値が`step`.
 
 ```ts
 incr(
@@ -245,13 +356,13 @@ incr(
 例：
 
 ```js
-const ret = await api.user.incr('submitCount', 1, true);
+const ret = await api.user.incr('count', 1);
 console.log(ret.value);
 ```
 
-### `api.user.decr()`
+### `api.user.decr(name, step, site, account, did)`
 
-指定キーの数値をステップ分減少。キーが存在しない場合は負の初期値で作成。
+指定キーの数値をステップ長に縮小する。キーは存在しないときにキーを作成し、値が`step * -1`.
 
 ```ts
 decr(
@@ -266,13 +377,13 @@ decr(
 例：
 
 ```js
-const ret = await api.user.decr('remainingQuota', 1, true, true);
+const ret = await api.user.decr('count', 1);
 console.log(ret.value);
 ```
 
-### `api.user.startsWith()`
+### `api.user.startsWith(prefix, site, account, did)`
 
-キー名プレフィックスでデータ検索。
+キー名をすべて検索して前線の開端を指定するデータです。
 
 ```ts
 startsWith(
@@ -286,15 +397,12 @@ startsWith(
 例：
 
 ```js
-const items = await api.user.startsWith('cache:', true);
-for (const item of items) {
-  console.log(item.name, item.value);
-}
+const items = await api.user.startsWith('cache:');
 ```
 
-### `api.user.countAll()`
+### `api.user.countAll(name, site, account)`
 
-指定キーネームのレコード数をカウント。
+統計的に指定されたキー名の記録数。
 
 ```ts
 countAll(
@@ -307,13 +415,13 @@ countAll(
 例：
 
 ```js
-const ret = await api.user.countAll('token', true);
+const ret = await api.user.countAll('token');
 console.log(ret.value);
 ```
 
-### `api.user.sumAll()`
+### `api.user.sumAll(name, site, account)`
 
-指定キーネームの値の数値合計を計算。
+統計的に指定されたキー名の対応値の数値総額。
 
 ```ts
 sumAll(
@@ -326,30 +434,28 @@ sumAll(
 例：
 
 ```js
-const ret = await api.user.sumAll('score', true);
+const ret = await api.user.sumAll('score');
 console.log(ret.value);
 ```
 
 ## `api.dom`
 
-`api.dom` はDOMクエリ、可視性チェック、接続リスナー、リサイズリスナー、オーバーレイ作成を提供。
+`api.dom`DOMの問い合わせ、可視判断、接続監視、サイズ監視、覆盖層作成能力を提供する。
 
-セレクタサポート：
+選択器サポート:
 
-| 構文 | 説明 |
-|---|---|
-| `.button.primary` | CSSセレクタ |
-| `xpath://div[@id="app"]` | XPathセレクタ |
-| `.dialog:p` | 一致要素の親要素を返す |
-| `.dialog:p2` | 一致要素から2レベル上の祖先を返す |
-| `.header:bottom` | オーバーレイ境界メソッドで要素の下境界を使用 |
-| `.sidebar:right` | オーバーレイ境界メソッドで要素の右境界を使用 |
+| 書き方 | 説明 |
+| --- | --- |
+| `.button.primary` | CSS選択器。 |
+| `xpath://div[@id="app"]` | XPath選択器。 |
+| `.dialog:p` | マッチング要素の父要素を返します。 |
+| `.dialog:p2` | 配列要素の2階上の父要素を返します. |
+| `.header:bottom` | 覆い層境界方法では、目標要素を境界以下にします。 |
+| `.sidebar:right` | 層境界方法では、目標要素の右境界を取る。 |
 
-@sec-matchSelectorも参照。
+### `api.dom.createMutationObserver`
 
-### `api.dom.createMutationObserver()`
-
-`MutationObserver` を作成しキャッシュ。同じバインディング名のオブザーバーがターゲット要素に既に存在する場合、既存オブザーバーを直接返す。
+作成とキャッシュ`MutationObserver`.もし`ele[bindStr]`が存在しているなら、直接 observer を返します。
 
 ```ts
 createMutationObserver(
@@ -377,9 +483,9 @@ api.dom.createMutationObserver(
 );
 ```
 
-### `api.dom.querySelector()`
+### `api.dom.querySelector`
 
-最初の一致要素をクエリ。
+最初のマッチング要素を查る。
 
 ```ts
 querySelector(doc: Document, cssOrXPathSelector: string): HTMLElement | null
@@ -388,15 +494,12 @@ querySelector(doc: Document, cssOrXPathSelector: string): HTMLElement | null
 例：
 
 ```js
-const el = api.dom.querySelector(
-  document,
-  'xpath://button[contains(.,"Submit")]'
-);
+const el = api.dom.querySelector(document, 'xpath://button[contains(.,"提出")]');
 ```
 
-### `api.dom.querySelectorAll()`
+### `api.dom.querySelectorAll`
 
-すべての一致要素をクエリ。
+すべてのマッチング要素を查る。
 
 ```ts
 querySelectorAll(doc: Document, cssOrXPathSelector: string): HTMLElement[]
@@ -406,12 +509,11 @@ querySelectorAll(doc: Document, cssOrXPathSelector: string): HTMLElement[]
 
 ```js
 const buttons = api.dom.querySelectorAll(document, 'button.primary');
-buttons.forEach((button) => console.log(button.textContent));
 ```
 
-### `api.dom.isVisible()`
+### `api.dom.isVisible`
 
-要素が可視交差領域にあるかチェック。
+要素が可視交叉領域にあるかどうかを判断する。
 
 ```ts
 isVisible(ele: HTMLElement): Promise<boolean>
@@ -420,15 +522,14 @@ isVisible(ele: HTMLElement): Promise<boolean>
 例：
 
 ```js
-const el = api.dom.querySelector(document, '.submit');
-if (el && await api.dom.isVisible(el)) {
+if (await api.dom.isVisible(el)) {
   console.log('visible');
 }
 ```
 
-### `api.dom.getVisibleRect()`
+### `api.dom.getVisibleRect`
 
-要素の現在の可視矩形を取得。
+元素の現に見られる領域矩形を取得する。
 
 ```ts
 getVisibleRect(ele: HTMLElement): Promise<DOMRectReadOnly>
@@ -437,23 +538,20 @@ getVisibleRect(ele: HTMLElement): Promise<DOMRectReadOnly>
 例：
 
 ```js
-const el = api.dom.querySelector(document, '.panel');
-if (el) {
-  const rect = await api.dom.getVisibleRect(el);
-  console.log(rect.left, rect.top, rect.width, rect.height);
-}
+const rect = await api.dom.getVisibleRect(el);
+console.log(rect.left, rect.top, rect.width, rect.height);
 ```
 
-### `api.dom.getConnectListeners()`
+### `api.dom.getConnectListeners`
 
-現在の接続リスナーリストを取得。
+現在接続されている監視器のリストを入手する。
 
 ```ts
 getConnectListeners(): Array<{
   querySelector: string;
   callback: (isConnected: boolean) => void;
   isConnected?: boolean;
-}>
+}> | undefined
 ```
 
 例：
@@ -463,9 +561,9 @@ api.dom.addConnectListener('.modal', () => {});
 console.log(api.dom.getConnectListeners());
 ```
 
-### `api.dom.addConnectListener()`
+### `api.dom.addConnectListener`
 
-要素がドキュメントに現れたり消えたりするのをリスン。
+対象要素がドキュメントに表示されているか、またはドキュメントから消えたか監視する。
 
 ```ts
 addConnectListener(
@@ -482,9 +580,9 @@ api.dom.addConnectListener('.dialog', (isConnected) => {
 });
 ```
 
-### `api.dom.removeConnectListener()`
+### `api.dom.removeConnectListener`
 
-指定セレクタの接続リスナーを削除。
+選択器の指定に対応した接続モニターを削除します。
 
 ```ts
 removeConnectListener(cssOrXPathSelectors: string[]): void
@@ -496,9 +594,11 @@ removeConnectListener(cssOrXPathSelectors: string[]): void
 api.dom.removeConnectListener(['.dialog', '.toast']);
 ```
 
-### `api.dom.addResizeListener()`
+### `api.dom.addResizeListener`
 
-ターゲット要素のサイズと位置変更をリスン。要素が存在しない場合、コールバックは空の矩形を受信。
+この方法と下記の2つの覆い層方法では,`createObserver`は默認 `true`であり,`delayTime`は默認 500毫秒である.各独立結合のために,異なる `bindWindowStr`を使用する.
+
+目標要素のサイズと位置の変化を監視する。元素が存在しないとき、反響が受信される`new DOMRect(0, 0, 0, 0)`.
 
 ```ts
 addResizeListener(
@@ -518,9 +618,9 @@ api.dom.addResizeListener('.target', '__targetResize__', (rect) => {
 });
 ```
 
-### `api.dom.createOverlayBy()`
+### `api.dom.createOverlayBy`
 
-ターゲット要素の可視領域に従う固定位置オーバーレイを作成。
+目標要素が可視する領域をフォローする固定位置覆盖層を作成する。
 
 ```ts
 createOverlayBy(
@@ -541,9 +641,9 @@ overlay.style.pointerEvents = 'none';
 overlay.style.zIndex = '999999';
 ```
 
-### `api.dom.createOverlayByBorder()`
+### `api.dom.createOverlayByBorder`
 
-上、右、下、左境界から固定位置オーバーレイを作成。境界値はピクセル数またはセレクタ。
+四角で固定位置覆蓋層を作成する。横は数字ピクセル値であり、選択機でもあり。選択器の境界は、どの端を使うかを指定する`:top`、`:right`、`:bottom`、`:left`に配合できます。
 
 ```ts
 createOverlayByBorder(
@@ -572,11 +672,9 @@ panel.style.background = 'rgba(0,0,0,.08)';
 
 ## `api.utils`
 
-`api.utils` はページ条件待機とページコンテキストでのコード実行のための一般的なヘルパー機能を提供。
+### `api.utils.wait(fn, timeoutMs, intervalMs)`
 
-### `api.utils.wait()`
-
-条件関数がtruthy値を返すまでポーリング。タイムアウトでエラー投げ。
+シンクロ条件関数を即時実行し、その後、元の値に戻るまで、デフォルトで100毫秒ごとにチェックします。条件関数が異常を投げ出したら、Promiseはその異常を否定します。
 
 ```ts
 wait(
@@ -585,6 +683,8 @@ wait(
   intervalMs?: number
 ): Promise<void>
 ```
+
+超時後に投げられる`Error("Timeout: function did not return true in time.")`.
 
 例：
 
@@ -596,53 +696,44 @@ await api.utils.wait(
 );
 ```
 
-### `api.utils.runScript()`
+### `api.utils.runScript(code, callback)`
 
-現在のページでJavaScriptコードを実行し結果を返す。
+実行する機能体として、現在のページで信頼できる JavaScript コードを同期します。値下げが必要な場合は、明示的に書きます`return`.実行結果を返して呼び出す`callback(result, null)`が成功している。同期異常が発生したときに呼び出し`callback(null, error)`そして異常なオブジェクトに戻る。
 
 ```ts
 runScript(
   code: string,
-  callback?: (result: any, error: Error) => void
-): Promise<any>
+  callback?: (result: any, error: Error | null) => void
+): any
 ```
 
-例：
-
 ```js
-const title = await api.utils.runScript('document.title');
+const title = api.utils.runScript('return document.title');
 console.log(title);
 ```
 
-コールバック形式：
+## `api.header(headerName, isRequestHeader)`
 
-```js
-await api.utils.runScript('document.body.innerText.slice(0, 100)', (result, error) => {
-  if (error) {
-    console.error(error);
-    return;
-  }
-  console.log(result);
-});
-```
-
-## `api.header()`
-
-`api.header(headerName, isRequestHeader)` はリモートブラウザで記録されたリクエストまたはレスポンスヘッダーを読み取り。
+ブラウザシステム記録を読み取るリクエストヘッドまたは応答ヘッド。
 
 ```ts
 header(
   headerName: string,
   isRequestHeader: boolean
-): Promise<string | string[] | undefined>
+): Promise<string | string[] | null>
 ```
 
-パラメータ：
+| パラメーター | 種類 | 説明 |
+| --- | --- | --- |
+| `headerName` | string | 記録時に一致するサイズで書き込まれるリクエストヘッドまたは応答ヘッドの名称を使用します。 |
+| `isRequestHeader` | boolean | `true`要求ヘッドを読み、`false`応答ヘッド読み。 |
 
-| パラメータ | 型 | 説明 |
-|---|---|---|
-| `headerName` | `string` | リクエストまたはレスポンスヘッダー名。読み取り時に小文字変換 |
-| `isRequestHeader` | `boolean` | `true` でリクエストヘッダー読み取り。`false` でレスポンスヘッダー読み取り |
+注意:
+
+- サイト配置に追加されたリクエストヘッドまたは応答ヘッドのみが記録されます。
+- 要求ヘッドは、ブラウザシステムから要求が送信されたときのヘッドです。
+- 応答ヘッドは、ブラウザシステムから応答を受けたときのヘッドです。
+- 応答頭が文字列のアレンジに戻ることができる。
 
 例：
 
@@ -651,79 +742,159 @@ const cookie = await api.header('cookie', true);
 const setCookie = await api.header('set-cookie', false);
 ```
 
-注意：
+## ナレッジベース 問い合わせとウェブ収録
 
-- サイト設定で追加されたリクエストまたはレスポンスヘッダーのみ記録される。
-- リクエストヘッダーはリモートブラウザが送信したリクエストから来る。
-- レスポンスヘッダーはリモートブラウザが受信したレスポンスから来る。
-- レスポンスヘッダーは文字列配列を返す場合がある。
+ページスクリプトは`window.api`によって以下の方法を呼び出す。例では略して`api`.確認してください[ブラウザ AI権限](20-agent.qmd)目標[ナレッジベース](21-knowledge.qmd)対応する読み書き権限を持つ。`knowledgeBase`ナレッジベース IDを記入する。
 
-## 一般的なスクリプト組み合わせ
+| メソッド | 用途 |
+| --- | --- |
+| `api.ai.ask({ knowledgeBase, question, context })` | 指定ライブラリに質問します。`question`問題であり`context`選択可能な補充背景である。書き込みも可能です`api.ai.ask(knowledgeBase, question, context)` |
+| `api.ai.askStream({ knowledgeBase, question, context }, options)` | 回答と引用源を段落ごとに受信する。省略`context`と`options` |
+| `api.ai.reply({ text, knowledgeBase })` | 受け取った`text`に基づいて、作成された回答草稿。省略`knowledgeBase`または空き文字列を伝達する際に、現在のアカウントの読み取れる全ナレッジベースを回収する |
+| `api.ai.writableKnowledgeBases()` | 返信`bases`数组、それぞれに`id`と`name`が含まれ、ユーザが選択する収録目標 |
+| `api.ai.capturePage({ knowledgeBase, text, title, url })` | Scriptが提供する正文、タイトル、および HTTP (S) ソースアドレスを可写庫に入力します。返回した読み取り`text`確認結果。同じライブラリが正文で同じ時に返されます`duplicate: true` |
 
-### 要素を待機してクリック
-
-```js
-await api.utils.wait(
-  () => !!api.dom.querySelector(document, '.login-button'),
-  10000,
-  200
-);
-
-const button = api.dom.querySelector(document, '.login-button');
-button?.click();
-```
-
-### XPathで英語ボタンを検索
+解答は、次の関数によって段落的に表示され、完了後、全文と引用を返します。作成`const controller = new AbortController()`を先して送信`controller.signal`を、ユーザーが質問を停止するときに呼び出す`controller.abort()`.
 
 ```js
-const submit = api.dom.querySelector(
-  document,
-  'xpath://button[contains(.,"Submit")]'
-);
-
-if (submit && await api.dom.isVisible(submit)) {
-  submit.click();
+async function askWithSources(knowledgeBase, question, output, signal) {
+  output.textContent = ''
+  const result = await api.ai.askStream(
+    { knowledgeBase, question },
+    {
+      signal,
+      onDelta(text) { output.append(text) },
+      onSources(sources) {
+        console.log(sources.map(s => [s.citation, s.filename]))
+      }
+    }
+  )
+  return result
 }
 ```
 
-### ページ状態保存
+引用源`sources`の各には引用番号`citation`、文書 ID`documentId`、片段 ID`chunkId`、ファイル名`filename`、原始段`text`が含まれています。もし`degraded`から`true`に、回収が降低されている場合、返信前にソースを確認してください。
+
+収録前にユーザが目標庫と選択された正文を確認できるようにします。`capturePage`ナレッジベースに書き込み、Scriptは保存する文字を自主的に抽出する必要があります。
 
 ```js
-const count = await api.user.incr('visitCount', 1, true, true);
-await api.user.put('lastTitle', document.title, true, true);
-
-console.log(count.value);
+async function saveSelection(knowledgeBase) {
+  const text = window.getSelection()?.toString().trim()
+  if (!text) return
+  const { bases } = await api.ai.writableKnowledgeBases()
+  if (!bases.some(base => base.id === knowledgeBase)) return
+  return api.ai.capturePage({
+    knowledgeBase, text, title: document.title, url: location.href
+  })
+}
 ```
 
-### 関心領域にオーバーレイ追加
+## ブラウザ AI
+
+翻訳、識別、質問方法を生成する。公式の読み方を成功後から、`result.text` `model`および`provider`は省略される。呼び出しが失敗するときに`try/catch`異常を捕捉し、不十分な権限、流量制限などの状況に応じて`error.code`区別することができます。
+
+### テキストと流出
+
+| メソッド | 用途 |
+| --- | --- |
+| `api.ai.generate({ prompt, context })` | 文字を生成する`prompt`。利用可能`context`処理の原稿 |
+| `api.ai.translate(text, target)` | 文字を目標言語に翻訳する。また伝達`{ text, target }`、例えば`{ text: 'Ready', target: 'zh' }` |
+| `api.ai.generateStream`、`api.ai.translateStream`、`api.ai.replyStream` | 1つ目の送信対照方法の要求対象, 2つ目の送信流のオプション |
+
+`api.ai.askStream` 文字流と下記画像識別流は,共有できる3つのパラメータである.`onDelta(text)`は追加された文字のみを受け取った,`onSources(sources)`は引用リストを受け取った,`signal`はリクエストをキャンセルするために使用された.プレミアムでは,`result.text`が全文を収録し,直接プレミアムに追加され,重複を起こす.
+
+ページのクエストは、最大4つの流動リクエストを同時に処理する。上限を超えると`AI_RATE_LIMITED`、超 140秒を超えると`AI_MODEL_TIMEOUT`、主動消すことで`AI_CANCELLED`が受信されます。ページが触発される時`pagehide`未完成のストリームをキャンセルします。
+
+### 画像識別と生成
+
+`api.ai.ocr({ image, prompt })`文字を抽出する、`api.ai.analyze({ image, prompt })`画像を記述する、または分析する。`prompt`省略可能。`image`HTTP (S) アドレス、画像データ URL、または`Blob`をサポートし、 PNG、JPEG、または WebP 形式を使用し、サイズが8 MiB未満です。流通式通話は`api.ai.ocrStream(request, options)`または`api.ai.analyzeStream(request, options)`を使用する。輸入`ocrLayout: true`は布局情報を要求できるが、モデル出力を`result.text`から読み取ることができる。
+
+選択文字を原図に表示するには,ページの 専用`api.ai.showOcr(element)`を呼びましょう.現在文書に載せられ,まだ接続されている`img`または`canvas`の要素が,最大1600万のピクセルを合計した.呼び出しごとに再認識されます.返された`text`は順番に拼接され,`blocks`の各項は`text`と`box`が含まれています.坐標は`[left, top, right, bottom]`で並べられ,原図の左上角が原点である.横軸は全て 0×1000に統一される.
 
 ```js
-const overlay = api.dom.createOverlayBy('.customer-phone', '__phoneMask__');
-overlay.style.background = '#fff';
-overlay.style.pointerEvents = 'none';
-overlay.style.zIndex = '999999';
+const image = document.querySelector('img.receipt')
+if (image?.naturalWidth) {
+  const { text, blocks } = await api.ai.showOcr(image)
+  console.log(text, blocks.length)
+}
 ```
 
-## 使用原則
+`api.ai.generateImage({ prompt, context, size, n, quality, outputFormat })`画像生成能力を開設する必要があります。唯一の`prompt`必須。`n`1 4で、`outputFormat`選択可能`png`、`jpeg`または`webp`、サイズと質量がモデルによって異なります。結果の`images`数组には`base64`、`contentType`、選択可能`revisedPrompt`が含まれています。最初の画像は利用可能である`'data:' + image.contentType + ';base64,' + image.base64`が表示され、その中`image`は`result.images[0]`から取られている。
 
-スクリプトをビジネスコードのように管理：
+### 音声認識と聴覚
 
-- 一致URLを制限し、スクリプトが無関係なページで実行されないようにする。
-- ロールバックとトラブルシューティングのためにスクリプトに明確な名前を付ける。
-- まずテストサイトまたはテストアカウントで検証。
-- DOMセレクタに依存するスクリプトを回帰テスト。
-- 保存データに明確なプレフィックスを使用、例：`cache:`、`draft:`、`state:`。
-- シークレット、長寿命トークン、アカウントパスワードをスクリプトにハードコードしない。
-- スクリプト変更理由を記録し、必要時にコードレビュー実施。
+| メソッド | 入力と結果 |
+| --- | --- |
+| `api.ai.recognize({ audio, language })` | `audio`ダウンロード制限は20 MiBである。文字識別を返します`text` |
+| `api.ai.recognizeRecorded(audio, language)` | `audio`記録の純粋な Base64 文字列で、データ URL の前線を削除します。両方の識別方法が省略される`language`自律検知、または2×3 ビット小文字言語コードを入力する`zh` |
+| `api.ai.dictation(request)` | リアルタイムで聴き出しを次の順序で管理する |
 
-## トラブルシューティングチェックリスト
+1. 呼び出し`api.ai.dictation({ type: 'start', language: 'zh' })`、結果`dictation.sessionId`からセッション IDを取得する。
+2. ブロック発送`{ type: 'audio', sessionId, audio }`、`audio`は24 kHz単音道 PCM16LEの音声でBase64の文字列である。現在の一時文字を`dictation.partial?.text`で置き換える。
+3. 送信`{ type: 'commit', sessionId }`、この段落の最終`text`と`dictation.itemId`を読み取ります。会議終了は`finish`、使用を放棄`cancel`で、両者は`sessionId`に伝達される。
 
-| 問題 | 確認事項 |
-|---|---|
-| `api` が存在しない | スクリプトタイプが `window.api` をサポートするか確認。SSEスクリプトはこれに依存すべきではない |
-| 要素が見つからない | URLが一致するか、ページが読み込み完了したか、セレクタが変更されたか確認 |
-| XPathが動作しない | `xpath://` プレフィックスが使用されているか確認 |
-| ヘッダーが読めない | 対応するリクエストまたはレスポンスヘッダー名をサイト設定で先に追加 |
-| ユーザーデータがスコープ間で混在 | `site`、`account`、`did` ディメンションパラメータ確認 |
-| オーバーレイ位置が異常 | ターゲット要素が可視か、境界セレクタが正しいか確認 |
-| スクリプトが他ページに影響 | 一致URLを絞り込むか、スクリプト先頭にページ条件チェック追加 |
+## アプリ内通知
+
+`api.notifications.send(request)`指定されたアカウントに送信されるサイト内通知、受信者はチャットを開く必要がありません。成功返還`{ ok: true, id, recipientCount }`.送信が失敗すると Promise が拒否され、確認できる`error.code`.
+
+| パラメーター | 説明 |
+| --- | --- |
+| `usernames` | 必須,有効なユーザー名1万100を入力します. 複製アカウントは一度のみ送信されます. アカウントが存在しない場合,停止された場合,または一致していない場合,全送信が失敗します. |
+| `title`、`content` | タイトルは最大160文字で必須です。文字は、最大10,000文字で省略できます |
+| `type`、`targetPath` | デフォルトタイプ`BUSINESS`.許可された駅内路線を指定できる、例えば`/app/index`.路径を省くときのみ通知の詳細を表示します |
+| `expiresAtMs`、`requestId` | 選択可能な Unix のミリ秒の期限と要求識別。同じ通知を再テストする際、同じ標識とリクエストの内容を複製し、新しいイベントは新しい標識を使用する |
+
+```js
+async function notifyOwner(username, eventId) {
+  return api.notifications.send({
+    usernames: [username],
+    title: '報告が作成されました',
+    content: 'ワークスプレスへ行ってみてください.',
+    targetPath: '/app/index',
+    requestId: eventId
+  })
+}
+```
+
+## ページScriptチャット API
+
+ページScriptを使用する`window.api.chat`、WinConfigページScriptを使用している`api.chat`.送信者はブラウザシステムウィンドウによるアカウントで決定され、脚本では他の送信者を指定することはできません。ユーザー利用前は、エンジンと管理後端がチャットインターフェースをサポートし、ウィンドウアカウントとして設定されていることを確認してください[チャットを開設](https://www.sa2web.com/docs/ja/chat/admin#permissions).
+
+| メソッド | 使用 |
+| --- | --- |
+| `isEnabled()` | オンラインチャットが開かれたかどうか調べる。失敗の申し出は異常で、開封されないと判断できない |
+| `listConversations({ before, limit })` | 本人の会見を読み、読み終わったことをマークしない。ページに50条がデフォルトで、 1×100条が設定され、次のページが`before`このページの最後のページを伝えている`id` |
+| `send({ username, content, clientMessageId })` | 唯一ユーザー名でプライベートチャットを送信し、必要に応じて会談を設定する |
+| `send({ groupName, content, clientMessageId })` | 加入されたグループへ[唯一の6つのグループ名](https://www.sa2web.com/docs/ja/chat/groups#identity)号で送る |
+
+会議の項目は`type`で`PRIVATE`または`GROUP`です.名前`name`は 名である可能性が高い.送信時に,`username`と`groupName`のいずれかを選択するだけで,送信アドレスとして`id`や`groupId`または群組の を指定することはできません.`memberCount` , `unreadCount` , `muted`は,それぞれメンバー数 ,読めない数 ,自己言論禁止を表示する.
+
+以下の例では送信関数を定義します。呼び出し時に確認されたグループ名と本次事業事件の唯一の番号を入力します。会議を先行して目標を確認し、グループや個人が禁止されたときに送信を停止することができない。
+
+```js
+async function notifyGroup(groupName, eventId) {
+  const chat = window.api.chat
+  if (!(await chat.isEnabled())) throw new Error('口座を開設されていない')
+
+  const limit = 50
+  let before
+  while (true) {
+    const page = await chat.listConversations({ before, limit })
+    const group = page.find(item => item.type === 'GROUP' && item.groupName === groupName)
+    if (group) {
+      if (group.muted) throw new Error('グループ内の現在のアカウントは禁止されています')
+      return chat.send({
+        groupName: group.groupName,
+        content: '巡回調査は完了しました.',
+        clientMessageId: eventId
+      })
+    }
+    if (page.length < limit) throw new Error('訪問できないグループチャット')
+    before = page[page.length - 1].id
+  }
+}
+```
+
+公式は,文字が空き文字で,最大2000文字である.`id` , `conversationId` , `clientMessageId`に成功して戻った.呼び出し者は異常,アカウントの認証権限,会員身份,言論禁止,およびエージェントの通信範囲を捕獲する.
+
+`clientMessageId`省略可能、デフォルトで自動生成。事業が再テストが必要な場合は、最初の提交前に 8×64 ビットの文字母、数字、下線、または連文字構成のアイテムを作成し保存してください。超時後、同じ標識、目標、正文で再発するので、再発を避ける。異なるイベントが異なる標識を使用します。

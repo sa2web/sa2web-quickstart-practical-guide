@@ -1,0 +1,255 @@
+# Keeper verbinden und Cloud-Browsing aktivieren
+
+Registrieren Sie einen Host mit Keeper in der Admin-Konsole und starten Sie dann eine Browser-Instanz namens `orders01`. Die **Maschinenliste** zeigt, welche Hosts Browser betreiben können. Die **Browserliste** zeigt, welche Instanzen auf jedem Host laufen. Überprüfen Sie sie in dieser Reihenfolge, um Verbindungsfehler von Instanzfehlern zu unterscheiden.
+
+Im englischen Snippet steht Machine für die Maschine, Navigator für die Browserinstance und Chrome ID für den Browser ID. Der Screenshot wird mit der Darstellung `team_a_01` dargestellt, und wenn er fertig ist, wird die Uniform `orders01` ausgefüllt. Wenn Sie ein verfügbares Beispiel haben, schreiben Sie die Nummer ID auf und verwenden Sie diese Nummer ID im folgenden Text.
+
+## Voraussetzungen
+
+- Wenn Sie Docker Compose-Implementierungen verwenden, wird das Installationsverzeichnis zuerst `docker compose ps` ausgeführt, um zu bestätigen, dass der Service gestartet wurde. Der erste Einsatz muss noch abgeschlossen werden [Lizenzregistrierung](https://www.sa2web.com/docs/en/appendix/license).
+- Administratoren können auf **Browserverwaltung → Liste der Maschinen** und **Browserverwaltung → Liste der Browser** zugreifen.
+- Die Zielmaschine hat Keeper gestartet, und der Managementdienst kann auf seine IP und seinen Port zugreifen. Die beim Einsatz verwendeten Ports siehe [Installation und Modernisierung](01-install-deploy.qmd).
+
+## orders01 starten
+
+### Zusatzmaschine
+
+1. Geben Sie **Browserverwaltung → Liste der Maschinen** ein und klicken Sie auf die Taste, um die Maschinentaste hinzuzufügen.
+2. Füllen Sie die Ports IP und Keeper der Maschine aus, auf die der Verwaltungsdienst zugreifen kann. Der Standardport ist `6061` und kann im Bereich von `1` bis `65535` ausgefüllt werden. Bereits eingesetzt. Bitte überprüfen Sie den tatsächlichen Hafen. Die gleiche Kombination von IP und Port kann nur einmal hinzugefügt werden.
+3. Wenn gespeichert, befragt der Admin-Service den Maschinenzustand und ruft die Verbindungsoberfläche Keeper an, um automatisch auf die integrierte Version zuzugreifen. Zurück zur Liste der überprüften IP, Port- und integrierten Versionen. Bei der Auswahl einer Maschine kann auf das freie Speicher, das Gesamtspeicher, die Nummer CPU und die Last verwiesen werden.
+
+![Fügen Sie die Maschine hinzu und füllen Sie Keeper - Ich bin nicht. IP Adresse und Hafen](/images/v2/machines-machine-add-en.png)
+
+**Wie man eine Maschine wählt**
+
+Suchen Sie die Maschinenliste unter IP oder CPU. Im folgenden Diagramm hat die Maschine 4 CPU Kerne, 8 GiB Speicher und 6 GiB Vakuum. Beim Vorbereiten auf die Hinzufügung von Instanzen beobachten Sie das freie Speicher und die Last von CPU während der Spitzenzeit und starten Sie dann eine Instanz, die eine normale Seite öffnet, im Gegensatz zu Ressourcenänderungen. Video-Konferenzen und mehrfachtag-Seiten können mehr Ressourcen als eine einzige statische Seite aufnehmen.
+
+![Eingebäute Versionen der Maschinenliste, leerer Speicher, Gesamtspeicher, Nummer CPU und Belastung](/images/v2/machines-machine-en.png)
+
+Die IP ist nur für Lesen im Bearbeitungsfenster des Maschinen. Wenn sich nur der Port ändert, klicken Sie auf Bearbeiten des Port-Updates und speichern. Wenn Sie die IP in eine andere IP ändern, fügen Sie zuerst eine neue Maschine hinzu und dann eine Instanz für sie erstellen.
+
+### Erstellen Sie ein Browserbeispiel
+
+Geben Sie **Browserverwaltung → Liste der Browser** ein und klicken Sie auf die Taste, um die Browser-Taste hinzuzufügen, und drücken Sie dann die Tabellen, um sie auszufüllen.
+
+| Feld | Wie man die Stelle ausfüllt |
+| --- | --- |
+| Maschinen | Die Maschine, die die Instanz durch IP und Port-Auswahl ausführt. |
+| Browserversion | Wählen Sie standardmäßig die integrierte Version des Plugins aus. Andere verfügbare Versionen wurden von der Keeper der Maschine zurückgegeben. Nach dem Wechseln der Maschine überprüfen Sie bitte die Version. |
+| Browser ID | Das System ist einzigartig, da es nur Buchstaben, Zahlen und Kleinstbuchlinien wie z.B. `orders01` verwendet. |
+| Netzwerkmodus | Gemeinsame Netzwerke verwenden Host-Netzwerke. Wählen Sie [Isolierter Netzwerk](16-network.qmd), wenn DNS und Ausgangs-Proxy-Server für Instanzen separat eingestellt werden müssen. |
+
+Wenn Sie erstmals verifiziert haben, wählen Sie die neu hinzugefügte `192.168.10.20:6061`, halten Sie die "eingebildete Version" (eingebildte Version) und füllen Sie `orders01` aus und wählen Sie das "gemeinsame Netzwerk" (Host Network) im Netzwerkmodus aus. Wenn mehrere Maschinen im Download-Box dieselbe IP verwenden, überprüfen Sie den Port gleichzeitig.
+
+![Fügen Sie einen Browser hinzu, wählen Sie Maschinen, integrierte Versionen und normale Netzwerke und füllen Sie team_a_01 aus](/images/v2/machines-browser-add-en.png)
+
+Wählen Sie die Netzwerk-Isolation aus und füllen Sie die einzigen positiven Ganzzahlen im System aus, DNS und Ausgangs-Proxy-Server. Aktivieren Sie den Intermediate Agent Server, wenn zwei-Schicht-Proxy-Server erforderlich sind. Domain-Namen, die direkt verbunden sein müssen, können auf der Rückseite der Domain um den Proxy-Server hinzugefügt werden. Weitere Beispiele finden Sie unter [Isolierter Netzwerke und Relais-Proxy](16-network.qmd).
+
+Nachdem Sie auf den Hash geklickt haben, erstellt der Hash, ist der Instanz-Initialsatz `stopped`. Die Redakteure der Listen können Versionen und Netzwerk-Einstellungen ändern, und die Maschine und Browser IDs werden zum Zeitpunkt der Erstellung bestimmt.
+
+::: {.callout-warning}
+**Bitte registrieren Sie die ursprüngliche Konfiguration, bevor Sie wieder auf das normale Netzwerk gehen**
+
+Nach dem Wechsel von einem isolierten Netzwerk zu einem normalen Netzwerk und der Speicherung wird das System den Netzwerkplatz auf 0 positionieren, wodurch das isolierte Netzwerk aufgeräumt wird. DNS Sie wird wieder ausgefüllt, wenn das Isoliernetz wieder aktiviert ist.
+:::
+
+### Gründung und Eintritt in das Geschäft
+
+Klicken Sie in der Browserliste auf den Boot, um den Boot zu starten, indem Sie z.B. durch Browser ID, IP oder Version suchen, und bestätigen Sie den Status wird `running`. Nach der Änderung des Netzwerks oder dem Wechsel zu einer Version einer bereits ausgeführten Instanz bestätigen Sie bitte, dass kein Benutzer arbeitet, klicken Sie dann auf Haltet den Auslauf und warten Sie darauf, dass der Zustand auf `stopped` ändert und nach dem Ausführen neu gestartet wird.
+
+![Häufige Instanzen eines Netzwerks, das in der Browserliste gestoppt wurde, und Instanzen von isolierten Netzwerken, die in Betrieb sind](/images/v2/machines-browser-en.png)
+
+Zwei Beispiele im Diagramm zeigen unterschiedliche Betriebsinputs.
+
+- **team_a_01** Mit einem normalen Netzwerk wird der Slot als `0` angezeigt. Der Zustand ist `stopped` und klicken Sie auf den grünen Dreieckknopf rechts, um zu starten. Bestätigung der Änderung zu `running` und nachfolgende Überprüfung der Operationen.
+- **team_b_01** Mit einem Netzwerk von Isolation ist der Schlitz `2`. Klicken Sie auf die Registerkarte Netzwerkdetails, um die Netzwerkkonfiguration anzuzeigen. Das rote Quadrat rechts wird verwendet, um Instanzen zu stoppen und die Müllflasche wird verwendet, um instanzen zu entfernen.
+
+## Hier ist der nächste Schritt.
+
+Gehen Sie zurück in die Browserliste und suchen Sie nach `orders01`. Das erste Mal, dass ich das Video sah, war im Hintergrund. Finden Sie die Maschine, die integrierte Version, das normale Netzwerk und den Status von `running`, den Sie überprüft haben. Der Status ist immer noch `stopped`, siehe den Start-Punkt der Seite und das Log Keeper im Kapitel 1.
+
+- **Beschränken Sie den Zugang zum Bestellsystem.** Gehen Sie zu [Kapitel 3](03-saas-browser.qmd) und binden Sie die laufende Instanz an das Browserkonto der Website. Unterstützungspersonal benötigt keine Genehmigung, um willkürliche URLs zu surfen.
+- **Die Mitarbeiter müssen ihre eigene Adresse eingeben** Fortsetzung der folgenden Übung zur Überprüfung des Cloud-Browseins mit einem separaten Testsatz.
+- **Die Mitarbeiter müssen ihre eigenen Geschäfte wählen.**. Zuerst registrieren Sie die Website in Kapitel 3 und gehen Sie anschließend zu [Kapitel 5](05-multi-account.qmd) um Arbeitsplatz zu binden.
+
+## Öffneten Cloud-Browsen für Testnutzer
+
+Erstellen und aktivieren Sie den speziellen Test-Benutzer `surf01` in "Benutzerverwaltung → Benutzerliste" und klicken Sie dann auf "Benutzer" um sich dem Konto in "Gruppenverwaltung → Gruppenliste" anzuschließen. Öffnen Sie "Autorität" in der Gruppe und wählen Sie Cloud-Browse und Speichern aus. Wenn Sie einen Export angeben möchten, geben Sie einen Proxy oder isolieren Sie eine Netzwerkinstance. Nur SaaS-Nutzer können die Cloud-Browser-Lizenz überspringen.
+
+Melden Sie sich mit dem unabhängigen Browser in die Sitzung `https://<APP_DOMAIN>/app/login` ein und wählen Sie die Zeile mit der folgenden Methode aus:
+
+Cloud-Browse ist für selbstbeschriebene Zwecke geeignet. Vorrang wird der Unternehmensidentität gegeben, die eine vorherige Registrierung erfordert. [Berechtigte Geschäftsbestätigungen](https://www.sa2web.com/docs/en/user/site-access).
+
+## Wählen Sie die Zeile aus und öffnen Sie die Adresse
+
+1. Melden Sie sich auf der Homepage des Benutzers an und öffnen Sie das Knotenmenü neben dem Suchfeld. Wenn es kein Menü gibt, wenden Sie sich bitte an den Administrator [Cloud-Browserberechtigungen](07-users-permissions.qmd).
+2. Wählen Sie eine direkte Verbindung, einen autorisierten Proxy-Server-Tag oder eine Cloud-Browse-Isolatennetzbar aus. Die aktuelle Option wird auf dem geteilten Gerät überprüft, und der Browser kann die vorherige Option behalten.
+3. Geben Sie die vollständige Adresse ein, z.B. `https://example.com/`. Wenn auf der Webseite vorgeschlagen wird, bestätigen Sie, dass keine anderen Ergebnisse ausgewählt wurden, und klicken Sie zurück. Wenn Sie einen Vorschlag öffnen möchten, können Sie mit dem Auf- und Abknopf die Richtung der Rückkehr auswählen.
+4. Überprüfen Sie die Zielseite nach Eingabe eines neuen Fensters. Bei der Übertragung von Linien wird der Zugriff von der Homepage neu gestartet und die Ausfuhren mit den von der Organisation bereitgestellten Testseiten überprüft.
+
+## Wie man Eingabe in Suchfeldern verarbeitet
+
+| Einzug | Erwartetes Verhalten |
+| --- | --- |
+| Ausgewählte Ergebnisse aus der Website | Öffnen Sie den Eingang zum Geschäft |
+| Vollständige Adresse HTTP oder HTTPS | Direkt Zugang zu Zielen |
+| `example.com` | Automatisch HTTPS hinzufügen, wenn er als Domänenname identifiziert wird |
+| Gemeinsame Schlüsselwörter | Konfiguration für Administratoren [Suchmaschine](https://www.sa2web.com/docs/en/admin/search-engines) |
+
+Der interne kurze Host-Name und die Adresse des Ports werden empfohlen, um das vollständige Protokoll zu schreiben. Suchbegriffe können externen Suchdiensten übermittelt werden, geben jedoch keine Verzeichnisse, Kundeninformationen oder Anmeldeinformationen in internen Links ein.
+
+## Wiederverzeichnis nach dem Wechsel von Linien
+
+Cloud-Browser unterscheiden zwischen Benutzer- und Linie-Browsern. Nach dem Wechsel zum Proxy-Server oder der Isolierung von Instanzen werden die Cookies und die lokale Speicherung in der ursprünglichen Linie nicht mit ihm migriert. Wenn Sie mit Ihrer ursprünglichen Arbeit fortfahren müssen, überprüfen Sie zunächst das Konto und den zuvor ausgewählten Knoten und öffnen Sie dann die Zieladresse.
+
+## Nicht erfüllte Erwartungen
+
+- Nur wenn sie in einer geraden Linie verbunden sind, überprüfen Sie [Bewilligung durch den Generalagent](https://www.sa2web.com/docs/en/admin/cloud-proxy) bzw. [Isolierbare Netzwerkaufträgen](https://www.sa2web.com/docs/en/admin/isolated-network#access). Die beiden sind getrennt zugeordnet.
+- Wenn die angegebene Adresse geöffnet ist, kann die Suchvorgabe nicht die Suchvorlage und die Verfügbarkeit des Suchdienstes überprüfen.
+- Wenn sich Geschäftswebsites von Cloud-Browse-Exporten unterscheiden, überprüfen Sie [Setzen Sie einen Proxy-Server der Website ein](12-sites-inner-sites-config.qmd) und urteilen Sie nicht nach den Optionen der ersten Seite.
+
+## Identifizieren Sie die lokalen Fenster und Remote-Seiten
+
+Nach dem Eingang von [Anwendungen](https://www.sa2web.com/docs/en/user/site-access) oder [Cloud-Browse](https://www.sa2web.com/docs/en/user/cloud-browser) muss zunächst der zweischichtere Betriebsbereich identifiziert werden. Die Webbrowser-Management-Plattform wird taggt und die Remote-Tools auf der Seite heruntergeladen, um die aktuellen Geschäftsseiten zu verwalten.
+
+Im folgenden Diagramm gehört die Region mit der Tagseite oben zum nativen Browser, und die Linie unten zeigt die Adresse der entfernten Webseite. Das Diagramm zeigt die interne Netzwerkumgebung mit einem Zertifikat-Hin-Hin, der vor der tatsächlichen Nutzung verwendet wird [Konfiguration des Zertifikatsvertrauens](https://www.sa2web.com/docs/en/appendix/internalcert).
+
+![Das Cloud-Browsen öffnet die Suchergebnisse und die lokale Adressleiste unten zeigt die Remote-Web-Navigationsleiste an](/images/v2/cloud-browser.png)
+
+## Navigation und Fenster
+
+- Der Remote-Tool-Switch schaltet die Browsing-Aufzeichnung mit einem Remote-Tools-Switch. Speichern Sie, bevor Sie sich erfrischen oder das Formular verlassen. Wenn Sie eine Auszeit haben, überprüfen Sie die Geschäftsregister und entscheiden Sie, ob Sie erneut testen und vermeiden Sie, dass Sie erneut einreichen.
+- Die Adressleiste kann bearbeitet werden und die vollständige Adresse wird nach der Rückgabe des Fahrzeugs eingegeben. Die Website kann versteckte Adressen enthalten, verschlüsselte Adressen anzeigen oder den Zugriff einschränken. Die ursprüngliche Eingabe kann von der ersten Seite abgeschlossen werden, wenn Sie erneut eintreten müssen.
+- Wenn eine Webseite verlangt, ein neues Fenster zu öffnen, überprüfen Sie die Zieladresse im Anruf. Wenn Sie keine Seite sehen, überprüfen Sie die anderen Tag-Seiten und Pop-up-Fenster Hinweise auf dem Startbildschirm. Wenn der Login-Sprung immer noch fehlschlägt, überprüfen Sie bitte durch den Administrator [Neue Fenster und Webseiten von Dritten eingerichtet](12-sites-inner-sites-config.qmd).
+
+## Vergleichen Sie zwei Inhalte auf derselben Seite
+
+Wählen Sie aus der Remote-Toolbar mehr Menükarten aus, um den Split-Bildschirm auszuwählen. Ziehen Sie das Titel-Tab, um die Position anzupassen, bestimmen Sie, auf welche Seite der Fokus fällt, dann scrollen oder Eingabe. Browser, die Bilder unterstützen, können das Panel auch in ein separates Fenster verschieben. Schließen Sie den Split-Bildschirm und gehen Sie zur Originalseite zurück.
+
+Wenn kein gespaltener Bildschirm vorhanden ist, kehren Sie bitte zum ursprünglichen Fenster zurück, das sich von der Startseite öffnet. Die Seite im Split-Bildschirm und das AI-Agent- oder Workflow-Ausführungsfenster bieten diesen Zugangslink nicht.
+
+Split-Bildschirm zur Einstellung des Anzeigemodus. Um die Geschäftsidentität zu ändern, gehen Sie bitte auf die Homepage des Benutzers zurück, um die entsprechende Geschäftsanzeige auszuwählen.
+
+### Praxis: Kontrast- und Arbeitsordnungen
+
+Speichern Sie die Originalseite, öffnen Sie den Split-Bildschirm, ziehen Sie den Rand des Panels, um die Breite anzupassen. Öffnen Sie ein anderes Testregister der gleichen Stelle im Split-Bildschirm, überprüfen Sie die Auftragsnummern auf beiden Seiten. Keine Split-Bildschirm-Zugangsverbindungen erscheinen wieder innerhalb des Split-Beldschirms.
+
+## Mehr Menüs
+
+| Aktion | Wie man sie verwendet |
+| --- | --- |
+| Speichern Sie Adressen oder Text | Öffnen Sie [Die Lieblingsspielzeug](https://www.sa2web.com/docs/en/user/favorites), überprüfen Sie persönlichen oder gemeinsamen Bereich |
+| Eine Region abfangen | Wählen Sie den Bildschirmbereich aus, um die Rückseite des Bildschirms zu überprüfen. Text extrahiert [Schnittzeichen](https://www.sa2web.com/docs/en/ai/browser) |
+| Lesen Sie Fremdsprachenseiten | Öffnen Sie [Übersetzen Sie Seiten](https://www.sa2web.com/docs/en/ai/browser) und schneiden Sie auf Anfrage zurück. |
+| Wiederholte Operation | Öffnen nach Bestätigung der Erlaubnis zur Aufnahme [Arbeitsfluss](19-workflow.qmd) |
+
+Die Auswahltaste im Screenshot-Panel kann die zu präsentierenden Seitenelemente angeben. Das folgende Diagramm zeigt den ausgewählten Berichtsbereich an und überprüft erst nach Klicken auf den Screenshot den Anwendungsbereich und entscheidet sich dann, ob er gespeichert wird.
+
+![Wählen Sie das Berichtselement aus dem Bildschirmbildfenster aus, und die Wiederwahlknopf wird rechts angegeben](/images/v2/browser-capture-en.png)
+
+Bevor Sie das Plug-in verwenden, um einen geteilten Link zu kopieren, schließen Sie die Seite mit den Datenschutzinformationen und überprüfen Sie den Empfänger. Teilnehmer können Änderungen an der aktuellen Seite sehen. Wenn für Besucher eine fristfreie Einreise erforderlich ist, muss der Administrator eine [Zusammenarbeit](04-collaboration.qmd) erstellen.
+
+## Wenn die Seiten nicht reagieren
+
+Überprüfen Sie, ob es irgendwelche Dateimöglichkeiten, Bestätigungen oder Sicherheitstipps gibt, um die Seite zu verbergen. Erfassen Sie die letzte Operation und Zeit, überprüfen Sie, ob andere Websites normal sind. Die Automatisierung ist bereits verfügbar, um den Ausführungsstatus des gleichen Fensters zu überprüfen und nicht erneut darauf zu klicken. Mehrere Fenster werden gleichzeitig bei Cartoon Time [Anschlussprüfungen](https://www.sa2web.com/docs/en/operations/troubleshooting#tcp-tuning) angesehen.
+
+## Lesungen: Anpassung der bestehenden Instanzen
+
+Die folgenden Inhalte sind zur Aufrechterhaltung von Online-Beispielen verfügbar. Leser, die gerade ihren ersten Besuch abgeschlossen haben, können den Link überspringen.
+
+## Browserkonfiguration
+
+Für die Wartung des Systems, Marken und Modells des verfügbaren Mobiltelefons siehe [Browserumgebung und Geräte-Emulation](https://www.sa2web.com/docs/en/admin/browser-environment).
+
+Klicken Sie auf die Beispieloperationsspalte für die Konfiguration des Maus-Icons, um die Browser-Einstellungen zu öffnen. Um die laufende Packageversion auf dem Gerät zu wechseln, klicken Sie bitte auf die Bearbeitungs-Schaltfläche. Die Kernel-Version des Plugins befindet sich in der Browserumgebung.
+
+Zum Beispiel müssen Geschäftsseiten auf Englisch sein und Berichte durch die Zeit in Peking überprüft werden. Nach dem Öffnen der Konfiguration bestätigen Sie zunächst die ID in der Überschrift als `team_a_01`, suchen Sie `Shanghai` in der Zeitzoneneinstellung und wählen Sie die entsprechende Zeitzonen in der Sprache aus. `American English (en-US)`. Öffnen Sie nach Speichern und Neustartung eine Aufzeichnung der bekannten Zeit, um die Ergebnisse der Anzeige zu überprüfen. Wenn auch das Website-Konto eine Sprache oder Zeitzonen enthält, überprüfen Sie bitte gleichzeitig.
+
+![Die Browser-Einstellung für team_a_01 ist Shanghai, die Sprache ist amerikanisches Englisch.](/images/v2/machines-config-en.png)
+
+| Konfiguration | Verwendung und Erwägungen |
+| --- | --- |
+| Kernversionen, Betriebssysteme, Marken und Markenversionen | Wählen Sie nach den Kompatibilitätsanforderungen des Zielortes aus. Die Änderung der Marke wird die ursprüngliche Markenversion beseitigen und erneut ausgewählt werden müssen. |
+| Telefonmodell, Zeitzonen und Sprache | Wählen Sie das Gerät und den Bereich entsprechend der Zugangsszene aus. Zeitzonen unterstützen die Suche und können auf lokale Zeitzonen zurückgesetzt werden. |
+| Startparameter, temporäre Verzeichnisse und Cache-Verzeichnisse | Öffnen Sie die Leiste Advanced Configuration und klicken Sie auf die Schlüsselwerte, um die Startparameter zu erhalten. Der Verzeichnisweg sollte auf der Instanz ausführenden Maschine verfügbar sein. |
+| Hardware-Nummer | Die einzigen Felder, die die Nummer und den Browser ID beim Erstellen einer Instanz ausfüllen können, sind zwei Felder. |
+| Integrierte Grafikkarten, Hardwarebeschleunigung und Optimierung der Seitewiedergabe | Anpasst auf Maschinenhardware und Seitenanzeigeffekte. Es wird empfohlen, jedes Mal nur einen Punkt zu ändern und dann die gleiche Vergleichseite zu verwenden. |
+| Adresse des Dienstleistungsbereichs | DNS über HTTPS wird zur Konfiguration von Browsern verwendet. Mehrere Adressen werden durch Räume oder englische Kommas getrennt, so dass bei DoH kein Platz bleibt. DNS Adressen und Proxy-Serverwege für isolierte Netzwerke sind im Bearbeitungsfeld festgelegt. |
+
+Nachdem Sie den Tab "Vorgeordnete Konfiguration" geöffnet haben, geben Sie nach dem Start des Parameters den Namen und den Wert der Parameter separat ein und klicken Sie auf "Zugabe" auf, um ihn in die Liste hinzuzufügen. Die folgenden Chrome-Einstellungen setzen die Optionen für die Anpassung von Verzeichnissen, Hardware-Beschleunigung und Rendering ein. Wenn die Seite auf Abnormalitäten überprüft wird, wird der ursprüngliche Wert aufgezeichnet und nach einfachen Tests wiederhergestellt.
+
+![Hochrangige Konfigurationsstartparameter, Cache-Verzeichnisse, Hardwarebeschleunigung, Rendering-Optimierung und Löschung von Browserdaten-Töten](/images/v2/machines-advanced-en.png)
+
+Klicken Sie nach Änderung auf den gespeicherten Link. Nach der Einstellung des Startparameters stoppen und neu starten Sie die Instanz und überprüfen Sie die Konfiguration erneut.
+
+### Löschen Sie die Browserdaten
+
+::: {.callout-important}
+**Dieser Betrieb kann nicht wiederhergestellt werden.**
+
+Nach dem Öffnen der "Advanced Configuration", klicken Sie auf "Remove browser data" und bestätigen Sie es, schließt das System sofort die Seite der Instanz und entfernt den Login-Status, den Cache und andere Browserdaten. Bitte überprüfen Sie den Browser ID vor der Nutzung der Instanz und informieren Sie den Benutzer über die gespeicherte Arbeit. Bitte verwenden Sie "Stop" und "Start" in den Listen, wenn Sie nur neu starten müssen.
+:::
+
+Die Instanz muss beim Ausführen der Löschung im Zustand `running` sein, und die Motorversion unterstützt diese Funktion. Wenn Sie fertig sind, öffnen Sie die Geschäftsseite erneut und melden Sie sich bei Bedarf erneut an.
+
+## Verwalten Sie die Browserversion
+
+Verwalten Sie die Browserversion, indem Sie auf **Browserverwaltung → Liste der Browser** klicken. Dies sind die laufenden Pakete, die im Admin-Service gespeichert sind. Die Liste der Versionen im Instanzbearbeitungsfenster stammt von einer bestimmten Maschine, und die beiden Versionen können sich vorübergehend unterscheiden.
+
+1. Bestätigen Sie, dass der Verwaltungsdienst zur Nutzung des Dienstes zugelassen ist und dass er auf Verzeichnisse mit der Nummer `app.keeperbase` Lesen-Schreiben-Zulassungen hat.
+2. Finden Sie die erforderliche Version und überprüfen Sie den Status des Motors und des Clients. Klicken Sie auf die Schaltfläche, um ein komplettes Paket herunterzuladen, das fehlt oder aktualisiert wird, und warten Sie, bis der Fortschritt abgeschlossen ist.
+3. Warten Sie, bis der Knoten synchronisiert ist, dann gehen Sie zur Browserliste-Bearbeitungsinstanz zurück, wählen Sie die Zielversion aus und speichern Sie sie. Überprüfen Sie die Geschäftsseite nach Neustart der Instanz.
+
+![Engine undownloaded in Version-Management, Client-Updates und beide Pakete sind die neuesten Beispiele](/images/v2/machines-versions-en.png)
+
+Zum Beispiel zeigt der Motor im Diagramm `v2.0.1` an, dass die Maus die Maus nicht heruntergeladen hat, und der Client zeigt an, dass die Tastatur die Maus aktualisiert hat. Klicken Sie auf diese Zeile, um den Status der beiden Spalten zu überprüfen. Um `team_a_01` diese Version verwenden zu lassen, ist die letzte Option, `v2.0.1` im Bearbeitungsfenster der Instanz auszuwählen. Das Download-Run-Pack schaltet keine Instance automatisch von der integrierten Version des Plugins auf die angegebene Version um.
+
+Auf der Versionverwaltungsseite wird der Versionnamen, der Engine-Status, der Client-Status und die Download-Operationen angezeigt. Die Bedeutung des Status lautet wie folgt:
+
+| Staat | Bedeutung |
+| --- | --- |
+| Nicht heruntergeladen | Der Lizenzdienst hat die Version zurückgegeben, aber `app.keeperbase` keine entsprechenden Pakete sind im lokalen Verzeichnis |
+| Aktualisiert | Die Version läuft lokal, aber die integrierte Version des Lizenzdienstes ist höher |
+| Aktualisiert | Eine lokal konstruierte Version ist größer als oder gleich einer von der Lizenzdienstleistung zurückgegebenen konstruierten Version oder eine lokal konstruierte Version erscheint nicht in der Lizenzdienst-Rückgabeliste |
+
+Bei dem Download wird die Download-Aufgabe im Control Panel-Thread ausgeführt und der Downloadfortschritt auf der Seite angezeigt. Der Download-Prozess unterstützt die Unterbrechungsübertragung und temporäre Dateien werden in temporäre Verzeichnisse gespeichert. Wenn der Download abgeschlossen ist, gehen Sie in das Verzeichnis `app.keeperbase/<VERSION_NAME>/`. Das Mobilgerät wird vor dem Umzug dieselben Betriebspakete aus dem alten Versionsverzeichnis reinigen und vermeiden, dass mehrere Client- oder Motorenpakete unter derselben Version stehen.
+
+Die folgenden Namen der laufenden Paketdateien sind üblich:
+
+```text
+client_<version>_<buildVersion>.tar.gz
+engine_<version>_<buildVersion>.tar.gz
+```
+
+`version` ist der Name der Browserversion und `buildVersion` ist die Buildversion. Das System identifiziert den Dateinamen nach Typ: `client` zeigt den Browser-Client an, `engine` zeigt die Browser-Engine an.
+
+## Keeper Interface
+
+Der Managementdienst bietet die Keeper-Version-Abfrage- und Download-Schnittstelle für automatische Aktualisierungen der Motoren- und Clientknoten. Für die Anrufung dieser Schnittstellen ist die Verwendung von JWT Token für interne Schnittstellen erforderlich.
+
+| Schnittstelle | Beschreibung |
+| --- | --- |
+| `GET /internal/navi/keepers` | Von `app.keeperbase` erfassen Sie lokale Laufpakete, Rückgabeversionen, Typen, Bauversagen und Dateinamen |
+| `GET /internal/navi/downKeeper?version=<version>&type=<type>` | Laden Sie lokale Ausführungspakete der angegebenen Versionen und Typen herunter, die HTTP Interrupt-Downloads unterstützen |
+
+Die Motorknoten werden unverzüglich `/internal/navi/keepers` anfordern und `keeperBag.config.enginePath` im entsprechenden Versionkatalog der `BUILD`-Dateien unten überprüfen. Wenn die lokale Build-Version kleiner ist als die vom Server-End zurückgegebene Engine-Build-Version oder die lokale Version nicht verfügbar ist, rufen Sie `/internal/navi/downKeeper` an, um das Engine Pack herunterzuladen und in das Engine-Verzeichnis zu dekomprimieren.
+
+Der Client-Node stellt auch rechtzeitige Anfragen `/internal/navi/keepers` und überprüft `/var/sa/caddy/client` die entsprechenden Versionkatalog `BUILD` Dateien unten. Wenn die lokale Build-Version kleiner ist als die vom Service-End zurückgegebene Client-Build-Version oder die lokale Build nicht existiert, rufen Sie `/internal/navi/downKeeper` an, um das Client-Paket herunterzuladen und in das Client-Verzeichnis zu dekomprimieren.
+
+## Überprüfen Sie das Ergebnis
+
+- In der Maschinenliste überprüfen Sie die integrierte Version und in der Browserliste nach instances von Maschinen, Versionen, Netzwerkmodi und Betriebsstatus.
+- Öffnen Sie den tatsächlichen Geschäftszug, überprüfen Sie die Seite und die Login-Identität eines autorisierten normalen Benutzers. In isolierten Fällen klicken Sie auf die Netzwerkdetails, um die internen IP, DNS und Proxy-Server zu sehen, und klicken Sie dann auf [Überprüfen Sie, ob sie wirksam ist](https://www.sa2web.com/docs/en/admin/isolated-network#verify), um die tatsächliche Ausgabe zu überprüfen.
+
+So wird eine SaaS-Website zunächst die verbindliche ID im Browserkonto der Website als `orders01` überprüfen. Der autorisierte Benutzer kann die Website von der Vorderseite des Benutzers eröffnen, während er das Fenster überprüft, das bei **Die folgenden Seiten verlinken zu der Liste der Seiten:** geöffnet wurde. Wenn Benutzer die Eingabe sehen und das falsche Geschäftskonto eingeben, stellen Sie die Überprüfung der Verknüpfungszusammenhänge zwischen dem Webseitenbrowserkonto und der Instanz vor, um die Anmeldeinformationen für andere Instanzen nicht falsch zu lesen.
+
+## Häufig gestellte Fragen
+
+| Symptome | Fehlerbehebungsschritte |
+| --- | --- |
+| Hinzufügen einer fehlgeschlagenen oder nicht integrierten Maschinenversion | Überprüfen Sie nach IP und Portduplikation, um den Status von Keeper zu bestätigen und sich von der Umgebung aus mit der Schnittstelle zu verbinden, in der sich der Admin-Dienst befindet. |
+| Nichterstellung von Instanzen | Überprüfen Sie, ob der Browser ID dupliziert ist oder illegale Zeichen enthält. Das isolierte Netz überprüft auch, ob die Stelle von Instanzen auf anderen Maschinen besetzt wurde. |
+| Nach dem Start `stopped` noch angezeigt | Die ID Überprüfen Keeper Wenn Sie auf die Originalversion umgestellt haben, überprüfen Sie, ob die Maschine die Zielversion weiterhin bereitstellt, und überprüfen Sie gegebenenfalls wieder, um die Originalversion zu überprüfen. |
+| Die Ausfuhren von Einzelfällen erfüllen jedoch nicht die Erwartungen. | Überprüfen Sie den tatsächlichen Browser ID, die Netzwerk-Slots und die ausgehenden Proxy-Server, um zu überprüfen, ob der Ziel-Domain-Name versucht, die Regeln zu umgehen. Speichern Sie die Konfiguration und starten Sie die Instanz erneut. |
+| Der Admin-Dienst hat die Version heruntergeladen, die in den Fällen noch nicht ausgewählt ist | Bestätigen Sie, dass die richtige Maschine ausgewählt wurde, überprüfen Sie, ob die Knoten auf die beiden internen Schnittstellen oben zugreifen können und ob die JWT-Konfiguration korrekt ist. Öffnen Sie das Bearbeitungsfenster nach der Synchronisierung. |
+| Instanzen laufen und Benutzer können den Eingang immer noch nicht sehen | Überprüfen Sie die Benutzergruppenberechtigung, die Website-Kontozuweisung oder den Status des aktivierten Arbeitsplatzes. Wenn Sie die Instanzbeschäftigung überprüfen möchten, können Sie das aktuelle Fenster in der Fensterliste anzeigen. |

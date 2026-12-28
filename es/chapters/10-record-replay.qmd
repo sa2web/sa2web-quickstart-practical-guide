@@ -1,0 +1,94 @@
+# Grabar y revisar sesiones
+
+Dos agentes de apoyo usaron la misma cuenta comercial. Con sólo la hora y el nombre de la cuenta, ¿cómo puedes identificar quién realizó una acción? Práctica con dos sesiones de prueba superpuestas.
+
+La grabación y reproducción se utilizan para revisar las páginas web que los usuarios ven en su sistema de navegador y realizar operaciones. Por ejemplo, al comprobar el procesamiento de un pedido, el operador puede buscar en [Lista de personas](https://www.sa2web.com/docs/es/enterprise/replay#by-user) y la cuenta compartida de servicio al cliente sólo puede buscar desde [Lista de cuentas](https://www.sa2web.com/docs/es/enterprise/replay#by-resource).
+
+Si desea guardar la operación como un paso repetible, utilice el [Registro de flujo de trabajo](19-workflow.qmd). Las devoluciones se utilizan para ver sesiones históricas y no volverán a enviar formularios al sitio original.
+
+## Seleccione el rango de grabación
+
+Primera confirmación [Licencia](https://www.sa2web.com/docs/es/appendix/license) que contiene la grabación y la reproducción de la función. Configurar el grupo de usuarios o los permisos de gestión de recursos necesarios para la grabación. Los usuarios todavía necesitan obtener una autorización de acceso separada a sitios web, cuentas o espacio de trabajo.
+
+| Necesidades de grabación | Abre en la interfaz de administrador | Métodos de configuración |
+| --- | --- | --- |
+| Seguimiento del proceso de un grupo de usuarios visitantes | [Gestión del grupo → Lista del grupo](07-users-permissions.qmd) | Busque un grupo de usuarios, haga clic en "Autorizaciones", seleccione "Reproduce el registro" y guarde |
+| Registro del acceso a un sistema interno | [Gestión de sitios → Lista de sitios internos](06-inner-sites.qmd) | Abrir la configuración del sitio objetivo, abrir la pestaña de grabación y reproducción en la pestaña Configuración avanzada y guardar |
+| Registrar el uso de una cuenta SaaS | [Gestión de sitios → Lista de sitios SaaS](03-saas-browser.qmd) | Encuentra la cuenta específica bajo el sitio, abre la configuración de la cuenta, abre el relevo de grabación y guarda el archivo en la pestaña Configuración avanzada |
+| Registro de acceso a un espacio de trabajo especificado | [Gestión de sitios → Lista de espacios de trabajo](05-multi-account.qmd) | Abre la configuración del espacio de trabajo objetivo, abra la grabación y reproducción del ratón en el ratón de configuración avanzada del ratón y guardalo |
+
+Por ejemplo, en las cuentas SaaS, haga clic en el icono del par a lo largo de la cuenta de destino, desbloquee **Configuración avanzada** (configuración avanzada), abra **Grabación y reproducción** (reproducción de grabaciones) y luego haga clic en el botón en la parte inferior de la página.
+
+![Los interruptores de grabación y reproducción están ahora disponibles en la versión inglesa de las cuentas SaaS en alta configuración](/images/v2/replay-setting-en.png)
+
+**Tanto los grupos de usuarios como los recursos pueden configurarse para activar la grabación para cualquiera de ellos.** Por ejemplo, puede abrir la cuenta para registrar el uso de una cuenta compartida de servicio al cliente y cambiarla por separado. Otras cuentas en el mismo sitio no podrán registrarse. Si el grupo de usuarios al que pertenece el visitante también abre y cierra la cuenta de servicio al cliente, la nueva sesión del usuario podrá registrarse.
+
+La navegación en la nube permite a los usuarios grabar y reproducir a través del grupo de usuarios. Para dejar de grabar la sesión de seguimiento de un usuario, verifique el cambio de todos los grupos de usuarios y los recursos de destino a los que pertenece ese usuario. El apagado del interruptor no borrará las sesiones grabadas.
+
+::: {.callout-tip}
+**Confirmar que la grabación está abierta**
+
+Después de guardar las configuraciones, cierre la sesión del sistema de navegador original y vuelva a acceder al recurso objetivo desde el extremo del usuario. Al grabar, una línea roja aparece debajo de la barra de herramientas del navegador, mostrando **REC** en la parte superior izquierda.
+:::
+
+## Buscar sesiones grabadas
+
+### Visita por visitante
+
+Ir a la casilla de control del usuario debajo del ratón, [Lista de usuarios o lista de administradores](07-users-permissions.qmd) encontrar la persona objetivo, y hacer clic en el icono de juego circular verde en el ratón. Después de entrar en el sistema de retransmisión de chat, la barra de sesión muestra el nombre de dominio y la duración del acceso, adecuado para buscar registros basados en las personas y el tiempo de visita.
+
+### Ver por sitio web, cuenta o espacio de trabajo
+
+1. Introducir la lista de sitios web internos en la columna de abajo **Gestión del sitio** y ver la lista de sitios Web SaaS o la lista de columnas del espacio de trabajo. Los administradores necesitan acceder a las listas correspondientes.
+2. El botón de operación de grabación de objetivo hace clic en el icono de reproducción circular verde. El ratón está estacionado en el icono para ver la grabación y re-grabación de las puntas del ratón.
+3. Seleccione la fecha de acceso. La línea de tiempo enumera las sesiones que diferentes personas visitaron el recurso, y cada registro muestra el visitante y la hora. El ratón se puede detener en la barra de sesión para ver detalles y luego seleccionar para verificar el visitante por encima del área de juego.
+
+Los iconos en la lista de recursos se muestran junto con el interruptor de grabación para el recurso. ** Si sólo ha abierto la grabación de grupo, busque registros en la lista de personas. ** Las cuentas SaaS se distinguen por cuenta, por favor compruebe el nombre de la cuenta al buscar. Si el sistema no puede encontrar el nombre de usuario del visitante, la línea de tiempo identificará al visitante con `#userID`.
+
+## El uso de un sistema de retransmisión
+
+La siguiente es una línea de tiempo de las versiones en inglés de la reproducción de la misma cuenta SaaS. Alex comenzó a visitar a las 09:10 y Sam comenzó a visitar alrededor de las 09:20. Las dos reuniones se superponen, por lo que aparecen en líneas diferentes. Seleccione Sam alrededor de las 09:25 para ver la operación, **Sam (18:00)** y luego reproducir la progresión a alrededor de **05:00**. 18:00 en paréntesis indica que la reunión duró 18 minutos.
+
+![La versión en inglés de la línea de tiempo de reproducción, dos veces superpuestas en tres sesiones SaaS por Alex, Sam y Taylor](/images/v2/replay-timeline-en.png)
+
+1. **La fecha seleccionada.** Haga clic en la fecha para abrir el calendario y la fecha con los puntos redondos se encuentra. También se puede usar para cambiar la flecha derecha antes, el día después. La sesión se archivará por fecha de creación, y la sesión a medianoche se buscará desde el comienzo del día. Haga clic en Retroceder al día actual y podrá volver al día actual.
+2. **Seleccione la sesión.** Encuentra el tiempo de acceso en la siguiente línea de tiempo. Se muestran líneas de sesiones que se superponen en el tiempo. El ratón puede colocarse en el momento objetivo, rodar el rodillo a la línea de tiempo escalada o usar el deslizador escalado. La línea temporal se puede arrastrar y mover horizontalmente en el espacio. El 40x en el diagrama muestra la relación de escala de línea del tiempo, que no tiene nada que ver con la velocidad de juego.
+3. **Empieza a jugar.** Haga clic en el elemento de sesión y luego haga clic en el botón de reproducción. Haga clic en Pausa cuando necesite comprobar un paso. El área de juego muestra el progreso actual y el tiempo total de la sesión.
+4. **Salta a la hora especificada.** Haz clic en la barra de progreso debajo del área de juego. El sistema restaura la página desde el punto de control válido más reciente antes del tiempo objetivo, y luego añade cambios entre los tiempos objetivo. Sólo cuando la consulta es exitosa y no hay punto de verificación se puede restaurar la consulta desde la reunión. Si la consulta falla o los datos del punto de control son inválidos, la página se pedirá que no se cargue. El momento de carga puede mostrarse brevemente durante el posicionamiento.
+5. **Ajusta el modo de visualización.** Puede elegir entre 0.5x y 32x o cambiar a pantalla completa. El sistema recordará la velocidad de reproducción en el navegador actual. La pantalla está bloqueada por defecto para evitar la operación del ratón para cambiar el contenido de reproducción. Haga clic en el icono en forma de cerradura para cambiar al estado de cerradura.
+
+Si existe otra grabación para el mismo día, la reproducción continúa automáticamente. Cuando se navega por recurso, la siguiente sesión puede pertenecer a otra persona. Compruebe el nombre del jugador.
+
+## Qué contenido se puede ver
+
+El sistema de retransmisión reconstruyó imágenes basadas en la estructura web (DOM) y los cambios de recursos guardados cuando se grabaron. Algunos contenidos dinámicos sólo pueden conservar la ubicación original de la página.
+
+| Contenido | Desempeño de reproducción |
+| --- | --- |
+| Texto, estilo, imágenes y fuentes archivadas | La visualización de imágenes y fuentes por progresión de sesión depende de si los recursos correspondientes han sido archivados |
+| Páginas de desplazamiento, formularios típicos, selección de texto | Cambios en el tiempo de registro |
+| Caja de entrada de contraseña | Mantenga el cuadro de entrada, la contraseña y los puntos de control donde el contenido no se escriba a la sesión y se registra. Los teclados se filtran después de cambiar la misma caja de entrada |
+| Video, audio, WebRTC, llamadas, lienzo de lienzo | No grabar o reproducir estos flujos de medios y contenido de lienzo, la página puede conservar un espacio en blanco |
+| Listas de participantes, tablero de reportaje y operaciones del sistema de archivos | No se registró ninguna lista de participantes y no se operó ningún sistema de expedientes o cartón nativo cuando se recicló |
+
+::: {.callout-warning}
+**Protección de la información sensible**
+
+Las cajas de texto normales, el texto de la página y las imágenes pueden contener información personal, códigos de validación o datos comerciales. El filtrado de cuadro de contraseñas no puede cubrir la situación en la que un sitio web copia contraseñas a otras áreas de texto normales, ni reescribe videos históricos. Seleccione el rango de grabación real, limite los permisos de reproducción y informe claramente al visitante.
+:::
+
+## Retener y autorizar
+
+La sesión se guarda por defecto **15 días** desde el momento en que se crea la sesión. La tarea de limpieza revisa las sesiones obsoletas y los recursos de archivo relacionados cada 30 minutos. El operador puede verificar las configuraciones del sistema `replay.maxDays` y limpiar los registros. Si existe un elemento de sesión pero no puede cargarse, revise el índice de grabación en ClickHouse y el archivo en Garage.
+
+## Verificar la configuración y verificar los problemas
+
+Dos usuarios autorizados de la prueba podrán acceder al mismo recurso que se ha abierto para la grabación. Abre las páginas con imágenes por separado, desplaza y rellene el texto de prueba no sensible. Después de la sesión, el usuario accede al sistema de reproducción desde la lista de recursos, verifica los dos visitantes, luego hace clic en la parte media de la barra de progreso para verificar si las imágenes, texto y posición de rodamiento coinciden con el tiempo.
+
+| Síndrome | Las pruebas recomendadas |
+| --- | --- |
+| Nueva sesión sin líneas rojas y REC | Verifique los permisos, los miembros del grupo de usuarios y los interruptores de registro. Confirmar que la configuración se ha guardado y vuelve a acceder al recurso objetivo |
+| Listas de recursos sin iconos de reproducción | Verifique si la configuración de alto nivel de la grabación ha sido habilitada → Grabación de grabaciones repetidas. Sólo cuando se registra un grupo de usuarios, ver la lista de personas |
+| Líneas de tiempo no registradas | Verificar las fechas de las visitas, los visitantes y los recursos específicos. Los registros anteriores pueden haber superado el período de conservación |
+| Seleccione la pantalla vacía después de la sesión | Haga clic primero en Jugar. Si sólo hay lagunas en el área de vídeo, teléfono o tela, confirme el rango de grabación en la lista de verificación |
+| Si la imagen está faltando, el salto falla o pedir que el relé falla, vuelva a intentarlo. | Seleccione de nuevo después de la sesión. Si ocurre repetidamente, registre la hora de acceso, el nombre del recurso y la ubicación de reproducción incorrecta, y compruebe la solicitud de almacenamiento y recursos en el número [Interrupción del transporte](a-troubleshooting.qmd) |

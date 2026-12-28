@@ -1,0 +1,188 @@
+# Mit WebAgents Meldungen zweier Websites vergleichen
+
+Wählen Sie vor dem Start eine eindeutig datierte Ankündigung von jedem der beiden Teststätten aus. Bewahren Sie die Original-Titel, Daten und Quellenverbindungen. Wenn die Aufgabe abgeschlossen ist, überprüfen Sie jede Spalte mit Ihren Notizen. Achten Sie auf Ankündigungen mit dem gleichen Titel, die der falschen Website zugeschrieben werden.
+
+WebAgents arbeiten nach Ihren Zielen, Zugangsbereich und Annahmeanforderungen. Der Manager-Agent ist für die Planung, Zuordnung und Entscheidung des nächsten Schritts verantwortlich. Wenn eine Webseite betrieben werden muss, öffnet das System die autorisierten Webseiten und Sitzungen schrittweise, die von einem temporären Webagent ausgeführt werden. Jeder Schritt ist ein Prozess der Umwandlung, Weiterentwicklung und Zugriff auf die Aufzeichnungen der Ergebnisse, die zum gleichen Ziel erhalten wurden.
+
+| Was ich tun will | Auswahl |
+| --- | --- |
+| Lesen oder bedienen Sie aktuelle Remote-Webseiten | [AI ist ein AI Agent.](20-agent.qmd) |
+| Ausführen Sie die gleiche Aufgabe von einer bestimmten Seite auf einmal oder in einem festen Prozess | [Zeitgebundene Aufgaben und Arbeitsflüsse](https://www.sa2web.com/docs/en/ai/tasks#schedule) |
+| Angesichts eines Ergebnisziels koordiniert das System, führt und überprüft nach Bedarf mehrere Websites | WebAgents |
+
+## Wie erreichen mehrere AI-Agenten das gleiche Ziel?
+
+Die neueste Anzeige für die beiden Websites ist ein Vergleich der beiden. Sie müssen nur ein Ziel erstellen, zwei Websites angeben, auf die Sie zugreifen dürfen, und notieren, welchen Inhalt das endgültige Formular enthalten wird.
+
+| Stufe | Wer soll das tun? | Was in diesem Fall zu überprüfen ist |
+| --- | --- | --- |
+| Planung | - Manager-Agentin | Identifizieren Sie beide Quellen im berechtigten Umfang der zielgerichteten Abgrenzung |
+| Lesen Sie die Webseite | Vorübergehender Webagent | Jeder Nutzer nutzt eine Sitzung auf der benannten Website, um den Titel, das Datum und die Quelle der Ankündigung zu lesen |
+| Zusammenfassung | Manager Agent Einrichtung von Nacharbeit | Tabellen erstellen, Quellen behalten und fehlende Felder aus gespeicherten Ergebnissen markieren |
+| Annahme | Systemprüfungen nach Zielen und Akzeptanzstandards | Beide Websites haben Aufzeichnungen, Titel und Daten, die der Originalseite entsprechen |
+
+Ein Ziel kann in mehreren Runden ausgeführt werden, und jede Runde kann mehrere Aufgaben enthalten. Die beiden Websites können zur Weiterentwicklung ihrer Lesungsaufgaben verwendet werden, und die Ergebnisse sind für die Bedürfnisse der beiden Websites bereit. Die tatsächliche Ausführungsordnung wird auch von den verfügbaren Browser-Instanzen, Sitzungen und Teilen und Teilen-Listen beeinflusst.
+
+## Öffnen und finden Sie den Eingang
+
+1. Der Administrator wählt **Ermöglichung von AI Dienstleistungen** (Schnittstelle **Einbeziehung von AI** ) unter **AI Management → AI Gateway-Konfiguration** aus und speichert. Er bereitet ein Erzeugungsmodell für einen AI-Agent vor, der gemäß den Überprüfungsinformationen und der Modellgenehmigung [Anweisungen zur Konfiguration des Gateways](20-agent.qmd) verwendet werden kann.
+2. In **Benutzergruppenverwaltung → Liste der Benutzergruppen → Authentifizierung** werden **AI ist ein AI Agent.** und **Verwendungsgenehmigten WebAgents** gleichzeitig der Zielgruppe zugelassen. Zusätzliche Bestätigung der Zielwebsites, Arbeitsplätze, Cloud-Browse- und Chatberechtigungen.
+3. Sie wurde in **AI Management → WebAgents Management → Manager-Agent Konfiguration** **Geteilte und geteilte Listen** gerettet. Wenn Sie die Webseitenschritte durchführen müssen, bestätigen Sie, dass es Browser gibt, die die Zielwebsite online öffnen können. Die eingesetzten Beispiele basieren auf bestehenden Registrierungen und Sitzungen.
+4. Nachdem sich der Benutzer angemeldet hat, wird das Headline-Menü von der linken unteren Ecke der Homepage **WebAgents** eingegeben. Die Adresse ist `/app/agent-goals`.
+
+Nach Abschaltung des Dienstes AI wird die Management-Schnittstelle **WebAgents Verwaltung** grau gestrichen und als Schaltbefehl angezeigt. Die Homepage des Nutzers versteckt den Eingang, und der direkte Zugang zur ursprünglichen Adresse kehrt zur Homepage zurück. Nach der Wiederaufnahme wird der Eingang wieder so restauriert, wie er derzeit genehmigt ist.
+
+## Setze dir ein Ziel
+
+### Wählen Sie Websites und Konten aus
+
+Klicken Sie auf **Neues Ziel**. Geben Sie im Eingabefeld `{{` ein oder klicken Sie auf das Symbol **Einfügen Sie die Website** unten links. Tippen Sie weiter, um nach Namen zu filtern. Für diese Übung wählen Sie zuerst den **Newsroom A**-Workraum, dann die **Bekanntmachungsbrett B**-SaaS-Website aus. Ersetzen Sie Ihre eigenen Testplätze.
+
+![Einfügen von Arbeitsplatz, SaaS-Sites, internen Websites und Cloud-Browse in das Webseitenmenü](/images/v2/webagents-picker-en.png)
+
+Websites, die über einen Selector eingefügt werden, werden automatisch in den Zugriffsspielbereich dieses Zielbereichs aufgenommen. Ein direktes Einfügen des Namens der Website oder anderer Ziele des Antrags wird keine Genehmigung erteilen. Wenn Sie mehrere Konten auf derselben Website haben, überprüfen Sie bitte die Namen und Konten des Arbeitsplatzes. Nach dem Entfernen des letzten Tags einer Website entfernt das System die Berechtigungen, die automatisch dem Tag hinzugefügt werden.
+
+::: {.callout-warning}
+**Speichern und ausführen**
+
+Webagenten können Web-Operationen direkt an das Ziel übermitteln. Die erste Praxis empfiehlt die Verwendung von nur gelesenen Testkonten, um unerlaubte Operationen eindeutig aufzuzeichnen. Geben Sie keine Passwörter, Validierungscodes oder Token in den Anruf.
+:::
+
+### Versuchen Sie ein Ziel zwischen den Stationen zu erreichen
+
+Beginnen Sie mit Lese-Nur-Zielen auf dem Testplatz. Verwenden Sie einen Selektor, um zwei Web-Tags einzufügen und passen Sie dann die folgenden Anweisungen an das tatsächliche Webseitenverzeichnis an.
+
+```text
+Öffnen Sie [Test-Workspace A] bzw. [Test-SaaS-Website B] um ihre jeweiligen Werbeverzeichnisse zu sehen.
+Der Titel der letzten Ankündigung für jede Platte. Die Seite wird so aufgezeichnet, wie sie war, als die Zeit angezeigt wurde.
+Die Website ist eine Sammlung interner Formulare, die anzeigen, von welcher Seite jede Aufzeichnung stammt.
+Wenn keine Ankündigung oder keine Frist vorliegt, beachten Sie bitte die Zusammenfassung. Nur interne Ergebnisse werden gespeichert.
+```
+
+Im folgenden Diagramm stehen die beiden roten Tags für die ausgewählten Standorte, und das Schieber-Ikon **2** neben dem zeigt an, dass zwei Zielressourcen autorisiert wurden. Die erste Praxis behalten **Lauf einmal.** und das Zielmodell und die Gedankenintensität werden standardmäßig verwendet. Das wählbare Modell hängt von [Genehmigung des verwendeten Modells AI](https://www.sa2web.com/docs/en/ai/platform) ab und die Intensität des Gedankens hängt von der Fähigkeit des Modells ab.
+
+![Das Cross-Site-Werttoggetarget wurde in zwei Webseiten-Tags eingefügt, und die Ausführungsmethode ist einmal ausführen](/images/v2/webagents-compose-en.png)
+
+### Füllen Sie die Annahmekriterien aus und starten Sie
+
+Klicken Sie auf das Schieber-Symbol unterhalb des Eingabefelds, um **Genehmigung, Normen und Haushalt** (Zugriff, Kriterien und Budget) zu öffnen.
+
+1. Überprüfen Sie, ob beide Teststätten ausgewählt wurden. Die von der Anforderung angeführten Websites können die Auswahl nicht direkt durch Entfernen des entsprechenden Tags stornieren.
+2. Schreiben Sie in **Annahmestandards** eine überprüfbare Anforderung für jeden Brief. Wenn das System leer bleibt, verwendet es die ersten 4.000 Zeichen des Zieltextes als Standard. Die längeren Ziele deuten darauf hin, dass die wichtigsten Kriterien separat aufgeführt werden.
+3. Es ist auch in englischer und französischer Sprache verfügbar. **Kontrollzyklus** Bleiben Sie leer und klicken Sie nach Prüfung des kumulativen Budgets. **Reden Sie die Ziele**. Wenn Sie nur einmal laufen möchten, bestätigen Sie, dass das unten stehende Eingabefeld immer noch nur einen Lauf zeigt.
+
+In diesem Fall können die folgenden drei Annahmekriterien verwendet werden.
+
+```text
+Die beiden Websites sind in derselben Reihe, jede mit einer Quellseite.
+Der Titel und das Datum der Seite sind erhalten, und das Datum des Posts wird nicht angezeigt.
+Schreiben Sie klar ohne Vorankündigung, schreiben Sie klar, wenn Sie nicht zugänglich sind, und raten Sie nicht, was in dem Inhalt steht.
+```
+
+![Zwei Websites wurden ausgewählt, die jeweils eine Reihe von Prüfresultatenstandards ausfüllen, wobei der Kontrollzyklus leer bleibt, wobei der unterste der kumulative Budget ist.](/images/v2/webagents-options-en.png)
+
+Nach dem Speichern suchen Sie nach Namen oder Nummern unter **Mein Ziel** (e.g. `GOAL-000001` ). Wenn Informationen zum ausgesetzten Ziel hinzugefügt, überprüft oder wiederhergestellt werden müssen, kann diese auf **Zu verarbeiten** reduziert werden: Der erste Schritt besteht darin, die Ergebnisse des Tests auf [Ausführung und Annahme](https://www.sa2web.com/docs/en/ai/webagents#activity) zu überprüfen und zu entscheiden, ob die Zyklusprüfung möglich ist.
+
+### Regeln für das Surfen in der Cloud
+
+Wählen Sie beim Auswählen eines Cloud-Browseres eine direkte Verbindung aus dem Webseite-Selector, eine Instanz eines verfügbaren Cloud-Browse-Proxy-Servers oder eines autorisierten isolierten Webbrowsers aus und füllen Sie die vollständige Startadresse HTTP oder HTTPS aus. In **Genehmigung, Normen und Haushalt** wird mindestens eine Eintragung **Regeln für das Surfen in der Cloud** ausgefüllt, eine für jede Zeile. Die Regeln verwenden den gemeinsamen Nenner.
+
+| Beispiel von Regeln | Gleiches Reichweite |
+| --- | --- |
+| `https://docs.example.com/notices/*` | Geben Sie den Weg an, der unter dem Host mit `/notices/` beginnt |
+| `https://*.example.com/news/*` | Abgleich von Subdomains und angegebenen Pfaden. Fügen Sie einen separaten Artikel hinzu, um `example.com` persönlich zu besuchen |
+| `*` | Alle Adressen HTTP oder HTTPS können vom System validiert werden. Die Regel muss in einer Zeile ausgefüllt werden. |
+
+Für ausgewählte Cloud-Browserrouten gelten die Regeln für die Cloud-Browse. Arbeitsplatz, Sprünge innerhalb von SaaS-Websites und internen Websites entlang von Site-Konfigurationen und Zugriff auf aktuelle Sitzungen.
+
+Zum Beispiel ist die Startseite `https://docs.example.com/notices/index.html` und die Detailsseite `https://docs.example.com/notices/18.html` und eine Regel in der folgenden Tabelle kann beide Seiten abdecken. Wenn Sie auf die Anzeige klicken, um auf den gleichen Host `/articles/18.html` zu springen, dann fügen Sie es separat `https://docs.example.com/articles/*` hinzu. Füllen Sie den Linker in **Cloud URL Regeln** aus und die Startadresse wird die spezifische Adresse weiterhin ausfüllen.
+
+![Die Regeln für das Cloud-Browsen erlauben nur Benachrichtigungswege unter docs.example.com](/images/v2/webagents-cloud-en.png)
+
+32 Regeln können höchstens ausgefüllt werden. In die Regeln dürfen keine Abfragensträngen oder Punkte aufgenommen werden. Wenn der Sprung abgelehnt wird, überprüfen Sie die Protokolle, Hosts, Ports und Pfade der tatsächlichen Landing-Seite und fügen Sie dann die erforderliche Reichweite hinzu.
+
+### Festlegung von Zyklen und Budgets
+
+Um die Ankündigung einmal pro Stunde zu überprüfen, klicken Sie auf die Uhr und füllen Sie **Kontrollzyklus** `60` aus, um zu bestätigen, dass der Ausführungsmodus alle 60 Minuten ändert. Bei der Erstellung neuer Ziele wird alle 60 Minuten das Wort "prompt" verwendet: Der Beginn der Wende wird auch den Zyklus identifizieren. Es wird empfohlen, nach dem Zusammenbau des Rades nur die neu hinzugefügten Ankündigungen hinzuzufügen, ohne dass die neu hinzugegebene Kennzeichnung des unveränderten Zylinders und die Angabe, ob eine erneute Ankündigung erforderlich ist, angegeben wird.
+
+| Haushaltspositionen | Wie man das versteht | Überprüfen Sie zuerst, wenn das Volumen hoch ist |
+| --- | --- | --- |
+| Runden | Die Anzahl der Ausführungen einer Aufgabe. Eine Runde kann mehrere Webseiten planen, lesen und überarbeiten | Wiederholte Tests, Anfragen, mehrere Websites einmal zu überprüfen |
+| Vorbild von Anrufen | Mehrfach angeforderte Modelle können gleichzeitig ausgeführt werden | Die Seite sucht nach dem Umfang, den Beurteilungsbedingungen und den Endbedingungen |
+| - - - - - | Manager und Web Agent teilen sich die tatsächliche Anzahl der zurückgegebenen Anrufe auf | Ob es sich um eine ganze Seite, ein langes Stück Papier oder eine große Menge Geschichte handelt |
+
+**Der kumulative Haushalt** Die erste ist die Verwendung des Rades. **Zusätzlicher Haushalt für jede Runde** Die Anzahl der Runden kann auf das Maximum der jeweiligen kumulierten Grenzwerte begrenzt werden. Die folgenden Zahlen sind nur ein Beispiel, wobei der tatsächliche Anfangswert vom Administrator zugewiesen wird.
+
+![Die kumulative Höchstzahl beträgt 32 Ausführungen, 128 Modellanrufe und 256000 Token, wobei jede Runde auf 8, 24 bzw. 48000 begrenzt ist](/images/v2/webagents-budget-en.png)
+
+Zum Beispiel wurden 32 zulässige Hinrichtungen 29mal verwendet. Auch wenn die neue Runde bis zu 8 Mal ist, sind nur noch 3 Mal übrig. Die ausgestellte Modellanfrage kann dazu führen, dass die tatsächliche Tokenverwendung die Grenze übersteigt. Die Zielsetzungen des Zyklus sind es, die Ergebnisse der noch gültigen Arbeit zu reproduzieren und die verfallenen oder fehlenden Arbeiten nach Bedarf zu ergänzen.
+
+### Senden von Mitteilungen und Anfragen zur Überprüfung
+
+Geben Sie `[[` in die Ziel- oder Ergänzungsnachricht ein, suchen Sie nach dem Empfänger nach Benutzernamen, Spitznamen oder Gruppenamen und wählen Sie **Mitteilungen senden** oder **Antrag auf Überprüfung** aus. Die Nachricht ist in der Anforderung klar geschrieben und ob es notwendig ist, auf die Überprüfung zu warten. Der Benutzer kann auch die Operation zuerst auswählen und dann nach dem Empfänger suchen.
+
+- **Mitteilungen senden** Der nächste Schritt ist eine normale Chatnachricht zu senden und weiterzumachen.
+- **Antrag auf Überprüfung** Eine Überprüfungskarte wird während der Sitzung erstellt. Je nach den Schritten der Überprüfung werden die Ergebnisse erwartet und der durch die Überprüfung verabschiedete Inhalt wird nach Genehmigung verwendet. Wenn sich die Ablehnung, die Frist oder die Genehmigung ändern, werden die Karte und die Ausführungsseite überprüft.
+
+Bitte nutzen Sie die Personen oder Gruppen, die für diese Inhalte berechtigt sind. Weitere Sitzungsberechtigungen und Benachrichtigungen finden Sie unter [In-App-Chat](18-chat.qmd) und [Mitteilung und Fehlerbehebung](18-chat.qmd).
+
+## Ausführung und Akzeptanz
+
+Öffnen Sie das neu gespeicherte Ziel und sehen Sie **Pläne und Arbeitsabschnitte** (Plan und Arbeit). Nachfolgend ist ein Beispiel für die Umsetzung dargelegt. Die Planung und Lesung des Arbeitsraums A ist abgeschlossen und die Website B läuft noch. Auf der rechten Seite ist das erste Rad zu sehen, das in drei Ausführungen und sieben Modellansprüchen verwendet wurde.
+
+![Die Ausführungsseite zeigt zwei der drei Aufgaben abgeschlossen, Website B läuft, und die rechte Seite zeigt die Runden und die kumulative Nutzung](/images/v2/webagents-exec-en.png)
+
+**Überprüfen Sie die Quelle und sehen Sie bei Empfang die Zusammenfassung.** Der erste Schritt besteht darin, zwei Webseiten zu starten, die die Kontrollseite, das Original und das Datum der Ankündigung sind. Wenn die Website B auf die Login-Seite zurückkehrt, wird das Konto zurückgesetzt. Der Benutzer kann das Log und die Benutzeroberfläche nicht ohne Benachrichtigung lesen und sollte die Logs separat aufzeichnen, um zu vermeiden, dass die Login als nicht aktualisiert falsch beurteilt wird.
+
+- **Pläne und Arbeitsabschnitte** Die erste Phase des Projekts wird die Planung, die Web-Betriebsführung, die interne Verarbeitung und die Überprüfung sein. Die Schritte sind die Anzeige der aufgezeichneten Werkzeuge, die Rückgabe und die Empfang von Informationen. Wenn das Modell den Gedanken Inhalt bereitstellt, der angezeigt werden kann, kann es im entsprechenden Modellanspruch angesehen werden. Klicken Sie auf **Aufmerksamkeit** um die zu bearbeitenden Schritte auszuwählen.
+- Wenn die Webseiten Schritte ausgeführt werden, erscheint eine Echtzeit-Vorsicht, wenn ein Arbeitselement erstellt wurde, das geteilt werden kann. Ziehen Sie die Rand-Anpassung, klicken Sie auf Vorschau, um eine geteilte Seite auf der neuen Tag-Seite zu öffnen. Senden Sie nur Links an Personen, die das Recht haben, die aktuelle Seite zu sehen.
+- **Ergebnisse und Beweise** Überprüfbare Quelle und Ergebnis. Die Felder, die Web-basierte Beweise erfordern, sollten auf der Originalseite aufbewahrt werden. Um eine Zusammenfassung, Umschreibung oder Formattung in eine nachfolgende Lieferanfrage zu verfassen, kann das System die ursprünglichen Beweise behalten und das Ergebnis dann verarbeiten.
+- Wenn Sie eine Webseite schreiben, die explizit angefordert wird, überprüfen Sie die Antwort der Website für diesen Schritt. Wenn Sie eine Überprüfung veröffentlichen möchten, schreiben Sie bitte auf, welche Seiten Sie besuchen, welche Felder Sie überprüfen und wie Sie sie beenden, wenn sie nicht verfügbar sind. Wenn Sie eine Rückkehrunsicherheit oder ein Fensterbruch auftreten, überprüfen Sie den tatsächlichen Status der Zielstelle und entscheiden Sie, ob Sie es wieder tun möchten. Die gesendet, veröffentlichte oder eingereichte Inhalte werden auf der Zielwebsite aufgezeichnet. Wenn Sie sich zurückziehen müssen, verarbeiten Sie es bitte am Zielort.
+
+Nach dem Schließen der Benutzertag-Seite kann die Admin-Schnittstelle weiterhin abgestimmt werden. Webseiten funktionieren mit Browser-Instanzen und effektiven Sitzungen. Wenn die Instanz offline ist oder neu gestartet wird, recycelt das System Ressourcen nach Betriebszustand und ordnet die wiederverwendbare Arbeit nach Wiederherstellungsbedingungen neu an. Öffnen Sie das Ziel wieder, um die Aufzeichnungen und die Nachverfolgung zu sehen.
+
+## Fügen Sie Anfragen hinzu, pausieren und stoppen
+
+| Aktion | Wie man sie verwendet |
+| --- | --- |
+| **Nach der nächsten Runde** (Verfolgung) | Im Lauf wird die Nachricht als Ergänzung gesendet, die nach der aktuellen Runde standardmäßig sortiert und über dem Eingabefeld angezeigt wird. Nach Abschluss des einmaligen Ziels können zusätzliche Anforderungen unter das ursprüngliche Ziel eingegeben werden, wobei die Ergebnisse der vorherigen Runde kombiniert werden, um die nächste Runde zu starten. Die Folge der ergänzenden Anforderungen für die Zielsetzungen wird bei der späteren Planung behandelt. |
+| **Anpassung des Stromschraubers** (Steer) | Klicken Sie auf die Nachricht, die neben der Zusatznachricht **Anpassung des Stromschraubers** behandelt werden soll. Nachdem der aktuelle Arbeitsposten zurückgezogen und die Liste veröffentlicht wurde, reorganisiert das System die unfertigten Arbeiten nach neuen Anforderungen unter Berufung auf überprüfte Ergebnisse. |
+| **Wiederverfahren wie ursprünglich vorgesehen** | Nach Erreichen des einmaligen Ziels wird eine neue Runde wie auf der Detailsseite angefordert geöffnet. Historische Aufzeichnungen und der verbleibenden kumulativen Haushalt |
+| **- Ich bin sofort dran.** | Das zyklische Ziel kann im Voraus von der Detailsseite ausgelöst werden, während Sie auf die nächste Prüfung warten |
+| **Aufgeschaltet / wiederhergestellt** | Nach der Suspendierung nicht weiter. Nach Abschluss der Zulassung, des Haushaltsplans oder der Information kann sie in einem zulässigen Wiederherstellungszustand fortgesetzt werden |
+| **Haltet die Aufgabe eines Web-Agenten AI auf** | In **Pläne und Arbeitsabschnitte** wird eine Web-Aufgabe abgehalten. Weitere unabhängige Schritte sind noch offen |
+| **Haltet das Ziel auf** | Beenden Sie den Nachfolgeplan des Ziels und beantragen Sie unterwegs einen Rückzug. Eine Kopie kann mithilfe von **Kopie das Ziel** erstellt werden, wenn eine Aufgabe nach demselben Antrag zurückgesetzt werden muss |
+
+### Wie man den nächsten Schritt wählt
+
+- **Vergleichen Sie die Daten nach Ende dieser Runde**. Die neu veröffentlichten Ankündigungen zeigen, welches Update an die Website gesendet wird. Halten Sie den Dampf in der nächsten Runde und lassen Sie das Rad zuerst die Sammlung beenden.
+- **Found the wrong round of the exam**. Schicken Sie eine Nachricht, um die Systemankündigung zu sehen, überspringen Sie den Marketingkampagnenlink und klicken Sie auf den Link neben der Warteschlange nach der aktuellen Konstruktion. Die abgeschlossenen Webseiten werden daher nicht widerrufen.
+- **Adding a third site**. Zusätzliche Nachrichten können sich nur auf Websites beziehen, die von dem aktuellen Ziel autorisiert wurden. Bei der Erweiterung verwenden Sie die Vorlage, um die Vorlage zu ändern oder die Zielvorlage zu kopieren, um die Website, den Zyklus und das Budget erneut zu überprüfen. Die Kopie läuft unabhängig und erfordert eine erneute Bestätigung der Genehmigung, ohne die Ergebnisse der ursprünglichen Ziele zu erben.
+- **Kann später weitergehen**. Zuerst pausieren und warten Sie auf das Ende der Operation. Das Ziel kann nicht wiederhergestellt werden, nachdem es gestoppt wurde.
+
+Das Zielwort ist 12.000 Zeichen oder mehr, während die Ergänzung 4.000 Zeichen oder weniger erfordert.
+
+## Verwaltung und Überwachung
+
+Geben Sie die Admin-Schnittstelle **AI Management → WebAgents Management** ein. Jeder Block verwendet unabhängige Administrator-Rollenberechtigungen.
+
+| Schlagzeilen | Rollenberechtigungen | Ausführbare Verwaltungsvorgänge |
+| --- | --- | --- |
+| **Liste der Ziele** | WebAgents Verwaltung | Wählen Sie nach Benutzer ID und Status. Zugriff auf detaillierte Arbeitspunkte, Ausführung von Verlauf- und Verwaltungsunterlagen, Aufhebung oder Einstellung von Zielen nach Bedarf |
+| **Konfiguration des Manager-Agenten** | Konfiguration des Manager-Agenten | Festlegen Sie den Standardhaushalt für neue Ziele, die Anzahl der Vorschläge für jeden Plan, die Höchstzahl der Fehler für jeden Arbeitspunkt und fügen Sie für jede Stufe zusätzliche Anweisungen hinzu. Die neue Akquisition verwendet die neueste Strategie nach der Veröffentlichung |
+| **Geteilte und geteilte Listen** | Einstellungen für die Ausführung von Agenten | Ändert oben auf **Konfiguration des Manager-Agenten**. Namen und Namen werden mit dem Handheld-Agent, Workflow-Agent und pünktlichen Aufgaben geteilt. Nach der Verringerung der Quote wird die allmähliche Freisetzung der Besatzung umgesetzt. |
+| **Agent, der Überwachung durchführt** | Agent, der Überwachung durchführt | Siehe die Anzahl der Bewohner und die Anzahl der Bewegung, die zu erwerbenden Arbeiten, die Gesamtzahl der Online-Instanzen, die Sicherung und **Erfüllung und Wiederherstellung von Aufzeichnungen**. Überwachung der aktuellen Seiten etwa alle 15 Sekunden |
+
+Die Zielliste, die Zieldetails sowie die Ausführungs- und Wiederherstellungsunterlagen können auf 10, 20 oder 50 Elemente pro Seite umgestellt werden. Bei der Ansicht der Aufzeichnung werden die Zielnummer, die Arbeitsnummer und die Laufnummer verwendet, um die Schritte zu sehen, die der Benutzer sieht.
+
+## Häufig gestellte Fragen
+
+| Symptome | Was zuerst überprüfen |
+| --- | --- |
+| Ich kann kein Menü für WebAgents finden oder die Seite Grau verwalten | Ist das Gateway AI aktiviert? Benutzer müssen sowohl AI Agent als auch WebAgents Berechtigungen haben. |
+| Websites können nicht ausgewählt werden, Seitenschritte können nicht angeordnet oder angemeldet werden | Überprüfen Sie die Benutzergruppenberechtigung, ausgewählte Proxy-Server oder Isolierrouten, Online-Browser-Instanzen, geteilte Namen und Login-Status von Webseitenkonten |
+| Aufforderung zur leeren oder nicht abgestimmten Adressregeln für Cloud-Browse | Die neuen Regeln, Protokolle, Hosts, Ports und Pfade werden überprüft. Verwenden Sie einen Webseiten-Selector, um die tatsächliche Route und die Startadresse zu bestätigen |
+| Nicht-Einsendung oder Annahme von Ergebnissen | Der Versagensschritt besteht darin, fehlende Felder oder Beweise zu überprüfen. Das Format der zu zitierenden Felder, die Ursprungseite und die Daten, Währungen, Einheiten usw. Rationalisieren Sie unnötige Felder und schränken Sie den Suchbereich ein |
+| Ein Hinweis auf kumulativen oder erschöpften Haushalten | In der Ausführungsübersicht sehen Sie sich die kumulative und aktuelle Rädernutzung an, bestätigen Sie die Ablaufzeit der Ausführungszeiten, rufen Sie das Modell oder das Token an und passen Sie sich in **Haushaltsvorgaben** an. Die Modellverwendung des Manager-Agenten und die Web-Schritte sind beide im Zielländungsbudget enthalten. |
+| Schnell zur Einladungs-Modell-Anrufsgrenze | Die derzeitige Grenze beträgt 128 Anrufe pro Run. Zuerst verringern Sie den Aufgabenbereich des gleichen Schrittes, notieren Sie Standort und Stoppbedingungen und setzen Sie dann die Ausführung wieder auf |
+| Vorübergehend keine Fortschritte oder Risiko einer erneuten Einreichung nach Neustart des Falles | Die alten und nachfolgenden Betriebsvorgänge des gleichen Arbeitspostens in **Erfüllung und Wiederherstellung von Aufzeichnungen** werden kontrolliert. Die Überprüfung der Website und der tatsächliche Inhalt der schriftlichen Aktion wird vor der Entscheidung überprüft, ob die Website wiederhergestellt oder restauriert wird. |

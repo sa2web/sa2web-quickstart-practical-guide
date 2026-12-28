@@ -1,0 +1,318 @@
+# Configurar sites públicos e internos {#sec-sites-inner-sites-config}
+
+## Faça uma mudança que possa desfeitar
+
+Esconde uma dica útil no local de ensaio no capítulo 3. Este exercício permite confirmar onde, quando e como as regras são instaladas. Por favor, selecione um local de ensaio independente para evitar a alteração da entrada que outros utilizam.
+
+1. Abra a página de exercícios como Alice. Confirme que a ajuda aparece sob o campo de pesquisa e que B200 apresenta «Em trânsito».
+2. No painel de controle, abra a "Configuração do site" do site e note as regras de controle de ocultação da página original. Adicione uma regra nos passos deste capítulo "Cobrir e remover controles de página". Preencha o endereço da página de prática, selector `.help-banner`.
+3. Depois de guardar, reentrada no portal. A solicitação de ajuda deve desaparecer e a consulta B200 deve voltar ao resultado original. Se a caixa de consulta também desaparecer, verifique se o formulário inteiro ou o recipiente externo foram selecionados incorretamente.
+4. Apenas remova as novas regras adicionadas e salva-as. Volte a entrar, confirmando que a chamada de ajuda reapareceu.
+
+Se utilizar o seu próprio local de ensaio, substitua elementos não críticos que possam ser verificados no local. Os controles ocultos só afetam a exibição e as permissões de operação de negócios ainda precisam ser definidas no sistema-alvo.
+
+Em **Gestão do site → Lista de sites** encontrar já [Criado site](03-saas-browser.qmd) e clicar na guia de configuração da página web da página. Primeiro verifique o nome e endereço do site no topo da página, e depois mude as definições. As definições de nível do site podem afetar várias contas usando o mesmo site e espaço de trabalho.
+
+Este artigo usa os sistemas de ordem `Orders` como exemplo, demonstrando como fazer com que os componentes de login sejam carregados normalmente, escondendo banners de ajuda das páginas de ordem e adicionando-os antes do título da página `[Orders]`. Os nomes de domínio, os endereços do servidor do agente e os elementos da página na captura de ecrã em inglês são exemplos, por favor, substituí-los por sites reais.
+
+## Selecionar para configurar a entrada
+
+| Conteúdo a modificar | Introdução |
+| --- | --- |
+| Nome do sítio web, endereço de login, classificação, espaços de atualização ou separação de contas de desktop móvel | [Lista de sites → Edição](03-saas-browser.qmd) |
+| Comportamento de acesso ao site inteiro, controles de página, scripts e servidores proxy | Lista de sites → Configuração do site |
+| Um servidor proxy, palavra ou script sensível que classifica uma conta | [Lista de sites SaaS → Gerenciamento da classificação de contas](https://www.sa2web.com/docs/en/admin/saas#account-types) → Configuração de classificação de conta |
+| Configure uma única conta de negócios ou espaço de trabalho | [Lista de sites SaaS](https://www.sa2web.com/docs/en/admin/saas#accounts) ou [Lista de espaços de trabalho](05-multi-account.qmd) na linha correspondente do cilindro de configuração do cilindro |
+
+Por exemplo, todos os serviços ao cliente devem esconder o mesmo banner útil, e as regras podem ser adicionadas ao nível do site. Se apenas uma categoria de conta precisar usar um servidor proxy designado, verifique primeiro a configuração dessa categoria. Para a autorização de entradas e grupos de utilizadores para sistemas inter-network das empresas, ver [Sites internos](06-inner-sites.qmd):
+
+## Passo de operação
+
+1. Registrar a configuração original e ajustar uma configuração no local de ensaio. As regras de filtragem de anúncios também devem ser geridas com regras de bloqueio de anúncios e permissões de filtragem do menu.
+2. Ajustar o comportamento de exibição e acesso nas definições básicas. Windows, ficheiros, ecrã, cabeçalhos de solicitação, controles de página e Script são necessários para abrir a guia Configuração Avançada.
+3. Editar definições de classe de lista, ao adicionar o botão de guia adicionar de guia correspondente, editar a guia já existente ao clicar na guia guardar na área de edição de Script. Confirme que a lista está atualizada e clique na guia Guardar definições na parte inferior da página.
+4. Depois de ver o prompt de sucesso guardado, feche a página original e reabra o site a partir da frente do utilizador. Verificar os logins, saltos e modificações das operações envolvidas.
+
+## Configurações básicas
+
+O sistema de encomenda abaixo permite nomes de contas escondidos, blocos de anúncios e marcas de água claras, mantendo a capacidade de copiar, imprimir e editar. O serviço de atendimento ao cliente ainda precisa copiar os números de pedidos, procurar pedidos e preencher notas, e é recomendado que o utilizador médio realize estas operações uma vez antes de decidir se aumentar as restrições.
+
+![O sistema de pedidos é configurado para permitir o bloqueio de anúncios, exclusões de nomes de domínio e marcas de água claras](/images/v2/site-config-basic-en.png)
+
+| Configurações | Utilização e verificação |
+| --- | --- |
+| Ativar simuladores, simular marcas de navegadores | Você pode selecionar Google Chrome, Microsoft Edge, Opera ou Vivaldi. As marcas selecionadas selecionarão automaticamente "Activar o Simulador". |
+| Se acessar apenas versões de desktop, modelos de dispositivos móveis | Selecione os dispositivos de desktop e móveis conforme exigido pelo site, verifique a página de login, a navegação e o layout do formulário, respectivamente. |
+| Nome de conta oculta, encriptação URL | Indicação do nome da conta e do endereço do sítio de origem, respectivamente. Uma vez que o URL é habilitado, ainda são necessários permissões de grupo de utilizadors e direitos de acesso ao site empresarial. |
+| Água limpa, água escura | Aberto por site. Use contas de acesso reais para verificar o efeito de exibição. |
+| A cópia, a impressão e a edição são proibidas | Restringir a operação correspondente, respectivamente. Depois de ativar a edição desativada, concentre-se na verificação de login, pesquisas e preenchimento de formulários. Quando necessário para verificar o conteúdo, ver [Prevenção da perda de dados (DLP )](17-dlp.qmd). |
+
+### Bloqueio de anúncios e exceções
+
+Instale a regra de filtragem em [Configurar → Regras de bloqueio de anúncios](https://www.sa2web.com/docs/en/admin/adblock) e selecione "Activa a intercepção de anúncios" na configuração do site. O interruptor define o valor padrão da página inicial, que os utilizadors podem ajustar separadamente no menu do navegador. As janelas abertas sem definições de auto-coberta também receberão alterações no valor padrão.
+
+A exceção à regra de bloqueio de anúncios é preencher um nome de hospedeiro em cada linha. `example.com` Apenas combina com o host, `*.example.com` enquanto cobre o host e seus subdomínios. Se o componente de login ou de pagamento não puder ser carregado, verifique se o host correspondente foi filtrado e decida se deve adicionar uma exceção.
+
+Por exemplo, a página de encomenda é normalmente exibida, mas o componente de login incorporado é em branco. Confirmar que o componente foi carregado a partir do `https://login.example.com/widget` e filtrado por publicidade, preencher a caixa de exceção `login.example.com` e omitir os protocolos e os caminhos. Depois de guardar a página de configuração, reabrir a configuração, verificar se as exceções ainda estão na lista e testar os utilizadors para verificar o login e voltar sem precisar ajustar a intercepção do anúncio separadamente.
+
+## AI definições relacionadas
+
+- **Compartilhar cache de tradução de página** Desligado por padrão. Após a abertura, os utilizadors do site podem copiar o mesmo texto e o servidor o armazenará por 90 dias. Abre apenas para sites adequados para compartilhamento de conteúdo. Clique no botão para remover o cache de tradução compartilhada e confirme que a tradução compartilhado de todos os idiomas deste site será imediatamente removida, enquanto o cache pessoal no navegador do utilizador permanece. Veja [Tradução na web](https://www.sa2web.com/docs/en/ai/browser#cache).
+- **AI Configurações de localização** Nome de atributo aberto necessário para complementar a correspondência local CSS ou XPath. O primeiro passo é abrir o nido de atributo de posicionamento aninhado e adicionar `data-section` conforme desejado, separado por uma linha ou vírgula. O número máximo de entradas é de 64, cada uma com um máximo de 80 caracteres. O nome da propriedade começa com uma letra ou letra menor, e o resto dos caracteres pode ser usado com letras, números, letras menores, pontos, iniciais e anexos. Não deve ser utilizado com um nome que comece com `value` `srcdoc` ou `on`. Os atributos adicionais não serão automaticamente adicionados à imagem do modelo. Veja [Localizadores de elementos](https://www.sa2web.com/docs/en/ai/agent#locators).
+
+### Como preencher o atributo de localização
+
+Suponha que a lista de encomendas e os detalhes de encomenda contenham uma cadeia de botões e que a região onde o botão de página está localizado tenha uma propriedade estável `data-section="order-detail"`. Abre **Atributos de localização embutidos** Verifique a lista embutida. Se esta propriedade não estiver na lista, preencha a caixa de entrada acima `data-section`. Após guardar e reabrir o sítio, verifique se o localizador pode distinguir entre as duas regiões.
+
+![Adicionar propriedades de secção de dados ao localizador AI e desbloquear uma lista de propriedades incorporadas](/images/v2/site-config-ai-en.png)
+
+O nome da propriedade está preenchido. Um selector CSS completo como este é usado ao combinar botões na área detalhada de um script de página. `[data-section="order-detail"] button`.
+
+## Servidor de proxy, fuso horário e acesso ao site
+
+Selecione o modo proxy após habilitar o proxy. Selecione o `fixed_servers` quando o abrir pela primeira vez. Excluir as definições de proxy do formulário atual. Por favor, confirme se deseja remover este proxy do site antes de salvá-lo.
+
+| A Agência | Métodos de configuração |
+| --- | --- |
+| `direct` | Use a ligação direta. |
+| `system` | Servidores proxy de sistema que executam ambientes usando navegadores. |
+| `auto_detect` | Detecção automática da configuração do agente. |
+| `pac_script` | Preencha o acessível PAC Script URL para instâncias do navegador. |
+| `fixed_servers` | Preencha o servidor proxy, por exemplo, `http://proxy.example.com:8080`. Suporta HTTP, HTTPS e SOCKS5. Preencha o nome de utilizador e a palavra-passe quando for necessária a autenticação e ajuste a lista de servidores proxy conforme necessário. |
+
+### Acesso a sistemas de encomendas utilizando um servidor proxy fixo
+
+Suponha que o sistema de encomendas precise de acesso através do servidor proxy da empresa e que o portal interno `intranet.example.com` precisa ser conectado diretamente.
+
+1. Selecione `fixed_servers` na opção Ativação de Proxy. Preencha o `http://proxy.example.com:8080` no **Servidor de proxy**.
+2. Em **Lista de passagens** Encher o `intranet.example.com`. Quando o servidor proxy solicita certificação, as credenciais dos servidores proxy são preenchidas separadamente nos campos de nome de utilizador e palavra-passe.
+3. Guardar e reinserir o sistema de encomendas, fazer o registo completo, fazer pedidos e baixar anexos. Verifique o nome de domínio da ordem no registo do servidor proxy, acesse o portal interno e confirme que está conectado como esperado.
+
+![Endereços fixos de servidores de agentes, ignorando listas de servidores de agente e campos de autenticação de servidores de operadores independentes](/images/v2/site-config-proxy-en.png)
+
+Se a página de login puder ser aberta, mas estiver à espera de ser enviada, verifique o serviço de login, as páginas de back-jump e os recursos estáticos para ver se diferentes nomes de domínio são usados. Cada um dos domínios deve ser confirmado pelo servidor proxy para ser acessado ou conectado diretamente, e ajustado em torno da lista.
+
+### Zona horária, comunicação e acesso trans-estação
+
+- **Configurações de fuso horário** Apoio à busca em cidades ou regiões e reset para fusos horários locais. Data e hora na página revisada.
+- A comunicação do WebRTC nas páginas desativadas no **O WebRTC é configurado** controla a comunicação da web e exibe um campo de lista branca quando aberto. Os sites que dependem de chamadas de áudio-vídeo devem ser testados primeiro.
+- **Palavras sensíveis escondidas** Suporte para cada linha para inserir uma palavra, e clique no botão para adicionar palavras sensíveis. **Lista de bloqueados URLs** Usado para adicionar endereços que precisam ser bloqueados. O objetivo a ser examinado e a página normal a ser mantida são verificados simultaneamente durante o ensaio.
+- **Sites de terceiros** Você pode definir o padrão para converter automaticamente cookies de sites de terceiros ou adicionar manualmente URLs. Logins de terceiros modificados, back-bounce autorizados e novos links de janela verificados.
+
+## Alta configuração
+
+A tabela a seguir lista os valores iniciais dos formulários de interface de administrador quando os campos correspondentes não são salvos. O site já está disponível, por favor atualize-o para as definições reais após o upload.
+
+| Configurações | Valores e explicações iniciais |
+| --- | --- |
+| Nova janela | Ativação por defeito, mais de 20000 milissegundos, e número máximo de janelas é de 3. Verifique o pop-up e rebote quando várias janelas estiverem conectadas. |
+| Descarregar e carregar | O padrão é "download restrito". O tamanho máximo de upload é de 2147483648 bytes (2 GiB) e a transmissão real também é restringida por sites e gateways de empresas. |
+| Paste | O comprimento máximo de texto a colar é de `2097152` e o comprimento máximo de ficheiro a colar é `20971520`. Testar texto e colar ficheiro, respectivamente. |
+| Método de transmissão de ecrã | Pode escolher WebRTC, True Color ou Rich Color. A cor padrão Rich é 0 milissegundos. O WebRTC não exibe os campos de intervalo quando selecionados. |
+| Reuniões e páginas | Por padrão, ative a guia sessão de sessão e a guia URL mudança de evento, e desligue a guia de vídeo para suportar a guia. Após a modificação, verifique o log-out, reinserir e entrar na página. |
+| Desativar CSP | Desligado por padrão. Abrir políticas de segurança de conteúdo que afrouxem os sites e os utilizem apenas após confirmar problemas de compatibilidade e avaliar o seu impacto. |
+
+### Verifique as janelas e restrições de ficheiro
+
+![Novos tempos de saída de janela em configuração de alto nível, número máximo de janelas, limite de download, limite de upload e colagem e definições de Canvas](/images/v2/site-config-advanced-en.png)
+
+- **Log in to the pop-up window**. A partir da página de envio de pedidos, observe se a página de login foi aberta ao mesmo tempo, confirma a página e a página de detalhes. Se puder continuar depois de fechar uma janela antiga, priorizar o número máximo de janelas. Se a janela estiver aberta, mas demorar mais para voltar, verifique a configuração do tempo de saída. No diagrama, o `20000` milissegundos é 20 segundos.
+- **Faça o upload do anexo**. Para definir o limite superior de 10 MiB, preencha o byte `10485760` no tamanho máximo de upload da cadeia. Verificar os ficheiros de ensaio de 9 MiB e 11 MiB, respectivamente, e verificar as limitações do sistema de negócios e do gateway.
+- **Attachments**. Após o sucesso do upload usando o selector de ficheiros, coje o mesmo ficheiro do clipboard. Só quando a pasta falhar, verifique o comprimento máximo do ficheiro da pasta. O comprimento máximo do texto a colar é o comprimento máximo do mesmo.
+
+### Página ocultar e remover controles
+
+Por exemplo, um banner útil para uma página de ordem oculta é usado para preencher o correspondente URL `https://orders.example.com/orders/` na caixa de controle oculta na página e inserir o selector `.help-banner`. Clique no botão para adicionar a guia selector, então clique no botão de adição de controles ocultos e, finalmente, salve a configuração do site.
+
+Na tabela abaixo, foram adicionados `.help-banner` Selectores à lista. Clique em **Adicionar controle de ocultação** para confirmar que o endereço e o selector estão na seguinte lista de regras.
+
+![O caminho de encomenda e o selector de banner de ajuda preenchido, aguardando regras de controle ocultas adicionadas](/images/v2/site-config-hide-en.png)
+
+Depois de ser salvo e aberto `https://orders.example.com/orders/123` Confirme que o banner foi escondido e os detalhes do pedido ainda estão operacionais. Abra outro diretório no mesmo site e confirme que não há erro em ocultar o elemento com o mesmo nome. Se quiser restaurar o banner, excluir as regras correspondentes da lista de regras de controle ocultas e reabrir a página depois de salvá-la.
+
+A página de rolagem remove o rolagem de controle usando as mesmas etapas de configuração, mas remove o elemento correspondente, o que pode afetar o Script que depende do elemento. Os controles de página só alteram a apresentação da página, e as permissões de operação de negócios ainda devem ser controladas pelo site-alvo.
+
+## Configuração do script
+
+A camada de configuração JavaScript de uma página de configuração de site é usada para adicionar um conjunto de regras de Script ao site-alvo. Cada script é executado de acordo com o correspondente URL e tipo de script quando o sistema do navegador acessa o site alvo.
+
+| Campo | Tipo | Descrição |
+| --- | --- | --- |
+| `name` | linha | Nome do script, sugerido usando um formato hash de versão de uso da web, como `crm-login-v1`. |
+| `url` | linha | Correspondente com o URLs. A cadeia vazia corresponde a todos os endereços e sugere que o ambiente de produção seja escrito com a maior precisão possível. |
+| `pageScript` | Boolean | Se usar Script para páginas. Após o script ser aberto, ele pode ser executado em um ambiente de página e usado `window.api`. |
+| `sseScript` | Boolean | Se utilizar o SSE / WebSocket Script. Só quando o `pageScript = false` for exibido e eficaz. |
+| `selector` | linha | Condições para a execução do script de página. Somente quando a página coincide com o selector CSS ou XPath é executado o script depois de preenchido. |
+| `content` | linha | JavaScript Conteúdo do script. Diferentes valores de entrada e retorno para diferentes tipos de scripts. |
+
+### Exemplo: Adicionar tags ao título da página de encomenda
+
+Quando vários sistemas de negócios são abertos simultaneamente, o serviço ao cliente pode adicionar um prefixo ao título da página de encomenda para facilitar o reconhecimento das janelas. Primeiro confirmar que a página de encomenda está incluída `.main-panel`, em seguida, abrir a guia Configuração Avançada para encontrar a guia Configurações JavaScript.
+
+1. Preencha o nome do script `orders-title-v1` e combina o URL para preencher o `https://orders.example.com/orders/`.
+2. Selecione "Script de página" e preencha o `.main-panel`. Coloque o seguinte código no script para evitar prefixos repetidos.
+
+```js
+if (!document.title.startsWith('[Orders] ')) {
+  document.title = '[Orders] ' + document.title;
+}
+```
+
+![Adicionar ordens-título-v1 páginas Script, limitar os caminhos de ordem e selector do painel principal](/images/v2/site-config-script-en.png)
+
+3. Clique no botão para adicionar o botão na área de Script (Adicionar). Verifique o nome, endereços de correspondência, tipos de script e selectores na lista abaixo. Quando as alterações ao Script já estiverem disponíveis, clique no botão Editar na página e salve o botão Editar no local de edição.
+4. Clique na parte inferior da página **Guardar Config**. Reinserir a página de detalhes do pedido, confirmando que o título aparecerá uma vez em `[Orders]` e abrir outros diretórios confirmando o nome inalterado.
+
+![Salve Config na parte inferior da página após adicionar Script à lista](/images/v2/site-config-save-en.png)
+
+Se quiser desativar temporariamente este ajuste, salve o conteúdo do script, apague o script da lista e salve a configuração. Reabrir a página de pedido para verificar o título.
+
+### PageScript
+
+Quando `pageScript = true`, o Script é executado como um script de página, adequado para o tratamento de DOM, formulários, cliques de botões, saltos de página, camadas de capa, leituras de dados do utilizador e melhorias de página.
+
+Comportamento operacional:
+
+1. O sistema de navegador acessa a página-alvo.
+2. O sistema é iniciado em páginas e acessível em iframe `window.api`.
+3. Se configurado `selector`, apenas o selector pode executar o script quando os elementos são combinados.
+4. O script pode ser usado diretamente com `api.config`, `api.user`, `api.dom`, `api.utils` e `api.header()`. API [Escrito API](14-script-api.qmd) completo.
+
+Exemplo: Espere até que os elementos apareçam e esconda a área de anúncio e leia a configuração do produto.
+
+```js
+await api.utils.wait(
+  () => !!api.dom.querySelector(document, '.main-panel'),
+  10000,
+  200
+);
+
+const envName = api.config.envName || 'default';
+console.log('current env:', envName);
+
+const banner = api.dom.querySelector(document, '.ad-banner');
+if (banner) {
+  banner.style.display = 'none';
+}
+```
+
+### SSE e WebSocket Script
+
+Selecione o script da página e selecione o script SSE /Websocket. A correspondência URLs apontará para interfaces de fluxo de eventos ou endereços de conexão WebSocket. O motor usa a primeira regra de correspondência, **- Ao mesmo tempo.**, para executar o código a preencher, e pode ler `data`, `url` e `type`. Preencher directamente o corpo da função, sem utilizar o `await`.
+
+| Cenário | Dados recebidos pelo roteiro | O papel dos valores de devolução |
+| --- | --- | --- |
+| SSE | Um clip de texto de dados de mensagens de evento ou de busca `text/event-stream` | Retorna o texto após o processamento. Mantenha separadores de eventos para evitar perturbações no formato do fluxo. |
+| WebSocket enviado | `type` Para os dados `send` e `data` a enviar | Retorna o valor ao método original de envio, retorna quando não modificado `data`. |
+| WebSocket recebimento | `type` para `message` e `data` para as mensagens recebidas | O script lê mensagens e os valores de devolução não substituem os dados recebidos pela página. |
+
+Por exemplo, apenas a interface SSE correspondente substitui o texto de ensaio e o resto dos dados retorna como estava.
+
+```js
+if (type === 'send' || type === 'message' || typeof data !== 'string') {
+  return data;
+}
+return data.replace('old text', 'new text');
+```
+
+### Interface comum para interceptar Script
+
+Quando `pageScript = false` e `sseScript = false`, Script é usado para interceptar respostas de interface normais. O sistema usa a primeira interface de correspondência URLs para escrever a resposta em script.
+
+Formulario de execução de script:
+
+```js
+async (data, api, url, window, log) => {
+  // content The content of the script
+}
+```
+
+| Introdução | Tipo | Descrição |
+| --- | --- | --- |
+| `data` | linha | Corpo de resposta original. |
+| `api` | Objeto | Escrito API, estrutura ver [Escrito API](14-script-api.qmd). |
+| `url` | linha | Atualmente bloqueada a interface URLs. |
+| `window` | Objeto | O objeto de contexto acima que contém `windowUrl`, `responseHeaders` e `responseCode` não pode ser usado para operar a página DOM. |
+| `log` | Objeto | Ferramenta de registo de script. Evite registar credenciais ou documentos comerciais. |
+
+O valor de devolução deve ser uma nova cadeia de corpos de resposta.
+
+Exemplo: Reescrever a resposta de interface JSON.
+
+```js
+const obj = JSON.parse(data);
+obj.debug = true;
+obj.fromScript = url.includes('/api/');
+return JSON.stringify(obj);
+```
+
+### Compatibilidade com as regras URL
+
+`url` Os campos suportam as seguintes regras:
+
+| Código de escrita | Descrição | Exemplo |
+| --- | --- | --- |
+| `*` | Correspondem a todos os URLs | `*` |
+| `regex:<EXPRESSION>` | A correspondência URLs usando expressões regulares | `regex:/api/chat` |
+| `exact:<URL>` | Combinação precisa do total URLs | `exact:https://example.com/api/user` |
+| `script:<EXPRESSION>` | Executa a expressão usando a corrente URL como uma variável `url` | `script:url.includes('/api/')` |
+| Cintas comuns | Determine se o alvo URL começa com essa linha | `https://example.com/api/` |
+
+Recomenda-se que a produção do Script utilize caminhos precisos ou antebraços estáveis para minimizar o risco de afetar páginas e interfaces não relacionadas.
+
+### Tópico de pedido e Tópico de resposta
+
+O cabeçalho da solicitação e o cabeçalho de resposta na configuração do site são usados para gravar o cabeçalo especificado, e o script da página pode ser lido através do `api.header()`. Parâmetros completos veja [Escrito API](14-script-api.qmd).
+
+Usar passos:
+
+1. Adicionar o nome do cabeçalho da solicitação que deve ser registado ao cabeçalho do pedido, por exemplo, `accept-language`.
+2. Adicionar o nome do cabeçalho de resposta que precisa ser gravado ao cabeçalho da resposta, por exemplo `content-type`.
+3. Guardar a configuração e acessar o site-alvo através do sistema do navegador.
+4. Leia o guião da página.
+
+```js
+const language = await api.header('accept-language', true);
+const contentType = await api.header('content-type', false);
+```
+
+Nota:
+
+- O nome do cabeçalho é alterado para texto pequeno quando lido.
+- Só o cabeçalho configurado e realmente passado pelo sistema do navegador pode ser lido.
+- A cabeça de resposta pode ser uma matriz de string, e o script deve ser compatível com a matriz e os valores vazios.
+
+### Gramática de seleção
+
+Selectores de guião e selectores de controle de página suportam CSS e XPath.
+
+| Código de escrita | Descrição |
+| --- | --- |
+| `.button.primary` | Selector CSS. |
+| `xpath://div[@id="app"]` | Selector XPath. |
+| `.dialog:p` | Retorna elementos parentescos para os elementos correspondentes. |
+| `.dialog:p2` | Retorna o elemento matching ao elemento-mãe para os dois níveis superiores. |
+| `.header:bottom` | No método de limite de camadas, remova o elemento-alvo abaixo do limite. |
+| `.sidebar:right` | No método de limite de camadas, tome o limite direito do elemento-alvo. |
+
+## Exportação de plugins
+
+Clique no "Export Plugin" na parte superior da página, preencha o nome, a versão e as notas de opções e baixe `Name_VERSION.json`. • Exporte conteúdo do formulário atual, incluindo cabeçalhos de solicitações e cabeçalhos da resposta, listas de sites de terceiros, scripts, controles ocultos e excluídos, palavras sensíveis e escudo URLs.
+
+Por exemplo, depois de adicionar as regras ocultas e os títulos da página de ordem acima à lista do Script, preencha o nome `orders-ui`, versão `1.0.0` e explique ambos os usos na nota de rodapé. Depois de clicar no plug-in, o ficheiro baixado é chamado `orders-ui_1.0.0.json`.
+
+![Expor o plugin ordens-ui, preencher a versão 1.0.0 e usar instruções](/images/v2/site-config-export-en.png)
+
+Exportar todos os scripts e regras de controle do site atual para verificá-los. O conteúdo que ainda não foi adicionado à lista na caixa de edição não será exportado com os plugins. As alterações ao sítio web actual serão mantidas se forem exportadas.
+
+Exportar ficheiros não inclui todas as definições do site, como servidores proxy, fusos horários, simulações de navegador. Verifique os scripts e as palavras sensíveis antes da distribuição para confirmar que não há dados que não devem ser compartilhados. Métodos de instalação e gestão ver [Escrito e plugins](13-site-customization.qmd).
+
+## Verificação e depuração
+
+| Sintoma | Método de verificação |
+| --- | --- |
+| Invalida no armazenamento de instruções de localização | Verifique o número de propriedades, a duração e o nome da reserva. O selector CSS completo não é necessário para preencher o nome do atributo. |
+| Guardar controles ou Script não em vigor | Entre novamente na página de configuração e confirme que as regras foram adicionadas à lista. Verifique o URL real, tipo de script e selector, e depois reabra o site. |
+| Apenas alguns utilizadors no mesmo site têm problemas | Compare classificação de conta, configuração de conta ou espaço de trabalho. O bloqueio de anúncios também verifica se os utilizadors cobriram o valor padrão do site. |
+| Não consegue saltar depois de entrar | Verifique o servidor proxy, ignorando listas, bloqueando anúncios, bloqueando URLs, sites de terceiros e configurando novas janelas. |
+| Fluxo de interfaces ou eventos que apresentam anomalias | Verifique se várias regras correspondem ao mesmo endereço. As interfaces normais devem devolver a cadeia de resposta completa e o SSE precisa manter o formato do fluxo de eventos. |

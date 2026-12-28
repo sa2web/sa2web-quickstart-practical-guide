@@ -1,100 +1,306 @@
-# Quản lý User và Quyền hạn
+# Quản lý người dùng, vai trò và nhóm
 
-## Mục tiêu
+Giả sử Alice chuyển nhóm dịch vụ khách hàng, Bob vẫn cần nhận đơn đặt hàng. Nếu đơn đặt hàng của toàn bộ nhóm bị hủy bỏ trực tiếp, cả hai đều bị ảnh hưởng.
 
-Xây dựng hệ thống user, quản trị viên, vai trò, quyền hạn và nhóm để truy cập frontend và quản trị backend có thể được cấp quyền theo trách nhiệm.
+## Bài tập 1: Đưa vào của khách hàng từ Alice cho Bob
 
-## Tạo User
+Đặt trước [Chương 3](03-saas-browser.qmd) Nếu chưa có hai người dùng thông thường, hãy đọc các trang sau để tạo các trang của người dùng thông thường và các trang để tạo các phân nhóm.
 
-Đi đến:
+1. Nhớ các thành viên hiện tại của nhóm `Support` và các trang web và tài khoản được chọn trong "Saas Website".
+2. Vào Quản lý nhóm → Danh sách nhóm → Support → Người dùng. Chọn `bob`, bỏ chọn `alice`, lưu rồi mở lại danh sách để xác nhận. Giữ nguyên quyền SaaS của nhóm.
+3. Bắt cửa sổ kiểm tra và đăng nhập lại. Bob nên truy vấn A100 và Alice không thể nhìn thấy lối vào khách hàng. Nếu Alice vẫn có thể nhìn thấy, hãy nhấn bảng kiểm tra các nhóm khác của cô ấy.
+4. Theo các thành viên nhóm phục hồi đã ghi lại trước đó, một lần nữa xác nhận Alice có thể truy cập, Bob không thấy lối vào.
 
-```text
-Quản lý User > Danh sách User
-```
+Việc kiểm tra chứng minh được phép vào khi tái nhập. Nếu nhân viên có cửa sổ đang sử dụng, họ cũng cần phải kiểm tra riêng cho các cuộc họp đã diễn ra.
 
-Trang danh sách user hiển thị, như hình @fig-user-list.
+## Nguồn quyền phán quyết từ cửa
 
-![Sa2web user list](/images/user-list.png){#fig-user-list}
+| Hiện tượng | Kiểm tra trước | Phương pháp xác minh |
+| --- | --- | --- |
+| Người quản lý không thấy menu | [Vai trò và quyền hạn của người quản trị](https://www.sa2web.com/docs/vi/admin/users) | Tái tạo lại giao diện quản lý đăng nhập, xác nhận menu và nút hoạt động |
+| Người dùng không thể nhìn thấy SaaS | Nhóm thành viên và website | Định dạng xác minh từng bước trên cùng địa chỉ |
+| Workspace không có | WorkSpace quyền năng, quyền thực hiện thực tế, tình trạng trường hợp | Mở không gian mới và xác minh danh tính với tài khoản thành viên |
+| Không tìm thấy các node duyệt trên đám mây | Các tính năng duyệt web trong đám mây và phân phối các trường hợp đại diện hoặc cách ly | Mở menu nút trên trang đầu |
+| Trang web mở nhưng không thể viết | Quyền tài khoản trang web, giới hạn chỉnh sửa trang web [DLP](17-dlp.qmd) | Phản ứng với các gợi ý và thời gian sự kiện |
+| Khách truy cập được thêm nguồn lực | [Nhóm cộng tác mặc định](https://www.sa2web.com/docs/vi/admin/settings#collaboration-group) Và liên kết cho nhóm | Kiểm tra tất cả các nhập cảnh bằng test link |
 
-Danh sách user chủ yếu chứa hai loại user: user thông thường và user cộng tác. User thông thường có thể đăng nhập trực tiếp frontend Sa2web. User cộng tác được tạo tự động bởi liên kết cộng tác. Tên user của họ thường bắt đầu bằng `v` và họ không thể vào frontend Sa2web qua trang đăng nhập thông thường.
+## Làm thế nào nhiều nhóm ảnh hưởng đến quyền
 
-Nhấn **Thêm User** để mở hộp thoại thêm user, như hình @fig-add-user, và điền tên user, biệt danh, email, số điện thoại, mật khẩu, loại user và trạng thái.
+Khi quản lý điều khiển truy vấn quyền năng của một nhóm người dùng theo người dùng, chỉ có một nhóm trong nhóm có thể xem được quyền đó. Ví dụ, người dùng thuộc nhóm dịch vụ khách hàng và nhóm đào tạo, cả hai nhóm đều mở màn hình chụp, và xóa màn hình chụp của nhóm dịch vụ khách sạn và kiểm tra nhóm đào tạo. Đừng coi một chức năng không được chọn trong một nhóm là một sự từ chối đối với các nhóm khác.
 
-![Sa2web add user](/images/add-user.png){#fig-add-user}
+Các nguồn lực, chia sẻ thư viện, danh tính của trang web kinh doanh và các chiến lược an ninh cần được xác minh riêng biệt. Ngay cả khi được phép sử dụng một chức năng, nó cũng có thể không có nguồn lực cụ thể hoặc bị chặn bởi các chiến lược áp dụng.
 
-User thông thường có thể đăng nhập tại:
+## Phân bổ và thu hồi
 
-```text
-https://<sa2web-domain>
-```
+1. Các tài khoản được phân loại trong tùy chọn dịch vụ khách hàng thông thường. Các thành viên chỉ chịu trách nhiệm thực hiện tự động hóa kiểm tra quyền hoạt động riêng lẻ, cấp khả năng ghi lại và thiết kế theo yêu cầu. Các đại lý AI bên ngoài sử dụng [Tài khoản riêng](https://www.sa2web.com/docs/vi/admin/users#agent) và nhóm người dùng độc lập.
+2. Sau khi được lưu lại, các tài khoản trong nhóm và các tài khoản bên ngoài nhóm không được ủy quyền khác được kiểm tra một lần. Kiểm tra nhập cảnh, xác định thực tế và cho phép thực hiện các hoạt động.
+3. Khi chuyển nhượng hoặc rời khỏi công việc, kiểm tra tất cả các nhóm, vai trò của người quản lý, thiết bị cá nhân, liên kết hợp tác và các nhiệm vụ đang được thực hiện. Xóa thành viên không xóa tài khoản.
+4. Tái đăng nhập để xác minh cuộc họp mới, đồng thời kiểm tra các cửa sổ và nhiệm vụ đã có. Ngoài ra, bạn có thể đóng cửa sổ liên quan, tắt tài khoản hoặc tắt liên kết khi cần phải bị gián đoạn truy cập. Ghi lại thời gian thay đổi và xác minh kết quả.
 
-hoặc:
+## Bài tập 2: Giúp người quản lý duy trì người dùng
 
-```text
-https://<sa2web-domain>/app/login
-```
+Một quản trị viên kiểm tra điều khiển khác được tạo ra để tạo một vai trò riêng theo "Configuration Administrator and Characters" và chỉ cung cấp cho người dùng danh sách và thêm quyền cần thiết cho người dùng. Tài khoản quản trị viên đầu tiên xem danh sách người dùng và tạo một người dùng thử nghiệm tạm thời, sau đó kiểm tra xem tài khoản có thể truy cập vào menu quản lý trình duyệt không được ủy quyền không. Nếu có thêm menu, kiểm tra từng người quản lý liên kết các vai trò khác. Sau khi hoàn thành, tài khoản tạm thời bị tạm dừng bởi người quản lý trước đó.
 
-## Tạo Quản trị viên và Vai trò
+Dưới đây là một danh sách các bước cụ thể theo các đối tượng hoạt động.
 
-Đi đến:
+## Chọn loại tài khoản
 
-```text
-Quản lý User > Danh sách Admin
-Quản lý User > Danh sách Vai trò
-Quản lý User > Danh sách Quyền hạn
-```
+| Sử dụng cảnh | Tài khoản | Quản lý lối vào |
+| --- | --- | --- |
+| Nhân viên đăng nhập vào đầu người dùng, sử dụng trang web và Workspace | Người dùng thông thường | Quản lý người dùng → Danh sách người dùng |
+| Khách truy cập vào các dự án được chỉ định qua liên kết | Người dùng cộng tác | [Nội dung cộng tác và liên kết cộng tác](04-collaboration.qmd) |
+| Các đại lý AI bên ngoài, như Codex, OpenCode, Muse, vận hành các trang web thông qua `@sa2web/mcp`. | Người dùng của AI Agent | User Management → Danh sách Agent |
+| Configuration, User and Resources | Quản trị viên | User Management → Danh sách quản trị viên |
 
-Tạo vai trò theo trách nhiệm. Đừng để mọi quản trị viên dùng đặc quyền cao nhất lâu dài.
+Sau khi đăng nhập `https://<APP_DOMAIN>/admin/login`, tùy thuộc vào nhiệm vụ, chọn lối vào tương ứng. Nếu không tìm thấy một menu, hãy kiểm tra xem vai trò quản trị viên có quyền vào menu không.
 
-### Thêm Vai trò
+### Định rõ quyền nào được cấp
 
-Mở danh sách vai trò, như hình @fig-role-list. Nhấn **Thêm Vai trò**, nhập tên vai trò và lưu.
+Ví dụ: nhóm dịch vụ khách hàng: nhân viên Alice cần xem đơn đặt hàng, người quản lý Alex là người mở cửa cho nhân viên mới, một đại lý AI bên ngoài là người truy vấn đơn đặt hàng và liên hệ với nhân viên khi cần thiết.
 
-![Sa2web role list](/images/role-list.png){#fig-role-list}
+| Các vấn đề cần giải quyết | Vị trí định vị | Làm thế nào để xác minh |
+| --- | --- | --- |
+| Alice hoặc nhân viên AI có thể mở các trang web và tài khoản workspace nào | [Quản lý nhóm → Danh sách nhóm](https://www.sa2web.com/docs/vi/admin/groups) | mở danh sách mục tiêu của người dùng hoặc truy vấn Agent để kiểm tra danh tính kinh doanh của trang web |
+| Alex có thể mở những menu quản lý giao diện nào, có thể thêm người dùng hay không | [Danh sách vai trò, danh sách quyền hạn và danh sách người quản trị](https://www.sa2web.com/docs/vi/admin/users#admins-and-roles) | Sử dụng tài khoản của Alex để đăng nhập lại vào giao diện quản lý, xác minh menu và thực hiện hoạt động |
+| Ai có thể sử dụng các trò chuyện trên trang web, tìm kiếm liên lạc | [Cài đặt trò chuyện cho danh sách tài khoản](https://www.sa2web.com/docs/vi/admin/users#chat-permissions) | Kiểm tra tài khoản tìm kiếm và trò chuyện riêng tư |
+| Các nhân viên AI bên ngoài có thể gửi tin nhắn hoặc yêu cầu trợ giúp cho ai | [Danh sách đại lý → Hàm giao tiếp cộng tác](https://www.sa2web.com/docs/vi/admin/users#agent-chat) | Check list permissions and default receivers |
 
-### Thêm Quản trị viên
+Dưới đây là một đoạn chụp sử dụng giao diện tiếng Anh và dữ liệu ví dụ. Tài khoản, nhân vật và tên nhóm người dùng có thể được thiết lập theo yêu cầu của doanh nghiệp.
 
-Mở danh sách admin và nhấn **Thêm Admin**. Hộp thoại thêm admin xuất hiện, như hình @fig-add-admin. Điền tên user, mật khẩu, email, số điện thoại, trạng thái và vai trò được gán.
+## Tạo người dùng bình thường
 
-![Sa2web add administrator](/images/add-admin.png){#fig-add-admin}
+### Đền thông tin tài khoản
 
-### Quản lý Quyền hạn
+Nhập vào **Quản lý người dùng → Danh sách người dùng** Nhấp vào "Add User" ở góc trên bên phải. Khi hoàn thành chương 3, bạn sẽ có thể sử dụng tài khoản trực tiếp. `alice` .
 
-Mở danh sách quyền hạn, như hình @fig-permission-management. Chọn vai trò và chọn quyền hạn cần thiết cho vai trò đó. Nhấn **Lưu Quyền hạn** ở góc dưới bên phải để lưu.
+![Thêm người dùng thông thường Alice, nhập tên người dùng, hộp thư, tên đên, trạng thái và mật khẩu](/images/v2/users-users-en.png)
 
-![Sa2web permission management](/images/permission-management.png){#fig-permission-management}
+| Trường | Đơn ghi |
+| --- | --- |
+| Username | Cần được sử dụng để xác định tài khoản khi đăng nhập và nhóm người dùng. Tên người dùng trong cửa sổ được lưu và chỉnh sửa chỉ đọc, hãy kiểm tra chính tả trước |
+| Email | Đang trang web của bạn sẽ được đăng tải bởi các trang web khác nhau `alice@example.com` |
+| Tên gọi, số điện thoại (Nickname, Mobile) | Tùy chọn. Đảm nhận bằng tên người dùng và thư khi đổi tên |
+| Status | Phải chọn. Bạn cần phải đăng nhập ngay lập tức khi chọn nút Activate. Khi chưa hoàn thành giấy phép, bạn có thể đặt cho máy tính tắt máy tính (Inactive) |
+| Password | Cần thiết khi tạo. Đưa cho người dùng thông qua kênh kiểm soát, chỉ để mã hóa mới trống khi sửa đổi tài liệu sau đó |
 
-### Vô hiệu hóa Quản trị viên và User
+### Phân bổ nguồn lực và xác minh
 
-Trong danh sách admin hoặc danh sách user, nhấn **Sửa** và đổi trạng thái user thành **Không hoạt động (Inactive)**.
+1. Nhấp vào Save the button và quay lại tìm kiếm danh sách người dùng `alice`. Xác nhận loại tài khoản, hộp thư và trạng thái. Danh sách hỗ trợ tìm kiếm theo tên người dùng, hộp thư hoặc tên gọi, cũng có thể được lọc theo người dùng bình thường và người cộng tác.
+2. Mở **Cục quản lý → Cục danh sách** và tìm nhóm dịch vụ khách hàng. Trước tiên hãy kiểm tra các trang web, không gian làm việc, quyền chức năng và phạm vi duyệt đám mây của nhóm, sau đó nhấp vào "người dùng", chọn `alice` và lưu lại.
+3. Nếu chỉ cho phép xem các đơn đặt hàng, hãy kiểm tra tài khoản kinh doanh được phân bổ và quyền thực tế của nó trong bảng xếp hạng Workspace của nhóm. Các thiết lập cụ thể xem [Quản lý nhóm](https://www.sa2web.com/docs/vi/admin/groups).
+4. Tạo phiên bản trình duyệt độc lập `https://<APP_DOMAIN>/app/login` và đăng nhập bằng Alice. Xác nhận được truy cập vào Workspace của đơn đặt hàng, trang hiển thị danh tính kinh doanh dự kiến và kiểm tra xem có tài nguyên chưa được phân bổ không.
 
-## Quản lý Tài nguyên Frontend bằng Nhóm
+### Truy vấn, chỉnh sửa và quản lý thiết bị
 
-Một nhóm có thể quản lý tập trung các tài nguyên hiển thị trên frontend, như hình @fig-group-management-2:
+Người dùng có thể kiểm tra thiết bị hiện tại từ [Menu cá nhân](https://www.sa2web.com/docs/vi/user/profile). Thời gian kiểm tra kết hợp [Nhật ký người dùng](https://www.sa2web.com/docs/vi/admin/user-logs) khi xử lý các đăng nhập bất thường. Khi chuyển đổi hoặc ngừng sử dụng, hãy kiểm tra tất cả các cửa sổ nhóm và hoạt động thuộc về theo [Lấy lại quyền](https://www.sa2web.com/docs/vi/admin/permissions).
 
-- User.
-- Trang SaaS.
-- Không gian làm việc.
-- Trang nội bộ.
-- Quyền hạn.
-- Proxy Cloud Browser.
-- Mạng cô lập Cloud Browser.
+![Chọn các từ khóa và loại trong danh sách người dùng, trạng thái trò chuyện và nút hoạt động của người dùng](/images/v2/users-userslist-en.png)
 
-![Sa2web group management](/images/group-management-2.png){#fig-group-management-2}
+Trong đường mà người dùng mục tiêu đang ở, bạn có thể thực hiện các hoạt động sau đây từ trái sang phải. Trước tiên xác minh tên người dùng, sau đó điều hành tài khoản cùng tên.
 
-Tạo nhóm dựa trên nhu cầu kinh doanh thực tế, ví dụ:
+| Biểu tượng hoạt động | Mục đích |
+| --- | --- |
+| Chat bubble | mở chat edit chat, đặt chat và quyền tìm kiếm |
+| Mắt | Xem chi tiết tài khoản, xác minh thông tin người dùng |
+| Pencil | Đổi lại, bạn có thể chọn một số trang web khác. New Password Empty: giữ lại mật khẩu gốc |
+| Màn hình | Xem ID thiết bị, IP, ngôn ngữ, vùng thời gian, User-Agent và thông tin thời gian của thiết bị đăng nhập. Tháo thiết bị trước khi xác minh ID thiết bị |
+| Phát | Xem người dùng [Ghi và phát lại](10-record-replay.qmd) có thể ghi lại tùy thuộc vào cài đặt ghi |
+| Thùng rác | Xóa người dùng. Việc tạm dừng truy cập có thể chỉnh sửa tài khoản trước và chuyển thành mã hóa không sử dụng mã hóa |
 
-```text
-Đội vận hành
-Đội hỗ trợ khách hàng
-Đội tài chính chỉ đọc
-Đội cộng tác nhà thầu
-Đội dự án Khách hàng A
-```
+Khi nhân viên điều chỉnh, trước tiên kiểm tra sự khác biệt về nguồn lực trong nhóm người dùng cũ và nhóm người dùng mới, loại bỏ các mối quan hệ thành viên không còn cần thiết, và xác minh tài khoản của mình. Chỉ cần thay đổi tên miền hoặc thư không thay đổi quyền nhóm người dùng.
 
-## Danh sách Kiểm tra Chấp nhận
+## Tạo nhóm người dùng
 
-- [ ] User thông thường không thể vào admin console.
-- [ ] Quản trị viên chỉ có quyền hạn theo trách nhiệm.
-- [ ] Tài nguyên user được quản lý qua nhóm.
-- [ ] Trang không được cấp quyền là vô hình.
+Người đọc đã hoàn thành bài tập giao tiếp có thể trực tiếp xác minh nhóm người dùng hiện tại. Alex, CRM và workspace trong chụp màn hình là những ví dụ khác, tương ứng với người dùng và tài nguyên của mình.
+
+1. Sử dụng tài khoản quản trị viên có quyền quản lý nhóm người dùng để truy cập **Quản lý nhóm → Danh sách nhóm**: Nhóm người dùng đã được tìm kiếm theo tên, nhấp vào "Chế độ đặt lại" để "Cải lọc sạch".
+2. Nhấp vào Add Group, nhập tên nhóm người dùng `Support` và nhấp vào Submit.
+
+![Tạo nhóm người dùng có tên là Support](/images/v2/groups-add-en.png)
+
+Trở lại danh sách và tìm ra `Support`. Bạn có thể xem tên hoạt động khi đặt chuột trên biểu tượng. Các hoạt động dưới đây từ trái sang phải để chỉnh sửa tên người dùng, trang web SaaS, Workspace, trang web nội bộ, quyền, máy chủ đại diện duyệt đám mây, phân lập và xóa mạng duyệt đám mây.
+
+![Nhập hoạt động của nhóm khách hàng và nhóm tài chính trong danh sách nhóm người dùng](/images/v2/groups-list-en.png)
+
+Nếu sử dụng lại nhóm người dùng, hãy kiểm tra các nguồn lực và chức năng đã mở. Các thành viên mới cũng được nhận được các quyền này sau khi gia nhập.
+
+## Thêm hoặc xóa người dùng
+
+1. Nhấp vào mục tiêu nhóm, kiểm tra tên nhóm ở đầu trang.
+2. Nhìn theo tên người dùng hoặc hộp thư, cũng có thể được lọc theo loại người dùng. Nhấp vào "Save" sau khi kiểm tra hộp thư và trạng thái.
+3. Mở lại danh sách người dùng của nhóm, tìm thành viên vừa thêm và kiểm tra ô vẫn được chọn. Để loại khỏi nhóm, bỏ chọn rồi lưu. Tài khoản vẫn được giữ lại.
+
+![Nhóm hỗ trợ đã chọn Alex và Jamie, không chọn Casey](/images/v2/groups-users-en.png)
+
+`alex` và `jamie` đã được chọn trong biểu đồ. Nếu bạn muốn cho [Người dùng của AI Agent](https://www.sa2web.com/docs/vi/admin/users#agent) truy cập vào hệ thống kinh doanh thông qua một đại lý AI bên ngoài, hãy lưu trang hiện tại, sau đó thay đổi kiểu người dùng thành "Agent" và tìm kiếm và chọn tài khoản tương ứng. Nếu chỉ cần truy cập vào một workspace, AI nên xây dựng nhóm riêng để tránh có được các nguồn lực khác của nhóm dịch vụ khách hàng cùng một lúc.
+
+::: {.callout-tip}
+**Lưu lại từng trang khi sửa đổi qua các trang**
+
+Người dùng, hộp kiểm tiêu đề của trang web SaaS và trang web nội bộ chỉ thay đổi trang hiện tại. Sau khi lưu, bạn sẽ gửi các ghi chép trong và ngoài các chọn trang hiện tại.
+:::
+
+## Phân bổ nguồn lực kinh doanh
+
+### Trang SaaS
+
+Mở Trang SaaS, tìm theo tên hoặc URL. **Một URL có thể có nhiều dòng. Cột cuối là loại tài khoản.** Với `CRM`, chỉ chọn `Support`, để trống `Billing` rồi lưu.
+
+![Cấp phép phân loại tài khoản tài chính và dịch vụ khách hàng của CRM](/images/v2/groups-sites-en.png)
+
+Một loại tài khoản kinh doanh được chọn ở đây. Nếu người dùng thấy lối vào nhưng không mở, hãy kiểm tra xem có tài khoản trình duyệt trang web, trạng thái đăng nhập và trạng thái hoạt động trong trường hợp này trong phân loại này không. [Trang SaaS](https://www.sa2web.com/docs/vi/admin/saas#access).
+
+### Không gian làm việc
+
+Nhấp vào workspace để tìm trang web mục tiêu. Để cung cấp dịch vụ cho khách hàng sử dụng danh tính kinh doanh được chỉ định, chỉ chọn `Support Desk` và lưu lại. Chỉ khi bạn thực sự cần tất cả các không gian dưới trang web, bạn có thể chọn "All Workspaces" ở bên phải.
+
+![CRM chỉ cho phép Support Desk Workspace](/images/v2/groups-workspace-en.png)
+
+Quyền cho phép tính năng tính năng tính toán Workspace trong nhóm kiểm tra, và [Danh sách Workspace](05-multi-account.qmd) xác nhận rằng không gian đã được bật; kết nối các ví dụ trình duyệt chính xác. Khi mở tài khoản thành viên, xác minh danh tính đăng nhập của trang web kinh doanh.
+
+### Trang nội bộ
+
+Nhấp vào "trung tâm nội bộ" và tìm kiếm `Help Desk` Đánh giá tên trang, địa chỉ nguồn gốc (Origin) và địa chỉ web hoàn chỉnh, lưu lại sau khi chọn. Người dùng có thể truy cập vào "hệ thống nội bộ" ở đầu. [Nhóm người dùng website nội bộ được cấp phép](https://www.sa2web.com/docs/vi/admin/inner-sites#access) .
+
+## Quyền config
+
+Nhấp vào quyền để chọn và lưu theo yêu cầu của doanh nghiệp. Phòng dịch vụ khách hàng dưới đây cho phép duyệt đám mây, không gian làm việc, in nước và trình duyệt AI, và có quyền đọc cơ sở kiến thức của dịch vụ khách hàng.
+
+![Động cơ hỗ trợ và quyền chia sẻ kiến thức cho các cơ sở dữ liệu](/images/v2/groups-permissions-en.png)
+
+| Sử dụng cảnh | Làm thế nào để cấu hình và xác minh |
+| --- | --- |
+| Bảo vệ nội dung truy cập | Dùng để chọn dấu nước hoặc dấu mù theo yêu cầu. [DLP chống rò rỉ dữ liệu](17-dlp.qmd) DLP không cấp quyền bổ sung cho các trang web hoặc không gian làm việc |
+| Ghi lại quá trình truy cập | Chọn "[Lập lại bản ghi lại](10-record-replay.qmd)" và mở session hệ thống trình duyệt mới của người dùng trong nhóm và kiểm tra hồ sơ ghi. Chỉ cần ghi lại một trang web nội bộ, bạn có thể mở trong cấu hình cao của trang web. |
+| Chụp và tự động hóa | Các trình duyệt có quyền chụp menu, tự động hóa hoạt động và ghi lại dòng công việc. Người dùng chỉ cần thực hiện nhiệm vụ, mở quyền hoạt động theo yêu cầu |
+| Sử dụng duyệt trên đám mây | Mở hộp duyệt trong đám mây, sau đó quay lại danh sách nhóm người dùng để chọn các máy chủ đại diện hoặc các trường hợp tách biệt được sử dụng |
+
+### Cloud Browsing, Server Trưởng và mạng cách ly
+
+- **Cloud Browsing Agent Server**. Nhấp vào "Cloud Browsing Proxy", chọn [Các nút proxy thông thường](https://www.sa2web.com/docs/vi/admin/cloud-proxy) cho phép sử dụng và lưu. Người dùng chọn proxy từ menu nút bên cạnh hộp tìm kiếm trang đầu tiên.
+- **Mạng riêng biệt trong đám mây** Cấm "Tải chỉnh lưu trữ mạng cách ly" để chọn các ví dụ theo Chrome ID, IP máy và điểm khe mạng. Chỉ được cấp phép đại diện thông thường không hiển thị ví dụ cách ly. [Quyền phân lập nhóm người dùng mạng](https://www.sa2web.com/docs/vi/admin/isolated-network#access) .
+
+Người dùng trong nhóm tươi mới trang đầu, mở menu nút, chọn mục tiêu nút và nhập toàn bộ địa chỉ web, mở phiên duyệt đám mây mới. Để xác nhận địa chỉ xuất khẩu, hãy kiểm tra [Nhận nhật ký truy cập trang web](https://www.sa2web.com/docs/vi/admin/isolated-network#verify).
+
+## Configure Administrator and Roles
+
+### Bước 1: Tạo ra vai trò
+
+Nhập vào **User Management → Danh sách nhân vật** và nhấp vào "Thiết thêm". Tên nhân vật có ít nhất 2 ký tự và không thể được đổi tên với nhân vật đã có. Ví dụ sử dụng `Support accounts` để sử dụng cho người quản lý chịu trách nhiệm mở tài khoản nhân viên. Nếu quyền hạn của một vai trò đã được sử dụng hoàn toàn phù hợp với nhu cầu, nó có thể được sử dụng trực tiếp.
+
+![Tạo tài khoản hỗ trợ](/images/v2/users-roles-en.png)
+
+### Bước 2: Quyền chọn vai trò
+
+Ở **Quản lý người dùng → Danh sách quyền** chọn trên cùng `Support accounts` chờ tải được quyền hạn. Menu của các chương trình được đánh dấu là Control Manager. Các hoạt động như thêm người dùng, thêm người quản trị có quyền tự do.
+
+![Trong danh sách quyền chọn các tài khoản hỗ trợ, chọn User List và Add Users](/images/v2/users-perms-en.png)
+
+| Nhiệm vụ cần hoàn thành | Quyền để kiểm tra |
+| --- | --- |
+| Tạo người dùng bình thường | "Dân danh sách người dùng" và "T thêm người dùng". Ví dụ trên chỉ chọn cả hai. |
+| Tạo quản trị viên | List of administrator codes and add administrator codes |
+| Bảo trì vai trò và ủy quyền | Danh sách quyền chọn nhị phân Danh sách và Danh sách Quyền quyền chọn nhì chỉ dành cho người chịu trách nhiệm quản lý quyền chọn nhĩ phân |
+| Bảo trì các nhân viên AI bên ngoài | Cục Agent danh sách Cục. Nếu cần phân bổ các nguồn lực kinh doanh, kiểm tra quyền quản lý nhóm người dùng |
+
+Xem số lượng đã được chọn ở dưới đây của trang, nhấp vào "Save permissions" (Tài quyền lưu) và chọn chọn chọn chọn chọn để xem các tùy chọn. **Quyết định và hủy bỏ Quyết định sẽ ảnh hưởng đến tất cả các nhóm người dùng có quyền** Trước khi điều chỉnh vai trò chia sẻ, hãy xác định người quản trị đang sử dụng nó.
+
+### Bước 3: Tạo quản lý và phân bổ vai trò
+
+Nhập vào **Quản lý người dùng → Danh sách quản trị viên → Thêm quản trị viên**. • Lấp đầy tên người dùng, mật khẩu, hộp thư, và chọn "Được bật" nếu bạn muốn. • Nhấp vào "Add" khi chọn vùng vai trò `Support accounts`.
+
+![Alex, người quản lý tạo, chỉ chọn vai trò tài khoản hỗ trợ](/images/v2/users-admins-en.png)
+
+Người quản lý có thể chọn nhiều vai trò. **Kết quả chọn được lưu lại khi chỉnh sửa thay thế danh sách nhân vật gốc**, nếu bạn thêm vai trò, hãy giữ các mục tùy chọn vẫn cần thiết.
+
+Sử dụng Alex để tái tạo giao diện quản lý đăng nhập, xác nhận có thể xem danh sách người dùng và kiểm tra môi trường để thêm các hoạt động người dùng. Theo cấu hình trên, Alex chưa được cấp quyền quản lý nhóm người dùng. Nếu cần phải được phân bổ tài nguyên bởi người quản lý khác sau khi mở, chỉ cung cấp tên người dùng và nhóm người dùng mục tiêu khi giao tiếp.
+
+## Tạo ra AI Agent người dùng (Agent)
+
+Người dùng AI agent là tài khoản được sử dụng bởi hệ thống trình duyệt đăng nhập của khách hàng bên ngoài. Ví dụ, để cho Codex truy vấn lệnh `@sa2web/mcp`, bạn có thể tạo ra một Agent đặc biệt và chỉ phân bổ Workspace truy vấn lệnh cho nó. Khi nhân viên sử dụng [Đơn vị AI](20-agent.qmd) trong trình duyệt, họ sẽ không cần phải tạo thêm Agent để sử dụng danh tính người dùng hiện tại.
+
+1. **Tạo tài khoản.** Nhập **User Management → Danh sách Agent** và nhấn vào "Agent" để thêm "Agent". Cố gắng sử dụng các tên gọi để đánh dấu mục đích, ví dụ: hỏi các đơn đặt hàng dịch vụ khách hàng. Để điền vào hộp thư, chọn bật và lưu. Hệ thống tự động tạo ra tên người dùng, ID khách hàng `clientId`) và khóa khách hàng `clientSecret`).
+   ![Đánh giá Order lookup, mailbox và trạng thái kích hoạt trong biểu mẫu Agent mới](/images/v2/users-agent-en.png)
+
+2. ** Chia sẻ nguồn lực. ** Nhập vào ** Quản lý nhóm người dùng → Danh sách nhóm người dùng**, nhấp vào " người dùng" trong nhóm mục tiêu, lọc loại thành "Agent", chọn tên người dùng được tạo và lưu lại. Nhìn vào số [Tài nguyên và quyền lực](https://www.sa2web.com/docs/vi/admin/groups) hiện có trong nhóm. Nếu chỉ cho phép truy vấn các đơn đặt hàng, nên sử dụng nhóm riêng biệt, chỉ cho phép xác định workspace và sử dụng tài khoản kinh doanh chỉ đọc.
+3. ** Tải lại địa chỉ đăng nhập. ** Trở lại "Daptar Agen" và nhấp vào biểu tượng sao chép của hàng hoạt động. Đặt địa chỉ đăng nhập đầy đủ như là `SA2_LOGIN_URL` cho quá trình chạy `sa2-mcp`. Các cài đặt và cấu hình khách hàng cụ thể xem [MCP AI Agent](11-mcp.qmd).
+4. ** Quyền kiểm tra. ** Để một đại lý AI bên ngoài gọi `sa2_list_available_targets`, hoặc chạy [`sa2 targets`](https://www.sa2web.com/docs/vi/appendix/cli) trên một thiết bị kết thúc có địa chỉ đăng nhập tương tự. Đảm nhận danh sách có mục tiêu dự kiến và không có giấy phép bổ sung, mở danh sách xác minh mục tiêu để xác minh danh tính kinh doanh.
+
+![ID khách hàng, khóa, trạng thái trò chuyện và các dòng hoạt động trong danh sách Agent](/images/v2/users-agentlist-en.png)
+
+Chú ý phân biệt hai nút sao chép. **Key của khách hàng** Các tấm clip bên cạnh chỉ sao chép chìa khóa. **Thao tác** Các biểu tượng hai trang gần nút xóa trong hàng sao chép địa chỉ đăng nhập đầy đủ. Sử dụng khi config `SA2_LOGIN_URL`.
+
+::: {.callout-warning}
+**Địa chỉ đăng nhập chứa chìa khóa**
+
+Địa chỉ đầy đủ có thể được sử dụng để đăng nhập. Xin vui lòng không viết nó vào các lời khuyên, đoạn mã, kho kho mã hoặc nhật ký thông qua khóa lưu trữ hoặc các biến môi trường được bảo vệ của khách hàng.
+:::
+
+### Bảo vệ chứng chỉ của nhân viên AI
+
+- **Khi thay đổi hoặc tiết lộ khóa**, đặt lại khóa trong hộp danh sách của Agent, sao chép lại địa chỉ đăng nhập, cập nhật tài khoản sử dụng tài khoản và khởi động lại dịch vụ MCP. Địa chỉ cũ không thể được sử dụng để đăng nhập mới.
+- **Khi cần phải hủy giấy chứng nhận kéo dài** Nhấp vào Thẻ Thẻ Thủy Thẻ Thư Thẻ. Quá trình này sẽ hủy bỏ thẻ mới, và khách hàng vẫn có thể đăng nhập lại với địa chỉ đăng nhập hợp lệ. Nếu bạn muốn chặn đăng nhập mới, hãy tắt tài khoản.
+
+### Configure Agent - Liên lạc hợp tác
+
+Nếu trợ lý truy vấn đặt hàng còn cần phải liên hệ nhân sự, hãy xác nhận trong hộp danh sách của Agent, hiển thị cuộc trò chuyện đã được mở, và click vào biểu tượng hộp thông tin liên lạc cộng tác bên cạnh. Bạn chỉ có thể bỏ qua điều này khi truy cập trang web.
+
+1. Chọn người dùng hoặc nhóm, tìm kiếm và chọn mục tiêu cho phép liên lạc. Danh sách là Agent không thể gửi tin nhắn trong thời gian trống.
+2. Trong số các mục tiêu được cho phép, chọn các loại hình hỗ trợ nhân tạo mặc định và thông báo cho người dùng về việc chấp thuận người dùng. Ví dụ: gửi thông báo nhiệm vụ đến nhóm dịch vụ khách hàng, yêu cầu cần xử lý nhân tạo sẽ được gửi đến nhân viên Alex.
+3. Nhấp vào Save the button để gọi cho khách hàng bên ngoài `sa2_list_communication_targets`, kiểm tra danh sách cho phép và mục tiêu mặc định. Các thiết lập người nhận mặc định sẽ không cấp thêm sự chấp thuận hoặc quyền truy cập trình duyệt.
+
+![Truyền thông cộng tác của Agent cho phép liên lạc với Alex và nhóm dịch vụ khách hàng, và đặt các mục tiêu thông báo mặc định, phê duyệt và hỗ trợ nhân tạo, tương ứng](/images/v2/admin-chat-agent-en.png)
+
+Thông điệp thông thường khác với cách xử lý thẻ hỗ trợ nhân tạo, xem [MCP cộng tác truyền thông](https://www.sa2web.com/docs/vi/appendix/mcp#communication) và [Giúp nhân tạo và phục hồi](https://www.sa2web.com/docs/vi/appendix/mcp#handoff):
+
+## Quyền trò chuyện
+
+Trong các dòng trạng thái trò chuyện của danh sách người dùng, các bong bóng xanh cho thấy đã mở trò chuyện và mở rộng gương cho phép tìm kiếm người dùng. Để thay đổi cài đặt, nhấp vào các bong bóng bên phải **Cột hoạt động**.
+
+![mở trò chuyện cho Alice và cho phép tìm kiếm người dùng trong hộp chat](/images/v2/admin-chat-users-en.png)
+
+- **Người dùng bình thường hoặc người đã cộng tác**. Nhấp vào tùy chọn "Tạo cuộc trò chuyện" và "Cả phép tìm kiếm người dùng trong hộp trò chuyện" theo yêu cầu. Alice có thể tìm kiếm một đồng nghiệp khác đã mở cuộc trò chuyện và gửi một tin nhắn thử nghiệm cho nhau.
+- **Quản trị viên**. Đặt quyền trò chuyện riêng biệt trong danh sách người quản trị. Khi cần xem thông tin khách hàng của người dùng trò chuyện riêng tư, bạn sẽ được cấp phép hiển thị thông tin khách sạn của người khác.
+- **Người dùng của AI Agent**. Thay đổi trạng thái trò chuyện trong danh sách Agent và kiểm tra danh sách cho phép [Hoạt động cộng tác](https://www.sa2web.com/docs/vi/admin/users#agent-chat).
+
+Xem thêm các thiết lập [Bật và cấu hình trò chuyện](https://www.sa2web.com/docs/vi/chat/admin#permissions):
+
+## Đề nghị quyền hạn
+
+| Chơi | Đối tượng áp dụng | Đề xuất quyền |
+| --- | --- | --- |
+| System Administrator | Người quản lý vận tải và nền tảng | Tất cả các menu quản lý giao diện, cài đặt hệ thống, giấy phép và nhật ký |
+| Quản lý kinh doanh | Người quản lý bộ phận hoặc dự án | Người dùng, trang web, workspace, nhóm người dùng, cộng tác |
+| Kiểm toán viên | An ninh hoặc nhân viên tuân thủ | [Nhật ký người dùng](https://www.sa2web.com/docs/vi/admin/user-logs), [Ghi lại và phát lại](10-record-replay.qmd), [Bảng điều khiển](https://www.sa2web.com/docs/vi/admin/dashboard) |
+
+## AI Function Authorization
+
+Chọn trình duyệt AI, AI AI agent hoặc personal knowledge base trong "Trợ cấp". Đặt thư viện từng thư viện trong "Trợ phép chia sẻ knowledge base" bên dưới trang, và cuối cùng click "Save".
+
+| Tùy chọn | Ảnh hưởng đến các thành viên trong nhóm |
+| --- | --- |
+| `NONE` | Nhóm này không cấp quyền cho thư viện. Thư viện tài chính trong ví dụ giữ nguyên |
+| `READ` | Đọc thông tin. Chọn mục này khi truy vấn dịch vụ khách hàng `Support FAQ` |
+| `WRITE` | Có thể viết và bao gồm đọc. Dành cho các thành viên chịu trách nhiệm bảo vệ thông tin |
+
+Người dùng được quyền truy cập cùng một thư viện chia sẻ từ nhiều nhóm, với quyền tối đa. Nếu người dùng vẫn có thể đăng nhập, hãy kiểm tra xem các nhóm khác đã được cấp hay không `WRITE`. Nội dung cơ sở dữ liệu kiến thức cá nhân sẽ không được chia sẻ tự động khi tham gia nhóm người dùng. Xem [Cổng AI và phân quyền người dùng](https://www.sa2web.com/docs/vi/ai/setup#permissions) và [Share Knowledge database](https://www.sa2web.com/docs/vi/ai/knowledge#shared).
+
+## Tài khoản và nhân vật sai
+
+| Hiện tượng | Đánh giá các bước |
+| --- | --- |
+| Không tìm kiếm tài khoản mới được tạo | Chọn các từ khóa và loại không gian. Người dùng thông thường và cộng tác viên tìm kiếm trong danh sách người dùng, các đại lý AI bên ngoài tìm kiếm trong danh mục Agent, tài khoản quản lý trên máy tính điều khiển tìm kiếm trong danh bạ quản trị viên. |
+| Đăng nhập nhưng không đặt hàng Workspace | Xác nhận tên người dùng đúng trong nhóm người dùng, kiểm tra xem nhóm đã phân bổ mục tiêu Workspace và tài khoản kinh doanh hay không, và đăng nhập lại để xác minh |
+| mở danh sách người dùng và báo hiệu quyền hạn không đủ khi thêm | Kiểm tra các vai trò được administrator hiện tại chọn và xác nhận trong danh sách quyền rằng vai trò đó đã giữ được quyền "T thêm người dùng" |
+| Đổi lại các roles sẽ giúp bạn nhìn thấy menu cũ | Đăng lại, kiểm tra xem người quản lý có phân bổ các vai trò khác bao gồm quyền này không |
+| Agent có thể truy cập vào trang web nhưng không thể gửi tin nhắn | Kiểm tra trạng thái mở trò chuyện, cho phép danh sách, nhận người và thành viên nhóm bằng mặc định. Xác nhận mục tiêu có sẵn bằng `sa2_list_communication_targets` |
+| Không thể đăng nhập khách hàng bên ngoài sau khi đặt lại khóa | Tái bản sao lại địa chỉ đăng nhập đầy đủ, cập nhật các biến môi trường thực sự khởi động quá trình MCP, khởi động lại dịch vụ và xác minh danh sách mục tiêu |
+
+## Phân nhóm sai lầm
+
+| Hiện tượng | Kiểm tra và xử lý |
+| --- | --- |
+| Không thấy lối vào khi tham gia nhóm người dùng | Khởi mở lại trang người dùng xác nhận thành viên đã được lưu, và kiểm tra tài nguyên tương ứng, quyền chức năng và trạng thái bật tài nguyên |
+| Truy cập sau khi di chuyển nhóm người dùng | Kiểm tra xem các nhóm khác có được cấp cùng một nguồn lực không. Workspace cũng cần kiểm tra quyền cho toàn bộ trạm. Đăng ký lại và xác minh phiên mới |
+| Chỉ muốn dừng truy cập của một thành viên | Thử xóa thành viên trong "người dùng". Thử xóa trực tiếp quyền cho trang web sẽ ảnh hưởng đến toàn bộ nhóm. |
+| Cần đổi tên hoặc ngừng sử dụng toàn bộ nhóm | Thay đổi tên bằng biểu tượng bút chì. Khi chuẩn bị xóa, hãy kiểm tra các thành viên, tài nguyên và chiến lược liên kết, xác nhận tác động, và sau đó nhấp vào xóa và xác nhận |

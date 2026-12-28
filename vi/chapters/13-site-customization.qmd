@@ -1,132 +1,122 @@
-# Tùy chỉnh Trang {#sec-site-customization}
+# Gỡ lỗi tập lệnh và phát hành tiện ích
 
-## Mục tiêu
+Đầu tiên, trang đặt hàng được thử nghiệm được thêm vào một nhãn nhận dạng cho tiêu đề. Trước khi phát hành, hãy xuất khẩu cấu hình ban đầu, ghi lại phạm vi phù hợp của kịch bản. Khi xác minh kết quả, hãy mở một trang khác không nên đặt tên, xác nhận tiêu đề không thay đổi.
 
-Dùng script trong cấu hình trang nâng cao, hoặc script trong plugin trang, để ẩn, xóa và viết lại trang, dữ liệu và giao diện bên trong trang.
+**Một lần thiết lập, sử dụng đa đầu.** Ví dụ, nhóm dịch vụ khách hàng muốn hiển thị các đơn đặt hàng đã trễ trên trang đặt hàng. Chỉ cần người quản lý nhập phần mềm vào hệ thống đặt hàng, nhân viên dịch vụ khách hàng mở trang web trên máy tính, điện thoại hoặc máy tính bảng thông qua SA2WEB để thấy cùng một gợi ý, không cần phải cài đặt mở rộng từng bước.
 
-## 1. Cấu hình Trang Nâng cao
+Trong khi đó, các plugin web của SA2WEB có nhiều ưu điểm hơn so với Chrome mở rộng truyền thống. **Triển khai và bảo trì liên kết giữa các thiết bị**. Script được tải vào hệ thống trình duyệt, nghĩa là trình duyệt điện thoại của người dùng không hỗ trợ cài đặt phiên bản mở rộng Chrome trên máy tính để bàn, nhưng cũng có thể sử dụng các chức năng này. Người quản trị thống nhất cập nhật plugin trên trang web, người dùng có thể mở lại trang web bằng cách sử dụng phiên bản mới.
 
-Đi đến:
+## Plugin làm gì
 
-```text
-Quản lý trang > Danh sách trang > Cấu hình
+| Khả năng | Ví dụ ứng dụng |
+| --- | --- |
+| Tăng trang | Đặt hàng đặt hàng, đánh dấu các đơn đặt hàng đã trễ, thêm các gợi ý hoạt động hoặc ẩn các điều khiển không liên quan đến hoạt động hiện tại. |
+| Hỗ trợ hoạt động biểu mẫu | Chờ đợi các mẫu tải, điền vào các trường thường xuyên, kiểm tra các yêu cầu và yêu cầu người dùng gửi sau khi xác minh. |
+| Xử lý dữ liệu giao diện | Đọc các đầu yêu cầu và đầu phản ứng đã được cấu hình, viết lại JSON mà tương ứng giao diện trả về để trang hiển thị dữ liệu theo doanh nghiệp. |
+| xử lý tin tức trong thời gian thực | Chuyển đổi văn bản lưu lượng của sự kiện SSE, xử lý dữ liệu gửi WebSocket, hoặc đọc tin nhắn nhận được. |
+| Thiết lập trang web tái sử dụng | Xuất nhiều kịch bản, quy tắc kiểm soát trang, danh sách các trang web bên thứ ba và tên tiêu đề cần ghi lại thành một tệp JSON, được tái sử dụng trên các trang web hoặc môi trường khác. |
+
+Chỉ cần sửa đổi một trang web, bạn có thể thêm Script trực tiếp vào [Cấu hình trang web](https://www.sa2web.com/docs/vi/admin/site-config#script-configuration). Khi cần phân biệt hành vi theo danh tính doanh nghiệp, nó có thể được cấu hình riêng trong [Classification of SaaS accounts or accounts](03-saas-browser.qmd), [Không gian làm việc](05-multi-account.qmd) hoặc [Trang nội bộ](06-inner-sites.qmd). Các plugin JSON đã có, có thể trực tiếp [Nhập vào trang web](https://www.sa2web.com/docs/vi/admin/scripts-plugins#publish).
+
+## Download trình biên tập và viết Script
+
+Đi trước [Sa2web Plugin Editor Trang chủ](https://github.com/sa2web/sa2web-plugin-editor), mở [Releases](https://github.com/sa2web/sa2web-plugin-editor/releases), mở **Assets**, tải xuống các gói phát hành của các biên tập viên dành cho việc phát triển máy tính. Chỉ những người viết và điều chỉnh plugin mới cần cài đặt trình biên tập.
+
+mở trình biên tập và ghi `OrdersDemo`, **Version**, `1.0.0`, **Description** và `Mark the orders page` trong **Name**. Bạn có thể viết Script tại địa phương, và khi kết nối, bạn có thể điền vào các mã thông báo và địa chỉ thử nghiệm. Ví dụ sau đây được thêm vào tiêu đề trang đặt hàng `[Demo]` để dễ dàng trực tiếp xác định xem Script có hiệu lực hay không.
+
+### Ví dụ: Thêm dấu kiểm tra vào tiêu đề trang đặt hàng
+
+Trong khu vực config của script, hãy điền tên script `Mark orders` và chọn **Page Script**. Đặt URL phù hợp là `https://orders.example.com/orders/` trước trang kinh doanh, và chọn vào `h1`. Nó được viết là **Địa chỉ trang web kinh doanh**, không giống với địa chỉ trung tâm người dùng SA2WEB được sử dụng khi liên lạc. Trước khi thử nghiệm, hãy thử trước trang thực và xác nhận rằng trang có tiêu đề tương ứng.
+
+Trong mã vùng, nhập nội dung sau đây bằng cách nhấp vào **Add**: Edit khi có Script click **Save**. Các biên tập viên mã hỗ trợ nhập `api.` Xem [API tập lệnh](14-script-api.qmd) gợi ý.
+
+```js
+const title = document.querySelector('h1');
+if (title && !title.textContent.startsWith('[Demo] ')) {
+  title.prepend('[Demo] ');
+}
 ```
 
-Cấu hình và thuật ngữ liên quan script bao gồm:
+Script chỉ sửa đổi tiêu đề hiển thị trên trang hiện tại. Không thêm dấu hiệu lặp lại khi thực hiện lặp lại. Khi cần xử lý giao diện hoặc dòng sự kiện, nhấn vào bảng chọn loại.
 
-| Cấu hình | Mục đích |
-|---|---|
-| Header yêu cầu / Header phản hồi | Cho phép script đọc header được chỉ định |
-| Script trang | Chọn `Script trang` khi script thao tác nội dung trang, như DOM, form, nút, chuyển hướng và nâng cao trang |
-| Script SSE | Chọn `Script SSE` khi script viết lại luồng sự kiện do server gửi |
-| Chặn giao diện tiêu chuẩn | Khi cả hai tùy chọn trên không được chọn, script viết lại body phản hồi giao diện tiêu chuẩn không phải SSE |
+| TypeScript | Tùy chọn biên tập | Viết điểm |
+| --- | --- | --- |
+| PageScript | Chọn Page Script | Đáp lại URL của trang, bạn có thể điền vào bộ chọn CSS hoặc XPath. |
+| SSE / WebSocket Script | Tháo Page Script và chọn SSE Script | Đáp ứng địa chỉ kết nối, xử lý dữ liệu đồng thời. Khi WebSocket nhận được tin nhắn, giá trị trả lại sẽ không thay thế tin nhắn gốc. |
+| Giao diện đáp ứng Script | Không chọn cả hai. | Đáp lại URL giao diện, trả lại chuỗi văn bản hoàn chỉnh. |
 
-## 2. Script và Plugin
+Các quy tắc, tham số và ví dụ về sự phù hợp được xem [Script description trong cấu hình trang web](https://www.sa2web.com/docs/vi/admin/site-config#script-configuration): Cố gắng sử dụng URL trước rõ ràng hoặc `exact:` phù hợp chính xác, tránh thực hiện trên các trang không liên quan.
 
-Đường dẫn thao tác:
+## Khởi động điều khiển điều khiển
 
-1. Nhấn **Quản lý Plugin** trong danh sách trang.
-2. Tạo plugin.
-3. Điền tên, phiên bản, ghi chú và trang liên kết.
-4. Tải lên plugin hoặc nhập cấu hình.
-5. Thêm script.
-6. Đặt URL khớp, loại script, selector và nội dung.
-7. Xác minh với tài khoản test.
+Các giao diện quản lý được sử dụng tại SA2WEB [Tạo trang web mục tiêu](03-saas-browser.qmd). Các tài khoản liên kết cần phải có quyền kiểm tra danh sách trang web và truy cập các trang kinh doanh để thử nghiệm từ đầu người dùng.
 
-Script cũng có thể dùng cho loại tài khoản, workspace và trang nội bộ.
+1. Nhập vào **Quản lý trang web → Danh sách trang web**, nhấp vào nút quản lý plugin trong đường trang web mục tiêu, mở **Plugin Management**.
+2. Đăng vào **Plugin name for online debugging**  `OrdersDemo` và nhấp vào **Create debug plugin** (tạo plugin điều chỉnh). Hệ thống tạo ra phiên bản với plugin điều chỉnh `1.0.0` và tự động tạo thẻ điều chỉnh.
+3. Sao chép thẻ ngay lập tức. `Debug only` cho biết plugin chỉ được sử dụng cho các cuộc điều chỉnh, `Enabled` cho biết điều chỉnh trực tuyến đã được bật. Người truy cập bình thường sẽ không tải plugin điều chỉnh này.
 
-## 3. Kiểm soát Nội dung Trang Nhạy cảm
+![Các trang quản lý plugin tiếng Anh, dòng OrdersDemo hiển thị Debug only, Enabled, Generate token và Revoke](/images/v2/plugin-management-en.png)
 
-Phù hợp cho:
+Khi có plugin chính thức, bạn cũng có thể nhấp vào dòng này **Generate token** (tạo biểu tượng). Các phiên điều chỉnh sử dụng bản điều chỉnh đồng bộ, các phiên khác tiếp tục sử dụng cấu hình chính thức của plugin.
 
-- Ẩn giá.
-- Ẩn trường quyền riêng tư khách hàng.
-- Xóa nút và khu vực nhân viên không được phép thao tác.
-- Ẩn khu vực trang cho URL cụ thể.
-- Viết lại khu vực trang.
+::: {.callout-warning}
+**Chỉ hiển thị một thẻ điều chỉnh**
 
-Selector có thể trở nên vô hiệu sau khi trang mục tiêu thay đổi, nên cần test hồi quy.
+Việc tái tạo các token sẽ làm mất hiệu lực các token cũ và làm sạch các bản điều chỉnh cũ trên máy chủ. Nhấp vào **Revoke** (từ bỏ) cũng sẽ xóa thẻ và bản thảo, cấu hình chính thức vẫn không thay đổi. Xin lưu lại bản thảo địa phương và đồng bộ lại sau khi sử dụng thẻ mới.
+:::
 
-## Công cụ Script Trang
+## Đền vào thẻ và xác minh kịch bản
 
-Viết và test script trực tiếp trên trang web không tiện. Bạn có thể tải trình soạn thảo script chính thức từ GitHub: https://github.com/sa2web/sa2web-script-editor.
+Trở lại biên tập viên, dán các token được tạo ra bởi giao diện quản lý vào **Debug token** và điền vào **Test URL** địa chỉ trung tâm người dùng SA2WEB. Kiểm tra các thiết lập trong biểu đồ dưới đây, đặc biệt chú ý rằng tên plugin phải phù hợp với giao diện quản lý.
 
-Sau khi tải và giải nén file cài đặt, nhấn `sa2web.exe` để khởi động trình soạn thảo script, như hình @fig-sa2web-script-editor.
+![Tiếng Anh của Sa2web Plugin Editor tên plugin, mã điều chỉnh, phiên bản, mô tả, địa chỉ thử nghiệm và nút khởi động](/images/v2/plugin-editor-en.png)
 
-![Sa2web script editor](/images/sa2web-script-editor.png){#fig-sa2web-script-editor}
+| Trường | Ví dụ và sử dụng |
+| --- | --- |
+| Name | `OrdersDemo`, phải phù hợp hoàn toàn với tên plugin tạo ra các thẻ, lưu ý đến kích thước chữ. |
+| Debug token | Cài đặt thẻ điều chỉnh được sao chép bước tiếp theo. Chỉ cần kết nối trực tuyến. |
+| Version | `1.0.0` và phải điền khi xuất, tương ứng với JSON `ver`. |
+| Description | `Mark the orders page`, khi xuất khẩu phải điền, tương ứng `remark`. |
+| Test URL | `https://app.example.com/app/index`, điền vào **SA2 WEB Trung tâm người dùng** địa chỉ HTTP ((S). Khi đăng nhập, phải truy cập cùng nguồn `/app/index`. |
 
-Hai ví dụ sau demo tính năng này.
+1. Nhấp **Launch**. Các biên tập viên lưu lại bản thảo địa phương và mở cửa sổ kiểm tra. Nếu chưa đăng nhập, hãy đăng nhập vào tài khoản quản trị viên có quyền danh sách trang web.
+2. Khi cửa sổ được nhập cùng nguồn với URL Test `/app/index`, biên tập viên đồng bộ cấu hình hiện tại theo tên plugin và mã thông báo. Khi đồng bộ thành công, cửa sổ sẽ được tải lại vào địa chỉ thử nghiệm và hiển thị một thời gian ngắn các gợi ý thành công.
+3. Trong cửa sổ này, mở trang web mục tiêu, vào trang đặt hàng và xác nhận tiêu đề xuất hiện một lần `[Demo]`. Mở lại trang không phù hợp, xác nhận tiêu đề không thay đổi.
+4. Bạn sẽ mở cùng một trang từ phiên duyệt thông thường và xác nhận không có dấu hiệu điều chỉnh. Nhấp lại **Launch** để đồng bộ với phiên bản mới sau khi sửa đổi Script. Tái khởi động sẽ đóng cửa sổ thử nghiệm lần cuối, hãy lưu các công việc trong cửa sổ trước.
 
-## Ví dụ 1: Đổi Nền Header Trang Chính Thức Sang Coral
+Các biên tập viên tự động lưu bản thảo địa phương, bao gồm địa chỉ thử nghiệm và thẻ điều chỉnh. Các cửa sổ thử nghiệm sử dụng các phiên họp lâu dài độc lập, có thể giữ trạng thái đăng nhập. Sau khi kết nối trên thiết bị chung, hãy rút tài khoản, hủy thẻ và làm sạch các lĩnh vực thẻ trong trình biên tập.
 
-1. Nhập `https://www.sa2web.com` vào trường URL.
-2. Chọn `Script trang`, nghĩa là script thao tác nội dung trang.
-3. Nhập `*` vào `CSS/XPath selector`, nghĩa là script dưới chạy khi phần tử khớp xuất hiện trên trang.
-4. Nhập mã JavaScript sau vào hộp script, như hình @fig-script-background:
+## Xuất khẩu plugin và nhập vào điểm mục tiêu
 
-```JavaScript
-// Vui lòng viết mã của bạn ở đây...
-// Thực thi hàm lắng nghe sự kiện khi phần tử header xuất hiện trên trang.
-api.dom.addConnectListener("header", () => {
-  // Tìm phần tử header trên trang.
-  const header = api.dom.querySelector(document, "header");
-  // Đổi màu nền phần tử header sang lightcoral.
-  header.style.backgroundColor = 'lightcoral';
-});
-```
+**Launch chỉ đồng bộ hóa bản thử nghiệm.** Để cho người dùng thông thường sử dụng plugin, bạn cần phải đăng các cấu hình được xác minh lên trang web mục tiêu.
 
-![Sa2web background-color script](/images/script-background.png){#fig-script-background}
+1. Đơn đặt tên, phiên bản và mô tả trong trình biên tập, kiểm tra danh sách kịch bản. Nhấp vào **Export Plugin** và nhận được `Name_VERSION.json`. Khi khởi động hoặc xuất, biên tập viên sẽ tự động gửi bản thảo kịch bản hiện tại với tên hoặc mã đã được điền. Nếu chỉ cần điền mã, hãy thêm tên kịch bản trước.
+2. Kiểm tra các file xuất. Các tầng trên bao gồm `name`, `ver`, `remark` và `content`. Các biên tập viên sẽ không xuất khẩu các mã lệnh điều chỉnh hoặc địa chỉ kiểm tra, nhưng các văn bản và từ nhạy cảm sẽ xuất khẩu theo cấu hình, hãy kiểm tra xem có chứa dữ liệu không nên phân phối hay không.
+3. Trở lại **Quản lý trang web → Danh sách trang web → Quản lý plugin**, kiểm tra trang web mục tiêu, nhấp vào **Upload Plugin** (phổ phần cài đặt) và chọn mở rộng tên `.json`.
+4. Kiểm tra tên, phiên bản và mô tả của plugin, và loại bỏ các thẻ điều chỉnh không còn được sử dụng nữa. Sử dụng tài khoản người dùng thông thường để mở lại trang đặt hàng trên máy tính và điện thoại di động thông qua SA2WEB. Các tiêu đề trên cả hai bên đều xuất hiện một lần `[Demo]` và các trang khác không được đánh dấu.
 
-Nhấn **Chạy Script** để test script. Website bên trái mở và script chạy, như hình @fig-script-editor-run-script.
+Nếu thiết bị của bạn không hoạt động, hãy kiểm tra xem thiết bị của mình đã nhảy đến tên miền hoặc đường đi khác nhau hay không và kiểm tra xem tiêu đề phiên bản di động vẫn là `h1`. Nếu có sự khác biệt, các quy tắc tương thích riêng biệt có thể được thêm vào phiên bản di động trong cùng một plugin.
 
-![Sa2web script test result](/images/script-editor-run-script.png){#fig-script-editor-run-script}
+[Xem ví dụ về Plugin OrdersDemo_1.0.0.json](https://www.sa2web.com/docs/vi//examples/OrdersDemo_1.0.0.json). Ví dụ này được xuất phát bởi biên tập viên, chỉ phù hợp với tên miền ví dụ. Xin thay đổi địa chỉ phù hợp để xác minh trên trang web thử nghiệm.
 
-Sau khi kết quả đạt kỳ vọng, copy nội dung trên vào trang, như hình @fig-edit-script-on-page.
+::: {.callout-warning}
+**Upload sẽ thêm một bản ghi plugin mới**
 
-![Sa2web fill script into advanced site configuration](/images/edit-script-on-page.png){#fig-edit-script-on-page}
+Hệ thống sẽ tải tất cả các plugin có thể được sử dụng trên trang web mục tiêu. Các bản JSON cùng tên hoặc cao hơn sẽ không tự động thay thế bản ghi cũ. Hãy giữ lại các file cũ trước khi cập nhật và kiểm tra các quy tắc URL lặp lại. Chỉ cần sửa đổi cấu hình chính thức hiện có, bạn có thể nhấp vào dòng xe thay đổi cấu hình và sau khi sửa đổi nhấp vào cấu hình lưu trữ cấu hình. Cử lý này trực tiếp cập nhật nội dung chính thức.
+:::
 
-Nhấn **Thêm**, sau đó nhấn **Lưu Cấu hình**. Khi user đăng nhập và truy cập trang từ frontend, thanh điều hướng chuyển sang coral, như hình @fig-official-change-background.
+### Backup và Back-up
 
-![Sa2web frontend access result](/images/official-change-background.png){#fig-official-change-background}
+- Trước khi sửa đổi, bạn sẽ xuất phát phiên bản JSON cũ từ trang cấu hình plugin, ghi lại các trang web và phiên bản của nó. Khi sao lưu plugin chính thức, xác nhận xuất khẩu là cấu hình chính thức.
+- Nếu bạn chỉ cần rút bản thử nghiệm, hãy nhấp vào nút Thủy bỏ và mở lại website xác minh.
+- Nếu plugin mới được tải lên được lặp lại với phiên bản cũ, xác minh tên, phiên bản và thời gian tạo, chỉ xóa các ghi chép sai lầm mới được thêm vào. Nếu phiên bản cũ đã bị xóa, hãy tải lại bản sao lưu và lặp lại bằng phiên bản thông thường.
 
-## Ví dụ 2: Hiện Lượt xem Giữa Trang Trang Chính Thức
+## Câu hỏi thường gặp
 
-Ví dụ này chủ yếu dùng `api.user` để lưu và hiển thị dữ liệu, với lưu trữ bền vững trong database. Ở đây dùng để hiển thị bộ đếm lượt xem trang trên trang trang chính thức, như hình @fig-script-add-page-count.
-
-```JavaScript
-api.dom.addConnectListener('body', async (con) => {
-  if (window != window.top) return;
-  if (window.isCounted) {
-    return;
-  }
-  window.isCounted = true;
-  // Đếm lượt xem theo trang hiện tại.
-  await api.user.incr('counter', 1, true, false, false);
-  // Lấy lượt xem theo trang hiện tại.
-  const ret = await api.user.get('counter', true, false, false);
-  document.body.insertAdjacentHTML('beforeend', `<div style='position: fixed;background-color:red;color:white;left:50%;top:50%;width:100px;height:100px;line-height:100px;text-align:center;font-size:50px'>
-  ${ret.value}</div>`);
-});
-```
-
-![Sa2web add page-view counter script](/images/script-add-page-count.png){#fig-script-add-page-count}
-
-Khoảng một phút sau khi nhấn **Thêm** và **Lưu**, truy cập trang từ frontend Sa2web. Một hộp đỏ xuất hiện giữa trang, hiển thị số lượt xem. Mỗi truy cập hoặc làm mới tăng số đếm 1, như hình @fig-script-page-count.
-
-![Sa2web page counter effect](/images/script-page-count.png){#fig-script-page-count}
-
-Tất nhiên, `api.user` cung cấp nhiều API hơn những cái này. Nó cũng có thể lưu và lấy dữ liệu theo tài khoản và theo thiết bị. Xem @sec-script-api cho API hoàn chỉnh.
-
-Hai ví dụ này chỉ demo một số tính năng tùy chỉnh trang cơ bản nhất. Bạn cũng có thể tích hợp sâu với hệ thống doanh nghiệp qua các API khác, như `api.http`, để cung cấp trải nghiệm tốt hơn.
-
-## 4. `window.api`
-
-Script trang và script chặn giao diện tiêu chuẩn có thể dùng:
-
-```ts
-window.api
-```
-
-Nó chủ yếu bao gồm API liên quan đến `user`, `dom`, `utils`, `config` và `header()`.
-
-Để biết giao diện hoàn chỉnh, xem @sec-script-api.
+| Hiện tượng | Cách kiểm tra |
+| --- | --- |
+| Launch đã chờ đợi | Kiểm tra các giao thức, tên miền và cổng sau khi đăng nhập vào test window có giống với test URL hay không, và xem đường là `/app/index`. |
+| Đề xuất tên hoặc thẻ không hiệu lực | Kiểm tra tên và kích thước của plugin, xác nhận thẻ từ cùng một bản ghi và không được tái tạo hoặc hủy bỏ. |
+| Tấm lệnh quá lớn | Các điều khiển quản lý giới hạn độ dài sau khi điều chỉnh, sắp xếp và sắp xếp hàng loạt là 2 triệu ký tự. |
+| Sync thành công nhưng trang không thay đổi | Xác nhận truy cập vào trang web của plugin từ cửa sổ điều chỉnh, kiểm tra địa chỉ thực tế, bộ chọn và loại Script của trang. |
+| Page Effect xuất hiện hai lần | Kiểm tra các Script của trang web, nhiều plugin chính thức và bản thảo đang được thực hiện có thêm các quy tắc tương tự không. |

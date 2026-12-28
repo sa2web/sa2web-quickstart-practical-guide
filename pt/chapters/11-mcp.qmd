@@ -1,0 +1,329 @@
+# Ligar um agente externo através do MCP
+
+Use um cliente externo MCP para ler uma ordem de teste. Prepara uma conta do Agente com acesso apenas à página de teste. Trabalhar na máquina onde está instalado o MCP. Para iniciar tarefas na barra de ferramentas do navegador, consulte [Capítulo 20](20-agent.qmd). Para adicionar ferramentas empresariais ao agente incorporado, ver [Conectar um serviço externo MCP](https://www.sa2web.com/docs/en/ai/extensions#mcp).
+
+A primeira é fazer apenas três coisas: autorizar um teste para acessar o link, selecionar uma configuração do cliente e completar os resultados de verificação em três etapas do contexto. Com sucesso, pode ajustar as variáveis ambientais ou ativar a assistência artificial conforme necessário.
+
+MCP projetos foram de código aberto para [Sa2web/sa2web-mcp](https://github.com/sa2web/sa2web-mcp) e lançados para npm em [`@sa2web/mcp`](https://www.npmjs.com/package/@sa2web/mcp). Instale pacotes npm quando em uso regular; somente quando desenvolve ou depura o código-fonte.
+
+Para operar o sistema de navegador a partir de um terminal, ver o [sistema de navegador CLI](https://www.sa2web.com/docs/en/appendix/cli).
+
+O cliente externo é iniciado através da entrada e saída padrão (studio) `sa2-mcp`. O serviço inicia o navegador Playwright no servidor, faz login no sistema do navegador e, em seguida, opera a página-alvo através da página web `iframe#rbi-frame` e da ferramenta fornecida pelo sistema do navegador. O anfitrião para executar o MCP precisa de acesso a um endereço de login. Os sites de empresas são acessados por instâncias de navegador.
+
+## Pronto para utilização
+
+### Criar e autorizar contas
+
+Por exemplo, para ter um agente externo AI consultar uma ordem. Os administradores preparam uma conta de negócios com apenas permissões de consulta e, em seguida, configuram-na nas seguintes etapas:
+
+1. Abre o **Gestão de utilizadores → Lista de agentes → Agentes adicionados** e preencha apelidos facilmente reconhecíveis, como a consulta, ativar e guardar pedidos de atendimento ao cliente. O sistema gera nomes de utilizadors, cliente IDs e chaves.
+2. Digite **Gerenciamento de grupos de utilizadors → Lista de grupos de utilizador → Utilizadors** e selecione o tipo de Agente para adicionar o nome de utilizador gerado ao grupo de utilizadors. Verifique os sites autorizados, espaço de trabalho e permissões de navegação em nuvem do grupo de utilizadors. Para operações específicas, ver [Criando um utilizador agente AI](https://www.sa2web.com/docs/en/admin/users#agent).
+3. Clique na guia da lista de agentes **Copie o endereço de login**. O ambiente em que o serviço é executado recebe o endereço completo, uma variável chamada `SA2_LOGIN_URL`. Endereços de acesso usados para identificar o Agente. Uma vez que você tenha entrado no Espaço de Trabalho, ainda deve verificar as contas de negócios na página.
+4. Quando forem necessárias mensagens no aplicação ou assistência artificial, reconfigure [Comunicação de colaboração](https://www.sa2web.com/docs/en/appendix/mcp#communication). O primeiro passo é ignorar o teste de acesso lendo a página web.
+
+::: {.callout-warning}
+**Proteger o endereço de login**
+
+Os links de login `clientId` e `clientSecret` estão disponíveis para o login. Não incluir instruções, definições de partilha, captações de ecrã ou folhas de cálculo. Depois do vazamento, reinstala a chave na lista de Agentes, replica o endereço, actualiza todos os serviços usando esta conta e reinicie. O reset irá cancelar o token atual.
+:::
+
+## Instalação
+
+Preparando Node.js 18 ou superior e npm em máquinas que realmente iniciam MCP. O navegador padrão é o Chromium. Após a instalação `sa2`, `sa2-browser` e `sa2-mcp` aparecem em PATH:
+
+```bash
+npm install @sa2web/mcp -g
+npx playwright install --with-deps chromium
+sa2 help
+```
+
+`sa2-mcp` O servidor de estúdio é a entrada utilizada pelo cliente MCP. O `sa2` e o `sa2-browser` são entradas de CLI para modulação e automação de terminais.
+
+Ao desenvolver o código-fonte, utilize armazéns de código aberto:
+
+```bash
+git clone https://github.com/sa2web/sa2web-mcp.git
+cd sa2web-mcp
+npm install
+npx playwright install --with-deps
+npm run build
+```
+
+As construções de código-fonte são geradas em `dist/server.js`. É possível executar `npm start` Verificar se o servidor está a funcionar. O MCP usa estdio, por isso não há interfaz interativa.
+
+## Configurar o cliente MCP
+
+Os exemplos a seguir usam estúdios locais. Os utilizadores que confirmaram que estão a gerir a conta podem ser encontrados no `sa2-mcp`. É usado no Linux ou macOS, `command -v sa2-mcp` e no Windows PowerShell `Get-Command sa2-mcp`. As variáveis ambientais de um cliente de desktop podem diferir do terminal.
+
+### Código
+
+Adicionar o seguinte TOML ao [MCP Configuração do código](https://developers.openai.com/codex/mcp/) : Colocado no ambiente do Codex `SA2_LOGIN_URL` antes do início, `env_vars` esta variável é transferida para o subprocesso.
+
+```toml
+[mcp_servers.sa2]
+command = "sa2-mcp"
+env_vars = ["SA2_LOGIN_URL"]
+
+[mcp_servers.sa2.env]
+SA2_HEADLESS = "true"
+SA2_IGNORE_HTTPS_ERRORS = "false"
+```
+
+### OpenCode
+
+As seguintes entradas `sa2` são fundidas nas `mcp` existentes. O endereço de login no exemplo é um valor de posição, por isso, por favor, substitua o endereço completo que é copiado para a interface do administrador em uma configuração local protegida.
+
+```json
+{
+  "mcp": {
+    "sa2": {
+      "type": "local",
+      "command": ["sa2-mcp"],
+      "enabled": true,
+      "environment": {
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_HEADLESS": "true",
+        "SA2_IGNORE_HTTPS_ERRORS": "false"
+      }
+    }
+  }
+}
+```
+
+### Cliente de estúdio geral
+
+Em clientes que fornecem formulários de serviço local, como o Muse, selecione stdio, preencha os comandos `sa2-mcp`, deixe os parâmetros em branco e preencha o endereço de login e as definições do navegador na área de variável do ambiente. O cliente que apoia o `mcpServers` pode ser encontrado no JSON abaixo.
+
+```json
+{
+  "mcpServers": {
+    "sa2": {
+      "command": "sa2-mcp",
+      "env": {
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_HEADLESS": "true",
+        "SA2_IGNORE_HTTPS_ERRORS": "false"
+      }
+    }
+  }
+}
+```
+
+O exemplo permite o modo sem cabeça e a validação do certificado HTTPS. Deployable quando há um ambiente de desktop `SA2_HEADLESS=false` Observe o processo de login. É necessária a implantação na rede no dispositivo que executa primeiro o serviço. [Instalar e verificar os certificados raiz](https://www.sa2web.com/docs/en/appendix/internalcert).
+
+Se o cliente não puder resolver os comandos, use o caminho completo `sa2-mcp` ou aponte para o código-fonte para construir o produto:
+
+```json
+{
+  "mcpServers": {
+    "sa2-remote-browser": {
+      "command": "node",
+      "args": ["/absolute/path/to/sa2web-mcp/dist/server.js"],
+      "env": {
+        "SA2_LOGIN_URL": "https://<APP_DOMAIN>/agent/login?clientId=...&clientSecret=...",
+        "SA2_LOGIN_REDIRECT_PATH": "/app/login",
+        "SA2_HEADLESS": "false",
+        "SA2_IGNORE_HTTPS_ERRORS": "false"
+      }
+    }
+  }
+}
+```
+
+Os Windows devem usar caminhos absolutos e vértices invertidos em JSON, como `E:\\sa2web-mcp\\dist\\server.js`.
+
+| Cliente | Configuração |
+| --- | --- |
+| Claude Code, Claude Desktop, Cursor, Windsurf, Cline, Roo Code | Utilize `mcpServers` |
+| VS Código Copilote | Campo raiz é `servers` |
+| código aberto | Campo raiz é `mcp` |
+| Zed | Campo raiz é `context_servers` |
+| Gémeos CLI | O Gemini CLI é um novo Gemini C.I `settings.json` |
+| Agente Hermes | Fusão com `~/.hermes/config.yaml` de `mcp_servers` |
+| OpenClaw | Integrado no Gateway `mcp.servers`; MCP ferramentas são necessárias para funcionar quando a caixa de areia está habilitada |
+
+## Primeiro teste de ligação
+
+**O MCP não exige uma palavra de ativação fixa.** Neste exemplo, `sa2` é o nome do serviço configurado no cliente. Como explica o [guia oficial](https://www.sa2web.com/docs/en/appendix/mcp), indicar o serviço ajuda o agente a escolher as ferramentas. O site e a área de trabalho permitem distinguir as contas profissionais do mesmo site.
+
+Guarde a configuração e reinicie o serviço MCP. Se tiver uma instalação npm e uma compilação local, confirme qual é o ficheiro executado pelo cliente.
+
+Experimente esta tarefa só de leitura com Orders e Day shift do [capítulo 5](05-multi-account.qmd). Substitua os nomes pelos do serviço configurado e dos recursos autorizados para a conta Agent. Não inclua ligações de início de sessão nem chaves secretas na conversa.
+
+```text
+Use o serviço MCP sa2 para listar os sites e as áreas de trabalho a que tenho acesso.
+Procure a área de trabalho «Day shift» no site «Orders».
+Abra-a apenas se existir uma única correspondência. Caso contrário, pare e peça-me confirmação.
+Indique apenas o título da página e a conta profissional com sessão iniciada. Se a conta não estiver visível, indique que não é possível confirmá-la.
+```
+
+Se desconhecer os nomes, envie apenas a primeira linha e consulte a lista. A página de exercícios não tem início de sessão. Verifique o título e o campo do número da encomenda.
+
+### Verificação em três passos
+
+Consulte as chamadas e os resultados no histórico de ferramentas do cliente. A resposta na conversa, por si só, não confirma que o agente abriu a página.
+
+| Verificação | Chamada | Resultado esperado |
+|---|---|---|
+| Ligação | `sa2_help` com `{}` | Instruções das ferramentas. A conta ainda não foi verificada. |
+| Permissões | `sa2_list_available_targets` com `{}` | Confirme os recursos previstos e verifique se há permissões em excesso. |
+| Página | Passe o `targetId` devolvido a `sa2_open_target` e chame `page_overview` | Verifique o título, a conta ou o campo de pesquisa. Se aparecer o início de sessão, verifique a sessão da conta. |
+
+O terminal pode executar [`sa2 targets`](https://www.sa2web.com/docs/en/appendix/cli) e quando o cliente falhar, compare os dois com o utilizador em execução, caminho de comando, diretório de instalação do navegador e endereço de login fonte.
+
+## Consultar uma encomenda
+
+Se apenas autorizou um site SaaS no [capítulo 3](03-saas-browser.qmd), substitua a primeira linha por «Use o serviço MCP sa2 para abrir o site SaaS autorizado Orders.»
+
+```text
+Use o serviço MCP sa2 para abrir a área de trabalho «Day shift» do site «Orders».
+Se não existir uma única correspondência, pare e peça-me confirmação.
+Introduza B200 em «Número da encomenda», clique em «Pesquisar» e aguarde a atualização dos resultados.
+Indique apenas o número, o título e o estado da encomenda na área de resultados. Se não houver resultados, transcreva o aviso.
+Não preencha o rascunho nem envie mensagens. Pare se for necessário iniciar sessão.
+```
+
+B200 deve mostrar «Em trânsito» e Z999 «Encomenda não encontrada». Se ainda aparecer B200, verifique se o cliente aguardou a atualização e leu a área de resultados em vez do campo de pesquisa.
+
+## Fluxo de trabalho recomendado
+
+### Seleção de objectivos
+
+O seguinte JSON é um objeto de parâmetro da ferramenta. A primeira chamada é feita antes da abertura do sistema de negócios autorizado. `sa2_list_available_targets`. A identidade da empresa é selecionada com base no ID devolvido e os sites com o mesmo nome são particularmente validados.
+
+| Cenário | `sa2_open_target` Parâmetros de exemplo | Como escolher |
+| --- | --- | --- |
+| Sites SaaS | `{"targetId":"saas:12"}` | Selecionar sites autorizados |
+| Espaços de trabalho | `{"targetId":"workspace:123"}` | ID corresponde a contas no Workspace, e as diferentes contas do mesmo local devem ser verificadas separadamente |
+| Sites internos | `{"targetId":"inner:56"}` | Selecionado na lista de sites internos |
+| Navegamento em nuvem | `{"type":"cloud","url":"https://example.com"}` | O endereço completo é usado para confirmar que você tem permissões de navegação em nuvem |
+
+Na nuvem, navegando disponível `surf` Selecione o servidor proxy. Os links diretos podem ser utilizados quando o nome não for especificado ou inválido. Se a empresa requer exportações fixas, verifique primeiro as opções de servidor proxy e os resultados abertos reais. Após o alvo ser aberto, use o `go_url` para acessar outros endereços permitidos na janela atual.
+
+### Exemplo: consulta uma ordem
+
+O exemplo a seguir supõe que a conta de ensaio foi colocada na lista de pedidos. A primeira linha é chamada, os resultados são lidos e o próximo passo é decidido. `e3` `e4`, é apenas uma amostra de referência, o valor real deve ser extraído da página corrente.
+
+| Passo | Ferramenta | Parâmetros | Resultados a verificar |
+| --- | --- | --- | --- |
+| 1 | `page_overview` | `{}` | Título da página, conta de negócio corrente, área de consulta |
+| 2 | `page_find` | `{"query":"Número da encomenda"}` | Confirmar o nome da caixa de entrada e o seu `ref` |
+| 3 | `input` | `{"ref":"e3","expectedName":"Número da encomenda","text":"A100","replace":true}` | Conteúdo de campo substituído por A100 |
+| 4 | `page_find` | `{"query":"Pesquisar","role":"button"}` | Confirme que o botão está no formulário de consulta de ordem |
+| 5 | `click` | `{"ref":"e4","expectedName":"Pesquisar"}` | Aguarde atualizações da lista e revise a página |
+| 6 | `page_find` | `{"query":"A100"}` | Distinguir entre palavras-chave e resultados reais na caixa de pesquisa |
+| 7 | `page_read` | `{"scopeSelector":"#order-results"}` | Apenas utilizado quando o selector foi confirmado para existir, verificar o número e o status na linha de resultado |
+
+Se você ver apenas um aviso carregado, pode esperar um pouco e ler novamente. O resultado deve basear-se numa lista clara de páginas em branco. Não utilize a lista de minerais infundados como resultado de consulta quando a lista ainda não estiver carregada.
+
+::: {.callout-tip}
+**Dois conjuntos de referências na mesma página**
+
+`page_overview` `page_find`, `snapshot`, as referências de operação obtidas são dadas às ferramentas `click`, `input` e Web Agent. As referências às Ferramentas de Compatibilidade `browser_snapshot` só podem ser feitas com as correspondentes Ferramentas `browser_*`. As duas citações não podem ser confundidas, mesmo que pareçam iguais. `tN` Etiquetas de texto. A navegação da página, redesenho ou devendo retornar a lista deve ser lida novamente.
+:::
+
+## Principais variáveis ambientais
+
+| Variaveis | Default | Propósito |
+| --- | --- | --- |
+| `SA2_LOGIN_URL` | - Não, ainda não. | Um login obrigatório de agente AI URL; a origem do sistema de navegador será derivada dele |
+| `SA2_LOGIN_REDIRECT_PATH` | `/app/login` | Percurso esperado após a sessão |
+| `SA2_AUTO_LOGIN_BEFORE_NAVIGATE` | `true` | Logue-se automaticamente antes de abrir o alvo |
+| `SA2_HEADLESS` | `false` | Tem um modo sem cabeça para o navegador Playwright local? |
+| `SA2_BROWSER` | `chromium` | `chromium`, `firefox` ou `webkit` |
+| `SA2_IGNORE_HTTPS_ERRORS` | `true` | Se ignorar o erro de certificado HTTPS; se definido em `false`, é necessário que o certificado seja válido |
+| `SA2_LOGIN_REDIRECT_WAIT_MS` | `8000` | Milissegundos à espera de login para saltar |
+| `SA2_LOGIN_SETTLE_MS` | `1500` | Tempo de espera estável após a sessão, unidades de milissegundos |
+| `SA2_VIEWPORT_WIDTH` / `SA2_VIEWPORT_HEIGHT` | `1440` / `1000` | Vista inicial do navegador é ampla |
+| `SA2_RBI_FRAME_WAIT_MS` | `5000` | Milissegundos à espera da aparição do quadro-alvo |
+| `SA2_RBI_FRAME_SELECTOR` | `#rbi-frame` | O selector de iframe da página de destino |
+| `SA2_RBI_FRAME_CONTENT_WAIT_MS` | `15000` | Tempo de esperar pelo conteúdo do iframe alvo |
+| `SA2_NAVIGATION_TIMEOUT_MS` | `45000` | Navegação ao longo do tempo |
+| `SA2_ACTION_TIMEOUT_MS` | `15000` | Operações e tempo de entrega do elemento |
+| `SA2_LOG_LEVEL` | `info` | `trace`, `debug`, `info`, `warn`, `error`, `fatal` ou `off` |
+| `SA2_LOG_STDERR` | `true` | Escreva o registo no stderr e deixe o stdout para MCP stdio |
+| `SA2_LOG_FILE` | Não há nenhum | Ficheiros de registo adicionais a selecionar |
+
+Não configure `SA2_REMOTE_BROWSER_PREFIX` abandonado ou `SA2_REMOTE_BROWSER_BASE_URL`. O registo desativa automaticamente os campos de chave, palavra-passe, cookie, token e autorização.
+
+## Classificação das ferramentas
+
+| Classificação | Ferramenta |
+| --- | --- |
+| Entrada recomendada | `sa2_help`, `sa2_list_available_targets`, `sa2_open_target` |
+| Web Agent leitura e operação | Priorização para o oficial [Ferramentas de página](https://www.sa2web.com/docs/en/appendix/mcp#web-tools), a partir do `page_overview` |
+| Cooperação | [Mensagens e assistência artificial](https://www.sa2web.com/docs/en/appendix/mcp#communication) |
+| Leia e Interage compatível | `browser_snapshot`, `browser_extract_text`, `browser_click`, `browser_type`, `browser_press`, `browser_wait`, `browser_scroll` |
+| Formulários e indicadores | `browser_fill_form`, `browser_select_option`, `browser_check`, `browser_uncheck`, `browser_hover`, `browser_drag` |
+| Ficheiros e clipboard | `browser_file_upload`, `browser_paste` |
+| Controle do navegador | `browser_navigate_back`, `browser_navigate_forward`, `browser_reload`, `browser_resize`, `browser_list_devices`, `browser_toggle_device`, `browser_handle_dialog` |
+| Output e depuração | `browser_screenshot`, `browser_take_screenshot`, `browser_evaluate`, `browser_run_code`, `browser_close` |
+| Alta compatibilidade | `browser_open_login`, `browser_navigate`, `browser_list_proxies`, `browser_list_*`, `browser_enter_*` |
+
+### Comunicação de colaboração
+
+No **Gestão de utilizadores → Lista de agentes** encontrar o agente alvo, abrindo-o primeiro através de uma bolha de chat [Chats no aplicação](https://www.sa2web.com/docs/en/chat/admin#permissions) e depois abrindo-a novamente **Comunicação de colaboração**.
+
+1. Busque e adicione utilizadors ou grupos que permitam conexões, totalizando até 200 pessoas. Lista de remessas fora de horário proibidas. A conversa do grupo também pediu ao Agente que estivesse no grupo e que lhe permitisse falar.
+2. A empresa é também responsável pela manutenção da infraestrutura existente e pela manutenção da atual infraestrutura. O alvo padrão deve ser da lista permitida. O roteamento padrão só determina quem é enviado, não concede aprovação ou acesso ao navegador.
+3. Ligando ao `sa2_list_communication_targets`, com o parâmetro `{}` e verificando os objetivos disponíveis e as rotas padrão. O utilizador ou grupo ID aqui é diferente do utilizador `targetId` do site.
+
+Assim que o **Envia mensagens normais.** tiver permissão para enviar mensagens, ligue para o `sa2_chat_send_message`. O exemplo a seguir utiliza o objetivo de notificação por defeito.
+
+```json
+{
+  "content": "Order A100 Check out the order management controller.",
+  "clientMessageId": "order-A100-check-001",
+  "purpose": "notification"
+}
+```
+
+Também pode ser adicionado ao parâmetro `"target":{"type":"GROUP","id":456}` especificando o grupo permitido, uso de chat privado `USER`. `purpose` Opcional `notification`, `approval`, `assistance`. Os três usos são apenas para texto. Quando precisar acessar o seu navegador atual manualmente, crie o seguinte pedido de assistência:
+
+### Assistência Artificial e Recuperação
+
+Por exemplo, a consulta de sites de empresas intermediárias requer uma confirmação de login artificial. Mantenha a janela original e o processo MCP em execução, pare a operação da página primeiro e ligue novamente para `sa2_request_handoff`.
+
+```json
+{
+  "requestKey": "order-A100-login-001",
+  "reason": "Please complete your login on the current page and confirm that you have entered the order list.",
+  "timeoutSeconds": 600
+}
+```
+
+Desviar `target` do objetivo de assistência artificial padrão ou especificar explicitamente os utilizadores ou grupos autorizados. A expiração padrão de 600 segundos é de 30 segundos, o que é 86400 segundos. Não incluir palavra-passes ou códigos de validação nas instruções de assistência.
+
+| Passo | Como fazer isso |
+| --- | --- |
+| Guardar a solicitação | Registo de devolução `requestId`. Posteriormente, o encaminhamento deste UUID, sem utilizar a criação do substituto `requestKey` |
+| Processamento manual | O destinatário entra na mesma janela do navegador no cartão de bate-papo, clique em "Obrigado pelo processamento" e continua a clicar. As respostas normais de bate-papo não terminam os pedidos |
+| Perguntas ou espera | `sa2_request_get` Enviado `requestId`. `sa2_request_wait` Alternativamente transferível `seconds`, padrão 20, intervalo 1 a 25 ·. As extremidades de espera única podem ainda ser utilizadas para `pending` |
+| Execução contínua | Só o `completed` indica que o homem foi confirmado. Ligue para `page_overview` Verifique novamente a página, a conta e o progresso da tarefa usando novas referências. A confirmação manual não representa a aprovação da emissão, do pagamento, etc. |
+| Parem a execução. | O criador pode usar `sa2_request_cancel` transmitir `requestId` para cancelar o pedido de processamento. `expired` ou `cancelled` parar a tarefa original e não continuar automaticamente |
+
+Os números `clientMessageId` e `requestKey` são letras, números, letras pequenas ou combinadas de 8x64 bits. O texto e a assistência da mensagem não são superiores a 2000 caracteres. Após a interrupção da rede, repita o mesmo pedido com a chave original, o objetivo e o conteúdo. A nova tarefa usa uma nova chave. Não há bloqueio de funcionamento exclusivo durante o período de assistência, evitando os agentes AI a operar simultaneamente com humanos.
+
+## Especificar as ferramentas na instrução
+
+```text
+Use o serviço MCP sa2 para chamar sa2_list_available_targets.
+Procure «Day shift» em «Orders». Se não houver uma única correspondência, pare e peça-me confirmação.
+Passe o targetId correspondente a sa2_open_target.
+Verifique a página com page_overview, localize o elemento com page_find e leia o resultado com page_read.
+Consulte apenas A100 e justifique o estado apresentado. Não altere encomendas nem envie mensagens.
+Se for preciso iniciar sessão manualmente, pare e peça ajuda. Depois confirme novamente a página e a conta.
+```
+
+## Resolução de problemas
+
+
+| Sintoma | Soluções |
+| --- | --- |
+| Ferramentas disponíveis mas não utilizadas | Indique o nome do serviço e peça a execução de `sa2_list_available_targets`. Verifique as chamadas, as aprovações pendentes e os destinos devolvidos. |
+| MCP Ferramentas não visíveis | Construir projetos; verificar os caminhos absolutos `node` e `dist/server.js`; reiniciar o cliente |
+| Falha de login | Verifique as credenciais e o estado da conta do `SA2_LOGIN_URL`; se necessário, ligue uma vez ao `browser_open_login` |
+| Apenas ver barras de ferramentas | Ligando para `browser_wait` ou amplificando `SA2_RBI_FRAME_CONTENT_WAIT_MS` e `SA2_LOGIN_SETTLE_MS` |
+| Não consigo encontrar o alvo salvo. | Verificar grupos de utilizadors, sites, espaços de trabalho, sites internos e permissões de proxy da conta de agente AI |
+| A operação não encontra elementos | Recuperar o instantâneo e usar o mais recente `ref=eN`; não colocar o `tN` como selector |
+| erro de conexão com o stdio | O stdout é armazenado para MCP; os registos são escritos para stderr ou `SA2_LOG_FILE` |

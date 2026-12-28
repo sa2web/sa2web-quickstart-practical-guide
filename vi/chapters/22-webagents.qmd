@@ -1,0 +1,188 @@
+# So sánh thông báo trên hai trang web bằng WebAgents
+
+Trước khi tập luyện, mỗi điểm thử nghiệm chọn một ngày thông báo rõ ràng như là một sự kiểm soát nhân tạo. Giữ tiêu đề gốc, ngày và liên kết nguồn.
+
+WebAgents sắp xếp công việc dựa trên mục tiêu, phạm vi truy cập và yêu cầu chấp nhận mà bạn đưa ra. Manager Agent là người chịu trách nhiệm về việc lập kế hoạch, phân bổ công việc và quyết định bước tiếp theo. Khi cần phải vận hành trang web, hệ thống mở các trang web và cuộc họp được ủy quyền một cách từng bước, được thực hiện bởi một Web Agent tạm thời. Các bước này được tập trung vào một mục tiêu như truyền tải, tiến bộ, kết quả và ghi nhận kết quả đã được lưu giữ.
+
+| Tôi muốn làm gì | Chọn |
+| --- | --- |
+| Đọc hoặc vận hành trang web từ xa hiện tại | [AI là một đại lý AI](20-agent.qmd) |
+| Tiếp tục thực hiện cùng một nhiệm vụ từ trang được chỉ định hoặc thực hiện theo quy trình cố định | [Nhiệm vụ và dòng công việc theo thời gian](https://www.sa2web.com/docs/vi/ai/tasks#schedule) |
+| Đưa ra một mục tiêu kết quả, hệ thống phối hợp, thực hiện và kiểm tra nhiều trang web theo yêu cầu | WebAgents |
+
+## Làm thế nào để nhiều đại lý AI đạt được cùng một mục tiêu
+
+Ví dụ: hãy so sánh các quảng cáo mới nhất của hai trang web. Bạn chỉ cần tạo một mục tiêu, chỉ ra hai trang web được phép truy cập và viết nội dung nào trong bảng cuối cùng.
+
+| Giai đoạn | Ai làm | Điều cần kiểm tra trong trường hợp này |
+| --- | --- | --- |
+| Lập kế hoạch | Manager Agent | Đảm bảo cả hai nguồn đều nằm trong phạm vi ủy quyền |
+| Đọc trang web | Web Agent tạm thời | Mỗi người sử dụng các phiên của trang web để đọc tiêu đề, ngày và nguồn tin của quảng cáo |
+| Tổng hợp | Manager Agent sắp xếp việc tiếp theo | Tạo biểu mẫu, giữ nguyên nguồn gốc, đánh dấu các lĩnh vực bị mất tích từ kết quả đã lưu |
+| Chấp nhận | Hệ thống kiểm tra kết quả theo mục tiêu và tiêu chuẩn chấp nhận | Cả hai trang đều có hồ sơ, tiêu đề và ngày phù hợp với bản gốc của trang web |
+
+Một mục tiêu có thể được thực hiện trong nhiều vòng, và mỗi vòng có thể chứa nhiều mục tiêu. Các nhiệm vụ đọc của hai trang web có thể được tiến hành riêng biệt, kết hợp các kết quả liên quan như cần thiết. Các thứ tự thực tế của việc thực hiện cũng bị ảnh hưởng bởi các ví dụ của trình duyệt có sẵn, cuộc họp và chia sẻ và chia sẻ danh sách.
+
+## Mở và tìm lối vào
+
+1. Người quản lý **Quản lý AI → Đường cổng AI** Chọn **Khả năng AI** (Tạm dịch: **Enable AI** (Bài viết: "Theo các thông tin của chúng tôi, các mô hình được tạo ra cho các cơ thể thông minh sẽ được sử dụng để tạo ra các mô hình cho các cơ thể có thể sử dụng các cơ thể thông thái". [Gateway cấu hình](20-agent.qmd) Chuẩn đoán chứng chỉ và giấy phép mô hình.
+2. Trong **Quản lý nhóm người dùng → Danh sách nhóm người dùng → Quyền hạn**, nhóm người dùng mục tiêu được cấp **AI là một đại lý AI** và **Được phép sử dụng WebAgents** cùng lúc. Ngoài ra, xác nhận các trang web, không gian làm việc, đám mây và quyền trò chuyện liên quan đến mục tiêu.
+3. Lưu trữ trong **Quản lý AI → Quản lý WebAgents → Configuration Manager Agent**  **Chia sẻ và chia sẻ danh sách**: Khi cần thực hiện các bước trên trang web, xác định rằng có ví dụ về trình duyệt trực tuyến có thể mở trang web mục tiêu. Các ví dụ đã được triển khai dựa trên đăng ký và cuộc họp hiện có.
+4. Sau khi đăng nhập, người dùng sẽ truy cập menu ảnh đầu từ góc dưới bên trái của trang đầu **WebAgents**: Địa chỉ trang là `/app/agent-goals`.
+
+Sau khi dịch vụ AI bị ngừng hoạt động, giao diện quản lý **quản lý WebAgents** sẽ được đặt màu xám và hiển thị lời nhắc ngừng hoạt động. Người dùng ẩn nhập vào trang chủ, truy cập trực tiếp vào địa chỉ gốc sẽ quay lại trang chủ. Sau khi bật lại, lối vào được khôi phục theo quyền hiện tại.
+
+## Tạo mục tiêu
+
+### Chọn trang web và tài khoản
+
+Nhấp vào **Mục tiêu mới**. Nhập `{{` vào ô hoặc nhấp biểu tượng **Chèn trang web** ở góc dưới bên trái. Tiếp tục nhập để lọc theo tên. Chọn không gian làm việc **Newsroom A** trước, sau đó chọn trang SaaS **Notice board B**. Hãy thay bằng trang thử nghiệm của bạn.
+
+![Đưa vào danh sách trang web Workspace, trang web SaaS, trang web nội bộ và duyệt web trên đám mây](/images/v2/webagents-picker-en.png)
+
+Các trang web được cài đặt bằng máy chọn sẽ tự động được thêm vào phạm vi truy cập của mục tiêu này. Không được cấp quyền cho các prompt trực tiếp dán vào tên trang web hoặc mục tiêu khác. Nếu có nhiều tài khoản trên cùng một trang web, hãy kiểm tra tên và tài khoản workspace. Sau khi xóa thẻ cuối cùng của một trang web, hệ thống sẽ loại bỏ quyền tự động được thêm vào thẻ.
+
+::: {.callout-warning}
+**Sau khi lưu được**
+
+Web Agent có thể gửi các hoạt động trên trang web trực tiếp theo mục tiêu. Lần đầu tiên, các bài tập được khuyến cáo sử dụng tài khoản kiểm tra chỉ đọc để ghi rõ các hoạt động không được phép. Không nhập mật khẩu, mã xác nhận hoặc mã thông báo trong các lời khuyên.
+:::
+
+### Thử chạy một mục tiêu qua trạm
+
+Đọc mục tiêu trên trang web thử nghiệm. Sử dụng bộ chọn để chèn hai thẻ trang web, sau đó điều chỉnh các lời khuyên sau đây theo mục đích thực tế của trang web.
+
+```text
+Mở [test Workspace A] và [test SaaS website B] để xem danh sách quảng cáo của riêng mình.
+Each recording the title of the latest announcement. Khi trang có thời gian hiển thị, ghi lại theo cách trang web đã tạo ra.
+Sử dụng bảng xếp hạng nội bộ để ghi lại từng tài liệu từ đâu.
+Nếu không có thông báo hoặc không hiển thị thời gian, xin lưu ý trong tổng kết. Chỉ lưu trữ kết quả nội bộ.
+```
+
+Trong biểu đồ dưới đây, hai điểm được chọn được biểu thị bởi hai thẻ đỏ, và **2** bên cạnh biểu tượng slide indicates that two target resources have been authorized. Lần đầu tiên tập giữ **Run once**, mô hình mục tiêu và cường độ suy nghĩ có thể được sử dụng bằng mặc định. Mô hình được lựa chọn phụ thuộc vào [Ứng dụng AI Agent Model](https://www.sa2web.com/docs/vi/ai/platform), và cường độ suy nghĩ được lựa chọn phụ trách khả năng của mô hình.
+
+![Các mục tiêu quảng cáo qua các điểm đã được đặt vào hai thẻ trang web, và cách thực hiện là Run once](/images/v2/webagents-compose-en.png)
+
+### Sửa thông số nhận và khởi động
+
+Nhấp vào biểu tượng slide bar bên dưới hộp nhập, mở **Giấy phép, tiêu chuẩn và ngân sách** (Access, criteria and budget).
+
+1. Xem cả hai trang web thử nghiệm đã được chọn. Các trang web đã được nhắc đến bởi prompt không thể hủy bỏ tùy chọn trực tiếp và phải xóa các thẻ tương ứng trước.
+2. Trong **Tiêu chuẩn chấp nhận** viết một yêu cầu xác minh cho mỗi chữ. Khi không có, hệ thống sẽ sử dụng 4,000 ký tự đầu tiên của văn bản mục tiêu như tiêu chuẩn mặc định. Các mục tiêu dài hơn đề xuất liệt kê các tiêu chí quan trọng riêng biệt.
+3. **Chu kỳ kiểm tra** Để trống, kiểm tra ngân sách tích lũy sau khi nhấp vào **Lưu mục tiêu**. Nếu chỉ muốn chạy một lần, hãy xác nhận rằng bên dưới hộp nhập vẫn chỉ hiển thị một lần.
+
+Trong ví dụ này, có thể sử dụng ba tiêu chuẩn chấp nhận sau đây:
+
+```text
+Hai trang web này đều là một dòng, mỗi dòng đều viết nguồn gốc của trang web.
+Các tiêu đề và ngày giữ nguyên bản gốc của trang, không hiển thị ngày viết chữ cái không hiển thị chữ cái.
+Không ghi rõ ràng khi không có thông báo, không ghi rõ lý do khi không thể truy cập, không đoán nội dung.
+```
+
+![Hai trang web đã được lựa chọn, từng dòng điền vào tiêu chuẩn kết quả xác minh, chu kỳ kiểm tra trống, dưới cùng là ngân sách tích lũy.](/images/v2/webagents-options-en.png)
+
+Sau khi được lưu giữ, tìm kiếm theo tên hoặc số trong **Mục tiêu của tôi** (ví dụ `GOAL-000001`). Khi cần bổ sung thông tin, xử lý đánh giá hoặc khôi phục mục tiêu tạm dừng, có thể cắt xuống **Chờ xử lý**: Trước tiên, kiểm tra [Thực hiện và chấp nhận](https://www.sa2web.com/docs/vi/ai/webagents#activity) kết quả lần này và quyết định xem có kích hoạt kiểm tra chu kỳ không.
+
+### Quy tắc duyệt web trên đám mây
+
+Khi chọn duyệt đám mây, chọn trực tiếp trong bộ chọn trang web, kết nối với các máy chủ duyệt đám mây đại diện hoặc các ví dụ của trình duyệt mạng cách ly được cấp phép, và điền vào địa chỉ khởi đầu HTTP hoặc HTTPS đầy đủ. Trong **Giấy phép, tiêu chuẩn và ngân sách** hãy điền ít nhất một đoạn **Quy tắc duyệt web trên đám mây**, mỗi dòng. Các quy tắc sử dụng các mã thông báo.
+
+| Ví dụ về quy tắc | Phạm vi phù hợp |
+| --- | --- |
+| `https://docs.example.com/notices/*` | Định hướng đường bắt đầu theo `/notices/` trên máy chủ |
+| `https://*.example.com/news/*` | Đáp hợp tên miền và đường dẫn được xác định. Nếu bạn muốn truy cập `example.com` trực tiếp, hãy thêm một mục riêng biệt |
+| `*` | Cho phép tất cả các địa chỉ HTTP hoặc HTTPS được kiểm tra qua hệ thống. Quy tắc này phải được điền một dòng riêng biệt |
+
+Các quy tắc duyệt đám mây áp dụng cho các tuyến đường duyệt đám mây được chọn. Workspace, nhảy qua các trang web SaaS và nội bộ, quyền truy cập vào các phiên hiện tại và cấu hình trang web.
+
+Ví dụ, trang bắt đầu là `https://docs.example.com/notices/index.html`, trang chi tiết là `https://docs.example.com/notices/18.html`, và một quy tắc trong biểu đồ dưới đây có thể bao gồm cả hai trang này. Nếu click quảng cáo và nhảy đến cùng một chủ sở hữu `/articles/18.html` thì hãy thêm riêng `https://docs.example.com/articles/*`. Đơn vị này được đặt vào **Cloud URL rules** và địa chỉ bắt đầu vẫn được đặt vào địa chỉ cụ thể.
+
+![Các quy tắc về địa chỉ duyệt web trong đám mây chỉ cho phép các đường notices dưới docs.example.com](/images/v2/webagents-cloud-en.png)
+
+Tối đa 32 quy tắc được điền vào. Không bao gồm các dòng truy vấn hoặc điểm dừng trong các quy tắc. Khi bị từ chối nhảy, hãy kiểm tra các giao thức, chủ sở hữu, cổng và đường đi của trang đích thực, và bổ sung phạm vi cần thiết.
+
+### Setting Cycle and Budget
+
+Để kiểm tra một lần mỗi giờ thông báo, nhấp vào nút đồng hồ và điền vào **Chu kỳ kiểm tra**  `60` để xác nhận cách thực hiện thay đổi mỗi 60 phút. Khi xây dựng một mục tiêu mới, các từ gợi ý được sử dụng mỗi 60 phút: đầu tiên của một mục tiêu cũng sẽ nhận ra chu kỳ. Cố gắng bổ sung chỉ tổng hợp các thông báo bổ sung sau khi đòn, không đánh dấu không thay đổi khi đòn mới được bổ sung và chỉ ra liệu cần thông báo lại hay không.
+
+| Khoản ngân sách | Làm thế nào để hiểu | Kiểm tra trước khi sử dụng quá cao |
+| --- | --- | --- |
+| Runs | Số lần thực hiện các mục công việc. Một vòng có thể bao gồm nhiều lần lập kế hoạch, đọc và xem lại trang web | Có phải là một lần kiểm tra lại nhiều trang web hay không |
+| Model calls | Một lần thực hiện có thể nhiều lần yêu cầu mô hình | Trang tìm hiểu phạm vi, điều kiện đánh giá và kết thúc |
+| Tokens | Manager và Web Agent sử dụng chung để ghi lại lượng thực tế của các cuộc gọi trả về | Có phải yêu cầu đọc toàn trang, viết văn bản dài hoặc có nhiều hồ sơ lịch sử |
+
+**Ngân sách tích lũy** sử dụng xuyên vòng. Sau khi chọn **Phân bổ ngân sách mỗi vòng**, có thể giới hạn lượng sử dụng một vòng, và các giới hạn không thể vượt quá số tích lũy tương ứng.
+
+![Số lượng tối đa tập thể là 32 lần thực hiện, 128 lần gọi mô hình và 256000 thẻ, mỗi vòng được giới hạn là 8, 24 và 48000 lần](/images/v2/webagents-budget-en.png)
+
+Ví dụ, tổng cộng cho phép thực hiện 32 lần, đã được sử dụng 29 lần. Ngay cả khi giới hạn mới là 8 lần, tổng số chỉ còn 3 lần. Các yêu cầu mô hình đã được gửi có thể khiến số lượng token thực tế vượt quá giới hạn. Mục tiêu chu kỳ có thể tái sử dụng kết quả vẫn còn hiệu quả, bổ sung cho việc bị lỗi thời hoặc thiếu khi cần thiết.
+
+### Gửi thông báo và yêu cầu đánh giá
+
+Đặt vào mục tiêu hoặc bổ sung thông điệp `[[`, tìm kiếm người nhận được truy cập theo tên người dùng, tên miền hoặc tên nhóm, và chọn **Gửi thông báo** hoặc **Yêu cầu đánh giá**. Đánh văn trong lời nhắc nhở và xem liệu có cần phải chờ đánh giá hay không. Bạn có thể chọn hoạt động trước và tìm kiếm người nhận.
+
+- **Gửi thông báo** Các thông điệp sẽ được gửi qua chat bình thường, và các bước tiếp theo có thể tiếp tục.
+- **Yêu cầu đánh giá** Sẽ tạo thẻ đánh giá trong cuộc họp. Các bước phụ thuộc vào đánh giá này chờ kết quả, sử dụng nội dung được phê duyệt sau khi được phê duyệt. Khi từ chối, vượt quá thời gian hoặc thay đổi quyền hạn, kiểm tra trạng thái của thẻ và thực hiện trang.
+
+Xin sử dụng các cá nhân hoặc nhóm có quyền nhận nội dung này. Xem thêm quyền họp và cài đặt thông báo [Trò chuyện nội bộ](18-chat.qmd) và [Message alert and troubleshooting](18-chat.qmd):
+
+## Xem thực hiện và nhận
+
+Đọc mục tiêu mới được lưu lại, xem **Kế hoạch và mục tiêu làm việc** (Plan and work). Chụp dưới đây là ví dụ về việc thực hiện. Planning and Reading of Workspace A is complete, website B is still running. Bên phải cho thấy vòng này là vòng 1, tích lũy sử dụng 3 lần thực hiện và 7 lần gọi mô hình.
+
+![Trang thực hiện cho thấy hai trong ba công việc đã được hoàn thành, trang web B đang hoạt động, bên phải là lượt và lượng sử dụng tích lũy](/images/v2/webagents-exec-en.png)
+
+** Khi xác minh kết quả, hãy kiểm tra nguồn gốc và xem tổng kết. ** Dùng hai bước trên trang web, tương ứng với trang kiểm soát, thông báo gốc và ngày. Nếu trang web B quay lại trang đăng nhập, bạn sẽ bắt đầu nối lại cuộc họp của tài khoản đó. Những người không thể đọc được thư mục và thư mục mà không có thông báo nên ghi lại riêng nhau, tránh sai lầm về việc đăng nhập không được cập nhật.
+
+- **Kế hoạch và mục tiêu làm việc** Hiển thị kế hoạch, hoạt động của trang web, xử lý và kiểm tra nội bộ của vòng này. Các bước mở để xem các công cụ đã được ghi lại, trả lại và nhận thông tin. Khi mô hình cung cấp nội dung suy nghĩ có thể được hiển thị, nó có thể được xem trong các cuộc gọi mô hình tương ứng. Nhấp vào **Cần quan tâm** để chọn các bước cần xử lý.
+- Khi thực hiện các bước trên trang web, nếu mục công việc đã được tạo ra một cửa sổ chia sẻ, thì bước này sẽ xuất hiện trong thời gian thực. Dòng kích thước có thể kéo và kích thước bên cạnh, click Preview để mở một trang chia sẻ trên trang thẻ mới. Chỉ gửi liên kết cho những người có quyền xem trang hiện tại.
+- **Kết quả và bằng chứng** Định nghĩa nguồn và kết quả. Các trường yêu cầu chứng cứ trang web nên được giữ nguyên cho bản gốc. Việc viết lại, viết lại hoặc chuyển đổi định dạng thành yêu cầu giao tiếp cho phép hệ thống lưu trữ bằng chứng nguyên thủy trước khi xử lý kết quả tạo.
+- Khi thực hiện yêu cầu rõ ràng, hãy xem website phản hồi của bước này. Nếu cần phải xem lại sau khi đăng, hãy viết trong mục tiêu trang nào, kiểm tra những lĩnh vực nào và kết thúc khi không tìm thấy. Khi gặp sự không chắc chắn về việc quản lý hoặc bị gián đoạn cửa sổ, hãy kiểm tra thực tế của trang web mục tiêu trước khi quyết định xem có phải làm lại hay không. Nội dung được gửi, đăng hoặc gửi được ghi lại trên trang web mục tiêu. Khi cần rút lại, hãy xử lý tại trang web mục tiêu.
+
+Sau khi đóng trang thẻ người dùng, giao diện quản lý có thể tiếp tục điều chỉnh. Các trang web hoạt động dựa trên các ví dụ của trình duyệt có sẵn và các cuộc họp hiệu quả. Khi các ví dụ bị tắt hoặc khởi động lại, hệ thống sẽ thu hồi tài nguyên theo trạng thái hoạt động và sắp xếp lại công việc có thể thử lại theo điều kiện phục hồi. Khởi mở lại mục tiêu để xem các mục tiêu đã được ghi lại và thực hiện sau đó.
+
+## Bổ sung yêu cầu, tạm dừng và dừng
+
+| Thao tác | Làm thế nào để sử dụng |
+| --- | --- |
+| **Tiếp tục vòng tiếp theo**(Follow up) | Thêm vào đó, các thông báo được gửi vào vòng này và được hiển thị trên hộp nhập. Sau khi hoàn thành mục tiêu đơn, bạn cũng có thể nhập các yêu cầu bổ sung theo mục tiêu ban đầu, kết hợp kết quả của vòng trước để bắt đầu vòng tiếp theo. Các yêu cầu bổ sung hàng cho mục tiêu chu kỳ được xử lý khi lập kế hoạch tiếp theo |
+| **Điều chỉnh vòng hiện tại**(Steer) | Nhấp vào chờ xử lý tiếp theo bên cạnh thông điệp **Điều chỉnh vòng hiện tại**: Sau khi các mục đích hiện tại được rút khỏi và giải phóng danh sách, hệ thống sẽ lập kế hoạch lại các công việc chưa được thực hiện theo yêu cầu mới, có thể trích dẫn kết quả đã được xác minh |
+| **Reloaded to original** | Sau khi hoàn thành mục tiêu đơn phương, một vòng mới được mở ra theo yêu cầu trên trang chi tiết. Lưu trữ lịch sử, sử dụng ngân sách tích lũy còn lại |
+| **Chạy ngay lập tức** | Mục tiêu chu kỳ có thể được kích hoạt trước từ trang chi tiết khi chờ kiểm tra tiếp theo |
+| **Tạm dừng / phục hồi** | Dừng việc tiếp tục điều chỉnh sau khi tạm dừng. Sau khi hoàn thành quyền hạn, ngân sách hoặc thông tin, bạn có thể tiếp tục trong trạng thái được phép phục hồi |
+| **Dừng nhiệm vụ AI Agent trên trang web** | Trong **Kế hoạch và mục tiêu làm việc** dừng một nhiệm vụ web đang được thực hiện. Các bước độc lập khác vẫn có thể tiếp tục |
+| **Dừng mục tiêu** | Kết thúc việc lập kế hoạch tiếp theo về mục tiêu và yêu cầu rút lui trong quá trình thực hiện. Có thể sử dụng **Tải lại mục tiêu** để tạo bản sao khi cần phải khởi động lại theo yêu cầu tương tự |
+
+### Cách chọn bước tiếp theo
+
+- **So sánh ngày sau khi kết thúc vòng**. Đăng tin theo hai thông báo vừa được đưa ra, cho biết là tin tin tin nào mới được cập nhật. Để giữ cho các con đốm tiếp theo, để các con đẫm này hoàn thành việc thu thập trước.
+- **Phát hiện ra một vòng sai**. Đặt một dòng chỉ xem thông báo hệ thống, bỏ qua dòng quảng cáo và nhấp vào dòng dòng bên cạnh dòng tin nhắn để điều chỉnh bản đồ hiện tại. Các hoạt động trên trang web đã hoàn thành sẽ không bị hủy bỏ vì vậy.
+- **Thêm một trang web thứ ba**. Các thông điệp bổ sung chỉ được tham khảo các trang web được ủy quyền của mục tiêu hiện tại. Khi cần mở rộng phạm vi, sử dụng thạch sửa thạch hoặc thạch sao chép thạch mục tiêu, tái xác minh trang web, chu kỳ và ngân sách. Các bản sao hoạt động độc lập, cần phải xác nhận lại quyền, không thừa kế kết quả của mục tiêu ban đầu.
+- **Có thể tiếp tục sau này**. Tạm dừng và chờ kết thúc hoạt động trong quá trình. Không thể phục hồi được mục tiêu sau khi dừng.
+
+Các từ mục tiêu được gợi ý là tối đa 12.000 ký tự, và các chữ bổ sung cần tối đa 4.000 ký tự.
+
+## Quản lý và giám sát
+
+Vào giao diện quản lý **Quản lý AI → Quản lý WebAgents**. Các khối sử dụng quyền tự do của vai trò quản trị viên.
+
+| Block | Quyền đối phó | Các hoạt động quản lý có thể thực hiện |
+| --- | --- | --- |
+| **Danh sách mục tiêu** | quản lý WebAgents | Nhận dạng thông tin và trạng thái người dùng. Nhập vào mục tiêu xem chi tiết, chạy lịch sử và ghi chép quản lý, tạm dừng hoặc dừng mục tiêu khi cần thiết |
+| **Manager Agent** | Manager Agent | Đặt ngân sách mặc định cho mục tiêu mới, số đề xuất cho mỗi kế hoạch, giới hạn thất bại cho mỗi dự án và thêm các hướng dẫn bổ sung cho từng giai đoạn. Sau khi được công bố, các hành động mới được nhận sử dụng các chiến lược mới nhất |
+| **Chia sẻ và chia sẻ danh sách** | Cấp quản cài đặt | Được sửa đổi ở trên **Manager Agent**. Tên gọi chia sẻ với nhân viên di động, người dùng thông qua công việc và nhiệm vụ theo thời gian. Sau khi giảm số lượng, thực hiện việc giải phóng chiếm đóng dần |
+| **Cấp quản thực hiện** | Cấp quản thực hiện | Xem số lượng sử dụng và kích hoạt, việc chờ nhận, tổng số trường hợp trực tuyến, dự trữ và **Cứu và Khôi phục hồ sơ**. Giám sát để cập nhật trang hiện tại khoảng mỗi 15 giây |
+
+Các mục tiêu danh sách, chi tiết mục tiêu và các bản ghi thực hiện và khôi phục có thể được chuyển đổi cho mỗi trang 10, 20 hoặc 50. Khi xem hồ sơ, có thể sử dụng số mục tiêu, số mục làm việc và số chạy để xem các bước của người dùng.
+
+## Câu hỏi thường gặp
+
+| Hiện tượng | Check what first |
+| --- | --- |
+| Không tìm thấy menu WebAgents, hoặc quản lý trang bị sỉ | Nếu AI gateway đã được bật. Người dùng cần phải có AI agent và WebAgents quyền đồng thời. |
+| Không thể chọn trang web, xếp hàng hoặc không thể đăng nhập | Kiểm tra quyền cấp phép nhóm người dùng, các máy chủ đại diện hoặc đường cách ly được chọn, ví dụ về trình duyệt trực tuyến, tên chia sẻ và trạng thái đăng nhập tài khoản trang web |
+| Nhắc nhở các quy tắc duyệt web trong đám mây không có hoặc không phù hợp | Đánh giá các quy tắc, kiểm tra giao thức, chủ sở hữu, cổng và đường. Sử dụng máy chọn trang web để xác định đường thực tế và địa chỉ khởi đầu |
+| Thất bại khi gửi hoặc chấp nhận kết quả | Cứu bước thất bại, kiểm tra các trường hoặc bằng chứng bị thiếu. Các hình thức như: Quảng cáo, xác minh bản gốc của trang, ngày, tiền tệ, đơn vị. Giảm các lĩnh vực không cần thiết, giảm phạm vi tìm kiếm |
+| Gợi ý về việc tích lũy hoặc ngân sách của vòng này hết | Trong bản tổng thể thực hiện, xem tích lũy và sử dụng của vòng này, xác định đã hết số lần thực hiện, gọi mô hình hoặc biểu tượng, và điều chỉnh trong **Setting Budget**. Các mô hình của Manager Agent và các bước trang được tính vào ngân sách mục tiêu |
+| Gợi ý đạt giới hạn gọi mô hình chạy một lần | Đây là giới hạn gọi một lần, hiện tại là 128 lần. Khá hạn phạm vi nhiệm vụ cùng bước, viết rõ ràng tìm vị trí và điều kiện dừng lại, và tiếp tục thực hiện |
+| Không tiến bộ tạm thời hoặc có nguy cơ nộp lại các trường hợp sau khi khởi động lại | Các hoạt động cũ và tiếp theo của cùng một mục làm việc được kiểm soát trong **Cứu và Khôi phục hồ sơ**. Đánh giá lại và thực tế của website trước khi thực hiện các động thái viết, sau đó quyết định xem có phải phục hồi hoặc tái hoạt động |

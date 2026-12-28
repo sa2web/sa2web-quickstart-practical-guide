@@ -1,0 +1,365 @@
+# Abläufe aufzeichnen und automatisieren
+
+Geben Sie dem Workflow eine Bestellnummer. Es sollte das Feld ausfüllen, auf Suchen klicken, warten und den Titel wiederlesen. Aufzeichnen Sie mit A100 und wiederholen Sie mit B200. Wenn beide Läufe A100 zurückgeben, überprüfen Sie die Eingabe- und Entnahmeschritte, auch wenn der Workflow abgeschlossen ist.
+
+Erstens, auf einer Seite wiederholen und überprüfen, ob die Änderung der Reihenfolge ändern das Ergebnis. Dann fügen Sie den gespeicherten Workflow zu einer Automatisierung hinzu, damit ein Kollege aus einem Formular suchen kann. Keine Übung erfordert AI.
+
+::: {.callout-warning}
+**Wiederholung von Aktionen auf der Live-Seite**
+
+Klicks während der Aufnahme, Ein-Schritt-Debugging und vollständige Wiedergabe können Daten ändern. Verwenden Sie ein Testkonto und deaktivieren Sie die Eingabe-, Zahlungs- und Messaging-Schritte. Das Stoppen des Workflows kann keine Aktionen rückgängig machen, die die Website bereits erhalten hat.
+:::
+
+## Erstens, bereiten Sie Konten und Seiten vor
+
+1. Administratoren überprüfen Benutzergruppenberechtigungen in [Gruppenmanagement](07-users-permissions.qmd). **Aufzeichnungen von Arbeitsflüssen** Zur Aufzeichnung, Bearbeitung und Speicherung, **Automatischer Betrieb** zur Umposition und Ausführung. Zwei Genehmigungen sind erforderlich, um die Übung abzuschließen.
+
+2. Die manuelle Abfrage wird nur durchgeführt, wenn die manuelle Abfrage direkt auf dem Heimcomputer geöffnet wird. Zuerst die manuelle Abfrage A100 und dann auf das aktuelle Fenster aktualisieren Bereit zu suchen, um sicherzustellen, dass das aktuelle Fenster selbst gesteuert wird.
+
+3. Öffnen Sie das Menü neben der Browser-Systemadresse und wählen Sie **Arbeitsfluss** (Workflow). Das Symbol kann aufgehängt werden, um seine Verwendung zu sehen. Ziehen Sie Header, um das Board zu bewegen, ziehen Sie Ränder, um die Größe anzupassen. Der Browser kann das Bild verwenden, um das Panel auf der Seite zu halten, wenn es unterstützt wird.
+
+Bei der Aufzeichnung wird der Start der Website im System aufgezeichnet. Der Workflow dieser Website wird durch den registrierten Domainnamen e.g klassifiziert. `news.example.com` und `www.example.com` und kann `example.com` eingegeben werden. IP, die Eingabe von Localhost oder nicht vorgegebenen Ports müssen die tatsächliche Adresse überprüfen. Der Workflow ist in der Liste zu finden, nicht alle Seiten, auf die das Leistungskonto zugreifen kann.
+
+## Zweitens, registrieren Sie eine Suche
+
+1. Klicken Sie auf die linke obere Ecke des Panels **Roter Kreis** und beginnen Sie mit der Aufzeichnung neuer Workflows. Speichern Sie Änderungen, die aufbewahrt werden müssen. Wenn Sie bereits vorhandene Workflows mit Operationen verbinden möchten, wenden Sie sich bitte an [Hinzufügen von Schaltfläche neben Schritt](https://www.sa2web.com/docs/en/automation/workflow#record-here).
+
+2. Geben Sie unter **Bestellnummer** den Wert `A100` ein und klicken Sie auf **Suchen**. Stoppen Sie die Aufzeichnung, sobald **A100 Rückgabeanfrage** erscheint. Zeichnen Sie keine echten Konten oder Bestätigungscodes auf.
+3. Überprüfen Sie die erste Navigation, füllen Sie aus, klicken Sie auf drei Schritte. Wenn Sie mehrere nicht verwandte Klicks aufnehmen, stoppen Sie die Aufzeichnung, überprüfen und löschen Sie die restlichen Schritte. Der folgende Auswahlpunkt entspricht der Buchseite und sollte bei Änderung der Website ersetzt werden.
+
+## Angabe von Eingabe-, Lokal- und Ausgangsvariablen
+
+Klicken Sie auf den entsprechenden Bereich des Workflow-Panels **Fügen Sie Variablen hinzu**. In diesem Fall werden drei Variablen ausgewählt, wobei jeder Typ den Text auswählt.
+
+| Regional | Schlüssel | Zweck |
+| --- | --- | --- |
+| Input-Variablen | `keyword` | Jeder Lauf wird vom Benutzer ausgefüllt oder automatisch eingegeben. |
+| Lokale Variablen | `firstTitle` | Speichern Sie den Text dieser Webseite für weitere Leseschritte |
+| Ausgangsvariable | `title` | Das Ergebnis des Anrufs wird dem Anrufer geschrieben, indem die Ausgabe der Variable ausgeführt wird. |
+
+Öffnen Sie **Input-Variablen**, füllen Sie **Schlüssel** als `keyword` aus, geben Sie **Text** aus und wählen Sie **Erforderlich** aus.
+
+![Definition von Schlüsselwörtern für Textvariablen](/images/v2/workflow-input-en.png)
+
+Der Variable-Schlüssel beginnt mit einem Buchstaben, gefolgt von Buchstaben, Zahlen und Kleinzeichen, mit maximal 64 Zeichen. Ich kann nicht in derselben Gegend umbenennen. **Name** Es ist möglich, leicht lesbare Chinesisch wie das Schlüsselwort " " auszufüllen. Bei fehlenden externen Parametern können keine Eingabevariablen konstruiert werden.
+
+## Bearbeiten Sie die Schritte und veröffentlichen Sie die Ergebnisse
+
+Wählen Sie eine Zeile aus, ändern Sie die Aktion in **Schritt-Eigenschaften**. Klicken Sie auf **Zusätzliche Schritte** um die Option unten einzugeben. Die ersten Schritte können direkt aus den Aufnahmergebnissen ergriffen werden, und Wartung, Entfernung und Ausgabe erfordern in der Regel manuelle Ergänzung.
+
+| Ordnung | Aktion | Auswahl der Elemente | Quelle und Empfängerort |
+| --- | --- | --- | --- |
+| 1 | [Navigation](https://www.sa2web.com/docs/en/appendix/workflow-actions#navigate) | Keine. | Adresse der ersten Suche, auf der die Aufzeichnung gespeichert ist |
+| 2 | [Füllen Sie aus](https://www.sa2web.com/docs/en/appendix/workflow-actions#fill) | `#keyword` | Wählen Sie den Filter der Eingabevariable aus, um das aufgezeichnete feste Wort in die Eingabevariabel `keyword` umzuwandeln |
+| 3 | [Klicken Sie](https://www.sa2web.com/docs/en/appendix/workflow-actions#click) | `#search` | Keine erforderliche Wert |
+| 4 | [Wartelemente](https://www.sa2web.com/docs/en/appendix/workflow-actions#waitFor) | `.result-title` | Warten Sie auf das erste Ergebnis, der Wert bleibt leer |
+| 5 | [Auszugstext](https://www.sa2web.com/docs/en/appendix/workflow-actions#extractText) | `.result-title` | Setzen Sie die Zuweisungs- oder Ausgangsvariable auf `firstTitle` |
+| 6 | [Ausgangsvariable](https://www.sa2web.com/docs/en/appendix/workflow-actions#emitOutput) | Keine. | Wählen Sie lokale Variablen `firstTitle` aus und füllen Sie das Ziel `title` aus |
+
+Schritt 2 ist **Füllung** ausgewählt. Füllen Sie den Selector des Suchfelds in **Elemente-Selektoren** aus und wählen Sie **Einleitungsvariable** in **Wertquelle** und dann `keyword` aus.
+
+![Füllen Sie die Schritte aus, um die Schlüsselwortvariable mit dem Suchfeld #Keyword verbunden zu geben](/images/v2/workflow-fill-en.png)
+
+**Die gewonnenen Ergebnisse werden nicht automatisch nachgelagert.** Schritt 5 stellt das Ergebnis in den Workflow und Schritt 6 gibt es dem Anrufer.
+
+Schritt 6 Auswahl **Ausgabe**. Setzen Sie **Wertquelle** auf **Lokale Variable**, wählen Sie `firstTitle` und füllen Sie **Bestimmungsvariable** mit `title` aus.
+
+![Schreiben Sie die lokale Variable firstTitle auf die Ausgangsvariablen-Titel](/images/v2/workflow-bind-en.png)
+
+Das Einzige, was getan werden kann, ist, eine Seite mit einem Buch zu erstellen, nachdem eine erfolgreiche Abfrage durchgeführt wurde. `.result-title` Die Ergebnisse der Umfrage wurden in der Zeitschrift Science and Technology veröffentlicht. `.result-title:nth(1)` Wählen Sie die erste. `.result-title` Das stimmt.
+
+## Fünf Schritte, ein-Schritt-Modellierung, Speichern und Neubearbeitung
+
+1. Zurück auf die erwartete Startseite, Punkt **Ein Schritt**, und füllen Sie die Keywords aus und führen Sie sie aus. Jedes Mal, wenn Sie die tatsächliche Operation überprüfen, ändern sich die ausgewählten Elemente und die Seite. Wenn der einzelne Schritt erfolgreich ist und weitere Schritte vorliegen, wird die Änderung ausgesetzt und der erste Punkt wird bearbeitet **Haltet auf.**.
+2. Punkt **Wiederholung** ändert die Eingangsvariable auf `B200`. Bestätigen Sie, dass die Seite neue Ergebnisse zeigt und dass die Ausgabe `title` der Titel der Webseitenüberschriften entspricht. Wenn Sie den alten Titel sehen, sollten Sie auf die ausgefüllte Markierung dieser Abfrage warten und die Ergebnisse extrahieren.
+3. Punkt **Rettet den Tag.**, geben Sie den einzigen Namen ein, wie z. B. "Fragestellungstitel". Speichern Sie die gesamte Struktur und erstellen Sie eine Workflow-Version.
+
+## Mit anderer Bestellnummer prüfen
+
+Jedes Mal, wenn Sie sich die Ergebnisse auf der Seite ansehen, sehen Sie die Ausgabe des Workflows und finden Sie heraus, welche ersten Schritte mit den beiden nicht übereinstimmen.
+
+| Einzug `keyword` | Webseiten, die angezeigt werden | Was sollte am Ende überprüft werden? |
+|---|---|---|
+| A100 | A100 Rückgabeanfrage · Zugestellt | `title` = A100 Rückgabeanfrage |
+| B200 | B200 Lieferstatus · Unterwegs | `title` = B200 Lieferstatus |
+| Z999 | Bestellung nicht gefunden | Beim Warten auf den Titel läuft die Zeit ab. Geben Sie das vorige Ergebnis nicht an die nächsten Schritte weiter. |
+
+![Nach der Buchpraxisseite Abfrage B200 werden Titel und Status mit der Auftragsnummer aktualisiert.](/images/v2/order-lab-B200.png)
+
+Wenn B200 immer noch A100 anzeigt, überprüfen Sie, ob Schritt 2 einen festen Wert behalten hat. Wenn sich die Seite ändert, aber die Ausgabe nicht ändert, überprüft Single-Step `firstTitle` in Schritt 5 und `title` in Schritt 6. Lokale Variablen werden nur in diesem Workflow verwendet.
+
+![Nach der Befragung von Z999 fand Order nur keine Hinweise.](/images/v2/order-lab-Z999.png)
+
+**The next step is to practice**. Diese Übungsseite wird sofort aktualisiert, wenn Sie auf die Abfrage klicken. Der vierte Schritt besteht darin, bedingungslos auf die Ersetzung des Nickels zu warten, falls es existiert. `.result-title` ”. Bei der Einrichtung der Zweigstelle werden die Extraktion und Ausgabe aufbewahrt, sonst wird die feststehende Textfolge Order nicht gefunden direkt auf `title` ausgegeben. Aktivieren Sie den Eingang der drei Gruppen erneut. Die wirklichen asymmetrischen Standorte müssen bis zum Ende der Runde warten, sonst wird das noch nicht geladene Plug-in als Fehler ohne Ergebnisse beurteilt.
+
+## Der Kommissar ist für die Durchführung des Antrags zuständig.
+
+Die zweite Runde des Kontos ist nur verfügbar, wenn der andere Testnutzer über einen Zielort und automatisierte Betriebsberechtigungen verfügt. Alice kann fortgesetzt werden, wenn sie alleine übt.
+
+Eine Automatisierung kann mehrere Workflows enthalten und ein Workflow-Knoten kann mehrere Ausführungsressourcen binden. Zum Beispiel lesen Sie einen Titel und eine Schriftart aus der Datenbank und füllen Sie dann das gleiche Dokument in zwei Arbeitsräumen aus. **Der Connector bestimmt, wann ausgeführt werden soll, welche Eingabeparameterkarte zu übertragen bestimmt und welche Konten der Ausführungsbeauftragte ausführen möchte.**
+
+| Was zu tun ist | Einzug | Erlaubnis erforderlich |
+| --- | --- | --- |
+| Erstellung und Modulation von Arbeitsflüssen | Browser-System → [Arbeitsfluss](https://www.sa2web.com/docs/en/automation/workflow) | Arbeitsflussberechtigungen für Benutzergruppen zur Aufzeichnung, automatisierte Betriebberechtigungen |
+| Konfigurieren Sie Knoten, speichern Sie Entwurf und veröffentlichen Sie | Verwalten Sie die Schnittstelle → Automatisierungsverwaltung → Liste der automatisierten Konstruktion | Autonomen Entwurfslistenberechtigungen für Administratorrollen |
+| Führungskräfte spezifizieren, Pläne verwalten und die Laufzeit anzeigen | Verwalten Sie die Schnittstelle → Automatisieren Sie das Management → Automatisiert die Liste | Automatisierte Auflistungsberechtigungen für Administratorrollen |
+| Mit eigenen Mitteln laufen | Benutzername → Klicken Sie auf den Benutzernamen → Automatisierte Liste | Autonomer Betriebsberechtigungen für Benutzergruppen |
+| Siehe den Schritt-Snapshot, setzen Sie die Nummer auf halten oder stornieren | Verwalten Sie die Schnittstelle → Verwalten Sie automatisch → Versionsverwaltung von Workflow | Eine separate Zuordnung von Workflow-Versionsverwaltungsberechtigungen in der automatisierten Verwaltung von Berechtigungsverwaltung |
+
+Die Fähigkeit der Administratoren, Automatisierung zu gestalten, bedeutet nicht, dass der Führungskräfte ein Zielkonto hat. Bei der Konzeption ist keine Benutzergruppe gebunden zu sein, und der Exekutiv überprüft die aktuellen Benutzergruppenberechtigungen, Websites, Arbeitsplatz, Netzwerke und Funktionsberechtigungen beim Ausführen. Die Telefonnummer AI muss auch die entsprechenden Berechtigungen für Chat- oder Medienbibliotheken haben.
+
+## Neubauerte Automatisierung
+
+1. Klicken Sie auf **Liste der automatisierten Konstruktion** Ein neues automatisches Make-up-Symbol erstellen, um den Namen und die Beschreibung auszufüllen. Das Bearbeitungsfeld kann maximiert werden und das Symbol kann durch Aussetzung des Namens angezeigt werden.
+2. Punkt **Hinzufügen von Workflow**, suchen Sie nach Namen oder ursprünglichem Domainnamen und wählen Sie die gespeicherte Workflow-Version aus. Wählen Sie in der ersten Praxis "Query Order Title" aus und laufen Sie durch einen Knoten.
+3. Wählen Sie den Knoten, öffnen Sie **Knoten - Einstellungen → Ausführung von Ressourcen**. Wählen Sie ein registriertes Testkonto oder Workspace für die Übung aus und überprüfen Sie die Eingabe, um die Startstelle zu entsprechen, wenn Sie aufnehmen.
+4. Öffnen Sie **Automatische Eingabeparameter** und bestätigen, dass es Textparameter `keyword` gibt. Zurück zum Knoten und bestätigen Sie den Workflow in der Eingabeparameter-Mapping-Array `keyword` automatisch Eingabe `keyword`.
+5. Öffnen Sie **Automatische Ausgangsparameter**, klicken Sie auf die Taste, um die Ausgangstaste hinzuzufügen, füllen Sie den Parameternamen `searchTitle` aus, wählen Sie den Abfrageknoten für den Quellknoten aus und wählen Sie den Ausgangs-Workflow `title`.
+6. Klicken Sie auf **Speichern Sie den Entwurf** und auf **Freigabe** in der verifizierten Version und dem Entwurf des Status der Liste. Die Bestätigung ist in der automatisierten Liste aktiviert und [- Ich bin sofort dran.](https://www.sa2web.com/docs/en/automation/management#run). Die Überschrift wird voraussichtlich zum Laufzeitpunkt detailliert zum Ziel zurückkehren.
+
+Die Designoptionen sind erst verfügbar, nachdem der Workflow gespeichert ist. Die automatische Erstellung wird nur für die Bearbeitung und Ausführung mit veröffentlichten Versionen verwendet. Eine Automatisierung ermöglicht 1 Tonnen 30 Knoten und unterstützt mehrere Startknoten. Die Position auf der Leinwand links beeinflusst nur das Layout.
+
+Klicken Sie auf den Knoten **Suchen Sie nach einem Führer** im Registerkarten und überprüfen Sie auf der rechten Seite **Knoten-Einstellungen** den Namen und die Version des Workflows.
+
+![Englische Ausgabe-Arbeitsfluss-Sortierung-Lauf und Knoten-Einstellungen](/images/v2/automation-design-en.png)
+
+## - Ich bin sofort dran.
+
+1. Die Automatisierung ist in **Automatisierte Listen** verfügbar und aktiviert. Der Administrator wählt die Zeile **Die Kommission** aus und klickt dann auf das Run-Symbol. Der Benutzername wird vom Benutzer verwendet, um sich zu identifizieren, wenn er sich aus dem Benutzernamenmenü einloggt.
+2. Bevor Sie das Panel besuchen, überprüfen Sie den Ausführer und füllen Sie die Variable aus. Das Beispiel der obigen Abfrage ist nur in `keyword` ausgefüllt.
+3. Punkt **Vor- und Ausführungsbereich**, die Überprüfung jeder Ausführungsressource, insbesondere aller Workspace, mehrerer Kontobeiträge und Gruppenchat-Benachrichtigungen. Die Vorprüfungen werden zur Überprüfung von Zielen verwendet und werden nicht auf den Pilotknopf einer Unternehmenswebsite gedrückt.
+4. Die zeitliche Ausführung ist nicht ausgewählt, Punkt **Sofortige Ausführung**. • Der Serverseiten-Scheduling-Browser, die entsprechenden Zugriffslinks im dedizierten Ausführungsfenster öffnet und den Workflow ausführt. • Die Aufgabe wird fortgesetzt, nachdem das Management-Panel geschlossen ist. • Die Zeit, die benötigt wird, um zu stoppen, ist "stop".
+
+Im folgenden Diagramm ist der Ausführer `publisher` und der Suchbegriff `Installation guide`. Der erste Punkt **Vorführungsdurchführung** ist der Überprüfungsbereich und der zweite Punkt ist der Bestätigungspunkt **Lauf jetzt.**.
+
+![Die englische Version führt sofort Führungskräfte, Suchbegriffe und Vorschau-Taste in der Dashboard](/images/v2/automation-run-en.png)
+
+Bei diesem Verfahren wird der Exekuteur im Scan durch einen autorisierten Testnutzer ersetzt und das Suchwort durch `B200` ersetzt. Überprüfen Sie in den Betriebsdaten, ob die Automatisierung von `searchTitle` für B200 Lieferstatustonnen bestimmt ist. Wenn der Knoten-Ausgang `title` korrekt ist und der automatisierte Ausgang leer ist, überprüfen Sie, welcher Knoten die automatische Ausgangsparameterzeile an welche Version angeschlossen ist.
+
+## Wie man den Workflow bearbeitet
+
+Nach erfolgreichem Erstspiel ist es notwendig, Ergänzungen, Anpassung von variablen Typen und Positionierung komplexer Elemente zu berücksichtigen.
+
+Das Menü wird geöffnet, wenn die Maus eingesetzt wird, und der Zeiger wird während der Aufnahme am Menü gestoppt, unter Aufnahme **Alt + Schicht + H** ausgesetzt und dann auf das Unterelement geklickt. Die Bewegung der normalen Maus wird nicht in einer Sequenz aufgezeichnet. Der Scroll erfasst den Standort und kann verwendet werden, um zu bestätigen, ob der Klick selbst zum Ziel scrollen kann, wenn der Knopf nur den Suchmaschine betreten darf.
+
+Bei der Einführung zeigten die Server-Workflow-Websiteadresse [Verschlüsselt URL](12-sites-inner-sites-config.qmd) und die festgelegten Werte der Navigationsaktionen verschlüsselte Adressen. Die von dem aktuellen Fenster erzeugten Adressen werden beim Bearbeiten verwendet. Das System passt und führt die wiederhergestellten Adressen aus, bevor die Website gespeichert und neu geladen wird, ohne Verschlüsselungsstrings zu splicken oder externe Browser-Steuerungsseiten-Adressen als Geschäftsziel zu verwenden.
+
+### Neue Aufbau, Hinzufügen und Weiterführung nach der Aussetzung
+
+| Standort | Nützlich |
+|---|---|
+| Roter Kreis in der oberen linken Ecke | Aufzeichnen Sie einen neuen Workflow |
+| Rote Punkte neben der Anzahl der Schritte plus blau plus | Wählen Sie folgende Untertitel aus |
+| Dreiecks, die nach der Aussetzung entstehen | Schreibe weiter auf. |
+
+In der folgenden Tabelle wird der Workflow nach den Extraktions- und Ausgangsvorgängen dargestellt. Nachdem Sie den Schritt 2 ausgewählt haben, klicken Sie auf den roten Punkt plus die Nummer neben **Schritte (6)** hinzuzufügen, bevor Sie auf Suche klicken.
+
+![Englische Version des Workflow-Toolkits und sechs Schritte, ausgewählt Füll #Keyword](/images/v2/workflow-steps-en.png)
+
+**Beispiele für Ergänzungen** Nehmen wir an, eine Suchseite hat ein Sortierungs- und Dropdown-Box und die Sortierung fehlt beim Aufzeichnen. Um diese Operation zwischen dem Ausfüllen des Schlüsselworts und dem Klicken auf den Suchschlüssel abzuschließen, erfassen Sie einfach den fehlenden Schritt.
+
+1. Der erste Schritt besteht darin, die Webseite für ein ausgefülltes und noch nicht gesuchtes Keywords vorzubereiten. Die ausgewählten Schritte bestimmen nur die Position des Inserts, und die Webseite kehrt nicht automatisch zu diesem Schritt zurück.
+2. Wählen Sie **Füllen Sie die Schlüsselwörter ein** aus der Liste der Schritte, klicken Sie neben der Anzahl der Schritte **Roter Punkt plus blau plus die Zahl** und wählen Sie dann die Kategorie auf der Webseite aus.
+3. Klicken Sie auf **Abschluss der Aufzeichnung**. Bestätigen Sie die Reihenfolge der Schritte, um das Schlüsselwort auszufüllen → Wählen Sie die Kategorie → Klicken Sie auf die Suchtaste und speichern Sie sie nach erneuter Überprüfung.
+
+Um die Operation am Ende hinzuzufügen, wählen Sie den letzten Schritt aus und drücken Sie dann die gleiche Add-Taste. Um die Aktion manuell zu konfigurieren, klicken Sie auf den Schritt "Klicken" auf der Kopfzeile "Uhr" auf der rechten Seite der Zeile mit den separaten Add-ons **Zusätzliche Schritte** ).
+
+### Wählen Sie den Typ der Variable aus
+
+| Art des Workflows | Was man aufsetzen soll | Beispiel |
+| --- | --- | --- |
+| Text `text`, HTML `html` | Gemeinsame Inhalte in Form von formellem Text | Der Titel ist in HTML mit Text und das Bild ist in HTML |
+| Nummern `number`, Bullwerte `boolean` | Menge, Bedingungen | `3`, `true` und schreiben Sie den Bul-Wert nicht als Zeichenfolge |
+| Dokumente `file`, mehrere Dokumente `files` | Verweise auf Dateien, die vom System erzeugt werden | Cover, Anhangsliste. Wählen Sie aus Medienbibliotheken oder lokalen Geräten |
+| JSON `json` | Strukturelle Objekte, Service-Feedback | `{"name":"Manual","count":2}` |
+| Array `array` | Ein Satz von Werten, die durch Drücken des Tags gelesen werden können | `["Manual","News"]` - Hinzufügen oder Entfernen von Elementen aus lokalen Arrays |
+| Formular `table` | Linienreihe | `[["Name","Count"],["Manual","2"]]` |
+
+Die Dateivariablen können sich auf Erweiterungsnamen oder MIME-Typen beschränken, wie z.B. `.pdf,image/png` : Die Upload-Schritte auf der Seite sind, die Dateivariabler zu binden und den lokalen Dateipfad nicht zu schreiben. Die Steuerungen in [Automatische Lauftische](https://www.sa2web.com/docs/en/automation/management#inputs) variieren von Typ zu Typ.
+
+### Wie man die Elemente findet
+
+Zugriff auf den Pfad [Wählen Sie das Element aus, um den Locator zu erhalten](https://www.sa2web.com/docs/en/ai/agent#locators) aus dem Menü der Webseite. Versuchen Sie, so viel wie möglich ein stabiles ID oder ein Geschäftsattribut auszuwählen. Der "Element-Selektor" des Workflows tippt jedes Mal einen Kandidaten, ohne dass eine binäre Halterung in den AI-Agent-Anruf hinzugefügt werden muss.
+
+```text
+#search
+button[data-action="search"]
+xpath://button[@name="search"]
+```
+
+Nur die letzte Zeile ohne Treffer wird die nächste versuchen. Die richtige Zeile ist ein grammatischer Fehler, das Objekt ist nicht einzigartig oder die Elementmerkmale sind nicht mit der Aufzeichnung kompatibel. XPath muss das Element zurückgeben und die Attributschnur mit der Extraktschnur extrahieren. Wenn das Ziel in einem integrierten Framework oder Shadow DOM ist, wird das entsprechende Pathfeld von außen des Rahmens oder des Hosts aus ausgefüllt und dann werden die internen Elemente lokalisiert.
+
+- `.item:nth(2)` Das zweite Elemente der Übereinstimmung kann in der Dokumentfolge und in den kreuzförmigen Knoten genommen werden. CSS `:nth-child(2)` wird nach der Position unter jedem Mutterknoten beurteilt.
+- `.item:nth(2):p` Nehmen wir das Mutterelement des zweiten, `:p2` bewegen wir die beiden Schichten nach oben. Die folgenden Tabs sind in schriftlicher Reihenfolge.
+- Klicken, füllen und Einwert-Extraktion sind die einzigen Ziele erforderlich. Um ganze Zeichen oder Attribute zu extrahieren, verwenden Sie [Array erhält die Ergebnisse der Chargen](https://www.sa2web.com/docs/en/appendix/workflow-actions#extractAttribute).
+
+### Wie man eine Wertquelle auswählt
+
+| Wertquelle | Schrift und Anwendung |
+| --- | --- |
+| Festwerte | Fügen Sie keine Variablen ein. Das Normalwertfeld kann JSON analysieren, z. B. `true` für die Auswahl. |
+| Input-Variablen | Die direkte Auswahl `keyword` und die Aufbewahrung ihres Typs. Füllen Sie keine Ausdrücke im Variablen Schlüssel aus |
+| Lokale Variablen | Verweise auf die vorherigen Schritte als `firstTitle` |
+| Vorlageausdrücke | Schreiben Sie Text, lesen Sie Felder oder berechnen Sie numerische Werte. Wählen Sie die Variable mit dem Schlüssel, um den Schlüssel einzufügen |
+| JavaScript | Die Seite DOM auf der Grundlage von Berechnungen und Rückführungen von `inputs` und `locals` wird nicht zugegriffen. |
+| Nicht eingestellt | Auswahlbare Dienstparameter werden nicht weitergeleitet. Konfigurationsanforderungen |
+
+Die Vorlage ist numerisch einfach `input`, `local`. Im Folgenden sind vier unabhängige Werte aufgeführt, die im Voraus angegeben werden müssen. Array-Untersatz, der von 0 anfängt.
+
+```text
+Das erste Ergebnis für ${input.keyword} ist ${local.firstTitle}
+${input.price * input.quantity}
+${(input.count + 2) / 3}
+${local.rows[0].title}
+```
+
+Die vier Operationen verlangen, dass die Operatornummer eine Zahl ist und nur einen Ausdruck schreibt, wenn die Nummer empfangen wird. Vorlagen können die Objektmethode nicht aufrufen. Die Quelle des Wertes JavaScript wird verwendet, um den Text zu sortieren, und das Ergebnis wird explizit zurückgegeben, indem mehrere Variablen in einer segregaten Umgebung benannt werden.
+
+```js
+return inputs.keyword.trim().replace(/\s+/g, ' ')
+```
+
+Um Elemente der aktuellen Webseite zu lesen oder zu bedienen, verwenden Sie eine separate [Durchführung von Aktionen JavaScript](https://www.sa2web.com/docs/en/appendix/workflow-actions#executeJavaScript).
+
+### Ändern Sie den gespeicherten Prozess
+
+Wenn Sie das nächste Mal den "State Workflow" von **Liste der Arbeitsflüsse** im Titelfeld öffnen, suchen Sie nach Namen, scrollen Sie durch die Seite und laden Sie den Punkt **Der Herausgeber**. Der Name ist standardmäßig nur zu lesen, und der Stift neben dem Zeitpunkt muss umbenannt werden. Überprüfen Sie die automatische Referenz vor dem Löschen.
+
+| Änderungen vorzunehmen | Aktion |
+| --- | --- |
+| Hinzufügen in der Mitte oder am Ende | Wählen Sie den nächsten Schritt, um die Position einzufügen, und klicken Sie neben der Anzahl der Schritte **Roter Punkt plus blau plus die Zahl**. Siehe [Beispiele für Ergänzungen](https://www.sa2web.com/docs/en/automation/workflow#record-here) |
+| Anpassung der Reihenfolge | Stoppen Sie die Aufzeichnung oder das Neuplatzen, ziehen Sie den Schritthandschuh oder die SMS zum blauen Stecker. Der Schleppentscheidung oder der Schleife Startpunkt bewegt den gesamten Block, und das Endzeichen kann nicht alleine geschleppt werden |
+| Vorübergehender Sprung | Wählen Sie "Diesen Schritt deaktivieren". Wenn es nachfolgende Schritte gibt, die von der Variable abhängen, in die sie schreibt, richten Sie zunächst die Abhängigkeit an. |
+| Leer | Die Symbol-Stop-Taste entfernt alle Schritte und speichert die zu speichernde Version |
+
+Wenn Sie aufgefordert werden, einen Versionkonflikt zu erstellen, behalten Sie Ihre eigenen Änderungen und öffnen Sie die neueste Versionüberprüfung erneut. Modifizieren und speichern Sie direkt, wenn die Modulation fehlschlägt. Aufgefundene Berechtigungen oder ausgeführte Fehler, siehe [Symptomatisch überprüft](https://www.sa2web.com/docs/en/automation/management#troubleshooting).
+
+## Von einzelnen Abfragen zu mehreren Zielen
+
+### Auswahl der Ausführung von Ressourcen
+
+| Wie man wählt | Verwendungsfälle | Vorprüfung |
+| --- | --- | --- |
+| Spezifische Ressourcen, mehrere Optionen | Fixed SaaS, interne Websites, Arbeitsräume oder Cloud-Browseing-Einput | Der Domain-Name, das Konto, das Netzwerk und der Log-in-Status der Website. Cloud-Browsing entlang direkter Executive-Verbindungen, Proxy-Server oder isolierten Netzwerkberechtigungen |
+| Alle Arbeitsplätze des Betreibers | Öffnen von einem Manager auf einer Website | Wählen Sie zuerst den Standort aus. Die Änderung der Zulassung kann die Anzahl der Ziele als nächstes ändern, und auch rechtzeitige Aufgaben sollten berücksichtigt werden. |
+
+In diesem Fall wird nur **Beispiel / Newsroom** unter **Arbeitsräume** ausgewählt, sodass die Abfrage nur einmal ausgeführt wird.
+
+![Test aus der Liste der Ressourcen für die Ausführung von Workspace ausgewählt](/images/v2/automation-resources-en.png)
+
+Zwei Arbeitsplätze werden vom gleichen Knoten ausgewählt, und die Laufdetailslisten geben zwei ausführbare Elemente an. Wenn Sie nur einmal auditieren möchten, sollten Sie den Audit an einem Upstream-Knoten von nur einem Ziel platzieren, damit nicht eine einzige Audit-Anfrage an jeden Workspace gesendet wird.
+
+## Verbindung und Parameterkartenbildung
+
+Ziehen Sie den blauen Kreis von der oberen rechten Seite des Strömungsknoten auf die linke Seite oder klicken Sie auf beide Häfen. Wählen Sie den Link, um **Verknüpfungsparameterkartierung** zu sehen, oder wählen Sie den nachgelagerten Knoten, um **Einlaßparameterkartierung** zu sehen. Nicht fähig, sich selbst zu verbinden oder eine kreisförmige Abhängigkeit zu bilden. Die Wiederverarbeitung der gleichen Datensätze wird für die Verwendung im Workflow [Kreislauf](https://www.sa2web.com/docs/en/appendix/workflow-actions#control) angefordert.
+
+Um zum Beispiel die Workflow-Ausgabe `headline` und `body` zu sammeln, benötigt ein anderer Workflow-Eingang `section` und der Admin-Interface-Editor drei Eingaben. Die beiden vorgelagerten Verbindungen sind mit dem Tab Entwürfe verbunden, und die Entwürfe sind auf jede Zeile eingestellt.
+
+| Einzug des Entwurfs | Wertquelle | Quellknoten | Ausgangsparameter | Wie man übertragen kann |
+| --- | --- | --- | --- | --- |
+| `title` (Text) | Vorwärtserzeugung | Sammeln von Artikeln | `headline` | Einheitlicher Wert |
+| `content`(HTML) | Vorwärtserzeugung | Sammeln von Artikeln | `body` | Einheitlicher Wert |
+| `category` (Text) | Vorwärtserzeugung | Suche nach Verzeichnissen | `section` | Einheitlicher Wert |
+
+In diesem Fall haben die beiden vorgelagerten nur ein Ziel. Der Knoten, um den Entwurfknoten auszufüllen, muss auf zwei vorgegebene Knoten warten und kann nicht mit einer Verbindungseite anstelle von drei Eingaben gebunden werden. Wenn das Verzeichnis festgelegt ist, können Sie die Suche nach dem Verzeichnisknoten entfernen und `category` auf einen festen Wert ändern. Wenn Sie es ausführen möchten, wählen Sie die Standardadresse aus und ändern Sie den automatischen Eingang.
+
+**Nicht die erforderliche Ausgabe zu sehen** In den Workflow-Versionsdetails überprüfen Sie, ob eine Ausgangsvariable im Vorfeld angegeben wurde, ob eine entsprechende Variante, `emitOutput`, vorliegt, und dann nachstehende Typen und Bereitstellungsmethoden überprüfen. Die neue Ausgabe wird in den Workflow gespeichert und der Designknoten in die neue Version geschnitten. Lokale Variablen können nicht direkt über Knoten gelesen werden.
+
+### Wie man mehrere Ergebnisse beim Hochladen auswählt
+
+| Wie man übertragen kann | Wie man mit dem | Beispiel |
+| --- | --- | --- |
+| Einheitlicher Wert | Der Upload kann automatisch ausgewählt werden, wenn nur ein Ergebnis vorliegt. Mehrfachresultate geben vorgelagerte Ressourcen an | Lesen Sie ein Dokument aus einem bestimmten Konto und verteilen Sie es auf zwei Konten |
+| Ergebnisse aus derselben Quelle | Lesen Sie die Ergebnisse der vorgelagerten entsprechenden Ressourcen | Ein Arbeitsplatz verwendet einen Entwurf Link, B verwendet B. Beide Seiten sollten einheitliche Ziele haben. |
+| Zusammenfassung aller Ressourcenergebnisse | Mehrfache Ergebnisse an die Eingabe einer Sammlung liefern, die sie empfangen kann | Mehrere Überschriften werden in Arrays übertragen, und strukturierte Ergebnisse können mit einer Tabelle oder JSON, Datei oder mehreren Dateien `files` zusammengefasst werden |
+
+Wenn der Zweck darin besteht, auf das Hochladen zu warten, kann es nur verbinden. Um das Ergebnis eines Knoten als das Endergebnis der gesamten Automatisierung zu betrachten, wählen Sie den Quellknoten und den Ausgangsschlüssel in einem anderen **Automatische Ausgangsparameter** aus.
+
+## Entwurf von Lauftischen
+
+Die Eingabe des Startknoten wird automatisch aggregiert und die gleichen Namen und Parametertypen können geteilt werden. Wenn der Name anders ist, kann der Eingang verschiedener Knoten auf denselben Automatisierungsparameter abgegrenzt werden. Die Knoten können auch wählen, um eine Zeichenfolge hinzuzufügen, um automatisch eine Zeichenfolge mit festen Werten oder eine Zeichenfolge mit Standardwerten einzugeben oder eine Zeichenfolge zu überlassen. Die obligatorischen Gegenstände müssen zur Verwendung zur Verfügung stehen.
+
+In diesem Beispiel werden die Parameter **Schlüssel** The `keyword` The Label **Etikett** The `Search term` verwendet. Wählen Sie **Erforderlich** aus und stornieren Sie **Mehrleitung**, um beim Laufen ein obligatorisches Einzelzeilen-Suchfeld anzuzeigen.
+
+![Automatische Eingabe von Kennnamen, Typen und obligatorischen Einstellungen von Schlüsselwörtern](/images/v2/automation-inputs-en.png)
+
+| Typ | Konfiguration im Design | Wie man beim Laufen einfüllt |
+| --- | --- | --- |
+| Der Text | Füllen Sie den Namen und das Etikett der Parameter aus. Der kurze Titel löscht "Multi-line Text" und wählt ihn im Original aus. | Einzelzeilen-Textbox oder Textbereich. Untertitel können mit AI eingefügt oder geschrieben werden. |
+| Der Text | Wählen Sie HTML aus | In SunEditor können Sie Bilder und Videos bearbeiten, einfügen, Größen und Ausrichtung anpassen |
+| Zahlen, Bul-Werte | Setzen Sie den Standardwert für die entsprechenden Typen | Nummer- und Auswahlzeilen |
+| Einzelne Dateien, mehrere Dateien | Die zulässigen Dateitypen, die ausgefüllt werden können, und die Anzahl der Dateien, die durch die Komma-Austrennung zwischen mehreren Typen begrenzt werden können | Punkt-Upload, Dateibereitschaft, Medienbibliothek oder lokales Gerät usw. aus der Quelle der Datei im Tab |
+| Tabellen, Arrays | Mit JSON Arrays, die dem Typ entsprechen | Zum Beispiel ist die Tabelle `[["ID","Title"],["1","Notice"]]`, das Array ist `["A","B"]`. |
+| Bestehende Parameter JSON | Die Typliste der neu konstruierten Parameter enthält nicht JSON | Rechtsstrukturierte Inhalte, die bei JSON Editor eingegeben werden |
+
+Der Standardwert, der leer gelassen wird, ist nicht angegeben und keine Füllung erforderlich `null`. Die Zahlen `0` und die Bull-Werte `false` sind gültig. Der empfindliche Eingang kann den Standardwert nicht speichern. Nach dem Löschen eines Knoten oder dem Wechsel eines Parameters zu einem Upstream-Ausgang überprüfen Sie den Filter, um den nicht referenzierten Eingabefilter zu löschen, so dass das laufende Formular immer noch eine Nachfüllung erfordert.
+
+- **Materialien** Optional [Sammlung von Texten](https://www.sa2web.com/docs/en/user/favorites) und [Textdateien in Medienbibliotheken](https://www.sa2web.com/docs/en/user/library) und auch HTML. Linke Eintragungen an die Stelle, die nach der Vorschauüberprüfung eingefügt werden. Der Eingang zum Textbereich befindet sich unten, und der Eingang zum reichhaltigen Text befindet sich in der Werkzeugleiste.
+- **AI Umschreiben** Auf der Grundlage der aktuellen formalen Sprache muss **Erstellung von Artikeln auf der Grundlage von Wissen** verfügbar sein [Wissensbasis](21-knowledge.qmd). Annahme von vorab überprüften Quellen, Inhalten und Medien.
+- **Dateien** Wählen Sie aus Medientabellen oder Listen aus. Erlaubt Typ, die sichtbaren Dateien zu beeinflussen. Nach dem Wechsel des Vollstreckers sollte der Zugang zu den Anhängen und den offiziellen Medien erneut überprüft werden.
+- **Video** vom Zielredakteur hochgeladen. Der Design-Workflow wird erhöht, nachdem HTML eingefügt wurde. [Video-Upload in HTML](https://www.sa2web.com/docs/en/appendix/workflow-actions#uploadVideos).
+
+## Rechtzeitige Ausführung
+
+Wählen Sie **Die Umsetzung rechtzeitig** aus demselben Laufpaneel aus, wählen Sie aus, wie Sie ausführen, füllen Sie die zukünftige erste Ausführungszeit aus, überprüfen Sie die Zeitzone und wählen Sie **Rettet den Tag.**. Die Höchstzeit der Hinrichtung beträgt 366 Tage.
+
+| Anforderung | Wie man sie ausführt | Mindestintervalle | Höchstintervall |
+| --- | --- | --- | --- |
+| Nur zu bestimmten Zeiten ausführen | Einmal hingerichtet | Nicht gefüllt | Nicht gefüllt |
+| Einmal pro Stunde. | Festgelegte Intervalle | 60 | 60 |
+| 30 bis 45 Minuten nach | Festgelegte Intervalle | 30 | 45 |
+
+Zum Beispiel 30 bis 45 Minuten. Wählen Sie **Festmäßige Intervalle** aus, wird der Mindestintervall `30` und der Maximalintervall `45` ausgefüllt. Bitte wählen Sie den Zeitpunkt der ersten Ausführung in der Zukunft nach der tatsächlichen Zeitzone.
+
+![Zeit, Zeitzonen und Intervalle für die erste Ausführung im Timing-Panel](/images/v2/automation-schedule-en.png)
+
+Fülle den Intervall **Gesamtminuten** aus und beobachte den auf dem Panel angezeigten Mindestwert. Die oberste Grenze muss mindestens die unterste Grenze sein. Jedes Mal wird die Zeitplanung innerhalb des Intervalls neu ausgewählt und die Zeit wird entsprechend der Zeit der Planung berechnet. Die gleiche Runde des Plans wird noch durchgeführt, und diesmal wird keine weitere Runde eingeführt. In Workflow [Zufällig wartend](https://www.sa2web.com/docs/en/appendix/workflow-actions#sleep) wird nur die aktuelle Ausführung ausgesetzt, Einheiten pro Sekunde.
+
+Zugriff auf **Automatisierte Liste → rechtzeitige Ausführung** um Ausführungsstellen, nächste Ausführungszeiten und kürzlich ausgeführte, bearbeitbare oder gelöschte Programme anzuzeigen. Das Programm bewahrt die automatisierte Version und die Zeit. Nach der Veröffentlichung der neuen Version wird das Programm nach Bedarf überprüft und neu eingestellt. Entfernen Sie das Programm läuft nicht aufhören. Ein geplanter Kalibrierungsfehler kann das Programm aussetzen und nach Verarbeitungsergebnissen wieder speichern.
+
+## Lesen und ausführen von Karten und Geschichte in Echtzeit
+
+- **Echtzeit-Ausführung des Diagramms** Wird angezeigt, wenn eine Aktivität ausgeführt wird. Mehrere Runden können durch den Rennen ID unterschieden werden. Nach der Öffnung sehen Sie sich die Front-Back-Abhängigkeiten durch den Link an, klicken Sie auf das Ausführungselement für die Knotenposition, überprüfen Sie die Ziele, aktuelle Schritte, Aktionsumfassungen, Fehler und Ausgabe.
+- **Historische Aufzeichnungen** Das Symbol zeigt nur die Geschichte der Automatisierung an. Die Seite **Verlauf der Geschichte** ist vollständig automatisiert und ermöglicht die Suche, das Durchsuchen und das Ansehen von Details. Das Web-Panel wird getrennt vom Workflow umgestellt.
+- **Führen Sie Links zum Teilen von Fenstern aus** Der Administrator wird unter dem Element Aktivität ausführen mit verfügbaren Links angezeigt. Nach der Öffnung kann die Seite überprüft werden, ob sie auf Registrierung oder Überprüfung wartet. Windows kann Geschäftsdaten enthalten und ist nur für autorisierte Personen verfügbar. Details können auf JSON oder CSV ausgeführt werden.
+
+| Staat | Nähere Schritte |
+| --- | --- |
+| In der Linie `QUEUED` | Ich warte immer noch auf den Vollstrecker. Überprüfen Sie den Online-Status des Browsers und die verfügbaren Ressourcen, während Sie weiterhin in der Warteschlange stehen |
+| Fahrt `RUNNING` | Schauen Sie sich aktuelle Aktionen an. Die Anzeige "Wartet auf den Start des Workflows" hat den ersten Schritt noch nicht begonnen. |
+| Wartet auf Benutzer `WAITING_FOR_USER` | Auf Wunsch bearbeitete offene Chat-Checks oder Assist-Karten |
+| Erfolg, teilweise Erfolg, Misserfolg oder Übersprung | Überprüfen Sie jedes Ziel und die Abhängigkeiten im Vorfeld separat und erfassen Sie versagte Positionen und erfolgreiche Ziele |
+| Abgesagt, abgesagt oder ausgeschlossen | Überprüfen Sie die auf der Website eingegangenen Operationen, um zu bestätigen, ob noch keine beendeten Eintragungen vorliegen |
+| Nachprüfbar `NEEDS_REVIEW` | Aktion geschickt und Ergebnisse unsicher. Überprüfen Sie die Unternehmenswebsite und entscheiden Sie, ob Sie sie betreiben möchten |
+
+### Nur um versäumte Ziele zu erreichen
+
+So ist beispielsweise nur B in Arbeitsräumen A, B und B gescheitert. Der erste Schritt besteht darin, zu prüfen, ob der Entwurf erstellt wurde und zu verhindern, dass er neu geschrieben wird. Öffnen Sie den Ausführungspunkt B nach Beendigung des ursprünglichen Laufs und führen Sie die Ausführung aus dem Zielworkflow **Schritt eins** nach Bestätigung erneut aus, wenn **Dieser Workflow ausführen** angezeigt wird. Die ursprüngliche Ausführung und die aktuelle Ausgabe werden verwendet, um unabhängige Aufzeichnungen zu erstellen.
+
+Von den Ergebnissen der Überprüfung "View Manual Running" klicken Sie auf "Return to original run". Der Erfolg eines vollen Laufs wird nicht automatisch andere Nachteile wiederholen. Wenn die Ergebnisse noch zu liefern sind, laufen Sie die entsprechende Ableitung im ursprünglichen Lauf manuell mit der aktualisierten erfolgreichen Ausgabe aus. Wenn Sie die Eingabe-, Ausführungs- oder Workflow-Version ändern möchten, starten Sie mit der automatisierten Liste.
+
+## Verwaltete Versionen und Archive
+
+| Aktion | Wirkungen |
+| --- | --- |
+| Anzeige der Workflow-Version | In der Java-Workflow-Version der Managementsuite suchen Sie nach Namen und weisen Sie auf das detaillierte Symbol hin. Die Suchanforderungen auf der linken Seite, die Positionierungsparameter und die Bedingungen auf der rechten Seite. Die Tab der Variablenseite zeigt die Versionsbestimmung an. Bearbeiten Sie den Inhalt wieder in die Web-Workflow-Tabelle |
+| Umbenannt | Der Bleistift neben dem Namen des Punktes wird durch Eingabe oder Klicken auf Esc gelöscht. Der Name muss einzigartig sein, nicht länger als 128 Zeichen. Die Namen, die die Versionen betreffen, zeigen keine Änderungen an der Version ID und sind bereits gebunden |
+| Festlegen Sie die Anzahl der Reservierungen | Speichern Sie Standardmäßig bis zu 3 Versionen eines jeden Workflows. Speichern Sie die Einstellungen, um die nicht-referenzierten Versionen zu löschen. Automatisierte, programmierte oder historisch referentierte Versionen werden aufbewahrt |
+| Aufhebung der Fassung | Blockieren Sie die Fortsetzung der Aufgabe mit dieser Version. Vorprüfen Sie die Automatisierung und Programmierung der Referenzen und wechseln Sie auf Anfrage zu verfügbaren Versionen. |
+| Aktualisierte Automatisierung | Wählen Sie neue Workflow-Versionen aus, überprüfen Sie die Ressourcen- und Parameterkartierung, speichern und veröffentlichen Sie Entwürfe von Dokumenten im Knoten. Nur im Web nicht speichern und ersetzen Sie den Knoten, der automatisiert wurde |
+| Unterbrochen, archiviert und wiederhergestellt | Die vorübergehende Beendigung des neuen Betriebs ist als "off-use" erhältlich. Erhalt der Geschichte nach der Archivierung. Wählen Sie in der Liste der automatisierten Konstruktion "Aufgelagerte", "Reset" und Wiederherstellungspunkte aus, die nach der Wiederherstellung noch nicht genutzt werden und abwechselnd aktiviert werden müssen. |
+
+## Symptomatisch überprüft
+
+| Phänomene oder Fehlercodes | Erst überprüfen. |
+| --- | --- |
+| Ich finde kein Workflow-Menü. `WORKFLOW_ACCESS_DENIED` | Aktueller Zugriff, Benutzergruppenberechtigung, Verbindung, Steuerung. Unterscheidung zwischen Administratormenüberechtigungen und Exekutivfunktionen |
+| `AUTOMATION_TARGET_DENIED`, `AUTOMATION_WINDOW_TARGET_MISMATCH` | Ob der Ausführer die ausgewählte Eingabe manuell öffnen kann, ob der tatsächliche Arbeitsplatz, das Konto und das Netzwerk mit den Knoten übereinstimmen |
+| `WORKFLOW_ORIGIN_DENIED` | Überprüfen Sie die Aufzeichnung der Startseite, die Navigationsadresse und die Login-Überleitung. Eine andere Unternehmenswebsite kann Arbeitsflüsse separat aufzeichnen und sich in der Automatisierung verbinden |
+| `WORKFLOW_INVALID_VARIABLE`, `WORKFLOW_UNKNOWN_OUTPUT` | Überprüfen Sie den Variablenschlüssel, den Typ, den Referenzbereich, um zu sehen, ob die Ausgangsvariable auf die angegebene Ausgabe hinweist. |
+| `AGENT_STALE_REF_TAKE_SNAPSHOT` | Das Wechseln von Seiten oder das Asynchronisieren ersetzen Elemente. Wählen Sie vor der Aktion den Selector für neue Seitenfunktionen aus |
+| `WORKFLOW_TARGET_PRIVATE`, `DLP_BLOCKED` | Überprüfen Sie, ob das Ziel ein Datenschutzelement ist, um zu bestätigen [Kopierungs-, Bearbeitungs- und Dokumentationsstrategien](17-dlp.qmd) : Uploading of file variables and uploading movements |
+| `WORKFLOW_NOT_RUNNING` | Bestätigen Sie, ob die Linie gestoppt, getrennt oder ein früherer Ausfall vorliegt. Nach der Überprüfung der Ergebnisse der Webseite wird die ursprüngliche Seite korrekt neu veröffentlicht. |
+| Mit dem alten Inhalt | Überprüfen Sie die Workflow-Speicherversion, die Design-Node-Version, die automatisierte Veröffentlichungsversion, die zeitlich festgelegte Programmbindungsversion |
+
+Beim Überprüfen laufen Sie weiterhin IDs, Ziele, Workflow-Versionen, Schritte und Fehlercodes aus. Der Benutzer kann auch auf das Konto, die E-Mail und andere sensible Informationen des Benutzers zugreifen, bevor er einen Screenshot oder Ergebnisse exportiert. Weitere Beispiele finden Sie unter [Übertragung der Stationen, Prüfung und Freigabe](https://www.sa2web.com/docs/en/automation/examples).

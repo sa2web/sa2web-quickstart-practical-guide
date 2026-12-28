@@ -1,0 +1,116 @@
+# Iniciar sesión con una clave de acceso y cambiar de dispositivo
+
+Identifique primero el dominio que maneja el registro. Verifique la cuenta de la plataforma y la cuenta del sitio web de la empresa por separado.
+
+Passkey (clave de paso) le permite completar la autenticación del sitio web con llaves de seguridad de dispositivo, huella digital, cara o hardware. Esta página describe el proceso de **Después de entrar en el sistema del navegador, inicie sesión en el sitio web de la empresa objetivo**. Las operaciones de registro, registro y eliminación del texto se dirigen a las cuentas en los sitios web de las empresas.
+
+::: {.callout-warning}
+**Descripción de la compatibilidad**
+
+La función está todavía en su fase alfa. El sistema de navegador admite la transferencia de WebAuthn solicitudes de registro y inicio de sesión, y en última instancia, el éxito depende de las reglas de autenticación del navegador nativo, el autenticador, el nombre de dominio y el sitio web de la empresa. Primero prueba, por favor mantén disponibles otros registros disponibles.
+:::
+
+| Situación actual | ¿Dónde empezar? |
+| --- | --- |
+| Cuenta vinculada a clave de acceso | [Utilice un inicio de sesión de Passkey existente](https://www.sa2web.com/docs/es/appendix/passkey#login) |
+| Necesita añadir una clave de acceso a la cuenta de negocio | [Primero registro y sustitución de equipos](https://www.sa2web.com/docs/es/appendix/passkey#register) |
+| Los administradores deben verificar sus propios sitios web de negocios | [Sitio objetivo Passkey Prueba local](https://www.sa2web.com/docs/es/appendix/passkey#passkey-local-test) |
+| No hay ventanas emergentes, no hay llave o verificación y aún no se ha iniciado sesión | [Verificado por etapa de falla](https://www.sa2web.com/docs/es/appendix/passkey#troubleshooting) |
+
+## Tres cosas que confirmar antes de empezar
+
+1. **Confirme cuentas y dispositivos.** La primera confirmación de la vinculación de la clave de acceso en la configuración de seguridad de la cuenta del sitio web de la empresa. Después de cambiar el dispositivo, compruebe si el dispositivo actual tiene acceso al administrador de certificados que tiene la clave. Cuando utilice una llave de seguridad de hardware, prepararla en su propio dispositivo.
+2. **Confirme quién ha emitido el certificado.** La solicitud de autenticación se envía únicamente a los usuarios que abrieron inicialmente la sesión del navegador. Incluso si el participante compartido obtiene el control de la página web, no se recibirá ninguna solicitud de autenticación o reemplazo de la confirmación original del usuario. Después de que el usuario original se desconecte, el sistema no dejará la solicitud de la próxima conexión y luego la procesará.
+3. **Confirme la dirección de acceso.** HTTPS entrada proporcionada por el administrador. Si se encuentra con una advertencia de certificado, un nombre de dominio extraño o una solicitud de confirmación no personal, cancele la operación y verifique la dirección de acceso.
+
+## Utilice un inicio de sesión de Passkey existente
+
+1. Ingrese al usuario de la parte delantera y abra el sitio objetivo desde un [Sitio de servicios de SaaS](03-saas-browser.qmd) [Espacios de trabajo](05-multi-account.qmd) o [Sitios internos](06-inner-sites.qmd) autorizado. Si ya tiene una página de inicio de la empresa, compruebe la cuenta corriente. La sesión de inicio de sesión no ha sido capaz de probar el uso de Passkey.
+2. En la página de inicio de sesión del sitio web de la empresa, seleccione la contraseña utilizando la contraseña de inicio de sesión de clave de acceso (inscríbete con una clave de acceso). Algunos sitios web requieren un nombre de usuario o una clave de acceso en la otra pestaña de método de inicio de sesión.
+3. Véase **navegador o sistema operativo de la casa** en la ventana de verificación de salida. Verifique los sitios web y cuentas mostrados, y luego seleccione el dispositivo o la llave de seguridad para almacenar la llave. Mantenga la página actual abierta y evite volver a hacer clic en el inicio de sesión.
+4. Verifique instruyendo a la máquina. Después de regresar a la página de negocios, compruebe si tiene acceso a la cuenta esperada y abra una página de sólo lectura que requiere iniciar sesión para ver.
+
+Lo siguiente es una pista de la versión en inglés de Chromium solicitando una clave de seguridad de hardware en una página de prueba local. Al ver el **Utilice su llave de seguridad**, inserta y toca la llave de seguridad según las instrucciones. Cuando se utiliza un autenticador construido en el dispositivo, puede ver desbloqueo del sistema o ventanas biométricas.
+
+![Instrucción de verificación de inicio de sesión de Chromium que requiere que insertas y toques la clave de seguridad del hardware](/images/v2/passkey-get-en.png)
+
+El gráfico `localhost` se utiliza únicamente para presentaciones hechas en casa. El nombre de dominio autenticado utilizado por el sitio web de la empresa debe verificarse al iniciar sesión. Si el sitio no es como se esperaba, haga clic en **Cancelación** y no intente confirmarlo de nuevo con otras cuentas.
+
+## Primero registro y sustitución de equipos
+
+### Añadir una clave de acceso a la cuenta de negocio
+
+1. Ingrese a los métodos existentes que están permitidos en el sitio web de la empresa, verifique el nombre de la cuenta, la organización y el espacio de trabajo actual.
+2. Abre un sitio web de negocios con una cuenta segura o método de inicio de sesión, busque **Las teclas de acceso**, **Añadir una clave de acceso** o añada una clave de acceso. Los requisitos para la entrada y la verificación secundaria pueden variar en cada sitio web.
+3. Seleccione el administrador de certificados o la llave de seguridad de hardware para guardar la llave, y se completa la confirmación mediante la instrucción de la máquina. Si se permite, se pueden rellenar nombres fácilmente reconocibles, como el nombre de una computadora.
+4. Vuelve a la lista de claves de acceso en el sitio web y confirma que se han publicado nuevos registros. Mantenga los registros disponibles actuales y los verifique en una sesión de prueba independiente para el [Pasos de inicio de sesión](https://www.sa2web.com/docs/es/appendix/passkey#login).
+
+![Cuando Chromium registra una llave de seguridad de hardware, el prompt guardará los registros del sitio en la llave.](/images/v2/passkey-create-en.png)
+
+El registro y el registro pueden requerir el toque de una llave de seguridad. El gráfico anterior muestra el proceso de registro, que le pedirá que guarde los registros del sitio web en la clave. Consulte los resultados de la vinculación que finalmente se muestran en el sitio web de la empresa.
+
+### Reemplazar el dispositivo o quitar la llave antigua
+
+Antes de cambiar la máquina, confirme que el nuevo dispositivo puede acceder a una clave de acceso existente o añadir una clave separada al nuevo dispositivo. Verifique si el nuevo dispositivo puede iniciar sesión de forma independiente y eliminar la vieja clave no utilizada de las configuraciones de seguridad del sitio web de la empresa. Si su dispositivo antiguo se pierde y no hay otra forma de iniciar sesión, utilice el proceso de recuperación de la cuenta en el sitio web de la empresa.
+
+**Eliminar los registros de nombres de dominio de SA2WEB no elimina la clave de acceso de la cuenta de negocio.** No intente desvincular los datos de la instancia de navegador en blanco, que pueden eliminar simultáneamente el estado de inicio de sesión de otros sitios web.
+
+## Sitio objetivo Passkey Prueba local
+
+Los siguientes pasos son utilizados por los administradores que gestionan los nombres de dominio y sitios web de negocios que se prueban por sí mismos. La única manera de acceder a un sitio web es a través de un sitio web configurado. Para los sitios web de terceros, confirme que el servicio admite los métodos de acceso actuales.
+
+### Verificar los nombres de dominio de las empresas y las fuentes de certificación
+
+Por ejemplo, en el caso de sitios web que se prueban a sí mismos `login.example.com`, distinguir los siguientes tres valores: Cambiar su nombre de dominio cuando realmente lo configure.
+
+| Artículo 1 | Ejemplo | Verificar la ubicación |
+| --- | --- | --- |
+| Página de inicio de sesión de negocio | `https://login.example.com/sign-in` | Los sitios web de negocios finalmente lanzan páginas certificadas, especialmente con un solo punto de salto de inicio de sesión |
+| Origen | `https://login.example.com` | Protocolos en la barra de direcciones, nombre del host y puerto. Los puertos no predeterminados también son fuente |
+| RP ID | `login.example.com` o dominio principal que cumpla los requisitos `example.com` | Designados por sitios web de empresas, sin protocolos, puertos o rutas |
+
+El sistema de navegador transfiere la solicitud de registro o inicio de sesión de la página de negocio al navegador local. Utilice el nombre de alojamiento de la página de negocios cuando no se especifique el RP ID. El navegador web seguirá comprobando el contexto y RP IDs de forma segura, y el servidor de negocios también comprobará la fuente de la devolución. Las reglas específicas son [RP ID de la especificación MDN](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialCreationOptions#rp) y [WebAuthn especificación](https://www.w3.org/TR/webauthn-3/).
+
+Por ejemplo, una página de negocios es `login.example.com` y la barra de direcciones nativas está bajo otro dominio `browser.example.net` y solo ve la casilla de inicio de sesión del sitio web de la empresa dentro de la página y no puede cumplir con sus requisitos de nombre de dominio. La versión actual no admite el proceso de autenticación que se basa en la autorización de origen entre dominios (Solicitudes de origen relacionado).
+
+### Compruebe el nombre de dominio en la interfaz de administración
+
+Abre **Configuración → Gestión de nombres de dominio** (Gestión de dominio) con una cuenta de administrador con permisos de "Gestión de dominio". Ingrese el nombre completo del host en el cuadro de búsqueda, ingrese o haga clic en el espejo ampliado. Si ya tiene un registro correspondiente, no es necesario añadirlo de nuevo.
+
+![Páginas de gestión de nombres de dominio en inglés, búsqueda login.example.com y verifique los registros existentes y la fecha de creación](/images/v2/passkey-list-en.png)
+
+Cuando necesite añadir un nuevo nombre de dominio de auto-prueba, haga clic en la esquina superior derecha **Añadir** (Añadir), complete **Dominio** `login.example.com` y haga clic en **Salvación** (Guardar). Volver a la lista, buscar de nuevo, verificar la ortografía y los nombres de subdominio.
+
+![Añadir una ventana de nombre de dominio, y el campo de dominio sólo llenará el nombre de host login.example.com](/images/v2/passkey-add-en.png)
+
+Esta lista se utiliza para comprobar los certificados de nombres de dominio de la plataforma. La adición de registros no cambiará el DNS del cliente, los certificados de instalación, o RP ID o la fuente creíble de los sitios web de negocios. La interfaz de administrador actualiza el caché del nombre de dominio a petición, y si la verificación aún no se ha ejecutado después de guardarlo, puede intentarlo de nuevo durante unos 15 segundos.
+
+### Verificar el HTTPS y el acceso a la página web
+
+1. La configuración correcta de entrada de DNS y HTTPS para los nombres de dominio de autoevaluación. Si el dispositivo de ensayo utiliza un DNS interno independiente, verifique los resultados del análisis desde el dispositivo de acceso real. No apunte nombres de dominio de terceros al servidor de prueba.
+2. El certificado de autenticación incluye el nombre completo del anfitrión y se confía en la computadora o teléfono móvil que realiza la autenticación. Para los certificados internos de Caddy, verifique la fuente del certificado y configure la confianza de acuerdo con el [Instalación de certificados internos](https://www.sa2web.com/docs/es/appendix/internalcert).
+3. El sitio de ensayo se abre mediante una entrada generada por el usuario en la dirección de inicio de la verificación [Configuración del sitio](12-sites-inner-sites-config.qmd). Verifique la página de inicio de sesión, la barra de direcciones locales y el nombre de dominio que se muestra en la ventana de verificación del navegador después del salto. Los parámetros de consulta no cambian la fuente del navegador.
+
+### Acceptar con cuentas de ensayo
+
+| Pruebas | Resultado esperado |
+| --- | --- |
+| Añadido una nueva llave de prueba | Confirmación registrada en el sitio web, página de seguridad de cuentas del sitio web de la empresa añadió un nuevo registro |
+| Ingrese a una sesión sin un estado de sesión completamente conectado | Se ha verificado el sitio y se ha introducido la cuenta de ensayo correcta. |
+| Haga clic en Cancelar en la ventana de verificación | El proceso de verificación terminó y el sitio web de la empresa no se conectó completamente debido a la cancelación. Haga clic de nuevo para iniciar sesión para hacer una nueva solicitud |
+| Verificación por el usuario original en una sesión de intercambio | Los participantes compartieron la misma información cuando recibieron una solicitud de verificación del usuario original. |
+
+## Verificado por etapa de falla
+
+| Síndrome | Primero comprobar. |
+| --- | --- |
+| Página de inicio de sesión sin entrada de Passkey | Verifique si el sitio web está abierto para la cuenta y si se requiere un nombre de usuario. Acceso directo a sitios web de empresas con el mismo dispositivo |
+| No hay ventana emergente después de hacer clic | Compruebe si el usuario original todavía está en línea, si el navegador admite WebAuthn, HTTPS, y confiable. Regresa a la página de inicio de sesión haciendo clic de nuevo por el usuario original |
+| Apareciendo `NotSupportedError` | Compruebe si el navegador nativo proporciona credenciales de clave pública y si la página actual está segura en contexto |
+| Indicación de las partidas perdidas de clave de acceso | Verifique cuentas corrientes, ubicaciones clave de almacenamiento y nombres de dominio de inicio de sesión. Confirmar que la llave de dispositivo o hardware no fue seleccionada incorrectamente |
+| Apareciendo `NotAllowedError` | Compruebe si el usuario ha sido eliminado, esperado el plazo o si el usuario original ha sido desconectado. El error podría ser por varias razones y no puede ser juzgado por el hecho de que la clave es inválida |
+| Apareciendo `AbortError` | La solicitud podrá ser cancelada mediante la actualización, el saltado o la reconstrucción de la página durante el proceso de autenticación. Una nueva verificación se lanza después de esperar a que la página se estabilice |
+| Aparición `SecurityError` o regreso a la página de inicio de sesión después de completar la verificación automática | Verifique la fuente real, RP ID y los resultados de la verificación final del servicio. Si el sistema del navegador no puede acceder al acceso directo, comparar las dos fuentes de entrada |
+| Sólo algunos casos fallan después de actualizaciones | Confirmar que el extremo web del sistema del navegador y el motor se han actualizado, el motor se ha reiniciado y se han subido nuevas versiones |
+
+Al enviar la información de búsqueda, registre el tiempo de falla, el sistema del dispositivo, la versión del navegador, el nombre de dominio de inicio de sesión, el nombre de etapa y el error. El pre-escrán bloquea el nombre de usuario, el código 2D, los parámetros de la sesión y la dirección interna. No proporcione el dispositivo PIN, el código de recuperación o el informe de autenticación completo.

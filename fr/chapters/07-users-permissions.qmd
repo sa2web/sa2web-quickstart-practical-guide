@@ -1,0 +1,306 @@
+# Gérer les utilisateurs, les rôles et les groupes
+
+Alice quitte le groupe de soutien, mais Bob doit encore s'occuper des commandes. Le refus de l'accès pour tout le groupe les affecterait tous les deux. Dans un groupe d'essai dédié, vérifiez quelles applications un employé peut accéder et quelles actions administratives un responsable peut effectuer.
+
+## Exercice 1: passez l' entrée invitée d' Alice à Bob
+
+Remplissez la configuration initiale en [Chapitre 3](03-saas-browser.qmd). Si vous n'avez pas encore deux utilisateurs réguliers, lisez les sections suivantes sur la création d'utilisateurs et de groupes.
+
+1. Notez que les membres actuels du groupe `Support`, ainsi que les sites Web et les comptes sélectionnés dans la catégorie "Sites Web SaaS", ont été classés.
+2. Allez à Gestion de groupe → Liste de groupe → Support → Utilisateurs. Sélectionnez le `bob` et déconnectez le `alice`. Enregistrer et rouvrir la liste des membres pour vérifier le changement. Laissez les autorisations SaaS du groupe inchangées.
+3. Fermez la fenêtre d'essai et réenregistrer respectivement. Bob devrait être en mesure d'interroger A100 et Alice ne devrait pas être en mesure de voir l'entrée du service client. Si Alice est encore visible, cliquez sur l'onglet pour vérifier ses autres groupes.
+4. Selon les membres de l'équipe de récupération enregistrés précédemment, Alice peut être consultée à nouveau, Bob ne peut pas voir l'entrée. Les chapitres suivants utilisent toujours Alice.
+
+Ce test vérifie l'autorisation de réentrée. Si le salarié a une fenêtre d'utilisation, il doit également vérifier la session existante séparément. N'utilisez pas le menu de disparition pour conclure que la session d'affaires ouverte est terminée.
+
+## De la source de l'autorité d'accès
+
+| Symptome | Vérifiez d'abord | Méthodes de vérification |
+| --- | --- | --- |
+| L'administrateur ne peut pas voir le menu | [Rôle et autorisations des administrateurs](https://www.sa2web.com/docs/fr/admin/users) | Rencontre l'interface de l'administrateur, confirme le menu et les boutons d'exploitation |
+| Les utilisateurs ordinaires ne peuvent pas voir SaaS | Membres du groupe et classification des comptes sur le site | Vérifiez la même adresse étape par étape |
+| Espaces de travail non disponibles | Autorisations d'espace de travail, autorisations d'escale spécifiques et statut d'instance | Ouvrez de nouveaux espaces et authentifiez-vous avec les comptes des membres |
+| Aucun nœud de navigation dans le cloud n' a été trouvé | Fonctionnalité de navigation en nuage et allocation de serveurs proxy ou d'instances isolées | Ouvrez le menu des nœuds sur la page d'accueil |
+| Pages Web ouvertes mais non écrites | Autorisations de compte sur le site, restrictions d'édition du site [DLP](17-dlp.qmd) | Contraste entre les conseils et le calendrier de l'événement |
+| Accès aux ressources supplémentaires pour les visiteurs | [Groupe de collaboration par défaut](https://www.sa2web.com/docs/fr/admin/settings#collaboration-group) Et lien vers le groupe spécifié | Vérifiez toutes les entrées avec des liens d'essai |
+
+## Comment plusieurs groupes affectent l'autorisation
+
+Lorsqu'un utilisateur interroge les autorisations fonctionnelles d'un groupe d'utilisateurs, le panneau de contrôle peut accéder aux autorisations tant que l'un des groupes les attribue. Par exemple, les utilisateurs appartiennent à la fois au groupe de service à la clientèle et au groupe de formation, et les deux groupes ouvrent des captures d'écran et vérifient le groupe de formation après avoir supprimé les captures d' écran du groupe de service à l' clientèle. Ne pensez pas à une fonction qui n'est pas sélectionnée dans un groupe comme un rejet des autres.
+
+La portée des ressources, la lecture et l'écriture partagées des bibliothèques, l'identité des sites Web des entreprises et les politiques de sécurité doivent être vérifiées séparément. Même si une fonction est autorisée à être utilisée, elle peut ne pas disposer de ressources spécifiques ou être bloquée par la stratégie appliquée.
+
+## Allocation et récupération
+
+1. Classification des comptes pour les options de service à la clientèle ordinaires. Les membres responsables de l'exécution de l'automatisation ne vérifient les autorisations d'exploitation que séparément, en accordant des capacités d'enregistrement et de conception sur demande. Les agents externes AI utilisent [Comptes privés](https://www.sa2web.com/docs/fr/admin/users#agent) et des groupes d'utilisateurs indépendants.
+2. Après l'épargne, les comptes de groupe et les comptes non-groupe sans autorisation sont testés une fois. Vérifiez l'entrée, l'identité et les opérations autorisées.
+3. Lors du transfert ou du départ du poste, vérifiez tous les membres de l'équipe, les rôles d'administrateur, l'équipement personnel, les liens de collaboration et les tâches qui sont toujours en cours d'exécution. Le retrait de l'adhésion ne supprime pas les comptes.
+4. Re-inscrire pour vérifier les nouvelles sessions tout en vérifiant les fenêtres et les tâches existantes. Si l'accès est interrompu, fermez la fenêtre pertinente, désactivez le compte ou désactivez le lien. Enregistrer l'heure du changement et vérifier les résultats.
+
+## Exercice 2: Laissez l'administrateur maintenir uniquement l'utilisateur
+
+En outre, un administrateur de test du panneau de contrôle a été créé pour créer un rôle dédié sous la rubrique "administrateur de configuration et de rôles", qui ne concède que la liste des utilisateurs et les autorisations d'utilisateur ajoutées. Le compte administrateur est utilisé pour afficher la liste des utilisateurs et créer un utilisateur de test temporaire pour vérifier si le compte peut accéder au menu de gestion du navigateur non autorisé. S'il y a un menu surplus, vérifiez les autres rôles liés par l'administrateur individuellement. Le compte temporaire a été suspendu par l'administrateur initial à sa fin.
+
+Voici une liste des étapes spécifiques par objet d'opération. Le premier exercice consiste à modifier le membre du groupe et le second à modifier le rôle d'administrateur.
+
+## Sélectionnez le type de compte
+
+| Cas d'utilisation | Comptes | Où l'administrer |
+| --- | --- | --- |
+| Les employés se connectent à l'extrémité avant de l'utilisateur, en utilisant le site Web et l'espace de travail | Utilisateur régulier | Gestion des utilisateurs → Liste des utilisateurs |
+| Les visiteurs accèdent au projet désigné via un lien | Les collaborateurs | [Contenu collaboratif et liens collaboratifs](04-collaboration.qmd) |
+| Des agents externes AI tels que Codex, OpenCode et Muse gèrent des pages Web par le biais de `@sa2web/mcp`. | C'est la première fois que je vois ça. | Gestion des utilisateurs → Liste des agents |
+| Configuration du système de gestion, utilisateurs et ressources | Administrateur | Gestion des utilisateurs → Liste des administrateurs |
+
+Après avoir enregistré `https://<APP_DOMAIN>/admin/login`, sélectionnez l'entrée correspondante en fonction de la tâche. Si vous ne trouvez pas de menu, vérifiez si le rôle d'administrateur a la permission de le faire.
+
+### Décider quelles autorisations accorder
+
+Par exemple, l'équipe de service à la clientèle exige que les employés Alice visualisent les commandes, que l'administrateur Alex ouvre de nouveaux employés et qu'un agent externe AI interroge les commandes et contacte le personnel si nécessaire.
+
+| Des problèmes à résoudre | Configuration de l'emplacement | Comment vérifier |
+| --- | --- | --- |
+| Quels sites Web et comptes de l'espace de travail peuvent être ouverts par Alice ou un agent AI ? | [Gestion du groupe → Liste du groupe](https://www.sa2web.com/docs/fr/admin/groups) | Ouvrez l' utilisateur avant ou consultez la liste cible de l' Agent pour accéder au site Web pour vérifier l' identité de l' entreprise |
+| Alex peut ouvrir les menus d'interface d'administrateur et ajouter des utilisateurs | [Liste des rôles, liste des autorisations et liste des administrateurs](https://www.sa2web.com/docs/fr/admin/users#admins-and-roles) | Rencontre avec l'interface de l'administrateur, vérifie les menus et les opérations réelles avec le compte d'Alex |
+| Qui peut utiliser le site pour discuter, qui peut rechercher des contacts | [Paramètres de chat pour les listes de comptes](https://www.sa2web.com/docs/fr/admin/users#chat-permissions) | Vérifiez la recherche et le chat avec les comptes de test |
+| Les agents externes AI peuvent envoyer des messages ou demander de l'aide à n'importe qui | [Liste des agents → Communication collaborative](https://www.sa2web.com/docs/fr/admin/users#agent-chat) | Vérifiez la liste des autorisations et des destinataires par défaut |
+
+Vous trouverez ci-dessous une capture d'écran utilisant des interfaces en anglais et des données d'échantillon. Le nom du compte, du rôle et du groupe d'utilisateurs peuvent être définis en fonction des besoins de l'entreprise.
+
+## Créer des utilisateurs réguliers
+
+### Remplissez les informations relatives au compte
+
+L'entrée **Gestion des utilisateurs → Liste des utilisateurs** Cliquez sur le bouton " Ajouter un utilisateur " dans le coin supérieur droit. Le nom d'utilisateur est créé par le client. `alice`.
+
+![Ajouter l'utilisateur régulier Alice, remplir le nom d'utilisateur, le courriel, le surnom, l'état activé et le mot de passe](/images/v2/users-users-en.png)
+
+| champ | Qu'est-ce qui est à entrer ? |
+| --- | --- |
+| Nom d'utilisateur | Il doit être utilisé pour identifier les comptes lors de la connexion et du regroupement des utilisateurs. Veuillez vérifier l'orthographe du nom de l'utilisateur dans la fenêtre d'édition enregistrée en lecture uniquement |
+| E-mail | Le salarié doit remplir la boîte aux lettres valide, e.g `alice@example.com` |
+| Nom de famille, numéro de téléphone, surnom, mobile | Facultatif. ID avec nom d'utilisateur et code postal lors du renommé |
+| Statut de l'entreprise | C'est à vous de décider. Le bouton actif est activé immédiatement lorsque vous vous connectez. La première option est de désactiver le plugin (Inactive) si l'autorisation n'a pas été complétée |
+| Mot de passe | Il est nécessaire pour créer. Le nouveau mot de passe est laissé vide lorsque les données sont modifiées uniquement après avoir été transmises à l'utilisateur via un canal contrôlé |
+
+### Allocation des ressources et vérification
+
+1. Cliquez sur le bouton Enregistrer pour revenir à la liste d' utilisateurs de recherche `alice`. Confirmer le type de compte, la boîte aux lettres et l'état. La liste prend en charge la recherche par nom d'utilisateur, boîte aux lettres ou surnom, et peut être triée par les utilisateurs réguliers et les coopérateurs.
+2. Ouvrez le **Classification de la liste → Classification des listes** et trouvez le groupe de service client. Tout d'abord, vérifiez les sites Web existants du groupe, les espaces de travail, les autorisations de fonctionnalité et la gamme de navigation dans le cloud, puis cliquez sur "Utilisateur", sélectionnez `alice` et sauvegardez.
+3. Si seuls les commandes sont autorisées à être vues, l'onglet espace de travail du groupe vérifie les comptes d'entreprise alloués et leurs autorisations réelles. Voir [Gestion du groupe](https://www.sa2web.com/docs/fr/admin/groups) pour les détails de configuration.
+4. Ouvrez la session dans un navigateur indépendant `https://<APP_DOMAIN>/app/login` et connectez-vous avec Alice. Confirmer que les commandes peuvent être entrées dans l'espace de travail; la page affiche l'identité de l'entreprise attendue et vérifie les ressources non allouées.
+
+### Recherche, édition et gestion de l'équipement
+
+L' utilisateur peut vérifier le dispositif actuel à partir de [Menu personnel](https://www.sa2web.com/docs/fr/user/profile). Temps de vérification combiné [Les journaux des utilisateurs](https://www.sa2web.com/docs/fr/admin/user-logs) pour les connexions anormales. Lors de l'interruption ou de l'arrêt, vérifiez toutes les fenêtres de groupe et d'activité au [Retourner les autorisations](https://www.sa2web.com/docs/fr/admin/permissions).
+
+![Le dépistage des mots clés et des types, l'état du chat et les boutons d'exploitation de l'utilisateur dans la liste des utilisateurs](/images/v2/users-userslist-en.png)
+
+Les opérations suivantes peuvent être effectuées de gauche à droite dans la ligne de l'utilisateur cible. Vérifiez d'abord le nom de l'utilisateur, puis exploitez le compte avec le même nom.
+
+| Icônes de fonctionnement | Le but |
+| --- | --- |
+| Une bulle de chat | Ouvrez la fenêtre de chat, modifiez la fenêtre de discussion et configurez les autorisations de chat et de recherche |
+| Les yeux | Afficher les détails du compte, vérifier les informations de l'utilisateur |
+| Le crayon | Modifiez la boîte aux lettres, le surnom, le numéro de téléphone, le statut ou le nouveau mot de passe. Les nouveaux mots de passe garderont le mot de passe original vide |
+| Affichage | Voir le dispositif ID, IP, la langue, le fuseau horaire, l'agent utilisateur et les informations horaires du dispositif de dépistage. Vérification du dispositif ID avant le retrait du dispositif |
+| Jouez | Voir les enregistrements [Enregistrement et reproduction](10-record-replay.qmd) disponibles selon le réglage d'enregistrement |
+| Les poubelles | Supprimer l'utilisateur. La suspension temporaire de l'accès vous permet de modifier votre compte et de le changer en plug-in |
+
+Lorsqu'ils sont en phase de mise en place, le personnel vérifie d'abord les différences de ressources entre l'ancien groupe d'utilisateurs et le nouveau groupe d'utilisateur, supprime les relations d'adhésion qui ne sont plus nécessaires, puis vérifie ses propres comptes. Seul le changement du surnom ou de la boîte aux lettres ne changera pas l'autorisation du groupe d'utilisateurs.
+
+## Créer un groupe d'utilisateurs
+
+Le groupe de service à la clientèle fournit le soutien suivant. Les lecteurs ayant terminé les exercices de communication peuvent vérifier directement le groupe d'utilisateurs existant. Alex, CRM et l'espace de travail dans la capture d'écran sont d'autres données d'exemple, respectivement échangées pour leurs propres utilisateurs et ressources.
+
+1. Accédez au compte de l' administrateur avec les autorisations de gestion des groupes d' utilisateurs **Gestion du groupe → Liste du groupe**. Cherchez d'abord le groupe d'utilisateurs par nom, puis cliquez sur le bouton pour restaurer le bouton pour effacer le filtre.
+2. Cliquez sur le bouton pour ajouter le dossier de groupe d'utilisateurs (Ajouter groupe), entrez le nom du groupe d'utilisateur `Support` et cliquez sur le boîte soumettre (Envoyer).
+
+![Créer un groupe d'utilisateurs appelé Support](/images/v2/groups-add-en.png)
+
+Retourne à la liste et trouve la rangée `Support`. Arrêtez la souris sur l'icône pour voir le nom de l'opération. Les opérations suivantes sont de gauche à droite pour modifier les noms, les utilisateurs, les sites SaaS, l'espace de travail, les sites internes, les autorisations, les serveurs proxy de navigation dans le cloud, les réseaux d'isolement de navigation dans les cloud et les suppressions respectivement.
+
+![Les données opérationnelles des groupes de service à la clientèle et financiers figurant sur la liste des groupes d'utilisateurs](/images/v2/groups-list-en.png)
+
+Si un groupe d'utilisateurs est déjà utilisé, vérifiez les ressources et les fonctionnalités déjà ouvertes. Les nouveaux membres recevront également ces autorisations après leur adhésion.
+
+## Ajouter ou supprimer des utilisateurs
+
+1. Cliquez sur le groupe cible pour vérifier le nom du groupe en haut de la page.
+2. Vous pouvez rechercher par nom d'utilisateur ou boîte aux lettres, ou par type d'utilisateur. Sélectionnez les comptes auxquels vous souhaitez vous joindre, cochez la boîte aux lettres et indiquez, puis cliquez sur Enregistrer.
+3. Réouvrir la liste d'utilisateurs du groupe et rechercher le nouveau membre. Leur boîte de contrôle doit toujours être sélectionnée. Pour supprimer un membre, effacer la case à cocher et enregistrer. Cela maintient le compte utilisateur intact.
+
+![Le groupe de soutien a sélectionné Alex et Jamie, pas Casey.](/images/v2/groups-users-en.png)
+
+Dans le diagramme, `alex` et `jamie` ont été sélectionnés. Pour permettre à [AI utilisateurs d'agents](https://www.sa2web.com/docs/fr/admin/users#agent) d'accéder au système d'entreprise via un agent AI externe, sauvegarder la page actuelle, puis passer du type d'utilisateur à "Agent" et rechercher et sélectionner le compte correspondant. Si un agent AI ne visite qu'un espace de travail, il est recommandé de créer un groupe séparément afin de ne pas avoir accès aux autres ressources du groupe de service à la clientèle en même temps.
+
+::: {.callout-tip}
+**Enregistrer par page lors du changement entre les pages**
+
+L'utilisateur, le site Web SaaS et la zone de contrôle des titres de pages internes du site Web ne modifient que la page actuelle. Salvez la sélection de page actuelle et les enregistrements non sélectionnés lorsqu'ils sont soumis. Enregistrez les modifications apportées à cette page avant de tourner la page, de modifier les conditions de filtrage ou de rechercher d'autres contenus.
+:::
+
+## Allocation des ressources commerciales
+
+### Les sites SaaS
+
+Ouvrez les sites SaaS et recherchez par nom ou URL. **Un URL peut apparaître dans plusieurs rangées. La dernière colonne identifie la catégorie de compte.** Sélectionnez seulement `Support` pour `CRM`, laissez `Billing` non vérifié et sauvegardez.
+
+![Autorisé par CRM pour les catégories de service à la clientèle et de comptes financiers, respectivement](/images/v2/groups-sites-en.png)
+
+Un compte d'entreprise est sélectionné ici. Si vous voyez l'entrée mais ne pouvez pas l'ouvrir, vérifiez s'il existe des comptes de navigateur Web, l'état de connexion et l'état d'exécution de l'instance sous [Les sites SaaS](https://www.sa2web.com/docs/fr/admin/saas#access) pour cette catégorie.
+
+### Espaces de travail
+
+Cliquez sur l'espace de travail pour trouver le site cible. Pour permettre au service client d'utiliser l'identité d'entreprise désignée, sélectionnez `Support Desk` et enregistrez-la. Seulement lorsque vous avez vraiment besoin de tout l'espace sous le site, sélectionnez "Tous les espaces de travail" à droite.
+
+![CRM autorise uniquement l'espace de travail du support desk](/images/v2/groups-workspace-en.png)
+
+Accès à la fonctionnalité de l'espace de travail du flux de travail dans le groupe de contrôle et [Liste des espaces de travail](05-multi-account.qmd) Confirmer que l'espace est activé, lier l'instance de navigateur correcte. Après avoir ouvert un compte membre, vérifiez l'identité de connexion du site Web d'entreprise.
+
+### Les sites internes
+
+Cliquez sur "Site interne" et recherchez `Help Desk` L'utilisateur peut accéder au "système interne" depuis l'avant. Pour des exemples spécifiques, voir WEB [Autorisation de groupe d'utilisateurs interne du site](https://www.sa2web.com/docs/fr/admin/inner-sites#access).
+
+## Autorisations de configuration
+
+Cliquez sur "Autorités" pour les sélectionner et les enregistrer en fonction des besoins de l'entreprise. Le groupe de service à la clientèle figurant dans le graphique ci-dessous permet la navigation dans le cloud, l'espace de travail, l'impression à l'eau et le navigateur AI et accède aux autorisations de lecture de la base de connaissances du service à la clientelle.
+
+![Autorisations de fonctionnement de groupe et autorisation bibliothèque par livre pour les bases de données de partage des connaissances](/images/v2/groups-permissions-en.png)
+
+| Cas d'utilisation | Comment configurer et vérifier |
+| --- | --- |
+| Protéger le contenu d'accès | Sélectionnez la marque d'eau ou l'empreinte aveugle selon les besoins. Par exemple, vérifiez l'entrée, la collation ou le transfert de fichier, le lien vers le groupe d'utilisateurs dans [DLP données contre les fuites](17-dlp.qmd). DLP n'accorde pas d'autorisations supplémentaires pour les sites Web ou les espaces de travail. |
+| Enregistrement du processus d'accès | Sélectionnez " [Enregistrez la répétition](10-record-replay.qmd) " pour ouvrir une nouvelle session du système de navigateur avec l' utilisateur dans le groupe et vérifiez les journaux. Lorsque vous n'avez besoin que d'enregistrer un seul site Web interne, il peut être ouvert dans la configuration avancée de ce site. |
+| Screening et automatisation | Le menu du navigateur est une capture d'écran, l'automatisation d'exécution et l'enregistrement des flux de travail sont autorisés respectivement. Ouvrez les autorisations sur demande lorsque les utilisateurs ne doivent effectuer que des tâches déjà effectuées |
+| En utilisant la navigation dans le cloud | Ouvrez d'abord la barre de navigation dans le cloud, puis revenez à la liste des groupes d'utilisateurs pour sélectionner le serveur proxy ou isoler les instances qui sont autorisées à être utilisées |
+
+### Serveurs proxy de navigation en nuage et réseaux isolés
+
+- **Serveurs proxy de navigation dans le cloud**. Cliquez sur " Cloud Browsing Proxy " et sélectionnez le proxy qui permet d'utiliser [Nodes proxy communs](https://www.sa2web.com/docs/fr/admin/cloud-proxy) et en sauvegardez.
+- **Cloud browsing isolation network**. Cliquez sur "Éditer le réseau d'isolement de navigation en nuage" pour sélectionner l'instance selon Chrome ID, machine IP et fente réseau. Seuls les proxies normales ne montreront pas l'instance isolée. Configuration et vérification voir [Isolement des groupes d'utilisateurs autorisés](https://www.sa2web.com/docs/fr/admin/isolated-network#access).
+
+L'utilisateur du groupe renouvelle la page d'accueil, ouvre le menu des nœuds, sélectionne le nœud cible et entre l'adresse Web complète, et démarre une nouvelle session de navigation dans le cloud. Veuillez vérifier l' adresse d' exportation [Logier d'accès au site](https://www.sa2web.com/docs/fr/admin/isolated-network#verify).
+
+## Configuration des administrateurs et des rôles
+
+### Étape 1: créer un rôle
+
+Entrez **Gestion des utilisateurs → Liste de rôles** et cliquez sur le bouton pour ajouter le bouton caractères. Les noms de rôles doivent contenir au moins 2 caractères et être uniques. Exemple: utilisez `Support accounts` pour les administrateurs responsables des comptes des employés. Les droits du poste existant peuvent être directement utilisés s'ils sont pleinement conformes aux exigences.
+
+![Créer des rôles de comptes de support](/images/v2/users-roles-en.png)
+
+### Étape 2: Choisissez votre rôle
+
+Dans l'option **Gestion des utilisateurs → Liste des autorisations** supérieure `Support accounts`, attendez la charge déjà autorisée. Le menu de l'interface d'administration correspondante contrôle le projet avec la balise de menu. L'ajout d'utilisateurs, l'ajout d"administrateurs et d'autres opérations ont des autorisations distinctes.
+
+![Sélectionnez les rôles des comptes de support dans la liste des autorisations, la liste des utilisateurs et l'ajout d'utilisateurs](/images/v2/users-perms-en.png)
+
+| Les tâches à accomplir | Autorisations à vérifier |
+| --- | --- |
+| Créer des utilisateurs réguliers | "Liste d'utilisateurs" et "Ajouter des utilisateurs" sont les seuls sélectionnés dans l'exemple ci-dessus. |
+| Créer un administrateur | Liste des administrateurs ajoutés |
+| Maintien des rôles et autorisation | Liste des autorisations pour l'utilisation du terme "Crown" et "Crowns" |
+| Maintenance des agents externes AI | Liste des codes de l'agent. Vérifiez les autorisations de gestion des groupes d'utilisateurs si des ressources commerciales doivent être allouées |
+
+Pour voir le numéro sélectionné en bas de la page, cliquez sur "Enregistrer les autorisations". Après avoir passé à d'autres rôles, cliquez sur le bouton et vérifiez l'élément sélectionné. **Sélection et annulation de l'ensemble des travaux de sélection pour tous les groupes d'utilisateurs autorisés**. Veuillez confirmer quels administrateurs l'utilisent avant de modifier le rôle partagé.
+
+### Étape 3: Créer des administrateurs et attribuer des rôles
+
+L'entrée **Gestion des utilisateurs → Liste des administrateurs → Ajout d' administrateur** Remplissez votre nom d'utilisateur, mot de passe, e-mail, surnom et numéro de téléphone, puis sélectionnez "Activer". `Support accounts` Le premier est le bouton " Ajouter ".
+
+![Créer l'administrateur Alex, sélectionnez simplement les rôles des comptes de support](/images/v2/users-admins-en.png)
+
+Les administrateurs peuvent choisir plusieurs rôles. **Les résultats sélectionnés enregistrés lors de l'édition remplaceront la liste originale de caractères**, veuillez conserver les éléments de sélection restants requis lors de l'ajout de rôles. Seulement en changeant de rôle, le nouveau mot de passe reste vide.
+
+Rencontre l'interface d'administrateur avec Alex pour confirmer que les utilisateurs peuvent voir les listes et pour tester l'environnement pour vérifier les actions de l'utilisateur. Comme configuré dans le diagramme ci-dessus, Alex n'a pas encore obtenu l'autorisation de gérer les groupes d'utilisateurs. Si le nom d'utilisateur et le groupe d'utilisateurs cibles sont fournis lorsque la ressource est attribuée par un autre administrateur après l'ouverture, le nom d'utilisation peut être fourni lorsque l'utilisateur est contacté.
+
+## Créer un utilisateur d' agent AI
+
+Un utilisateur agent AI est un compte utilisé par un client externe pour se connecter à un système de navigateur. Par exemple, un agent dédié peut être créé pour permettre au Codex de consulter les commandes par `@sa2web/mcp` et de lui attribuer uniquement l'espace de travail de la requête d'ordre. Les employés utilisent le [Agent intégré AI](20-agent.qmd) dans leurs navigateurs en utilisant l'identité utilisateur actuelle sans avoir besoin de recréer un agent.
+
+1. **Créez un compte.** Entrez **Gestion des utilisateurs → Liste des agents** et cliquez sur le bouton pour ajouter le bouton Agent. Recommandé pour une utilisation avec l'étiquette "Signal", e.g. pour la requête de commandes de service client. Veuillez remplir la boîte aux lettres et sélectionner l'option pour activer et enregistrer la boîte. Le système génère automatiquement les noms d'utilisateur, le client IDs `clientId` et les clés du client `clientSecret`.
+   ![J'ai ajouté la recherche de la commande, la boîte aux lettres et l'état activé dans le formulaire de l'agent](/images/v2/users-agent-en.png)
+
+2. ** Distribution des ressources. ** L'entrée ** Gestion des groupes d'utilisateurs → Liste des groupes d' utilisateurs** cliquez sur "Utilisateur" dans le groupe cible, filtrez le type à "Agent", sélectionnez le nom d'utilisateur généré et enregistrez-le. Vérifiez le [Les ressources et les pouvoirs](https://www.sa2web.com/docs/fr/admin/groups) existant du groupe. Il est recommandé d'utiliser un groupe distinct, d'autoriser uniquement la désignation des espaces de travail et d'utiliser uniquement les comptes d'entreprise à lire si seules les commandes sont autorisées.
+3. ** Copiez l'adresse de connexion. ** Retournez à " Liste des agents " et cliquez sur l'icône copie dans la colonne d'opération pour la rangée. L' adresse de connexion complète est donnée comme `SA2_LOGIN_URL` pour le processus en cours de fonctionnement `sa2-mcp`. Pour les installations spécifiques et la configuration du client, voir [MCP AI agent accédé](11-mcp.qmd).
+4. Autorisation de vérification Avoir un agent externe AI appeler `sa2_list_available_targets`, ou exécuter [`sa2 targets`](https://www.sa2web.com/docs/fr/appendix/cli) sur un terminal avec la même adresse de connexion configurée. Confirmer la liste contenant les objectifs attendus et aucune autorisation supplémentaire, et ouvrir l'identité de l'entreprise de vérification cible.
+
+![Client ID, clé, état de chat et fonctionnement dans la colonne de la liste des agents](/images/v2/users-agentlist-en.png)
+
+Faites attention à distinguer les deux boutons de copie. **clé du client** La barre latérale ne copie que la clé. **Action** Répétez l'adresse de connexion complète de l'icône double page près du bouton supprimé dans la colonne. Cette dernière a été utilisée lors de la configuration de `SA2_LOGIN_URL`.
+
+::: {.callout-warning}
+**Adresses contenant la clé**
+
+Les adresses complètes sont disponibles pour vous connecter. Veuillez saisir les variables de l'environnement protégé dans les variables de stockage ou d'environnement clés du client et évitez de les écrire dans un prompt, une capture d'écran, un référentiel de code ou un journal.
+:::
+
+### Maintenir le ID d'un agent AI
+
+- **Lors du changement ou de la fuite de clés** L'utilisateur peut accéder au compte en cliquant sur son compte, en plaçant la clé dans la zone de liste des agents, en reproduisant l'adresse de connexion, en mettant à jour le client utilisant le compte et en redémarrant le service MCP. Les anciennes adresses ne peuvent plus être utilisées pour les nouveaux logins.
+- **Lorsque des certificats de renouvellement sont requis** Cliquez sur le bouton pour annuler le jeton. L'opération annulera les jetons de rafraîchissement, et le client pourra toujours se connecter à nouveau à l'aide d'une adresse de connexion valide. Veuillez désactiver votre compte pour bloquer les nouveaux connexions.
+
+### Configurer la communication de collaboration avec l'agent
+
+Si l'assistant de la commande doit toujours contacter la personne, confirmez que la ligne correspondante a été ouverte dans la zone de liste des agents de chat et cliquez sur l'icône de la zone de communication de collaboration de chat à côté. Vous pouvez sauter ceci quand vous n'avez besoin que de visiter une page Web.
+
+1. Sélectionnez un utilisateur ou un groupe, recherchez et sélectionnez la cible pour laquelle le contact est autorisé. La liste est ouverte pour l'agent de ne pas envoyer de messages.
+2. Sélectionnez la notification par défaut de l'approbation par défaut de la défaillance et la notification par défaillance de l'assistance artificielle de la défaillance. Par exemple, l'envoi d'une notification de tâche au groupe de service à la clientèle enverra des demandes de traitement manuel au personnel du lieu de travail Alex.
+3. Cliquez sur le bouton Enregistrer pour passer des appels aux clients externes `sa2_list_communication_targets` et consultez la liste des autorisations et des objectifs par défaut. La configuration par défaut du récepteur ne donne pas d'approbation supplémentaire ni d'accès au navigateur.
+
+![Les communications de collaboration avec les agents permettent à Alex d'être contacté par l'équipe de service à la clientèle et de fixer respectivement des objectifs de notification par défaut, d'approbation et d'assistance artificielle,](/images/v2/admin-chat-agent-en.png)
+
+Le message habituel est différent du processus de traitement de la carte assistée artificielle, voir [MCP communication collaborative](https://www.sa2web.com/docs/fr/appendix/mcp#communication) et [Assistance artificielle et rétablissement](https://www.sa2web.com/docs/fr/appendix/mcp#handoff).
+
+## Autorisations de chat
+
+Dans la colonne d'état du chat de la liste des utilisateurs, la bulle verte indique que le chat a été ouvert et la loupe indique qu'elle permet aux utilisateurs de rechercher. Pour modifier les paramètres, cliquez sur la bulle du côté droit **Colonne de fonctionnement**.
+
+![Ouvrez des discussions pour Alice et permettez aux utilisateurs de rechercher dans la boîte de discussion](/images/v2/admin-chat-users-en.png)
+
+- **Utilisateurs réguliers ou déjà collaborateurs**. Sur demande, sélectionnez "Ouvrez le chat" et "Permettez aux chatbots de rechercher les utilisateurs". Alice peut chercher un autre collègue qui a déjà ouvert un chat et envoyer un message de test à l'autre.
+- **Administrateur**. Définir les autorisations de chat séparément dans la liste des administrateurs. Lors de la visualisation des informations client de l'utilisateur privé de chat, l'utilisateur a la possibilité d'afficher les informations client.
+- **AI utilisateurs d'agents**. Passez à l'état de chat dans la liste des agents, puis vérifiez la liste des autorisations [Communication collaborative](https://www.sa2web.com/docs/fr/admin/users#agent-chat).
+
+Voir plus de paramètres [Activer et configurer le chat](https://www.sa2web.com/docs/fr/chat/admin#permissions).
+
+## La proposition d'autorisation
+
+| Rôle | Objets applicables | Autorisation recommandée |
+| --- | --- | --- |
+| Administrateur du système | Gestionnaire des opérations et de la plateforme | Tous les menus d'interface d'administrateur, les paramètres du système, les licences et les journaux |
+| Gestionnaire des opérations | Directeur de département ou de projet | Les utilisateurs, les sites Web, l'espace de travail, les groupes d'utilisateurs, la collaboration |
+| Les auditeurs | Personnel de sécurité ou de conformité | [User logs](https://www.sa2web.com/docs/fr/admin/user-logs), [Recording and playing](10-record-replay.qmd), [Instrument panel](https://www.sa2web.com/docs/fr/admin/dashboard) |
+
+## AI Licence de fonctionnalité
+
+Sélectionnez respectivement le navigateur AI, l'agent AI ou la base de connaissances personnelles dans la section "Autorisation". Définissez la bibliothèque par bibliothèque dans la section " Partager l'autorisation de base de connaissances " en bas de la page, puis cliquez sur " Enregistrer ".
+
+| Option | Effets sur les membres du groupe |
+| --- | --- |
+| `NONE` | Ce groupe n'accorde pas de permis à la bibliothèque. Gardez ceci dans la bibliothèque financière |
+| `READ` | Lisez les données. Sélectionnez ceci lors de la demande de service à la clientèle `Support FAQ` |
+| `WRITE` | Écrit et lu. Pour les membres responsables de la conservation des données |
+
+Les autorisations maximales sont lorsque les utilisateurs accèdent à la même bibliothèque partagée à partir de plusieurs groupes. Si l'utilisateur peut encore écrire, vérifiez si d'autres groupes ont été attribués `WRITE`. Le contenu de la base de connaissances personnelle ne sera pas automatiquement partagé en raison de l'adhésion à un groupe d'utilisateurs. Voir [AI Autorisations de passerelle et d'utilisateur](https://www.sa2web.com/docs/fr/ai/setup#permissions) et [Base de connaissances partagée](https://www.sa2web.com/docs/fr/ai/knowledge#shared).
+
+## Le compte rendu et le rôle sont erronés
+
+| Symptome | Vérifiez les étapes |
+| --- | --- |
+| Ne pas rechercher les comptes nouvellement créés | Des mots clés clairs et des sélections de type. Les utilisateurs communs et les collègues recherchent les listes d'utilisateurs, les agents externes AI recherchent les listas d'agents, les comptes de contrôle d'administrateur recherchent les lists d'administrateurs. |
+| Réservation de l'espace de travail | Confirmer que le groupe d'utilisateurs est le nom d'utilisateur correct, vérifier si le groupe a attribué l'espace de travail cible et les comptes d'entreprise, et revenir en ligne pour vérifier |
+| Ouvrez des listes d'utilisateurs et notez les utilisateurs des autorisations insuffisantes lorsqu'elles sont ajoutées | Vérifiez le rôle sélectionné par l'administrateur actuel et confirmez dans la liste d'autorisation que le rôle a enregistré les autorisations " Ajouter des utilisateurs " |
+| Les anciens menus sont toujours visibles après avoir changé de rôle. | Rencontre et vérifier si l'administrateur a attribué d'autres rôles qui contiennent cette autorisation |
+| L'agent peut chercher sur le web mais ne peut pas envoyer de messages | Vérifiez l'état d'ouverture du chat, autorisez les listes et les destinataires par défaut et l'adhésion au groupe. Confirmer l'objectif disponible avec `sa2_list_communication_targets` |
+| Les clients externes ne peuvent pas se connecter après avoir reposié la clé | Re-copiez l'adresse de connexion complète, mettez à jour les variables environnementales qui démarrent réellement le processus MCP, redémarrez le service et vérifiez la liste cible |
+
+## Le mauvais groupe
+
+| Symptome | Contrôle et traitement |
+| --- | --- |
+| Aucune entrée ne sera visible après avoir rejoint le groupe d'utilisateurs | Réouvrir la page utilisateur pour confirmer que le membre a été sauvegardé, puis vérifier la ressource correspondante, les autorisations de fonction et l'état activé de la ressource |
+| Accès après suppression du groupe d'utilisateurs | Vérifiez si d'autres groupes ont reçu la même ressource. L'espace de travail doit également vérifier l'autorisation de l'ensemble de la station. Reenregistré et validé avec une nouvelle session |
+| Un seul membre veut arrêter l' accès | Supprimer le membre dans la section utilisateur. La suppression de l'autorisation du site Web affecte directement l'ensemble du groupe. |
+| Modifier le nom ou désactiver l'ensemble du groupe | Changez le nom avec des icônes à crayon. Lorsque vous êtes prêt à supprimer, vérifiez votre membre, la ressource et les politiques associées, confirmez l'impact, puis cliquez sur Supprimer et confirmer |

@@ -1,62 +1,94 @@
-# Enable Recording and Replay Audit
+# Record and review sessions
 
-## Goal
+Two support agents used the same business account. With only the time and account name, how can you identify who performed an action? Practice with two overlapping test sessions.
 
-Put remote browsing access for specified groups into recording mode and replay historical operations in the backend.
+Recording and playback is used to review the web pages that users see in their browser system and perform operations. For example, when checking the processing of an order, the operator can search from [List of people](https://www.sa2web.com/docs/en/enterprise/replay#by-user) and the shared customer service account can only search from [List of accounts](https://www.sa2web.com/docs/en/enterprise/replay#by-resource).
 
-## Prerequisites
+If you want to save the operation as a repeatable step, use [Workflow recording](19-workflow.qmd). Returns are used to view historical sessions and will not re-submit forms to the original site.
 
-- The deployed version supports the full feature set, and the installation package must be the Enterprise Edition.
-- The administrator has the **View Recording and Replay** permission.
-- Access records have already been generated.
+## Select the recording range
 
-## Enable Recording
+First confirmation [License](https://www.sa2web.com/docs/en/appendix/license) that it contains recording and playback functionality. Configure the user group or resource management permissions required for recording. Users still need to obtain separate access authorization to websites, accounts or Workspace.
 
-Go to:
+| Recording needs | Open in the admin interface | Configuration methods |
+| --- | --- | --- |
+| Tracking the process of a group of users visiting | [Group management → Group list](07-users-permissions.qmd) | Find a user group, click "Authorizations", select "Rekord Replay" and save |
+| Recording access to an internal system | [Site management → List of internal sites](06-inner-sites.qmd) | Open the configuration of the target site, open the recording and playback tab in the Advanced Configuration tab and save it |
+| Record the usage of a SaaS account | [Site management → List of SaaS sites](03-saas-browser.qmd) | Find the specific account under the site, open the account configuration, open the recording relay and save the file in the Advanced Configuration tab |
+| Record access to specified workspace | [Site management → Workspace list](05-multi-account.qmd) | Open the configuration of the target workspace, open the recording and playback of the mouse in the mouse advanced configuration mouse and save it |
 
-```text
-Group Management > Group List
-```
+For example, in SaaS accounts, click on the torque icon along the target account, unlock **Advanced Config** (advanced configuration), open **Record and replay** (record playback), and then click on the button at the bottom of the page.
 
-Click **Privileges** to open the group privilege settings page, as shown in @fig-group-privileges-replay. Select **Recording and Replay**, then save.
+![Record and replay switches are now available in the English version of SaaS accounts in high configuration](/images/v2/replay-setting-en.png)
 
-![Sa2web group recording and replay](/images/group-privileges-replay.png){#fig-group-privileges-replay}
+**Both user groups and resources can be set to trigger recording for any of them.** For example, you can open the account to record the usage of a shared customer service account and switch it separately. Other accounts on the same site will not be able to register. If the user group to which the visitor belongs also opens and closes the customer service account, the new session of the user may still be recorded.
 
-After that, users in the group enter recording mode while browsing, as shown in @fig-replay-record.
+The cloud browsing allows users to record and play through the user group. To stop recording a user's follow-up session, verify the switching of all user groups and target resources to which that user belongs. Shutting off the switch will not delete recorded sessions.
 
-![Sa2web frontend recording page](/images/replay-record.png){#fig-replay-record}
+::: {.callout-tip}
+**Confirm that the recording is open**
 
-During recording, a red line appears at the top of the page to remind the user that the current access is being recorded.
+After saving the settings, close the original browser system session and re-access the target resource from the user's end. When recording, a red line appears below the browser toolbar, showing **REC** at the top left.
+:::
 
-## View Replay
+## Search for recorded sessions
 
-Go to:
+### See by visitor
 
-```text
-User Management > User List
-User Management > Admin List
-```
+Go to the user control box under the mouse, [List of users or list of administrators](07-users-permissions.qmd) find the target person, and click on the green circular play icon in the mouse. After entering the chat relay system, the session bar shows the domain name and the duration of access, suitable for searching records based on people and visiting time.
 
-Find the target user and click the "![](/images/replay.png){width=30px}" button to enter the replay page, as shown in @fig-replay-page.
+### See by website, account or Workspace
 
-![Sa2web replay page](/images/replay-page.png){#fig-replay-page}
+1. Enter the list of internal websites in the column below **Site management** and see the list of SaaS websites or the list of workspace columns. Administrators need access to the corresponding lists.
+2. The target recording operation button clicks on the green circular play icon. The mouse is parked on the icon to see the mouse recording and re-recording mouse tips.
+3. Select the date of access. The timeline lists the sessions that different people visited the resource, and each record shows the visitor and time. The mouse can be stopped in the session bar to see details and then selected to verify the visitor above the play area.
 
-1. Select an access record.
-2. Use play, pause, and progress controls to review it.
-3. If you need to copy content from the replay page, click the "![](/images/unlock-record-copy.png){width=30px}" button. You can then copy content from the replay page.
+The icons in the resource list are displayed along with the recording switch for the resource. ** If you have only opened group recording, please look for records in the list of people. ** SaaS accounts are distinguished by account, please check the account name when searching. If the system cannot find the user name of the visitor, the timeline will identify the visitor with `#userID`.
 
-## Suitable Scenarios
+## Using a relay system
 
-- Employee operation audit.
-- Training review.
-- Troubleshooting.
-- Business handover.
-- Review of high-risk backends.
+The following is a timeline of English-language versions of the playback from the same SaaS account. Alex started visiting at 09:10 and Sam started visiting around 09:20. The two meetings are overlapping, so they appear on different lines. Select Sam at around 09:25 to view the operation, **Sam (18:00)** and then play the progression to about **05:00**. 18:00 in brackets indicates that the meeting lasted 18 minutes.
 
-## Acceptance Checklist
+![The English version of the playback timeline, two overlapping times in three SaaS sessions by Alex, Sam and Taylor](/images/v2/replay-timeline-en.png)
 
-- [ ] Recording is enabled for the target group.
-- [ ] New access creates records.
-- [ ] The replay page opens.
-- [ ] Playback and progress controls work normally.
-- [ ] Unauthorized administrators cannot view recordings.
+1. **Selected date.** Click on the date to open the calendar and the date with the round points is meeting. Can also be used to switch the right arrow before, the day after. The session is archived by date of creation, and the session over midnight is searched from the beginning of the day. Click Back to the current day and you can go back to the day.
+2. **Select the session.** Find the access time in the following timeline. Time-overlapping session lines are displayed. The mouse can be placed at the target time, roll the roller to the scaled timeline, or use the scaled slider. The time line can be dragged and moved horizontally in the space. The 40x in the diagram shows the time line scale ratio, which has nothing to do with the speed of play.
+3. **Start playing.** Click on the session item and then click on the play button. Click on pause when you need to check a step. The play area shows the current progress and total session time.
+4. **Jump to the specified time.** Click on the progress bar below the play area. The system restores the page from the most recent valid checkpoint before the target time, and then adds changes between the target times. Only when the query is successful and there is no verification point can the query be restored from the meeting. If the query fails or checkpoint data is invalid, the page will prompt for a failure to load. Loading prompt may be shown briefly during positioning.
+5. **Adjust the viewing mode.** You can choose between 0.5x and 32x or switch to full screen. The system will remember the playback speed in the current browser. The screen is locked by default to avoid mouse operation to change the playback content. Click on the lock-shaped icon to switch to lock status.
+
+If another recording exists for the same day, playback continues automatically. When browsing by resource, the next session may belong to someone else. Check the name above the player.
+
+## What content can be seen
+
+The relay system reconstructed images based on the web structure (DOM) and resource changes saved when recorded. Some dynamic content may only retain the original page location.
+
+| Content | Playback performance |
+| --- | --- |
+| Text, style, archived images and fonts | The display of images and fonts by session progression depends on whether the corresponding resources have been archived |
+| Scrolling pages, typical forms, text selection | Changes in recording time |
+| Password input box | Keep the input box, password and checkpoints where the content is not written to the session and recorded. The keypads are filtered after switching the same input box |
+| Video, audio, WebRTC, calls, canvas canvas | Not recording or re-playing these media streams and canvas content, the page may retain a blank area |
+| Participant lists, clipboard and file system operations | No list of participants recorded and no native clipboard or file system operated when recycled |
+
+::: {.callout-warning}
+**Protecting sensitive information**
+
+Normal text boxes, page text and images may still contain personal information, validation codes or business data. Password box filtering cannot cover the situation where a website copies passwords to other normal text areas, nor does it rewrite historical videos. Please select the actual recording range, limit the playback permissions and clearly notify the visitor.
+:::
+
+## Retention and clearance
+
+The session is saved by default **15 days** from the time the session is created. The cleaning task checks out-of-date sessions and related archival resources every 30 minutes. The operator can verify system settings `replay.maxDays` and clean logs. If a session item exists but cannot load, check the recording index in ClickHouse and the archival file in Garage.
+
+## Verify configuration and check issues
+
+Two authorized test users can access the same resource that has been opened for recording. Open the pages with images separately, scroll and fill in non-sensitive test text. After the session, the user accesses the playback system from the resource list, verifies the two visitors, then clicks the middle of the progress bar to check if the images, text and rolling position match the time.
+
+| Symptom | Recommended checking |
+| --- | --- |
+| New session without redlines and REC | Verify the permissions, user group members and record switches. Confirm that configuration has been saved and re-accessed to the target resource |
+| Resource lists without playing icons | Verify that the high-level configuration of the recording has been enabled → Recording Repeat Recordings. Only when a user group is recorded, see the list of people |
+| Timelines not recorded | Verify the dates of visits, visitors and specific resources. Earlier records may have exceeded the retention period |
+| Select the empty screen after the session | Click Play first. If there are only video, phone or canvas area gaps, please confirm the recording range on the checklist |
+| If the image is missing, skip fails or prompt the relay to fail, try again. ” | Select again after the session. If it occurs repeatedly, record the time of access, resource name and the incorrect playback location, and check the storage and resource request under [Disruption of the transportation](a-troubleshooting.qmd) |

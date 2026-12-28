@@ -1,0 +1,365 @@
+# Record workflows and build automations
+
+Give the workflow an order number. It should fill in the field, click Search, wait and read back the title. Record with A100 and replay with B200. If both runs return A100, check the input and extraction steps even if the workflow finishes.
+
+First, replay on one page and verify that changing the order number changes the result. Then add the saved workflow to an automation so a colleague can search from a form. Neither exercise requires AI.
+
+::: {.callout-warning}
+**Replay acts on the live page**
+
+Clicks during recording, single-step debugging and full replay can change data. Use a test account and keep submission, payment and messaging steps disabled. Stopping the workflow cannot undo actions the site already received.
+:::
+
+## One, prepare accounts and pages
+
+1. Administrators verify user group permissions in [Group management](07-users-permissions.qmd). **Record workflows** For recording, editing and saving, **Automated operation** for repositioning and execution. Two permissions are required to complete the exercise.
+
+2. The manual query is practiced only when the manual query is opened directly on the home computer. First, the manual query A100 and then refresh to the current window Ready to search to ensure that the current window is controlled by itself.
+
+3. Open the menu next to the browser system address and select **Workflow** (Workflow). The icon can be suspended to see its use. Drag headers to move the board, drag edges to adjust size. The browser can use the image to keep the panel on top of the page when supported.
+
+When recording, the system records the start of the website. The workflow of this site is classified by the registered domain name, e.g. `news.example.com` and `www.example.com` and can be entered `example.com`. IP, localhost or non-default port entries must verify the actual address. The workflow can be found in the list, not all the pages that the current account can access.
+
+## Two, record a search
+
+1. Click on the upper left corner of the panel **Red circle** to start recording new workflows. Save changes that need to be kept. To add operations to existing workflows, please use [Add button next to step](https://www.sa2web.com/docs/en/automation/workflow#record-here).
+
+2. Enter `A100` in **Order number** and click **Search**. Stop recording when **A100 Return request** appears. Never record real accounts or verification codes.
+3. Check the initial navigation, fill in, click three steps. If you record multiple unrelated clicks, stop recording, check and delete the remaining steps. The following selector is consistent with the book page and should be replaced when changing site.
+
+## Declare input, local and output variables
+
+Click on the corresponding area of the workflow panel **Add variables**. In this case, three variables are selected, each type selecting text.
+
+| Regional | Variable key | Purpose |
+| --- | --- | --- |
+| Input variables | `keyword` | Each run is filled by the user, or automatically entered. |
+| Local variables | `firstTitle` | Save the text from this extracted web page for subsequent reading steps |
+| Output variable | `title` | The result of the call is written to the caller by performing the output of the variable |
+
+Open **Input variables**, fill in **Key** as `keyword`, type **Text**, and select **Required**.
+
+![Definition of keywords for text variables](/images/v2/workflow-input-en.png)
+
+The variable key starts with a letter, followed by letters, numbers and lower-case lines, with a maximum of 64 characters. Can't rename within the same area. **Name** It is possible to fill in easy-to-read Chinese, such as the keyword " ". In the absence of external parameters, input variables cannot be constructed.
+
+## Edit the steps and publish the results
+
+Select a row, modify the action in **Step properties**. Click **Added steps** to enter the option below. The first steps can be taken directly from the recording results, and waiting, extracting and output usually require manual addition.
+
+| Order | Action | Selector of elements | Source and receiving location |
+| --- | --- | --- | --- |
+| 1 | [Navigation](https://www.sa2web.com/docs/en/appendix/workflow-actions#navigate) | None | Address of the initial search page that retains the recording |
+| 2 | [Fill in](https://www.sa2web.com/docs/en/appendix/workflow-actions#fill) | `#keyword` | Select the input variable filter to convert the recorded fixed word to the input variable `keyword` |
+| 3 | [Click](https://www.sa2web.com/docs/en/appendix/workflow-actions#click) | `#search` | No value required |
+| 4 | [Waiting elements](https://www.sa2web.com/docs/en/appendix/workflow-actions#waitFor) | `.result-title` | Wait for the first result to appear, value left blank |
+| 5 | [Extract text](https://www.sa2web.com/docs/en/appendix/workflow-actions#extractText) | `.result-title` | Set the assignment or output variable to `firstTitle` |
+| 6 | [Output variable](https://www.sa2web.com/docs/en/appendix/workflow-actions#emitOutput) | None | Select local variables `firstTitle` and target fill `title` |
+
+Step 2 is selected **Fill**. Fill in the selector of the search box in **Element selectors** and select **Input variable** in **Value source** and then select `keyword`.
+
+![Fill in the steps to enter the keyword variable bound to the search box #keyword](/images/v2/workflow-fill-en.png)
+
+**Extracted results will not be automatically transmitted to downstream.** Step 5 places the result in the workflow, and step 6 gives it to the caller.
+
+Step 6 selection **Emit output**. Set **Value source** to **Local variable**, select `firstTitle` and fill **Destination variable** with `title`.
+
+![Write the local variable firstTitle to the output variable title](/images/v2/workflow-bind-en.png)
+
+The only thing that can be done is to create a page with a book after a successful query. `.result-title` The results of the survey were published in the journal Science and Technology. `.result-title:nth(1)` Select the first one. `.result-title` That's right.
+
+## Five steps, one-step modeling, saving and re-editing
+
+1. Return to the expected start page, point **One step**, and fill in the keywords and execute. Each time you check the actual operation, the selected elements and page changes. If the single step is successful and there are more steps, the modification will be suspended and the first point will be edited **Stop**.
+2. Point **Replay** changes the input variable to `B200`. Confirm that the page shows new results and that the output `title` is the same as the title of the web page headings. If you see the old title, you should wait for the completed mark of this query and extract the results.
+3. Point **Save the day**, enter the only name, such as "query order title". Save the entire structure and generate a workflow version.
+
+## Verify the result with a different order number
+
+Each time you look at the results on the page, see the output of the workflow, and find out the first steps that are inconsistent with the two.
+
+| Input `keyword` | Web pages showing | What should be checked at the end? |
+|---|---|---|
+| A100 | A100 Return request · Delivered | `title` = A100 Return request |
+| B200 | B200 Delivery status · In transit | `title` = B200 Delivery status |
+| Z999 | Order not found | Basic six steps will be timeout while waiting for the title. Don't give the last output to the next step. |
+
+![Following the book practice page query B200, the title and status are updated with the order number](/images/v2/order-lab-B200.png)
+
+If B200 still displays A100, see if step 2 retains a fixed value. If the page changes but the output does not change, single-step checks `firstTitle` in step 5 and `title` in step 6. Local variables are only used in this workflow.
+
+![After questioning Z999, the resulting area only had Order not found hints.](/images/v2/order-lab-Z999.png)
+
+**The next step is to practice** . This exercise page is updated immediately when you click on the query. The fourth step is to wait unconditionally for the substitution of the nickel if it exists. `.result-title` ”. In the establishment of the branch, the extraction and output are retained, otherwise the fixed text string Order not found is directly output to `title`. Re-enable the three-group input. The real asymmetrical sites will have to wait until the end of the round, otherwise the plug-in that has not yet been loaded will be misjudged as a bug without results.
+
+## The Commissioner is responsible for the implementation of the request.
+
+The second round of the account is only available when the other test user has a target site and automated operating permissions. Alice can be continued when practicing alone.
+
+One automation can contain multiple workflows, and one workflow node can bind multiple execution resources. For example, read a title and a font from the database and then fill in the same document in two workspaces. **The connector determines when to execute, what input parameters map determines to transmit, and which accounts the executor decides to execute.**
+
+| What to do | Input | Permissions required |
+| --- | --- | --- |
+| Creating, modulating workflows | Browser system → [Workflow](https://www.sa2web.com/docs/en/automation/workflow) | Workflow permissions for user groups to record, automated operation permissions |
+| Configure nodes, save draft and publish | Manage the interface → Automation management → List of automated design | Autonomous design list permissions for administrator roles |
+| Specify executives, manage plans and view running | Manage the interface → Automate the management → Automate list | Automatised listing permissions for administrator roles |
+| Running with your own resources | User name → click on the user name → Automated list | Autonomous operating permissions for user groups |
+| See the step snapshot, set the number to hold or cancel | Manage the interface → Automate management → Workflow version management | A separate assignment of workflow version management permissions in the automated management of authorization management |
+
+The ability of administrators to design automation does not mean that the executive has a target account. No user group is required to be bound when designed, and the executive checks the current user group permissions, websites, workspace, networks and functional permissions when running. Calling AI, chat or media libraries must also have the corresponding permissions.
+
+## Newly built automation
+
+1. Click on **List of automated design** Create a new automatic makeup icon to fill in the name and description. The edit box can be maximized and the icon can be viewed by suspending the name.
+2. Point **Adding workflow**, search by name or initial domain name and select the saved workflow version. In the initial practice, select "Query Order Title" and run through a node.
+3. Select the node, open **Node settings → execute resources**. Select a registered test account or Workspace for the exercise, and check the input to match the start site when you record.
+4. Open **Automated input parameters** and confirm that there are text parameters `keyword`. Return to the node and confirm workflow in the input parameter mapping array `keyword` to automatically input `keyword`.
+5. Open **Automated output parameters**, click on the button to add the output button, fill in the parameter name `searchTitle`, select the query node for the source node, and select the output workflow `title`.
+6. Click **Save the draft** and click **Released** in the verified version and draft state of the list. Confirmation is enabled in the automated list, and [Running instantly](https://www.sa2web.com/docs/en/automation/management#run). The headline is expected to return to the target in detail at run time.
+
+Design options are available only after the workflow is saved. Automated drafting is used only for editing and running using published versions. One automation allows for 1 ton 30 nodes, supporting multiple start nodes. The position on the canvas on the left only affects the layout.
+
+Click the **Search for a guide** node in the tab, and on the right side **Node settings** verify the name and version of the workflow.
+
+![English edition workflow sorting canvas and node settings](/images/v2/automation-design-en.png)
+
+## Running instantly
+
+1. Automation is available in **Automated lists** and is enabled. The administrator selects the line **Executive** and then clicks on the Run icon. The user name is used by the user to identify themselves when they log in from the user name menu.
+2. In the run-up to the panel check the executor, fill in the variable. The example of the query above is filled in only `keyword`.
+3. Point **Preview and execution scope**, verifying each execution resource, especially all Workspace, multiple account posts and group chat notifications. Previews are used to verify targets and are not pressed on the pilot button of a business website.
+4. Keeping timely execution unselected, item **Immediate execution**. • The server-side scheduling browser, opening the corresponding access links in the dedicated execution window and running the workflow. • The task will continue after the management panel is closed. • The time needed to stop is "stop".
+
+In the diagram below, the executor is `publisher` and the search term is `Installation guide`. The first point **Preview execution** is the verification range, and the second point is the confirmation point **Run now**.
+
+![The English version immediately runs executives, search terms and preview buttons in the dashboard](/images/v2/automation-run-en.png)
+
+When doing this, the executor in the scan is replaced by an authorized test user and the search word is replaced by `B200`. In the operating details, verify that the automation of `searchTitle` is for B200 Delivery status tonnes. If the node output `title` is correct and the automated output is empty, check which node the automated output parameter string is attached to which version.
+
+## How to edit workflow
+
+After the first replay is successful, it is necessary to consider additions, adjustment of variable types and positioning complex elements.
+
+The menu is opened when the mouse is moved in, and the pointer is stopped at the menu during recording, suspended under **Alt + Shift + H** recording, and then clicked on the sub-item. The movement of the normal mouse is not recorded in a sequence. The scroll records the location and can be used to confirm whether the click can scroll to the target by itself if the button is only allowed to enter the viewfinder.
+
+When it was launched, [Encrypted URL](12-sites-inner-sites-config.qmd) the server's workflow website address and the fixed values of navigation actions displayed encrypted addresses. The addresses generated by the current window are used when editing. The system matches and executes the restored addresses before saving and reloading the site, without splicing encryption strings or using external browser control page addresses as a business objective.
+
+### New build, add and continue after suspension
+
+| Location | Useful |
+|---|---|
+| Red circle in the upper left corner | Record a new workflow |
+| Red dots next to the number of steps plus blue plus | Select the following sub-titles |
+| Triangles that arise after suspension | Continue recording this one |
+
+The following table shows the workflow after the extraction and output operations. After selecting step 2, click the red dot plus number next to **Steps (6)** to add before clicking Search.
+
+![English version of the workflow toolkit and six steps, selected Fill #keyword](/images/v2/workflow-steps-en.png)
+
+**Examples of add-ons** Suppose a search page has a sorting drop-down box and the sorting is missing when recording. To complete this operation between the keyword filling in the keyword and clicking on the search key, simply record the missing step.
+
+1. The first step is to prepare the web page for a keyword filled in and not yet searched. The selected steps only determine the position of the insert, and the web page will not automatically return to that step.
+2. Select **Fill in the keywords** from the list of steps, click next to the number of steps **Red dot plus blue plus the number** and then select the category on the webpage.
+3. Click **Finish recording**. Confirm the order of steps to fill in the keyword → Select the category → Click Search button, and save it after re-check.
+
+To add the operation at the end, select the last step and then press the same add button. To manually configure the action, click the "Click" step on the "Clock" header on the right side of the row, with the separate add-on (s) **Added steps**).
+
+### Select the type of variable
+
+| Type of workflow | What to Put | Example |
+| --- | --- | --- |
+| Text `text`,HTML `html` | Common content, formatted in the form of formal text | The title is in HTML with text and the image is in HTML |
+| Numbers `number`, Bull values `boolean` | Quantity, conditions | `3`, `true` and do not write the bul value as a string |
+| Documents `file`, multiple documents `files` | References to files generated by the system | Cover, attachment list. Select from media libraries or local devices |
+| JSON `json` | Structured objects, service feedback | `{"name":"Manual","count":2}` |
+| Array `array` | A set of values that can be read by pressing the tag | `["Manual","News"]` - Add or remove items from local arrays |
+| Form `table` | Arrays of lines | `[["Name","Count"],["Manual","2"]]` |
+
+File variables can be limited to extension names or MIME types, such as `.pdf,image/png`: The upload steps on the page are to bind the file variable and cannot write the local file path. The controls in [Automated running tables](https://www.sa2web.com/docs/en/automation/management#inputs) vary from one type to another.
+
+### How to Locate Elements
+
+Access path [Select the element to get the locator](https://www.sa2web.com/docs/en/ai/agent#locators) from the webpage menu. Try to select a stable ID or business attribute as much as possible. The "element selector" of the workflow types a candidate each time, without the need to add a binary bracket in the AI agent prompt.
+
+```text
+#search
+button[data-action="search"]
+xpath://button[@name="search"]
+```
+
+Only the last line without a hit will try the next one. The correct line is a grammatical error, the object is not unique or the element characteristics are not compatible with the recording. XPath should return the element and extract the attribute string with the extract string. When the target is in a built-in framework or Shadow DOM, the corresponding path field is filled in from the outside of the framework or host and then the internal elements are located.
+
+- `.item:nth(2)` The second matching element can be taken in the document order and cross-parent nodes. CSS `:nth-child(2)` is judged by the position below each parent node.
+- `.item:nth(2):p` Take the parent element of the second, `:p2` move the two layers upwards. The following tabs are in writing order.
+- Click, fill and single-value extraction are the only goals required. To extract entire sets of characters or attributes, use [Array receives batch results](https://www.sa2web.com/docs/en/appendix/workflow-actions#extractAttribute).
+
+### How to select a value source
+
+| Value source | Writing and application |
+| --- | --- |
+| Fixed value | Do not insert variables. The normal value box can analyze JSON, such as `true` for selection. |
+| Input variables | The direct selection `keyword` and retaining its type. Do not fill in expressions in the variable key |
+| Local variables | References to previous steps as `firstTitle` |
+| Template expressions | Spell text, read fields or calculate numeric values. Select the variable with the key to insert the key |
+| JavaScript | Do not access the DOM page based on `inputs` and `locals` calculations and returns |
+| Not set | Selectable service parameters are not forwarded. Parameters required to be configured |
+
+The template is numerically simple `input`, `local`. Below are four independent values, which must be declared in advance. Array subset starting from 0.
+
+```text
+First result for “${input.keyword}” is ${local.firstTitle}
+${input.price * input.quantity}
+${(input.count + 2) / 3}
+${local.rows[0].title}
+```
+
+The four operations require the operator number to be a number, and only write an expression when receiving the number. Templates cannot call the object method. The source of the JavaScript value is used to sort the text, and the result is returned explicitly by naming multiple variables in a segregated environment.
+
+```js
+return inputs.keyword.trim().replace(/\s+/g, ' ')
+```
+
+To read or operate elements from the current web page, use a separate [Execute JavaScript actions](https://www.sa2web.com/docs/en/appendix/workflow-actions#executeJavaScript).
+
+### Modify the saved process
+
+The next time you open the "State Workflow" from **List of workflows** in the title box, search by name, scroll through the page, and load the **The editor** point. The name is read-only by default, and the pen next to the time point needs to be renamed. Check the automated reference before deleting.
+
+| Changes to be made | Action |
+| --- | --- |
+| Add in the middle or end | Select the next step to insert the position, and click next to the number of steps **Red dot plus blue plus the number**. See [Examples of add-ons](https://www.sa2web.com/docs/en/automation/workflow#record-here) |
+| Adjust order | Stop recording or re-placing, drag the step handle or text to the blue plug. The drag judgment or the loop start point moves the entire block, and the end mark cannot be dragged alone |
+| Temporary jump | Select "Disable this step". If there are subsequent steps that depend on the variable it writes in, first adjust the dependence. |
+| Empty | The icon stop button removes all the steps and saves the version to be saved |
+
+If you are prompted to make a version conflict, keep your own changes and reopen the latest version verification. Modify and save directly when the modulation fails. Encountered permissions or performed errors, see [Symptomatically checked](https://www.sa2web.com/docs/en/automation/management#troubleshooting).
+
+## From single queries to multiple targets
+
+### Select the execution of resources
+
+| How to choose | Use cases | Running pre-checking |
+| --- | --- | --- |
+| Specified resources, multiple options | Fixed SaaS, internal websites, workspace or cloud browsing inputs | The website's domain name, account, network and log-in status. Cloud browsing along executive direct connections, proxy servers or isolated network permissions |
+| All workspace owned by the operator | Open Workspace by executive on a website | Select the site first. The change in authorization may change the number of targets next, and timely tasks should also be noted |
+
+In this case, only **Example / Newsroom** under **Workspaces** is selected, so that the query is executed only once.
+
+![Test selected from the list of resources to run Workspace](/images/v2/automation-resources-en.png)
+
+Two workspaces are selected by the same node, and the running details list two executable items respectively. If you want to audit only once, you should place the audit at an upstream node of only one target, so as not to send a single audit request to each Workspace.
+
+## Connection and parameter mapping
+
+Drag the blue circle from the upper right-hand side of the upstream node to the left-hand side, or click on both ports. Select the link to view **Connection parameter mapping** or select the downstream node to view **Input parameter mapping**. Unable to connect to itself or form a circular dependence. Re-processing the same data sets is requested for use in the workflow [Circular action](https://www.sa2web.com/docs/en/appendix/workflow-actions#control).
+
+For example, to collect workflow output `headline` and `body`, another workflow input `section` and the admin interface editor requires three inputs. The two upstream links are connected to the drafts tab, and the drafts are set to each row.
+
+| Input of draft | Value source | Source nodes | Output parameters | How to transmit |
+| --- | --- | --- | --- | --- |
+| `title` (Text) | Upstream output | Collecting articles | `headline` | Single value |
+| `content`(HTML) | Upstream output | Collecting articles | `body` | Single value |
+| `category` (Text) | Upstream output | Search for directories | `section` | Single value |
+
+In this case, the two upstream ones have only one goal. The knot to fill out the draft knot has to wait for two pre-set nodes, and cannot be tied with one connecting line instead of three inputs. If the directory is fixed, you can remove the search for the directory node and change `category` to a fixed value. If you want to run it, select the default address and change the automatic input.
+
+**Not seeing the required output** In the workflow version details, check whether upstream has declared an output variable, whether there is a corresponding one, `emitOutput` and then check downstream types and delivery methods. The new output is saved to the workflow and the design node is cut to the new version. Local variables cannot be read directly across nodes.
+
+### How to select multiple results when uploaded
+
+| How to transmit | How to match | Example |
+| --- | --- | --- |
+| Single value | Upload can be automatically selected when there is only one result. Multi-results specify upstream resources | Read a document from a specified account and distribute it to two accounts |
+| Results from the same resource | Read the results of upstream corresponding resources | A workspace uses a draft link, B uses B. Both sides should have matching goals |
+| Summarize all resource results | Deliver multiple results to input of a collection that can receive them | Multiple headings are passed to arrays, and structured results can be summarized using a table or JSON, file or multiple files `files` |
+
+If the purpose is to wait for the upload to be completed, it can only connect. To take the result of a node as the end result of the entire automation, select the source node and the output key in another one **Automated output parameters**.
+
+## Design running tables
+
+The input of the start node is automatically aggregated, and the same names and types of parameters can be shared. When the name is different, the input of different nodes can be mapped to the same automation parameter. The nodes can also select to add a string to automatically input a string of fixed values or a string of default values or omit a string. Compulsory items must be available for use.
+
+This example will use the parameters **Key** The `keyword` The label **Label** The `Search term` . Select **Required** and cancel **Multiline** to display a mandatory single-line search box when running.
+
+![Automated input of keyword names, types and compulsory settings](/images/v2/automation-inputs-en.png)
+
+| Type | Configuration in design | How to fill in when running |
+| --- | --- | --- |
+| The text | Fill in the name and label of the parameters. The short title deletes "Multi-line text" and selects it in the original. | Single-line text box or text domain. Subtitles can be inserted or written using AI |
+| The text | Select HTML | In SunEditor, you can edit, insert images and videos, adjust sizes and alignments |
+| Numbers, bul values | Set the default value for matching types | Number box, select box |
+| Single files, multiple files | The permissible file types, which can be filled in, and the number of files that can be limited by comma separation between multiple types | Point upload, file readiness, media library or local device, etc. from the source of the file in the selection tab |
+| Tables, arrays | Using JSON arrays that match the type | For example, the table is `[["ID","Title"],["1","Notice"]]`, the array is `["A","B"]`. |
+| Existing JSON parameters | The type list of newly constructed parameters does not provide JSON | Legal structured content to be entered with JSON editor |
+
+The default value left blank is not provided, and no filling is required `null`. The numerals `0` and the Bull values `false` are valid. Sensitive input cannot save the default value. After deleting a node or changing a parameter to an upstream output, check the filter to clear the unreferenced input filter, so that the running form still requires replenishment.
+
+- **Materials** Optional [Collection of text](https://www.sa2web.com/docs/en/user/favorites) and [Text files in media libraries](https://www.sa2web.com/docs/en/user/library), and HTML as well. Point left entries, inserted after preview verification. The entrance to the text domain is below, and the entrance to rich text is in the toolbar.
+- **AI rewriting** Based on current formal language, **Creating articles based on knowledge bases** required to be available [Knowledge base](21-knowledge.qmd). Adopting pre-verified sources, content and media.
+- **Files** Select from media tables or lists. Allows type to affect the visible files. After switching the executor, the access to the annexes and the official media should be re-checked.
+- **Video** Uploaded by the target editor. The design workflow is increased after HTML is pasted. [Uploading videos in HTML](https://www.sa2web.com/docs/en/appendix/workflow-actions#uploadVideos).
+
+## Timely execution
+
+Select **Implementation in a timely manner** from the same running panel, select how to execute, fill in the future first execution time, check the time zone and dial **Save the day**. The maximum execution time is set to 366 days.
+
+| Requirement | How to execute | Minimum intervals | Maximum interval |
+| --- | --- | --- | --- |
+| Execute only at specified times | Executed once | Not filled | Not filled |
+| Once an hour | Fixed intervals | 60 | 60 |
+| 30 to 45 minutes at a time | Fixed intervals | 30 | 45 |
+
+For example, 30 to 45 minutes. Select **Fixed interval**, the minimum interval is filled `30` and the maximum interval is filled `45`. Please select the time of the first execution in the future according to the actual time zone.
+
+![Time, time zone and intervals for first execution in the timing panel](/images/v2/automation-schedule-en.png)
+
+Fill in the interval **Total minutes** and observe the minimum value displayed on the panel. The upper limit must be at least the lower limit. Each time the scheduling is re-selected within the interval, and the time is calculated according to the time of the schedulation. The same round of the plan is still being implemented, and no more will be launched this time. In the workflow [Randomly waiting](https://www.sa2web.com/docs/en/appendix/workflow-actions#sleep) only the current execution is suspended, units per second.
+
+Access **Automated list → Timely execution** to view executioners, next execution times and recently run, editable or deleted programs. The program preserves the automated version and input of the time. After the new version is released, the program is checked and reset as needed. Remove the program does not stop running. Scheduled calibration failure may suspend the program and save it again after processing errors.
+
+## Read and execute real-time maps and history
+
+- **Real-time execution of the chart** Appears when an activity is running. Multiple runs can be distinguished by running ID. After opening, look at the front-back dependencies by the link, click on the execution item for node positioning, verify the objectives, current steps, action summaries, errors and output.
+- **Historical records** The icon only shows the history of the automation. The page **Running history** is fully automated and allows for search, browsing and viewing details. The web panel is separately re-located from the workflow.
+- **Execute window sharing links** The administrator is shown under the Activity Execution item with available links. After opening, the page can be checked to see if it is waiting for registration or verification. Windows may contain business data and are only available to authorized persons. Details can be exported to JSON or CSV.
+
+| State | Next steps |
+| --- | --- |
+| In line `QUEUED` | Still waiting for the executor to receive. Check the browser's online status and available resources while continuing to queue |
+| Running `RUNNING` | View current actions. The "Wait for the workflow to start" display has not yet started the first step. |
+| Waiting for users `WAITING_FOR_USER` | Open chat checks or assist cards, processed on request |
+| Success, partial success, failure or skip | Check each target and upstream dependencies separately, recording failed positions and successful targets |
+| Cancelled, canceled or timeout | Verify the operations that have been received on the website to confirm whether there are any unfinished entries |
+| Need to be verified `NEEDS_REVIEW` | Action sent and results uncertain. Verify the business website and decide whether to run it |
+
+### Only to Complement Failed Goals
+
+For example, only B failed in A, B and B workspaces. The first step is to check whether the draft has been generated and prevent it from being rewritten. Open the execution item B after the original run has ended, and re-execut the execution from the target workflow **Step One** after confirmation if shown **Running this workflow**. The original execution and the current output are used to generate independent records.
+
+From "View Manual Running" check results, click "Return to original run". The success of a full run will not automatically re-run other downsides. If the results are still to be delivered, manually run the corresponding downstream in the original run, using the updated successful output. If you want to change the input, executor or workflow version, start from the automated list.
+
+## Managed versions and archives
+
+| Action | Effects |
+| --- | --- |
+| View the workflow version | In the Java workflow version of the management suite, search by name and point to the detailed icon. The search steps on the left, the positioning parameters and conditions on the right. The variable page tab shows the statement of the version. Edit content back to the Web workflow board |
+| Renamed | The pencil next to the name of the dot is deleted by entering or clicking on Esc. The name must be unique, not longer than 128 characters. Names affecting versions show no change to version ID and already bound |
+| Set the number of reservations | By default, save up to 3 versions of each workflow. Save the settings to clear the unreferenced versions. Automated, programmed or historically referenced versions will be retained |
+| Repealed version | Block the continuation of the task using this version. Pre-check the automation and programming of its references, switching to available versions on request |
+| Updated automation | Select new workflow versions, check resource and parameter mapping, save and publish draft documents in the node. Only on the Web do not save and replace the node that has been automated |
+| Discontinued, archived and restored | Temporarily discontinuing the new operation is available as "off-use". Retention of history after archiving. In the list of automated design, select "rearched", "reset" and restore points, which are still off-use after recovery, and need to be activated alternately. |
+
+## Symptomatically checked
+
+| Phenomena or error codes | Check first |
+| --- | --- |
+| Can't find a workflow menu `WORKFLOW_ACCESS_DENIED` | Current access, user group authorization, connection, controls. Distinguishing between administrator menu privileges and executive capabilities |
+| `AUTOMATION_TARGET_DENIED`, `AUTOMATION_WINDOW_TARGET_MISMATCH` | Whether the executor can manually open the selected input, whether the actual workspace, account and network are consistent with the nodes |
+| `WORKFLOW_ORIGIN_DENIED` | Check the recording of the start page, navigation address and log-in redirects. Another business website can record workflows separately and connect in automation |
+| `WORKFLOW_INVALID_VARIABLE`, `WORKFLOW_UNKNOWN_OUTPUT` | Verify the variable key, type, reference area to see if the output variable points to the declared output. |
+| `AGENT_STALE_REF_TAKE_SNAPSHOT` | Page switching or asynchronous refresh replaces elements. Select the selector for new page features before action |
+| `WORKFLOW_TARGET_PRIVATE`, `DLP_BLOCKED` | Check whether the target is a privacy element to confirm [Copying, editing and documentation strategies](17-dlp.qmd): Uploading file variables and uploading movements |
+| `WORKFLOW_NOT_RUNNING` | Confirm whether the line has been stopped, disconnected or there has been an earlier failure. After verifying the results of the website, re-post the original page correctly |
+| Running with the old content | Check the workflow save version, design node version, automated release version, timed program binding version |
+
+When checking, keep running IDs, targets, workflow versions, steps and error codes. The user can also access the user's account, email, and other sensitive information before providing a screenshot or exporting results. For more examples see [Cross-station acquisition, audit and release](https://www.sa2web.com/docs/en/automation/examples).

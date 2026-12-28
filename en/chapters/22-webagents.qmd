@@ -1,0 +1,188 @@
+# Compare announcements from two sites with WebAgents
+
+Before starting, pick one clearly dated announcement from each of two test sites. Keep the original titles, dates and source links. When the task finishes, check each column against your notes. Watch for announcements with the same title attributed to the wrong site.
+
+WebAgents work according to your goals, access scope and acceptance requirements. The Manager Agent is responsible for planning, allocating and deciding the next step. When a web page is required to be operated, the system opens the authorized websites and sessions in a step-by-step manner, executed by a temporary Web Agent. Each step is a process of converting, advancing, and accessing the records of the results that have been preserved to the same goal.
+
+| What I want to do | Select |
+| --- | --- |
+| Read or operate current remote web pages | [AI is an AI agent](20-agent.qmd) |
+| Perform the same task from a specified page at a time, or perform it in a fixed process | [Timed tasks and workflows](https://www.sa2web.com/docs/en/ai/tasks#schedule) |
+| Given a result objective, the system coordinates, executes and reviews multiple websites as needed | WebAgents |
+
+## How do multiple AI agents achieve the same goal?
+
+The latest advert for the two websites is a comparison of the two. You just need to create a target, specify two websites that are allowed to access, and write down what content the final form will contain.
+
+| Stage | Who is to do it? | What to Check in this case |
+| --- | --- | --- |
+| Planning | Manager Agent | Identify both sources within the authorized scope of the targeted demarcation work |
+| Read the web page | Temporary Web Agent | Each user uses a session on the designated website to read the title, date and source of the announcement |
+| Summary | Manager Agent Set up follow-up work | Generate tables, retain sources, and mark missing fields from saved results |
+| Acceptance | System checks results by objectives and acceptance standards | Both sites have records, titles and dates that match the original page |
+
+A goal can be executed in multiple rounds, and each round can contain multiple tasks. The two websites can be used to advance their reading tasks, and the results are ready for the needs of the two sites. The actual execution order is also influenced by the available browser instances, sessions and share and share listings.
+
+## Open and find entrance
+
+1. Administrator selects **Enabling AI services** (interface **Enable AI**) at **AI management → AI gateway configuration** and saves. Prepares a generating model for an AI agent that can be used, according to the [Gateway configuration instructions](20-agent.qmd) verification credentials and model authorization.
+2. In **User group management → List of user groups → Authentication**, **AI is an AI agent** and **Allowed to use WebAgents** are granted simultaneously to the target user group. Additional confirmation of the targeted websites, workspaces, cloud browsing and chat permissions.
+3. Saved in **AI Management → WebAgents Management → Manager Agent Configuration**  **Shared and shared lists**. When you need to perform the web page steps, confirm that there are browsers that can open the target website online. The examples deployed are based on existing registrations and sessions.
+4. After the user logs in, the headline menu is entered from the bottom left corner of the homepage **WebAgents**. The address of the page is `/app/agent-goals`.
+
+After the AI service is disabled, the management interface **WebAgents Management** will be grayed and displayed as a disabled prompt. The user's homepage hides the entrance, and direct access to the original address will return to the homepage. After the re-enabling, the entrance is restored as currently authorized.
+
+## Create a Goal
+
+### Select websites and accounts
+
+Click **New goal**. Type `{{` in the input field or click the **Insert site** icon in the lower left. Keep typing to filter by name. For this exercise, select the **Newsroom A** workspace first, then the **Notice board B** SaaS site. Substitute your own test sites.
+
+![Inserting workspace, SaaS sites, internal sites and cloud browsing into the website menu](/images/v2/webagents-picker-en.png)
+
+Websites that are inserted through a selector are automatically added to this target's range of access. Directly paste the name of the website or other objectives of the prompt will not grant permission. If you have multiple accounts on the same site, please check the names and accounts of the workspace. After removing the last tag of a website, the system removes the permissions that are automatically added to the tag.
+
+::: {.callout-warning}
+**Save and execute**
+
+Web agents can submit web operations directly to the target. The first practice recommends using only read test accounts to clearly write down unauthorized operations. Do not enter passwords, validation codes or tokens in the prompt.
+:::
+
+### Try running a cross-station target
+
+Start with reading-only targets on the test site. Use a selector to insert two web tags and then adjust the following prompts according to the actual website directory.
+
+```text
+Open [test Workspace A] and [test SaaS website B] respectively to see their respective ad directories.
+The title of the latest announcement for each record. The page is recorded as it was when the time was shown.
+The website is a collection of internal forms that indicate which site each record comes from.
+If there is no announcement or no time, please note in the summary. Only internal results are saved.
+```
+
+In the diagram below, the two red tags represent the selected sites, and the slider icon next to it **2** indicates that two target resources have been authorized. First practice retains **Run once** and the target model and thought intensity are used by default. The selectable model depends on [Authorization of the AI agent model used](https://www.sa2web.com/docs/en/ai/platform) and the intensity of the thought depends on the model's ability.
+
+![The cross-site ad target has been inserted into two website tags, and the execution method is Run once](/images/v2/webagents-compose-en.png)
+
+### Fill in the acceptance criteria and start
+
+Click on the slider icon below the input box to open **Authorization, standards and budget** (Access, criteria and budget).
+
+1. Check that both test sites have been selected. The sites cited by the prompt cannot directly cancel the selection by first removing the corresponding tag.
+2. In **Acceptance standards** write a verifiable requirement for each letter. When left blank, the system uses the first 4,000 characters of the target text as the default standard. The longer targets suggest that the key criteria be listed separately.
+3. It is also available in English and French. **Check cycle** Leave blank and click after checking the cumulative budget. **Save the Goals**. If you want to run only once, confirm that the input box below still shows only one run.
+
+In this case, the following three acceptance criteria can be used.
+
+```text
+The two websites are in the same row, each with a source page.
+The title and date of the page are preserved, and the date of the post is not shown.
+Write clearly without notice, write clearly when not accessible, and do not guess the content.
+```
+
+![Two websites have been selected, each filling in a series of verification results standards, with the check cycle left blank, with the bottom being the cumulative budget.](/images/v2/webagents-options-en.png)
+
+After saving, search by name or number in **My Goal** (e.g. `GOAL-000001`). When information is needed to be added, reviewed or restored to the suspended target, it can be cut to **To be processed**: The first step is to check [Execution and acceptance](https://www.sa2web.com/docs/en/ai/webagents#activity) for the results of the test and decide whether to enable the cycle check.
+
+### Rules for browsing in the cloud
+
+When selecting a cloud browser, select a direct connection from the website selector, an instance of an available cloud browser proxy server or an authorized isolated web browser, and fill in the full HTTP or HTTPS starting address. In **Authorization, standards and budget** at least one entry **Rules for browsing in the cloud** is filled in, one for each line. Rules use the common denominator.
+
+| Example of rules | Matching range |
+| --- | --- |
+| `https://docs.example.com/notices/*` | Specifies path starting with `/notices/` under the host |
+| `https://*.example.com/news/*` | Matching subdomains and specified paths. Add a separate article to visit `example.com` in person |
+| `*` | Allows all HTTP or HTTPS addresses to be validated by the system. The rule must be filled in a single line |
+
+Cloud browsing rules apply to selected cloud browsing routes. Workspace, jumps within SaaS websites and internal sites along site configurations and access to current sessions.
+
+For example, the start page is `https://docs.example.com/notices/index.html` and the details page is `https://docs.example.com/notices/18.html` and a rule in the following chart can cover both pages. If you click on the ad to jump to the same host `/articles/18.html` then add it separately `https://docs.example.com/articles/*`. Fill in the linker in **Cloud URL rules** and the starting address will still fill in the specific address.
+
+![The rules for browsing in the cloud only allow notifications paths under docs.example.com](/images/v2/webagents-cloud-en.png)
+
+32 rules can be filled in at most. Do not include query strings or dots in the rules. When the jump is rejected, check the actual landing page's protocols, hosts, ports and paths, and then add the required range.
+
+### Set cycles and budgets
+
+To check the announcement once an hour, click the clock button and fill in **Check cycle**  `60` to confirm that the execution mode changes every 60 minutes. When new targets are built, the prompt word is used every 60 minutes: the start of the turn will also identify the cycle. It is recommended to add only the newly added announcements after the wheel has been assembled, with no newly added marking of the unchanged cylinder and indicating whether it is necessary to notify again.
+
+| Budget items | How to Understand | Check first when the volume is high |
+| --- | --- | --- |
+| Runs | The number of times a task is executed. A round may include multiple scheduling, reading and revising web pages | Repeated re-testing, requests to check multiple websites once |
+| Model calls | Multiple requested models can be executed at a time | The page searches for the scope, judging conditions and ending conditions |
+| Tokens | Manager and Web Agent share to record the actual amount of calls returned | Whether it is a full page, a long piece of paper or a large amount of history |
+
+**The cumulative budget** The first is the use of the wheel. **Additional budget for each round** The number of rounds can be limited to the maximum of the respective cumulative limits. The figures below are only an example, with the actual initial value being assigned by the administrator.
+
+![The cumulative maximum is 32 executions, 128 model calls and 256000 tokens, with each round being limited to 8, 24, and 48000 respectively](/images/v2/webagents-budget-en.png)
+
+For example, 32 cumulative permitted executions have been used 29 times. Even if the new round is up to 8 times, there are only 3 times left. The model request issued may result in the actual token usage exceeding the limit. The cycle objectives are to replicate the results of the work that is still valid and to replenish the work that has expired or is missing as needed.
+
+### Sending notifications and requests for review
+
+Enter `[[` in the target or supplement message, search for the recipient by username, nickname or group name, and select **Send notifications** or **Request for review**. The message is clearly written in the prompt and whether it is necessary to wait for the review. The user can also select the operation first and then search for the recipient.
+
+- **Send notifications** The next step is to send a normal chat message and continue.
+- **Request for a review** A review card will be generated during the session. Depending on the steps of the review, the results will be awaited, and the content passed by the review will be used after approval. When refusal, timeout or permission changes, the card and the execution page will be checked.
+
+Please use the persons or groups authorized to receive this content. For more session permissions and notifications set up see [In-app chat](18-chat.qmd) and [Message alerts and troubleshooting](18-chat.qmd).
+
+## View execution and acceptance
+
+Open the newly saved target and see **Plans and work items** (Plan and work). The following is an example of the implementation. Planning and reading of workspace A has been completed and website B is still running. The right-hand side shows the first wheel, which has been used in three execution and seven model calls.
+
+![The execution page shows two of the three tasks completed, website B is running, and the right side shows the rounds and cumulative usage](/images/v2/webagents-exec-en.png)
+
+**Check the source and see summary when receiving.** The first step is to start two web pages, which are the control site, the original and the date of the announcement. If website B returns to the login page, the account will be reset. The user cannot read the log and the user interface without a notice, and should record the logs separately to avoid misjudging the log-in as not updated.
+
+- **Plans and work items** The first phase of the project will be the planning, web operations, internal processing and review. The steps are to see the tools that have been recorded, return and receive information. When the model provides thought content that can be displayed, it can be viewed in the corresponding model call. Click **Attention** to select steps to be processed.
+- When the web page steps are executed, a real-time preview appears if a work item has been created that can be shared. Drag edge adjustment, click preview to open a shared page on the new tag page. Only send links to people who have the right to view the current page.
+- **Outcomes and Evidence** Verifiable source and result. The fields that require web-based evidence should be kept in the original page. To write a summary, rewrite or format conversion into a subsequent delivery request, the system can retain the original evidence and then process the result.
+- When you write a web page that is explicitly requested, check the website response for this step. If you need to post a review, please write down which pages to visit, which fields to check and how to end when not available. When you encounter a return uncertainty or a window break, check the actual status of the target site and decide whether to do it again. Content that has been sent, published or submitted is recorded on the target website. When required to withdraw, please process it on the target site.
+
+After the user tag page is closed, the admin interface can continue to be tuned. Web pages work by using browser instances and effective sessions. When the instance is offline or restarted, the system recycles resources according to the operating state and rearranges retestable work according to recovery conditions. Reopen the target to see the records and follow-up.
+
+## Add requests, pause and stop
+
+| Action | How to use |
+| --- | --- |
+| **Following the next round**(Follow up) | In the run, the message is sent as a supplement, which is sorted by default after the current round and displayed above the input box. Once the one-off goal is completed, additional requirements can be entered under the original goal, combining the results of the previous round to start the next round. The sequence of complementary requirements for cycle objectives is dealt with during subsequent scheduling |
+| **Adjust the current wheel**(Steer) | Click on the message to be dealt with next to the supplementary message **Adjust the current wheel**. After the current work item is withdrawn and the list released, the system replans the unfinished work according to new requirements, citing verified results |
+| **Re-run as originally intended** | After the one-off goal is reached, a new round is opened as requested on the details page. Historical records kept, along with the remaining cumulative budget |
+| **Running instantly** | The cyclic target can be triggered in advance from the details page while waiting for the next check |
+| **Suspended / restored** | After the suspension, stop continuing to schedule. After the authorization, budget or information is completed, it can continue in a permitted recovery state |
+| **Stop the task of a web AI agent** | In **Plans and work items** stop a web task being executed. Other independent steps still open |
+| **Stop the Goal** | End the follow-up schedule of the target and request a withdrawal on the way. A copy can be created using **Copy the goal** when a task needs to be reset according to the same request |
+
+### How to choose the next step
+
+- **Compare dates after the end of this round**. The newly released announcements indicate which update is being sent to the site. Keep the steam in the next round, and let the wheel finish the collection first.
+- **Found the wrong round of the exam**. Send a message to just see the system announcement, skip the marketing campaign link, and click on the link next to the queue message to adjust the current outline. The completed webpage operations will not be revoked as a result.
+- **Adding a third site**. Additional messages can only refer to websites that have been authorized by the current target. When expanding, use the template to modify the template or copy the target template to re-verify the website, cycle and budget. The copy runs independently and requires re-confirmation of the authorization, not inheriting the results of the original objectives.
+- **May continue later**. First pause and wait for the end of the operation. The target cannot be restored after it is stopped.
+
+The target word is 12,000 characters or more, while the supplement requires 4,000 characters or less.
+
+## Management and monitoring
+
+Enter the admin interface **AI management → WebAgents management**. Each block uses independent administrator role permissions.
+
+| Blocks | Role permissions | Executable management operations |
+| --- | --- | --- |
+| **List of targets** | WebAgents Management | Select by user ID and status. Access detailed work items, run history and management records, suspend or stop targets as needed |
+| **Manager Agent configuration** | Manager Agent configuration | Set the default budget for new objectives, the number of proposals for each plan, the maximum number of failures for each work item, and add additional instructions for each stage. The new acquisition uses the latest strategy after the release |
+| **Shared and shared lists** | Agent execute settings | Modified at the top of **Manager Agent configuration**. Names and names are shared with the handheld Agent, workflow Agent and timely assignments. After the reduction of the quota, the gradual release of occupancy is being implemented |
+| **Agent performing monitoring** | Agent performing monitoring | See the number of occupancy and enabling, work to be obtained, total online instances, backup and **Execute and restore records**. Monitoring updates of current pages about every 15 seconds |
+
+The target list, target details and execution and recovery records can be switched to 10, 20, or 50 items per page. When viewing the record, the target number, work item number and run number are used to see the steps that the user sees.
+
+## Frequently asked questions
+
+| Symptom | What to check first |
+| --- | --- |
+| Can't find a WebAgents menu or manage page gray | Is the AI gateway enabled? Users need to have both AI agent and WebAgents permissions. |
+| Websites can't be selected, page steps can't line up or log in | Check user group authorization, selected proxy servers or isolation routes, online browser instances, shared names and login status of website accounts |
+| Prompting cloud browsing address rules to be empty or not matched | The new rules, protocols, hosts, ports and paths are being verified. Use a website selector to confirm the actual route and starting address |
+| Failure to submit or accept results | The failure step is to check missing fields or evidence. The format of the fields to be cited, the page origin and dates, currencies, units etc. Streamline unnecessary fields and narrow the search range |
+| A hint of cumulative or exhausted budget | In the execution overview, look at the cumulative and the current wheel usage, confirm the run-out of the execution times, call the model or the token, and adjust in **Budget settings**. The Model Use of the Manager Agent and the Web Steps are both included in the target budget |
+| Prompt to reach the single run model call limit | The current limit is 128 calls per run. First, narrow the task range of the same step, write down location and stop conditions, and then resume execution |
+| Temporary no progress or risk of re-submission after case restart | The old and subsequent operations of the same work item in **Execute and restore records** are controlled. The review of the website and the actual content of the written action is verified before deciding whether to restore or restore the website |

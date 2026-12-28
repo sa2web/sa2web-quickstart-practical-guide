@@ -1,0 +1,375 @@
+# Soạn phản hồi từ kho kiến thức và yêu cầu phê duyệt
+
+Ví dụ: tư vấn về hoàn trả. Trước tiên xem bản gốc, sau đó trả lời sẽ được đưa đến giám đốc xem xét.
+
+Lưu trữ dữ liệu kinh doanh có thể truy cập được trong cơ sở dữ liệu kiến thức. Sau khi tải lên, hệ thống phân tích các tài liệu, phân chia nội dung và tạo ra các chỉ mục. **Tài liệu có thể vẫn đang được xử lý khi xuất hiện trong danh sách**. Hãy xem trạng thái xử lý trước và xác minh bản gốc của truy xuất.
+
+## Đáp lại câu trả lời có căn cứ
+
+Bài tập về câu hỏi theo sách A100 Đọc lại những thông điệp của khách hàng. Nó hỏi về thời gian trả về, vật liệu cần thiết và chi phí vận chuyển. **Không hứa hẹn phí vận chuyển** Một phần của kết quả kiểm tra này.
+
+Các bài tập cá nhân trước đó tạo ra một thư viện cá nhân, tự thêm `returns.md`, và các câu hỏi sau khi các chỉ số được hoàn thành. Nhóm có thể bỏ qua thư viện khi họ đã có giấy phép.
+
+Trước khi bắt đầu, hãy xác nhận rằng các dịch vụ AI đã được bật và phân bổ quyền trong [Cổng AI và phân quyền người dùng](https://www.sa2web.com/docs/vi/ai/setup#permissions). Các dịch vụ phân tích tài liệu có sẵn cũng cần được sử dụng để tải lên các tài liệu. Việc xây dựng chỉ số cần có mô hình vector và các ứng dụng được cấp phép tương ứng để lưu trữ, truy xuất và trả lời chỉ số. Người quản lý có thể kiểm tra theo [Định hướng cơ sở dữ liệu kiến thức nền tảng](https://www.sa2web.com/docs/vi/ai/platform#configure-knowledge-base).
+
+## Chọn thư viện cá nhân hoặc thư viện chia sẻ
+
+| Sử dụng cảnh | Ai tạo ra | Ai có thể sử dụng |
+| --- | --- | --- |
+| Ghi chú cá nhân, tài liệu đang được sắp xếp | Người dùng tạo thư viện cá nhân trong kho dữ liệu kiến thức của tôi | Người sáng tạo có quyền cơ sở dữ liệu kiến thức cá nhân. Người dùng khác trong nhóm sẽ không tự động truy cập |
+| Hệ thống nhóm, hướng dẫn sản phẩm, câu trả lời thống nhất | Người quản lý tạo ra thư viện chia sẻ trong thư viện quản lý cơ sở dữ liệu kiến thức | Sử dụng quyền đọc và viết trên mỗi thư viện theo nhóm người dùng |
+
+### Tạo thư viện cá nhân
+
+1. Người dùng đăng nhập sau khi đăng nhập, nhấp vào tiêu đề trên trang chủ → **Cơ sở tri thức**.
+2. Nhấp vào "Tập vào" để tạo một thư mục cơ sở dữ liệu kiến thức cá nhân, tên là "Tập lại" để biểu diễn sau khi bán hàng, chỉ ra "Tập tắt quy tắc trả về" cho "Tập trình" để biểu hiện hàng hóa A100. Click vào góc dưới bên phải để tạo thêm.
+3. Nếu chỉ có thể xem thông tin nhóm, hãy hỏi người quản lý xem nhóm có mở và cho phép cơ sở dữ liệu thông tin cá nhân được mở không. Sau khi quyền này được hủy bỏ, các thư viện cá nhân sẽ được giữ lại và tiếp tục sử dụng sau khi được cấp phép lại.
+
+Trong ảnh chụp giao diện tiếng Anh, **Returns demo** tương ứng với “Minh họa hậu mãi”. Sau khi tạo, quay lại danh sách và xác nhận phạm vi là `PRIVATE`. Hãy ghi lại ID thư viện bên dưới tên, sau đó bạn có thể sử dụng nó để phân biệt các thư viện cùng tên.
+
+![Tạo cơ sở dữ liệu kiến thức cá nhân, lấp đầy tên và mục đích của thư viện demo sau khi bán](/images/v2/knowledge-personal-en.png)
+
+## Nhập thông tin
+
+Mở thư viện mục tiêu **Tài liệu**: Trang chủ của người dùng cung cấp các nút tải lên và thêm trên danh sách tài liệu, và giao diện quản lý có thể hoạt động trong dòng danh mục gốc hoặc danh mục được chỉ định. chuột treo trên biểu tượng để xem tên nút.
+
+### Đưa một thông báo về hàng hóa bằng tay
+
+1. Sau khi bán, hãy nhấp vào dòng hiển thị nơi đặt của con ngựa **Tài liệu** và xác minh tên kho chứa của khu vực mở ra. Các hộp chọn lọc của các hộp truy cập phạm vi truy cập trên chỉ kiểm soát các tìm kiếm và câu hỏi, vị trí tải lên được quyết định bởi thư viện đang mở.
+2. Nhấp vào **Thêm các tài liệu** (Add file), nhập `returns.md` và nhấp vào các dấu chấm. Chỉ tạo ra một bản thảo trống trong thời gian này.
+
+   ![Thêm return.md vào hộp thoại](/images/v2/knowledge-file-en.png)
+
+3. Nhấp vào **Xem nội dung** trong dòng có file mới, và dán 2 dòng văn bản ví dụ sau đây vào chữ chính.
+
+   ```text
+   Các đơn xin trả về hàng hóa A100 được nộp trong vòng 7 ngày sau khi nhận được visa.
+   Khi nộp đơn, xin cung cấp số đơn đặt hàng và hình ảnh của hàng hóa.
+   ```
+
+4. Nhấp **Lưu chính xác và đồng bộ chỉ mục**. Sau khi quay lại danh sách, nhấp vào nút Tải lại ở góc trên bên phải để chuyển đổi trạng thái xử lý của file này thành `COMPLETED`. Dưới đây là một hình ảnh cho thấy trạng thái sau khi phiên bản 1 hoàn thành việc chỉ mục.
+
+![Danh sách tài liệu trong thư viện demo đã bán, returns.md Phiên bản 1 đã được lập chỉ mục, bên phải có thể kiểm tra lấy lại](/images/v2/knowledge-docs-en.png)
+
+### Xác minh trạng thái xử lý
+
+1. Click vào "Tới thiệu trạng thái xử lý". Bản thảo cần phải được lưu giữ chính xác trước khi được viết, `PENDING` cho thấy vẫn đang xếp hàng, `COMPLETED` cho thấy chỉ mục đã hoàn thành.
+2. Trong các mẫu thử nghiệm tìm kiếm của tài liệu đã hoàn thành, hãy nhập một từ đặc trưng của tài liệu, chẳng hạn như số sản phẩm `A100`: Chỉ có truy cập hỗn hợp trong tài liệu này.
+3. Các đoạn đánh đối phó xác nhận nội dung chính xác. Các phần quét hoặc biểu đồ phức tạp cũng nên được rút ra các số và đoạn quan trọng ngay cả khi xử lý hoàn thành.
+4. Nếu xử lý thất bại, hãy xem nguyên nhân của sự thất bại dưới đây. Sau khi sửa lỗi dịch vụ phân tích, mô hình hoặc file, click vào "Reset".
+
+Các bài kiểm tra tìm kiếm trong dòng tài liệu chỉ truy vấn tài liệu hiện tại, sử dụng tìm kiếm hỗn hợp và yêu cầu sắp xếp lại. Các mô hình tìm kiếm và chuyển đổi xếp hạng giữa thư viện dưới đây chỉ ảnh hưởng đến các truy vấn giữa thư viện. Nếu một tài liệu thử nghiệm báo cáo sai, bạn có thể chọn thư viện dưới đây, đóng lại và truy vấn truy vấn toàn văn bản `A100` để giúp phân biệt các câu hỏi truy vấn và truy vấn dịch vụ truy cập trực tiếp.
+
+## Tìm kiếm và câu hỏi
+
+Hãy mở Knowledge Base trên trang chủ của người dùng và chọn **1 đến 20 thư viện** trong danh sách Scope of Retrieval. Khi lần đầu tiên truy cập, hệ thống sẽ mặc định chọn 20 thư viện có thể truy cập đầu tiên. Chỉ cần xem hệ thống hiện tại, hãy xóa thư viện lưu trữ phiên bản cũ. Để truy vấn thư viện sau 20 thứ hai, hãy xóa các tùy chọn không cần thiết và chọn thư viện mục tiêu.
+
+### Đặt phạm vi và xem bản gốc
+
+Trong trường hợp này, chỉ chọn **Returns demo** và xóa **Support handbook**. Trong hình dưới đây, `PRIVATE` là thư viện cá nhân, `GROUP` là thư viện chia sẻ.
+
+![Phạm vi thu hồi chỉ được chọn trong thư viện demo bán hàng cá nhân, không được chọn trong hướng dẫn dịch vụ khách hàng chia sẻ](/images/v2/knowledge-scope-en.png)
+
+| Mô hình | Các vấn đề áp dụng | Ví dụ |
+| --- | --- | --- |
+| Full Text Recovery | Từ chính xác, mô hình, số trong bản gốc được biết | `A100` |
+| Lấy lại vector | Nhớ ý nghĩa nhưng không biết ngôn ngữ gốc | Bao lâu sau khi nhận hàng được trả về? |
+| Mixed Retrieval | Có các vấn đề về từ đặc trưng và ngôn ngữ tự nhiên | A100: Những vật liệu cần được nộp để nộp đơn xin hoàn trả |
+
+Nhập `A100` vào **Từ khóa hoặc vấn đề** và nhấp vào kính mở rộng **Tìm kiếm**. Khi kiểm tra lần đầu tiên, nếu không có dịch vụ sắp xếp lại được cấu hình, hãy hủy chọn **Use reranker**. Sau khi tìm thấy kết quả, mở ra `returns.md`, xác minh liệu có có có trong bản gốc có cùng một thời gian có số đơn đặt hàng 7 tungsten và các sản phẩm tungsten.
+
+![Mixed Retrieve A100 live returns.md, hiển thị ID nguồn và nguyên tắc trả về](/images/v2/knowledge-search-en.png)
+
+Các điểm dưới đây của các đoạn đánh được sử dụng để sắp xếp. Khi kiểm tra các quy tắc kinh doanh, hãy xem bản gốc và tài liệu liên quan. Nếu tìm kiếm là quy tắc cũ, hãy kiểm tra tên thư viện được hiển thị ở trên kết quả này, sau đó kiểm tra đường và phiên bản của các tệp cùng tên. Nhấp lại tìm kiếm sau khi thay đổi phạm vi.
+
+### Hỏi và xác minh các tài liệu tham khảo
+
+Các tài liệu cần thiết để cung cấp để thay đổi nội dung khung nhập thành bạch cầu để xin trở lại A100? Click vào conversational bubble **Thư viện kiến thức**. Sau khi kết thúc việc tạo câu trả lời, hãy mở đoạn trích có số tham khảo tương ứng. Dưới đây là phiên bản tiếng Anh sử dụng cùng một ví dụ.
+
+![Knowledge database câu hỏi câu trả lời danh sách số đơn đặt hàng và hình ảnh hàng hóa, tham khảo 1 mở hiển thị returns.md nguyên bản](/images/v2/knowledge-ask-en.png)
+
+| Các vấn đề kiểm tra | Kết luận có thể được hỗ trợ bởi nguyên văn | Các chi tiết cần kiểm tra |
+| --- | --- | --- |
+| Bao lâu để xin hoàn trả tiền? | 7 ngày sau khi nhận visa | Điểm khởi điểm là khi nhận visa, không ghi ngày hoặc ngày làm việc |
+| Các vật liệu cần thiết khi nộp đơn | Order number và ảnh hàng hóa | Hai thứ phải xuất hiện cùng lúc |
+| Ai chịu phí vận chuyển hàng trả lại? | Không được giải thích | Đánh dấu phải được xác minh và không thể hứa hẹn miễn phí vận chuyển theo đó |
+
+Khi các file không được tìm thấy cho các đoạn thông tin có thể được trích dẫn, hãy quay lại kiểm tra tài liệu đơn để xác định rằng phiên bản mục tiêu có thể được tìm thấy. Nếu bạn muốn trả lời cho câu hỏi về sự gián đoạn truyền tải, hãy hỏi lại và xác minh câu trả lời và trích dẫn đầy đủ.
+
+### Đặt câu trả lời trên trang web
+
+Bạn cũng có thể cho phép các nhân viên AI sử dụng thông tin trên trang web.
+
+```text
+Đọc các câu hỏi về đơn xin việc hiện tại, chỉ cho phép trình bày bản thảo trả lời sau khi bán dựa trên cơ sở dữ liệu kiến thức.
+Đặt một danh sách các nội dung có thể tìm thấy và những điều cần được xác minh nhân tạo. Không gửi.
+```
+
+Thông thường, câu trả lời chỉ được sử dụng trực tiếp khi bạn viết câu trả lời dựa trên một đoạn văn trên trang web. [Tạo câu trả lời bằng văn bản chọn](https://www.sa2web.com/docs/vi/ai/browser#assist). Hãy chú ý kiểm tra phạm vi truy cập được thiết lập riêng cho chức năng này.
+
+## Đáp lại bằng trang xác minh đơn đặt hàng
+
+Trở lại bên cạnh "Bản nháp trả lời" của A100, xác nhận AI agent chỉ tạo ra các đề xuất và không gửi bất kỳ nội dung nào.
+
+| Những vấn đề của khách hàng | Những nội dung được cho phép trong bản thảo |
+|---|---|
+| Khi nào bạn có thể nộp đơn | 7 ngày sau khi nhận được visa, giữ thời gian tính toán |
+| Những gì cần phải cung cấp | Số đơn đặt hàng và ảnh của hàng hóa, nếu không có một, hãy tái thiết |
+| Ai trả phí vận chuyển | Không có thông tin nào cho thấy cần phải kiểm tra thêm |
+
+Bạn có thể làm điều này trước khi đăng ký tài khoản thử nghiệm của mình. Để thực hiện kiểm tra nhân tạo, hãy chuẩn bị cho một đồng nghiệp hoặc nhóm thử nghiệm đã mở [Nói chuyện trong trạm](18-chat.qmd).
+
+## Chọn cách thực hiện phù hợp
+
+| Mục tiêu | Nhập khẩu | Trường hợp sử dụng |
+| --- | --- | --- |
+| Xử lý ngay các trang web hiện tại | [AI là một đại lý AI](20-agent.qmd) | Đọc một bài viết, soạn ra câu trả lời, điền vào biểu mẫu |
+| Tự mở lại trang được chỉ định để chạy sau thời gian | AI Agent Panel → nhiệm vụ theo thời gian | Đặt thông báo và tự thông báo thường xuyên |
+| Định hướng công việc qua các điểm đến, xác minh kết quả và quyết định các bước tiếp theo | Trang chủ người dùng → [WebAgents](22-webagents.qmd) | Đặt một lần hoặc chu kỳ làm việc theo yêu cầu |
+| Một phần của các bước cố định cần mô hình để đánh giá | Workflow → AI Agent nhiệm vụ | Trước tiên, lấy các trường hợp, sau đó ghi lại bản tóm tắt và đưa cho bước tiếp theo |
+| Tải nối nhiều dòng công việc đã được lưu | Quản lý giao diện → tự động quản lý | Các trang web được lấy từ một trang web và điền vào trang web khác |
+
+### Kiểm tra quyền trước khi bắt đầu
+
+1. Người quản lý cho phép dịch vụ AI được kích hoạt bằng [AI Gateway và User Authorization](https://www.sa2web.com/docs/vi/ai/setup#permissions), mở **AI là một đại lý AI** cho nhóm người thực hiện, và cho phép truy cập trang web hoặc không gian làm việc.
+2. Khi cần gửi tin nhắn, yêu cầu trợ giúp hoặc nhận thông báo khi đặt hàng, trước tiên [Trò chuyện nội bộ](18-chat.qmd) xác nhận được người nhận được và có thể nói trong cuộc họp mục tiêu.
+3. Để đưa nhiệm vụ vào workflow, hãy kiểm tra các quyền ghi lại workflow và tự động chạy. Khi nhiệm vụ sử dụng cơ sở dữ liệu kiến thức, người thực hiện cũng cần quyền đọc của cơ sở dữ kiện mục tiêu.
+
+## Gửi tin nhắn, yêu cầu người dùng nhận hoặc kiểm tra
+
+Hãy viết rõ ràng trong nhiệm vụ **Người dùng và nhóm trò chuyện** và sử dụng tên người dùng duy nhất hoặc tên nhóm duy nhất. Tên gọi và biểu thị có thể khác nhau với tên duy nhất. Các ví dụ dưới đây đều sử dụng các đối tượng giả, và trước khi thực sự hoạt động, hãy thay thế nó thành tài khoản thử nghiệm hoặc nhóm có quyền nhận nội dung.
+
+| Yêu cầu | Công cụ | Những gì người nhận thấy | Tiếp theo |
+| --- | --- | --- | --- |
+| Thông báo kết quả | `send_chat_message` | Thông tin chung | Không chờ kiểm tra |
+| Yêu cầu xử lý trang | `request_handoff` | Hỗ trợ thẻ và hỗ trợ nhập cảnh từ xa | Chờ xử lý hoàn thành |
+| Người dùng có được phép sử dụng bản thảo hay không | `request_approval` | Thẻ kiểm tra, giấy tờ chờ kiểm tra và thông báo kiểm tra | Tiếp tục sau khi từ chối và dừng lại |
+
+### Chọn người nhận từ bảng
+
+Trong mục nhập nhiệm vụ, nhập `[[`, chọn **Thông báo**, **Đơn xin đánh giá** hoặc **Hỏi giúp đỡ**, và tìm kiếm người dùng hoặc trò chuyện nhóm. Bạn cũng có thể tìm kiếm các đối tượng trước và chọn các hoạt động sau đó. Sau khi chọn, kiểm tra các thẻ đối tượng trong các lĩnh vực nhập, sau đó ghi lại nội dung mà đối tác cần xử lý, và những gì AI agent có thể tiếp tục làm.
+
+![AI agent gửi thông báo, yêu cầu đánh giá và yêu cầu hỗ trợ menu trong trường nhập](/images/v2/agent-chat-en.png)
+
+### Chỉ gửi thông điệp thông thường
+
+```text
+Sau khi đăng tải thông báo trên trang này, bạn sẽ kết hợp 3 tiêu đề trước đó với một tin nhắn trò chuyện thông thường
+Đưa cho người dùng có tên người dùng duy nhất là người đọc demo. Không bắt đầu hỗ trợ hoặc kiểm tra.
+```
+
+### Tham gia
+
+```text
+Mở trang báo cáo. Nếu cần phải đăng nhập bằng mã thông minh, hãy yêu cầu sự trợ giúp nhân tạo của người dùng duy nhất có tên demo-operator.
+Sau khi giao dịch được hoàn thành, xác nhận đã được truy cập vào trang báo cáo và đọc tổng số đơn đặt hàng ngày hôm nay.
+```
+
+Người nhận mở **Yêu cầu sự trợ giúp nhân tạo** thẻ trong cuộc trò chuyện, xử lý theo thứ tự sau đây:
+
+1. Nhấp vào **Open browser system** để truy cập vào trang chia sẻ, xác nhận trang web và tài khoản hiện tại. Chỉ cần làm việc trên trang kinh doanh, không nhập mật khẩu, mã xác minh vào nhiệm vụ hoặc trò chuyện.
+2. Xác nhận báo cáo đã tải, chuyển giao lại quyền kiểm soát. Có thể viết "được đăng nhập" trong thông báo xử lý, hiện đang hiển thị "được báo cáo" hôm nay.
+3. Nhấp vào **Handled, continue** (đã được xử lý, tiếp tục). AI agent phải kiểm tra trang trước khi phục hồi, sau đó đọc tổng số đơn đặt hàng.
+
+![Đăng nhập, xử lý hướng dẫn và tiếp tục nút chia sẻ trên thẻ hỗ trợ nhân tạo](/images/v2/tasks-handoff-en.png)
+
+### Kiểm tra trước, và điền
+
+Trước tiên, chọn các đối tượng kiểm tra thực tế trong bảng, xác nhận người nhận lại yêu cầu gửi. Lần đầu tiên yêu cầu đồng nghiệp từ chối, xác nhận khung bản thảo vẫn trống. Lần thứ hai bắt đầu lại, kiểm tra được thông qua sau khi phê duyệt bản thảo theo chữ.
+
+```text
+Đọc đơn công việc hiện tại, dựa trên dữ liệu kiến thức để hiển thị một câu trả lời sau khi bán ra.
+Các đối tượng kiểm tra thử nghiệm đã được tôi chọn để yêu cầu kiểm tra nội dung.
+Các văn bản đang chờ thẩm định chỉ được đưa vào các câu trả lời, câu hỏi gốc và tài liệu tham khảo được gửi trong thông báo kiểm tra.
+Không qua kết thúc. Sau khi được thông qua, hãy điền bản gốc kiểm tra vào hộp phản hồi, không nhấp vào gửi.
+```
+
+Các quy tắc về A100 được sử dụng trong hình dưới đây [Trình bày sau khi bán](https://www.sa2web.com/docs/vi/ai/knowledge#first-document). Người kiểm tra phải xác nhận số hàng hóa, thời hạn 7 ngày sau khi nhận giấy tờ, số đơn đặt hàng và hình ảnh hàng hóa. Thông tin không nêu rõ người chịu chi phí vận chuyển và bản thảo cũng không được tự cam kết.
+
+![Thẻ kiểm tra nội dung cho thấy A100 trả lời trả lời bản gốc và thông qua nút &quot;Thử từ chối&quot; và &quot;Tới thiệu trạng thái&quot;](/images/v2/tasks-approval-en.png)
+
+| Người kiểm tra hoạt động | Làm thế nào để tiếp tục nhiệm vụ |
+| --- | --- |
+| Approve | Cho phép sử dụng bản gốc trong thẻ. Trong trường hợp này, chỉ cần điền vào hộp trả lời, việc gửi vẫn được quyết định bởi người dùng |
+| Reject | Nhiệm vụ kết thúc. Có thể chỉ ra những lý do thiếu sót trong bản ghi chú xử lý, từ chối và yêu cầu tái thảo |
+| Refresh status | Xem yêu cầu vẫn đang được xử lý hay không. Quyết định của người có quyền đầu tiên trong cuộc trò chuyện nhóm có hiệu lực, không cần phải được xử lý lại bởi các thành viên khác |
+
+Chỉ có những thẻ đang được xử lý và có quyền đáp ứng tài khoản hiện tại mới hiển thị nút xử lý. Bạn có thể xem thẻ nhưng không cần nút, trước tiên cập nhật trạng thái và kiểm tra xem mình là người nhận được quyền xử lý.
+
+Các văn bản chính thức, câu hỏi ban đầu và ghi chú trong thẻ kiểm tra không được trộn vào nội dung sẽ được điền. Nếu cần thay đổi từ sau khi phê duyệt được thông qua, hãy tiếp tục phê duyệt lại bản mới. Khi kiểm tra quá thời gian, hủy bỏ hoặc không phù hợp với văn bản, kiểm tra trạng thái và thực hiện hồ sơ thẻ. Các mục nhập chia sẻ từ xa có thể hiển thị các trang kinh doanh hiện tại, chỉ được gửi cho những người có quyền truy cập.
+
+Nếu các gợi ý không tìm thấy người nhận hoặc cấm gửi, hãy kiểm tra loại người nhận, tên duy nhất, trạng thái mở trò chuyện, mối quan hệ nhóm và quyền nói chuyện. Bạn cũng nên kiểm tra danh sách trắng của các giao tiếp cộng tác của mình khi sử dụng tài khoản đặc biệt của Agent.
+
+## Update và Clean
+
+- **Sửa đổi văn bản**. Mở menu để xem menu nội dung, lưu sau khi chỉnh sửa. Hệ thống cập nhật văn bản chính thức được lấy lại và xây dựng lại danh mục, giữ lại các tài liệu gốc được tải lên. Các bản gốc được tải xuống có thể có nội dung khác với văn bản chính xác sau khi xem.
+- **Sửa đổi đồng thời**. Nếu lưu lại nhắc đến thay đổi phiên bản, hãy giữ lại bản sửa đổi trước khi mở phiên bản mới nhất để tránh bao gồm nội dung của đồng nghiệp.
+- **Đổi tên**. Sử dụng file edit file name folder và giữ tên mở rộng, chờ các tiêu đề tham chiếu và index update.
+- **Xóa**. Các giao diện quản lý có thể được tải xuống hoặc xóa theo danh mục. Hãy kiểm tra toàn bộ đường và phụ danh mục trước khi xóa danh mục. Dữ liệu được xóa trước khi xóa toàn bộ thư viện. Khi cần lưu trữ tài liệu, bạn nên tải về trước.
+
+### Làm thế nào để xác nhận các quy tắc mới đã có hiệu lực sau khi sửa đổi
+
+Trong thư viện trưng bày, "trong 7 ngày nhận visa" được chuyển thành "trong 10 ngày nhận visa", lưu trữ văn bản chính xác và đồng bộ lập chỉ mục. Đánh giá số phiên bản và trạng thái xử lý sau khi cập nhật. Ví dụ, phiên bản mới cho thấy `COMPLETED`, tìm kiếm `A100` trong dòng tài liệu, và chỉ cần chọn thư viện trình bày, hỏi lại câu hỏi "Lâu bao lâu sau khi visa được nhận, bạn có thể nộp đơn hoàn trả?" Các câu trả lời và các tài liệu tham khảo đều phải hướng đến thời hạn mới. Sau khi kết thúc bài tập, bạn có thể khôi phục các mẫu trong 7 ngày.
+
+## Câu hỏi thường gặp
+
+| Hiện tượng | Kiểm tra và xử lý |
+| --- | --- |
+| Bạn có thể thấy thư viện chia sẻ, không thể tìm ra lối vào để tạo thư viện cá nhân | Kiểm tra quyền cơ sở dữ liệu kiến thức cá nhân của nhóm người dùng. Thư viện chia sẻ `WRITE` chỉ dành cho thư viện được cấp phép |
+| File upload đã hoàn thành nhưng số lượng file không đúng | Kiểm tra các hồ sơ bỏ qua và thất bại trong kết quả tải lên. Trước tiên kiểm tra tên mở rộng, sau đó kiểm tra kích thước của một tập tin và đường tương đối |
+| Không có nút lấy thử nghiệm | Đảm bảo bản thảo được lưu giữ đúng và được cập nhật đến `COMPLETED` sau khi nhập các từ khóa không trống vào dòng tài liệu |
+| Full text recovery có kết quả, mixed recovery thất bại | Tắt các thử nghiệm sau khi xếp lại. Nếu vẫn thất bại, hãy yêu cầu người quản lý kiểm tra quyền phép mô hình vector, chỉ mục nhiệm vụ và dịch vụ vector |
+| Tìm kiếm nguồn gốc của câu hỏi nhưng không thành công | Hãy yêu cầu người quản trị kiểm tra các ứng dụng `ASK` của mình để kiểm tra các hồ sơ thất bại trên nền tảng AI theo thời gian yêu cầu |
+| Các văn bản đã được sửa đổi và các tài liệu đã được tải xuống vẫn còn cũ | Mở quét để xem nội dung quét xác minh chính xác hiện tại. Để lưu lại bản sửa đổi, hãy lưu lại văn bản đã sửa đổi |
+
+::: {.callout-tip}
+**Thư viện, bộ sưu tập, chọn cơ sở dữ liệu kiến thức**
+
+[Thư viện](https://www.sa2web.com/docs/vi/user/library) Các công ty này đã tạo ra một hệ thống thông tin và các công ty khác. [Bộ sưu tập](https://www.sa2web.com/docs/vi/user/favorites) Bạn có thể truy cập vào trang web hoặc xem các tùy chọn. Để có thể tham gia vào các tìm kiếm và câu hỏi, hãy đăng nhập nội dung vào cơ sở dữ liệu và xác nhận chỉ mục đã được hoàn thành. [Thiết lập lưu trữ](https://www.sa2web.com/docs/vi/ai/extensions#storage) Được sử dụng để lưu giữ trạng thái nhiệm vụ.
+:::
+
+## Team Expansion: Sử dụng thư viện chia sẻ và tài liệu đã có
+
+### Tạo và cấp phép chia sẻ thư viện
+
+1. Administrator log in **quản lý AI → quản lý cơ sở dữ liệu kiến thức**, click vào "Create a shared knowledge database" (tạo một cơ sở dữ liệu kiến thức chung). Nó được đề xuất sử dụng tên dễ phân biệt, chẳng hạn như "chủ sách sau khi bán" và "chủ luyện sau khi bán".
+2. Log in **Quản lý nhóm người dùng → Danh sách nhóm người dùng ← Chế độ quyền hạn** và tìm thư viện này trong hộp quyền của Thư liệu chia sẻ kiến thức.
+3. Cho phép người dùng chọn nhóm bảo trì tài liệu `WRITE` và chọn nhóm xem `READ` và lưu lại. Nhập vào với hai nhóm tài khoản thử nghiệm, xác nhận nhóm kiểm tra có thể hỏi, nhóm bảo trì có thể tải lên và sửa đổi thông tin.
+
+Ví dụ như dưới đây là **Support handbook** (thư liệu dịch vụ khách hàng). Các thông tin giải thích có thể ghi rõ các nhóm, phạm vi dữ liệu và người bảo trì có thể áp dụng, giúp người dùng phân biệt giữa sổ tay và hồ sơ lịch sử.
+
+![Xếp quản giao diện tạo cơ sở dữ liệu chia sẻ kiến thức](/images/v2/knowledge-shared-en.png)
+
+| Được ủy quyền | Các hoạt động có thể thực hiện |
+| --- | --- |
+| `NONE` | Nhóm không cấp quyền truy cập |
+| `READ` | Xem, tải xuống, tìm kiếm và trả lời |
+| `WRITE` | Có quyền đọc, cũng có thể thêm, sửa đổi, phân tích lại và xóa tài liệu |
+
+Người dùng thuộc nhiều nhóm, có quyền tối đa đối với cùng một kho. Để thay đổi một nhóm thành `NONE` trước và sau, phải kiểm tra quyền của các nhóm khác. Các quyền viết của thư viện chia sẻ không bao gồm quyền sửa đổi nhóm người dùng. Các danh sách cơ sở dữ liệu kiến thức quản lý giao diện chỉ quản lý các thư viện chia sẻ.
+
+Trong hình dưới đây, nhóm hỗ trợ có thể xem hướng dẫn dịch vụ khách hàng `READ` và bảo trì thư viện bản thảo `WRITE`). Thư viện tài chính được thiết lập là `NONE`. **Cho phép các thư viện kiến thức cá nhân** Chỉ kiểm soát chức năng thư viện cá nhân, và các thư viện chia sẻ sẽ được cấp phép theo thư viện.
+
+![Đội hỗ trợ cấp phép cơ sở dữ liệu chia sẻ kiến thức, sổ tay dịch vụ khách hàng là READ, thư viện bản thảo là WRITE, thư viện tài chính là NONE](/images/v2/setup-group-en.png)
+
+**Sử dụng tài khoản thông thường để xác minh quyền.** Mở sổ tay dịch vụ khách hàng chỉ với tài khoản thuộc nhóm xem, xác nhận có thể xem văn bản chính thức và tìm kiếm nhưng không tải vào. Sau đó, bạn sẽ truy cập vào thư viện cùng một tài khoản của nhóm bảo trì để xác nhận bạn có thể thêm các tài liệu. Nếu tài khoản thử nghiệm thuộc hai nhóm cùng lúc, không thể xác minh độc lập quyền đọc-chỉ.
+
+### Tải lên các tài liệu hoặc chọn nội dung trang web đã có
+
+| Thao tác | Sử dụng |
+| --- | --- |
+| Thêm các tài liệu | Tạo `.md` hoặc `.txt` tài liệu. Khi mới được tạo, hiển thị hộp thư bản thảo, nhấp vào hộp thư để xem nội dung, viết chữ chính xác và chọn hộp thư để lưu chính xác và đồng bộ chỉ mục hộp thư |
+| Tải lên các tài liệu | Nhiều tùy chọn. Các giao diện hỗ trợ TXT, MD, HTML, PDF, DOCX, XLSX, CSV, PNG, JPG, JPEG và WebP. Khả năng phân tích thực tế phụ thuộc vào dịch vụ phân tích tài liệu |
+| Tải lên thư mục | Chọn danh mục chứa tài liệu. Hệ thống quay lại xử lý các tài liệu được hỗ trợ, giữ lại đường tương đối. Các tệp cùng tên trong các thư mục khác nhau có thể được phân biệt theo con đường |
+| Lưu các tùy chọn web | Nhấp vào "Lập vào Knowledge Base" từ menu nổi và chọn thư viện mục tiêu có quyền viết để lưu lại văn bản trong các trang web từ xa. |
+
+Sau khi tải lên thư mục, kiểm tra các tài liệu bị bỏ qua và thất bại, sửa đổi và bổ sung riêng theo lời khuyên. Nếu tải xuống không thành công, hãy xem giới hạn đơn của trang. Các giao diện quản lý **quản lý AI → quản lý cơ sở dữ liệu kiến thức** và các dịch vụ AI đều có hạn chế, và giới hạn hiệu lực là lấy các giá trị nhỏ hơn trong các cấu hình có sẵn.
+
+Ví dụ, các thư mục được tải lên có `2025/returns.md` và `2026/returns.md` cùng lúc, và hai file sẽ giữ lại đường của riêng mình. Nếu câu hỏi hàng ngày chỉ được đưa ra dựa trên các quy tắc hiện tại, nên đưa phiên bản cũ vào một thư viện lưu trữ riêng biệt. Danh mục có thể phân biệt các tài liệu, và phạm vi câu hỏi giữa thư viện được chọn theo cơ sở dữ liệu kiến thức.
+
+## Tạo nhiệm vụ theo thời gian
+
+### Thông báo xác minh nhiệm vụ một lần trước
+
+Ví dụ: "Báo cáo bảo trì tổng hợp hàng giờ". Hãy đặt prompt dưới đây vào bảng AI agent để tự thực hiện. Khi xác nhận tiêu đề, thời gian và phạm vi từ trang hiện tại, đặt nhiệm vụ tương tự lên **Một thời gian** và gửi thông báo cho chính mình. Điều này có thể phân chia giữa xác minh đọc trang web, quản lý thời gian điều khiển và thông báo trò chuyện.
+
+```text
+Đọc 3 thông báo mới nhất của danh sách bảo trì thông báo trên trang này, liệt kê tiêu đề, thời gian và phạm vi ảnh hưởng.
+Không đủ 3 mục chỉ cho số thực tế, và các dấu hiệu không được hiển thị là không hiển thị.
+Nếu trang yêu cầu đăng nhập lại, hãy giải thích lý do không đọc và dừng lại. Không gửi tin nhắn trò chuyện bổ sung trong nhiệm vụ.
+```
+
+1. Open **Mỗi lần thực hiện nên bắt đầu từ đây** trang từ xa. Trước tiên, hãy chạy một nhiệm vụ đọc-chỉ, xác nhận phạm vi và định dạng đầu ra chính xác. Nếu thử chạy đã nhảy, hãy quay lại trang đầu tiên.
+2. Nhập nhiệm vụ vào bảng AI agent, chọn mô hình suy nghĩ, và nhấp vào biểu tượng "các nhiệm vụ kịp thời" trong hộp tiêu đề.
+3. Kiểm tra chỉ đọc **URL nhiệm vụ**: Hệ thống ghi lại địa chỉ đầy đủ của cửa sổ chủ của hệ thống trình duyệt hiện tại, giữ lại các mô hình truy cập và các tham số trang web. Để thay đổi địa chỉ, hãy chuyển sang trang chính xác.
+4. Định thời gian thực hiện lần đầu tiên, phải là sau thời gian hiện tại và trong một năm. Chọn một lần đồng hồ hầm hoặc vòng hầm hầm đồng hồ h hầm. Đơn vị này được tạo ra bởi các máy tính có thể sử dụng các thiết bị khác nhau.
+5. Chọn người được thông báo, người đã mở cuộc trò chuyện, người dùng khác có sẵn hoặc nhóm trò chuyện mà họ tham gia. Việc xác minh lần đầu tiên đề nghị chọn đối tượng có nhãn mầm mầm.
+6. Nhấp **Đặt nhiệm vụ hiện tại thành nhiệm vụ thời gian**. Xem thời gian thực hiện sau trong danh sách nhiệm vụ. Khi các tham số tương tự được lưu lại, hệ thống sẽ cho biết đã được lưu lại.
+
+### Đổi thành kiểm tra mỗi giờ
+
+Sau khi nhận được thông báo đầu tiên, bạn có thể chuyển đổi thành vòng lặp trong cài đặt thực hiện nhiệm vụ đã được lưu, để kiểm tra xem cần phải nhấp vào nút Thêm lại nút sau khi được lưu. Bạn có thể đặt các nhiệm vụ vòng lặp mới trực tiếp qua biểu đồ. Trước tiên xác nhận các nhiệm vụ vòng lặp không có mục đích tương tự trong danh sách, tránh thông báo lặp lại.
+
+![Chọn vòng lặp thực hiện trong biểu đồ nhiệm vụ theo thời gian, 60 phút, thông báo đối tượng là người đọc demo của mình](/images/v2/tasks-form-en.png)
+
+| Fields | Làm thế nào để điền vào ví dụ này |
+| --- | --- |
+| Đơn vị của bạn | Đọc địa chỉ cửa sổ chính khi mở bảng thời gian. Địa chỉ trong biểu đồ chỉ là trình bày, và khi thực sự sử dụng nên xác minh WorkSpace và các tham số trang đích |
+| First run | Theo nhiệm vụ tạo, vùng thời gian địa phương của trình duyệt sẽ chọn thời gian trong tương lai. Khi mở mẫu lần đầu tiên, bạn sẽ điền trước khoảng 5 phút và nếu bạn ở lại lâu hơn, hãy kiểm tra lại |
+| Schedule | Chọn **Repeat** và điền vào **Interval (minutes)** số nguyên `60`. Nếu chỉ chạy một lần, chọn **Run once** và không cần phải điền khoảng cách |
+| Notification recipient | Nhận dạng tài khoản riêng của người dùng trong một đoạn **(me)**. Đảm bảo thông báo có thể được chia sẻ, cân nhắc sử dụng trò chuyện nhóm |
+
+Sau khi hết hạn, hệ thống sẽ khởi động cửa sổ tự hành trong trình duyệt của mình với quyền hiện tại của người tạo. Người tạo không cần phải giữ trang thẻ gốc mở. Các trang web của bên thứ ba có thể bị lỗi thời. Sau khi chạy kết thúc, hệ thống lưu lại kết quả, thông báo cho các đối tượng được xác định và đóng cửa sổ thực hiện. **Object được thông báo là kết quả nhiệm vụ** Nếu nhiệm vụ cũng viết chữ gửi tin nhắn, có thể nhận được hai tin nhắn.
+
+### Kiểm tra kết quả thực hiện trên bảng của người dùng
+
+mở bảng nhiệm vụ thời gian, nhấp vào **Refresh my scheduled tasks** để làm mới danh sách, mở số tương ứng. Khi các bảng có thể nhìn thấy, danh sách cũng được cập nhật khoảng mỗi 5 giây.
+
+![Người dùng thực hiện nhiệm vụ 23 xem quá trình thực hiện, duy trì kết quả thông báo, lập kế hoạch và nút tạm dừng mỗi 60 phút](/images/v2/tasks-list-en.png)
+
+Ví dụ trong biểu đồ `#23`  **Completed** cho thấy một lần thực hiện đã được hoàn thành, và dưới đây vẫn hiển thị lặp lại mỗi 60 phút, có thể nhấp vào **Pause**. Nếu không cần kiểm tra tiếp theo, hãy tạm dừng kế hoạch. Để định vị các bước đọc thất bại, mở **Execution progress** và kiểm tra trạng thái đăng nhập trang và yêu cầu nhiệm vụ.
+
+### Quản lý và giải quyết lỗi
+
+Người sáng tạo mở các nhiệm vụ theo thời gian của mình trong bảng. Người quản lý truy cập **Quản lý AI → Quản lý nhiệm vụ của AI Agent** để xác minh nhiệm vụ theo người sáng tạo, trình duyệt, URL nhiệm vụ, trạng thái và thời gian thực hiện tiếp theo, mở các quá trình và kết quả.
+
+![Chữ giao diện quản lý xem người tạo, trình duyệt, kết quả thực hiện, thông báo đối tượng và thời gian thực hiện tiếp theo số nhiệm vụ](/images/v2/tasks-admin-en.png)
+
+Khi kiểm tra, người tạo cho phép cung cấp số nhiệm vụ và thời gian thực hiện gần như. Sau khi tìm thấy các ứng dụng, người quản lý mở **Task** lời nhắc để kiểm tra lưu trữ, xem **Execution progress** và **Execution result**, và kiểm tra bên phải để thông báo về trạng thái của đối tượng và kế hoạch. Kết quả chạy sau đây nếu báo cáo không thành công, hãy kiểm tra chat delivery trước.
+
+#### Khoảng cách cố định và khoảng cách ngẫu nhiên
+
+Nhấp vào dòng nhiệm vụ **Edit schedule**. Mỗi giờ một lần, khoảng cách tối thiểu và lớn nhất được lấp đầy `60`. Mong muốn mỗi lần điền 30h45 phút, tương ứng `30` và `45`. Hệ thống sẽ sắp xếp các hoạt động tiếp theo cách ngẫu nhiên trong phạm vi. Giá trị tối đa không thể nhỏ hơn giá trị tối thiểu.
+
+![Lập kế hoạch vòng tròn của nhiệm vụ 23, khoảng cách tối thiểu là 30 phút, khoảng cách tối đa là 45 phút, và mô hình suy nghĩ tự động](/images/v2/tasks-edit-en.png)
+
+quản lý trên cùng của trang **AI Agent - Khoảng cách nhiệm vụ tối thiểu** Các nhiệm vụ vòng tròn có hiệu lực suốt đời và hoạt động tiếp theo của nhiệm vụ đã có cũng bị hạn chế. `3` Chỉ cho phép khoảng thời gian ngắn nhất là 3 phút. Nếu bạn muốn điều chỉnh một nhiệm vụ, hãy chọn đường biên tập chương trình trong nhiệm vụ đó.
+
+![Đơn vị quản lý điều khiển đặt AI agent vòng tròn nhiệm vụ tối thiểu là 3 phút](/images/v2/tasks-policy-en.png)
+
+#### Dự định tạm dừng hoặc ngừng hoạt động
+
+| Thao tác | Ảnh hưởng |
+| --- | --- |
+| Sửa đổi cài đặt thực hiện | Có thể thay đổi cách thực hiện, khoảng cách và cách suy nghĩ. Các nền tảng quản lý có thể đặt khoảng cách tối thiểu và tối đa, cả hai đều cho thấy khoảng cách cố định, và sắp xếp các lần tiếp theo một cách ngẫu nhiên trong khoảng thời gian khác nhau |
+| Tạm dừng | Tạm dừng việc điều chỉnh tiếp theo. Các nhiệm vụ đã bắt đầu có thể dừng lại một cách riêng biệt, thay đổi cài đặt sẽ không tự động khôi phục nhiệm vụ đã bị đình chỉ |
+| Tiết kiệm cửa sổ thực hiện | Các yêu cầu kết thúc hoạt động này thường được thực hiện trong vòng 15 giây. Nếu không muốn tiếp tục hoạt động tiếp theo, hãy tạm dừng nhiệm vụ |
+| Xóa | Tháo lại các cuộc điều chỉnh tiếp theo và yêu cầu ngừng các nhiệm vụ đang chạy. Người dùng thường chỉ có thể xóa các nhiệm vụ mà họ tạo |
+
+#### Kiểm tra theo hiện tượng
+
+| Hiện tượng | Bước tiếp theo |
+| --- | --- |
+| Báo hiệu thời gian hoặc khoảng thời gian khi lưu | Chọn lại thời gian thực hiện lần đầu tiên trong tương lai. Tiêu chuẩn vòng lặp sử dụng khoảng thời gian tích lũy, như bảng tải lên và lưu lại sau khi được phép |
+| Không có bản ghi được thực hiện | Kiểm tra xem có bị tạm dừng, thời gian thực hiện tiếp theo, nếu trình duyệt của bạn đang online, và nếu người tạo truy cập trang web |
+| Kết quả nhiệm vụ cho thấy trang đăng nhập hoặc trang trống | Khởi mở lại website với tài khoản của người tạo, đăng nhập và xác minh bằng tay. Nếu địa chỉ khởi động sai, hãy tạm dừng nhiệm vụ cũ và tạo từ trang chính xác |
+| Có thể nhìn thấy kết quả nhưng không nhận được thông báo | Kiểm tra thông báo đối tượng và giao lỗi, xác định quyền trò chuyện, quyền thành viên nhóm và quyền nói chuyện. Không phải chỉ vì thông báo thất bại mà lặp lại các lệnh viết |
+| Có hai thông báo cùng một lúc | Kiểm tra xem có hai chương trình khởi động hay không và kiểm tra xem các lời nhắc có yêu cầu gửi thông điệp thông thường cùng lúc hay không |
+
+## Đưa AI Agent vào workflow
+
+Nếu cần thiết phải xây dựng dòng công việc trước, xem [Ghi và gỡ lỗi](19-workflow.qmd). Các động thái nhập và quay lại được xem [Tra cứu thao tác quy trình](https://www.sa2web.com/docs/vi/appendix/workflow-actions#agentTask) và truyền qua các trạm được xem [Thiết kế tự động](https://www.sa2web.com/docs/vi/automation/management#bindings).
+
+Khả năng kết hợp các động tác cố định với các bước cần hiểu nội dung trang, ví dụ: mở đơn công việc được chỉ định trước và đưa vào các điểm xử lý bởi một đại lý AI.
+
+1. Tạo dòng làm việc trong hệ thống trình duyệt, thêm một biến địa phương văn bản `summary`:
+2. Các bước mở đơn xin việc được thêm vào **AI Agent nhiệm vụ** (`agentTask`) 👇. Lập vào các phím thấu chỉ đọc các mẫu công việc hiện tại, tổng hợp các câu hỏi và các vấn đề phải xác nhận bằng hai câu, không sửa đổi các phím trang.
+3. Chọn mô hình và tư duy cho bước này. Các biến trong danh sách tài liệu hoặc tài liệu cần được gắn vào khi cần phải được phụ gia. Mô hình suy nghĩ của dòng công việc được thiết lập riêng biệt.
+4. Kết quả được viết `summary` và thử nghiệm và kiểm tra nội dung của nó một cách đơn giản. Các biến văn bản nhận được câu trả lời, chọn biến địa phương JSON và kiểm tra `status`, `answer` nếu cần cùng đánh giá trạng thái thực hiện.
+5. Nhận kết quả trong các bước tiếp theo. Khi cần kiểm tra, thư chính thức cuối cùng được gửi cho người yêu cầu kiểm tra người yêu cầu và sau đó điền vào trang với nội dung tương tự. Lưu trữ dòng công việc sau khi xác minh.
+
+![Các bước của AI Agent task trong workflow sử dụng các mô hình cố định, mô hình mặc định và mô hình suy nghĩ tự động để viết kết quả vào summary](/images/v2/tasks-workflow-en.png)
+
+### Đưa bản tóm tắt cho bước tiếp theo
+
+Trong thuộc tính bước **Value source** sẽ được đặt là **Literal** và điền vào mô tả nhiệm vụ. Đặt **Destination variable** Setting `summary`. Nếu bạn cần phải đưa kết quả cho tự động hóa, hãy tạo thêm biến đầu ra văn bản `ticketSummary` và nhấn liên kết bảng.
+
+| Bước | Định dạng | Kiểm tra từng bước |
+| --- | --- | --- |
+| Chờ các yếu tố | Cấp chọn thực tế của vùng chữ đơn được chọn | Trang hiển thị mục tiêu, văn bản đã tải |
+| AI Agent nhiệm vụ | Chỉ đọc câu hỏi tổng quát và viết kết quả văn bản `summary` | Quá trình kết hợp với đơn xin việc hiện tại, không sửa đổi trang |
+| Biến đầu ra | Chọn các biến địa phương `summary` và chọn mục tiêu `ticketSummary` | Sau khi hoàn chỉnh, bạn có thể thấy bản tóm tắt trong đầu ra |
+
+Nếu thay đổi thay đổi biến địa phương JSON `agentResult`, hãy kiểm tra `status` và lấy câu trả lời bằng mẫu `${local.agentResult.answer}` trước. Khi cần phải đóng bằng tay, đưa bản thảo cuối cùng cho [Yêu cầu kiểm tra](https://www.sa2web.com/docs/vi/appendix/workflow-actions#requestApproval) và bản gốc được thông qua sẽ được lưu lại cho một biến văn bản khác, tiếp theo điền vào các bước liên quan trực tiếp đến biến đó.
+
+Nếu chỉ cần nhận dạng hoặc dịch, bạn có thể liên kết trực tiếp các đoạn mã → nhận dạng văn bản → dịch, đưa kết quả của bước trước như là bước tiếp theo nhập. Khi cần phải di chuyển qua website, bạn có thể tự động hóa **Quản lý tự động → Danh sách thiết kế tự động** xây dựng mới, chọn phiên bản workflow đã lưu, mục tiêu và nhập liên kết, kết nối các node, lưu và phát hành. kiểm tra các dòng công việc, trang web mục tiêu và quyền AI của người thực thi trước khi chạy.

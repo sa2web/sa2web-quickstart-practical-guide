@@ -1,174 +1,116 @@
-# Enable Passkey Verification for Target Sites
+# Sign in with a passkey and change devices
 
-## Goal
+First identify the domain that handles sign-in. Verify the platform account and the business website account separately.
 
-Explain the preparation, operation flow, local testing method, and validation points for target sites that use Passkey, WebAuthn, or security-key login in the Sa2web remote browser environment.
-
-![Passkey test path](../images/10-passkey.svg){#fig-passkey}
-
-The key question for Passkey is not merely whether the login page can open. The browser-visible domain, trusted HTTPS state, and target-site authentication interaction must all satisfy WebAuthn requirements.
-
-## Prerequisites
-
-Before using Passkey login, confirm at least the following:
-
-| Condition | Description |
-|---|---|
-| The target site supports Passkey / WebAuthn / security keys | The login page offers the corresponding authentication method |
-| The user has bound a Passkey on the target site | If not bound, add one in the account security settings of the target site first |
-| The remote browser path supports authentication interaction | The user can see the browser prompt and complete the authentication action |
-| The access domain is correct | Passkeys are strongly bound to the browser origin and cannot be arbitrarily replaced with an IP or temporary domain |
-| HTTPS is trusted | If the browser considers the page insecure, WebAuthn may not work normally |
+Passkey (pass key) allows you to complete website authentication with device unlock, fingerprint, face or hardware security keys. This page describes the process of **After entering the browser system, log in to the target business website**. The registration, registration and removal operations in the text are all directed at accounts on business websites.
 
 ::: {.callout-warning}
-The official documentation states that Passkey is currently still in alpha. Login may fail on some sites. Verify site by site before production use.
+**Compatibility description**
+
+The function is still in its Alpha phase. The browser system supports the transfer of WebAuthn registration and login requests, and ultimately success depends on the authentication rules of the native browser, the authenticator, the domain name and the business website. First test, please keep other available logins available.
 :::
 
-## Basic Login Flow
+| Current situation | Where to Start |
+| --- | --- |
+| Account bound for passkey | [Use an existing Passkey login](https://www.sa2web.com/docs/en/appendix/passkey#login) |
+| Need to add a passkey to the business account | [First registration and replacement of equipment](https://www.sa2web.com/docs/en/appendix/passkey#register) |
+| Administrators need to verify their own business websites | [Target site Passkey Local testing](https://www.sa2web.com/docs/en/appendix/passkey#passkey-local-test) |
+| No pop-up windows, no key or verification and still not logged in | [Checked by failure stage](https://www.sa2web.com/docs/en/appendix/passkey#troubleshooting) |
 
-After the target site is configured, users follow this flow:
+## Three things to confirm before starting
 
-1. The administrator confirms that the URL, domain, and login flow are correct in site configuration.
-2. The user enters the target site through the Sa2web frontend.
-3. On the target-site login page, the user selects Passkey login.
-4. The user completes authentication according to the browser prompt.
-5. After successful login, confirm that the remote browser enters the target business page.
+1. **Confirm accounts and devices.** The first confirmation of the binding of the passkey in the account security settings of the business website. After changing the device, check if the current device has access to the certificate administrator that holds the key. When using a hardware security key, prepare it on your own device.
+2. **Confirm who issued the certificate.** The authentication request is sent only to users who initially opened the browser session. Even if the shared participant gains control of the web page, no authentication request or replacement for the original user confirmation will be received. After the original user is disconnected, the system will not leave the request for the next connection and then process it.
+3. **Confirm the access address.** HTTPS input provided by the administrator. If you encounter a certificate warning, a strange domain name or a non-personal confirmation request, please cancel the operation and verify the access address.
 
-During validation, do not only check whether the page opens. Also confirm that the target site truly recognizes the Passkey login method.
+## Use an existing Passkey login
 
-## Why the Domain Matters
+1. Log in to the front end of the user and open the target site from an authorized [SaaS sites](03-saas-browser.qmd)  [Workspaces](05-multi-account.qmd), or [Internal sites](06-inner-sites.qmd). If you already have a business homepage, please check the current account. The log-in session has not been able to prove the use of Passkey.
+2. In the Business website login page, select the password using the passkey login password (Sign in with a passkey). Some websites require a user name or a passkey in the other login method tab.
+3. See **Home browser or operating system** the exit verification window. Verify the websites and accounts shown, and then select the device or security key to store the key. Keep the current page open and avoid clicking on the login again.
+4. Verify by instructing the machine. After returning to the business page, check if you have access to the expected account and open a read-only page that requires logging in to view.
 
-A Passkey is strongly bound to the domain visible to the browser, namely the origin. When testing target-site Passkey login, do not access the site only through a server IP or temporary forwarding address.
+The following is a hint of the English version of Chromium requesting a hardware security key in a local test page. When viewing **Use your security key**, insert and tap the security key as instructed. When using a device-built authenticator, you may see system unlock or biometric windows.
 
-For example, suppose the target site is actually bound to:
+![Chromium Login Verification prompt requiring you to insert and touch the hardware security key](/images/v2/passkey-get-en.png)
 
-```text
-login.example.com
-```
+The graph `localhost` is used for home-made presentations only. The authenticated domain name used by the business website should be verified when logging in. If the site is not as expected, click **Cancel** and do not attempt to confirm it again with other accounts.
 
-Using any of the following addresses during testing may trigger failure:
+## First registration and replacement of equipment
 
-```text
-https://192.168.1.105/
-https://temp-tunnel.example.net/
-https://another-domain.example.com/
-```
+### Add a passkey to the business account
 
-The correct approach is to make the local browser initiate HTTPS access with the target-site domain and ensure that Sa2web recognizes that domain as a business domain that can be proxied.
+1. Log in to existing methods that are allowed on the business website, verify the account name, the organization and current workspace.
+2. Open a business website with a secure account or login method, search for **Passkeys**, **Add a passkey** or add a passkey. The requirements for entering and secondary verification may differ for different websites.
+3. Select the certificate manager or hardware security key to save the key, and confirmation is completed by prompting the machine. If permitted, names can be filled in easily recognizable, such as the name of a computer.
+4. Go back to the list of passkey keys on the website and confirm that new records have been posted. Keep current available logins and verify them in an independent test session by [Login steps](https://www.sa2web.com/docs/en/appendix/passkey#login).
 
-## Local Testing for Target-Site Passkey
+![When Chromium registers a hardware security key, the prompt will keep the site's records in the key.](/images/v2/passkey-create-en.png)
 
-Local testing is suitable for validating the path before authorizing production users. The core goal is to make the origin in the browser address bar equal to the target-site domain and make the certificate trusted by the local browser.
+Registration and logging may require the touch of a security key. The above chart shows the registration process, which will prompt you to save website records in the key. Please see the results of the binding that are finally displayed on the business website.
 
-### Add the Target-Site Domain
+### Replace the device or remove the old key
 
-Open the admin console:
+Before changing the machine, confirm that the new device can access an existing passkey or add a separate key to the new device. Verify that the new device can log in independently and remove the old unused key from the security settings of the business website. If your old device is lost and there is no other way to log in, use the account recovery process on the business website.
 
-```text
-System Settings > Domain Management
-```
+**Removing domain name records from SA2WEB does not remove the business account's bound Passkey.** Do not attempt to unbind through the blank browser instance data, which may simultaneously clear other websites' log-in status.
 
-Click **Add Domain** and add the target-site domain, for example:
+## Target site Passkey Local testing
 
-```text
-login.example.com
-```
+The following steps are used by administrators who manage self-testing domain names and business websites. The only way to access a website is through a configured website. For third-party websites, confirm that the service supports current access methods.
 
-Domain management maintains the business domains that the system is allowed to process. If a domain has not been added, Sa2web may not process it as expected even if `hosts` points it to the server.
+### Verify business domain names and sources of certification
 
-### Install and Trust the Caddy Root Certificate
+For example, in the case of self-testing websites `login.example.com`, distinguish the following three values: Change your domain name when you actually set it up.
 
-When an intranet or test environment uses Caddy internal certificates, the local browser must trust the corresponding root certificate. Otherwise, Passkey / WebAuthn may fail because HTTPS is not trusted.
+| Item | Example | Verify location |
+| --- | --- | --- |
+| Business login page | `https://login.example.com/sign-in` | Business websites finally launch certified pages, especially with a single point of login jump |
+| Origin | `https://login.example.com` | Protocols in the address bar, host name and port. Non-default ports are also source |
+| RP ID | `login.example.com` or parent domain that meets the requirements `example.com` | Designated by business websites, without protocols, ports or paths |
 
-Usually, install the Caddy root certificate on the test computer and trust it in the system or browser. See the official intranet certificate installation documentation for installation details.
+The browser system transfers the registration or login request for the business page to the local browser. Use the business page's hostname when the RP ID is not specified. The web browser will still check the context and RP IDs securely, and the business server will also check the source of the return. The specific rules are [RP ID of MDN specification](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialCreationOptions#rp) and [WebAuthn specification](https://www.w3.org/TR/webauthn-3/).
 
-::: {.callout-tip}
-If you use a public production domain with a public CA certificate trusted by browsers, you usually do not need to manually install a root certificate.
-:::
+For example, a business page is `login.example.com` and the native address bar is under another domain `browser.example.net` and only sees the login box of the business website within the page and cannot meet its domain name requirements. The current version does not support the authentication process that relies on cross-domain source authorization (Related Origin Requests).
 
-### Modify Local hosts
+### Check the domain name in the admin interface
 
-In the local computer's `hosts` file, point the target-site domain to the Sa2web deployment server IP.
+Open **Settings → Domain name management** (Domain Management) with an administrator account with "Domain Management" permissions. Enter the full host name in the search box, enter or click the enlarged mirror. If you already have a corresponding record, no need to add it again.
 
-```text
-<SERVER_IP> login.example.com
-```
+![English-language domain name management pages, search login.example.com and verify existing records and date of creation](/images/v2/passkey-list-en.png)
 
-Example:
+When you need to add a new self-testing domain name, click the top right corner **Add** (Add), fill in **Domain**  `login.example.com` and click **Save** (Save). Returning to the list, search again, verify spelling and subdomain names.
 
-```text
-192.168.1.105 login.example.com
-```
+![Add a domain name window, and the domain field will only fill in the hostname login.example.com](/images/v2/passkey-add-en.png)
 
-hosts file locations:
+This list is used to check the domain name certificates of the platform. Adding records will not change the client's DNS, installation certificates, or RP ID or credible source of business websites. The admin interface refreshes the cache of the domain name upon request, and if the check has not yet been executed after saving it, you can try again for about 15 seconds.
 
-| System | hosts path |
-|---|---|
-| Windows | `C:\Windows\System32\drivers\etc\hosts` |
-| macOS / Linux | `/etc/hosts` |
+### Verify HTTPS and website access
 
-After modifying the file, reopen the browser. Clear the DNS cache if necessary so the browser does not continue using the old resolution result.
+1. The correct DNS and HTTPS input configuration for self-testing domain names. If the test device uses an independent internal DNS, verify the results of the analysis from the actual access device. Do not point third-party domain names to the test server.
+2. The certificate of authentication covers the full name of the host and is trusted on the computer or mobile phone that actually performs the authentication. For internal Caddy certificates, please verify the source of the certificate and configure the trust according to [Installing internal certificates](https://www.sa2web.com/docs/en/appendix/internalcert).
+3. The test site is opened via a user-generated input in the check [Site configuration](12-sites-inner-sites-config.qmd) starting address. Verify the login page, the local address bar and the domain name shown in the browser verification window after the jump. The query parameters do not change the source of the browser.
 
-### Access the Test Address with the Target Domain
+### Acceptance with test accounts
 
-Use the target-site domain to access the test address generated by Sa2web or required by the business scenario:
+| Testing | Expected result |
+| --- | --- |
+| Added a new test key | Registered confirmation on the website, account security page of business website added a new record |
+| Log in to a session without a fully logged in status | The site has been verified and the correct test account is entered |
+| Click Cancel in the verification window | The verification process ended and the business website was not fully logged in due to the cancellation. Re-click to log in to make a new request |
+| Verification by the original user in a sharing session | The participants shared the same information when they received a verification request from the original user |
 
-```text
-https://<target-site-domain>/?saas=<...>&_d=<target-site-address>
-```
+## Checked by failure stage
 
-Parameter descriptions:
+| Symptom | Check first |
+| --- | --- |
+| Login page without Passkey input | Verify whether the website is open for the account and whether a user name is required. Direct access to business websites with the same device |
+| No pop-up window after clicking | Check if the original user is still online, whether the browser supports WebAuthn, HTTPS, and trusted. Return to the login page by clicking again by the original user |
+| Appearing `NotSupportedError` | Check whether the native browser provides public key credentials and whether the current page is secure in context |
+| Prompting for missing passkey matches | Verify current accounts, key storage locations and login domain names. Confirm that the device or hardware key was not selected incorrectly |
+| Appearing `NotAllowedError` | Check if the user has been deleted, waited for the deadline or the original user has been disconnected. The error could be for a number of reasons and cannot be judged by the fact that the key is invalid |
+| Appearing `AbortError` | The request may be cancelled by refreshing, jumping or rebuilding the page during the authentication process. A new verification is launched after waiting for the page to stabilize |
+| Appearance `SecurityError` or return to the login page after the automated verification is completed | Please verify the actual source, RP ID and service end verification results. If the browser system fails to access the direct access, compare the two sources of input |
+| Only some instances fail after upgrades | Confirm that the Web end of the browser system and Engine have been updated, Engine has been restarted and new versions have been uploaded |
 
-| Parameter | Description |
-|---|---|
-| `<target-site-domain>` | A domain added in **Domain Management** and pointed to the deployment server IP in local `hosts` |
-| `saas` | SaaS access parameter generated by the system or required by the business scenario |
-| `_d` | Target-site address, usually the URL that needs to be opened |
-
-After these preparations, the origin in the browser address bar is the target-site domain and the HTTPS certificate is trusted locally. Only then do you have the basic conditions for testing target-site Passkey login.
-
-## Result Validation
-
-Use this checklist during testing:
-
-- The target-site login page recognizes and displays the Passkey login method.
-- The user can trigger the browser authentication prompt.
-- The user can complete the authentication action.
-- After successful login, the user enters the target business page.
-- If authentication fails, target-site prompts and remote browser logs can be used for troubleshooting.
-
-## Common Failure Causes
-
-| Symptom | Possible cause | Direction |
-|---|---|---|
-| Login page has no Passkey entry | The target account has not bound a Passkey, or the site has not enabled this method | Bind or enable it in the target-site account security settings first |
-| Nothing happens after clicking Passkey | Browser origin does not match, or the page is not trusted HTTPS | Check the domain, certificate, and access address |
-| Current environment is reported as unsupported | The target site has stricter WebAuthn environment requirements | Test again with a browser configuration supported by the target site |
-| Returns to the login page after authentication | Target-site session was not established, or the authentication callback was intercepted | Check target-site prompts and remote browser logs |
-| Local testing works, but production users fail | User permissions, groups, site configuration, or network are different | Compare authorization and configuration between the test user and production user |
-
-## Go-Live Recommendations
-
-Passkey involves the target site's own policy, browser environment, domain, and certificate. Validate it gradually by site:
-
-1. Complete local testing with an administrator or test user first.
-2. Then validate through the Sa2web frontend with a normal test user.
-3. Confirm that site configuration, domain management, and certificates are stable.
-4. Authorize a small group of business users.
-5. Collect failed sites and failed browser environments, and record compatibility conclusions separately.
-
-## Acceptance Checklist
-
-- [ ] The target site supports Passkey / WebAuthn / security keys.
-- [ ] The user has bound a Passkey on the target site.
-- [ ] The target domain has been added to Sa2web domain management.
-- [ ] Local `hosts` points the target domain to the Sa2web deployment server.
-- [ ] The HTTPS certificate is trusted by the local browser.
-- [ ] The browser address bar origin is the target-site domain.
-- [ ] The target site can trigger Passkey authentication.
-- [ ] The user can complete authentication and enter the business page.
-- [ ] When authentication fails, the direction can be located from site prompts or remote browser logs.
-
-Official documentation:
-
-- https://www.sa2web.com/docs/en/appendix/passkey
+When submitting the search information, record the failure time, device system, browser version, login domain name, stage and error name. Pre-screen blocks the user name, 2D code, session parameters and internal address. Do not provide the device PIN, recovery code or full authentication report.

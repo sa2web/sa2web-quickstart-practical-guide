@@ -1,307 +1,318 @@
-# Cấu hình Trang và Trang Nội bộ {#sec-sites-inner-sites-config}
+# Cấu hình trang web công khai và nội bộ {#sec-sites-inner-sites-config}
 
-## Mục tiêu
+## Một sửa đổi có thể bị hủy bỏ trước
 
-Hiểu các tùy chọn phổ biến trên trang cấu hình trang và trang nội bộ, và biết khi nào bật mô phỏng trình duyệt, proxy, múi giờ, WebRTC, mã hóa URL, watermark, ẩn nội dung nhạy cảm, chặn URL, ẩn/xóa kiểm soát trang và cấu hình script.
+Hình 3: Hụt một gợi ý giúp đỡ trên các trang thử nghiệm. Bài tập này cho bạn biết các quy tắc được đặt ở đâu, khi nào, khi nào và làm thế nào để phục hồi.
 
-Chương này dành cho quản trị viên. Điểm vào cấu hình thường ở danh sách trang hoặc danh sách trang nội bộ: tìm trang mục tiêu và nhấn nút cấu hình.
+1. Hãy mở trang thực hành theo sách bằng Alice. Đảm bảo hộp truy vấn có một gợi ý "đơn đặt hàng có sẵn" bên dưới, và truy vấn B200 sẽ hiển thị "Đang vận chuyển".
+2. Khi mở "Configuration Site" của trang web trên Control Panel, hãy ghi lại các quy tắc kiểm soát ẩn trang ban đầu. Thêm một quy tắc theo các bước trong chương này: "Họa trang ẩn và xóa các điều khiển". `.help-banner` .
+3. Sau khi được lưu lại, hãy truy cập lại từ cửa hàng. Thỉnh cầu giúp đỡ nên biến mất, và câu hỏi B200 vẫn nên trở lại kết quả gốc. Nếu hộp câu hỏi cũng biến mất, hãy kiểm tra xem liệu bạn đã chọn sai toàn bộ biểu mẫu hoặc thùng bên ngoài không.
+4. Chỉ cần xóa và lưu các quy tắc vừa được thêm vào.
 
-```text
-Quản lý trang > Danh sách trang > Cấu hình
-Quản lý trang > Danh sách trang nội bộ > Cấu hình
+Nếu bạn sử dụng trang web thử nghiệm của riêng bạn, hãy thay đổi các yếu tố không quan trọng trên trang web đó. Các điều khiển ẩn chỉ ảnh hưởng đến việc hiển thị quyền hoạt động kinh doanh vẫn cần được thiết lập trong hệ thống mục tiêu.
+
+Ở **Quản lý trang web → Danh sách trang web** đã tìm thấy [Website được tạo ra](03-saas-browser.qmd), click vào trang web của trang web này. Trước tiên kiểm tra tên và địa chỉ trang web ở đầu trang, sau đó thay đổi cài đặt. Cài đặt cấp độ trang web có thể ảnh hưởng đến nhiều tài khoản sử dụng cùng một trang web và Workspace.
+
+Ví dụ như hệ thống đặt hàng `Orders`, bài viết này trình bày cách để các thành phần đăng nhập được tải bình thường, ẩn một tấm bảng hỗ trợ của trang đặt hàng và thêm vào trước tiêu đề trang `[Orders]`. Các tên miền trong bản chụp tiếng Anh, địa chỉ máy chủ đại diện và các yếu tố trang đều là ví dụ, hãy thay thế theo trang web thực tế.
+
+## Chọn Cài đặt cửa vào
+
+| Có nội dung muốn sửa đổi | Nhập khẩu |
+| --- | --- |
+| Tên trang web, địa chỉ nhập cảnh, phân loại, tản bộ hoặc phân tách tài khoản máy tính để bàn | [Danh sách trang web → Edit](03-saas-browser.qmd) |
+| Hành vi truy cập toàn bộ trang web, kiểm soát trang, Script và máy chủ đại diện | Danh sách trang web → Setting website |
+| Server đại diện, từ nhạy cảm hoặc Script để phân loại một tài khoản | [Danh sách các trang web SaaS → Quản lý phân loại tài khoản](https://www.sa2web.com/docs/vi/admin/saas#account-types) → Cân loại tài khoản |
+| Thiết lập tài khoản kinh doanh đơn lẻ hoặc Workspace | [Danh sách các trang web SaaS](https://www.sa2web.com/docs/vi/admin/saas#accounts) hoặc [Danh sách Workspace](05-multi-account.qmd) các loại sợi sợi cấu hình sợi trong các đường tương ứng |
+
+Ví dụ, tất cả các dịch vụ khách hàng phải ẩn cùng một tấm bảng giúp đỡ, có thể thêm các quy tắc ở cấp độ trang web. Nếu chỉ có một phân loại tài khoản cần sử dụng máy chủ đại diện được chỉ định, hãy kiểm tra cấu hình phân loại trước. Để đặt quyền nhập và ủy quyền cho nhóm người dùng của hệ thống mạng nội bộ của doanh nghiệp, hãy xem [Trang nội bộ](06-inner-sites.qmd):
+
+## Các bước hoạt động
+
+1. Nó được sử dụng để ghi lại cấu hình gốc, và điều chỉnh một thiết lập trên trang web thử nghiệm. Khi cần quản lý các quy tắc lọc quảng cáo, bạn cũng nên có quyền chọn lọc menu của quy tắc chặn quảng cáo.
+2. Điều chỉnh hành vi hiển thị và truy cập trong cài đặt cơ bản. Cửa sổ, file, Canvas, request header, page control và Script cần mở ra các cấu hình cao cấp.
+3. Nhập mục danh sách khi đặt, nhấn vào nút thêm phím tương ứng khi thêm vào, và chỉnh sửa đã có phím lưu phím trong khu vực chỉnh sửa khi nhấn vào phím biên tập của Script. xác nhận danh sách đã được cập nhật, và click vào hộp thư lưu trữ cấu hình ở dưới cùng của trang.
+4. Sau khi thấy lời khuyên lưu thành công, hãy đóng trang gốc và mở lại trang web từ đầu người dùng. Đăng ký, nhảy và sửa đổi các hoạt động liên quan.
+
+## Basic Set
+
+Hệ thống đặt hàng dưới đây mở tên tài khoản ẩn, chặn quảng cáo và dấu ấn rõ ràng, giữ lại chức năng sao chép, in và chỉnh sửa. Dịch vụ khách hàng vẫn cần sao chép số đơn đặt hàng, tìm kiếm đơn đặt hàng và ghi chú, khuyến cáo người dùng bình thường thực hiện một lần các hoạt động này trước khi quyết định thêm giới hạn.
+
+![Hệ thống đặt hàng được thiết lập cơ bản, cho phép chặn quảng cáo, ngoại lệ tên miền đăng nhập và dấu ấn rõ ràng](/images/v2/site-config-basic-en.png)
+
+| Cài đặt | Sử dụng và xác minh |
+| --- | --- |
+| Bật máy giả lập, thương hiệu trình duyệt giả lập | Bạn có thể chọn Google Chrome, Microsoft Edge, Opera, hoặc Vivaldi. |
+| Có phải chỉ sử dụng phiên bản máy tính để bàn, thiết bị di động | Chọn trang đăng nhập, hướng dẫn và bố cục biểu mẫu theo yêu cầu của trang web cho máy tính để bàn và thiết bị di động. |
+| Ẩn tên tài khoản, mã hóa URL | Khán giả đã đăng tải một số thông tin về các trang web của mình. Sau khi kích hoạt mã hóa URL, bạn vẫn cần phải configure quyền cấp phép nhóm người dùng và quyền truy cập trang web của doanh nghiệp. |
+| Đường rõ ràng, Đường tối | Cần được mở theo trang web. Sử dụng tài khoản truy cập thực tế để kiểm tra hiệu ứng hiển thị. |
+| Không sao chép, không in, không chỉnh sửa | Từng hạn chế hoạt động tương ứng. Sau khi bật việc chỉnh sửa không hoạt động, hãy tập trung vào xác minh đăng nhập, tìm kiếm và lấp đầy các biểu mẫu. Khi cần kiểm tra nội dung, hãy xem [Ngăn ngừa rò rỉ dữ liệu (DLP)](17-dlp.qmd). |
+
+### Chặn quảng cáo và ngoại lệ
+
+Trước tiên, hãy cài đặt quy tắc lọc [Cài đặt → Quy tắc chặn quảng cáo](https://www.sa2web.com/docs/vi/admin/adblock) và chọn "Tăng phép chặn quảng cáo" trong cấu hình trang web. Khi chuyển đổi này thiết lập giá trị mặc định của trang web, người dùng có thể điều chỉnh riêng trong menu trình duyệt.
+
+Khác biệt chặn quảng cáo của Google với một tên chủ nhà trong mỗi dòng. `example.com` Chỉ phù hợp với chủ sở hữu, `*.example.com` đồng thời bao gồm chủ sở hữu và tên miền của nó. Nếu các bộ phận đăng nhập hoặc thanh toán không thể tải, hãy kiểm tra xem máy chủ đối diện đã được lọc hay không trước khi quyết định thêm ngoại lệ.
+
+Ví dụ, trang đặt hàng được hiển thị bình thường nhưng các thành phần đăng nhập được nhúng là trống. xác nhận thành phần này đã được tải lên `https://login.example.com/widget` và bị ảnh hưởng bởi việc lọc quảng cáo, và điền vào hộp ngoại lệ `login.example.com` để bỏ qua giao thức và đường. Sau khi được lưu lại, mở lại trang cấu hình, các ngoại lệ xác minh vẫn còn trong danh sách, và không cần phải kiểm tra việc kiểm tra người dùng đăng nhập và nhảy trở lại mà không có sự chặn quảng cáo được điều chỉnh riêng biệt.
+
+## Setting liên quan đến AI
+
+- **Chia sẻ dịch vụ trang cache** Dụng tắt. Sau khi mở, người dùng của trang web có thể lặp lại bản dịch cùng một văn bản, và máy chủ lưu trữ 90 ngày. Chỉ mở các trang web có thể chia sẻ nội dung. Nhấp vào "Hóa kho lưu trữ dịch vụ chia sẻ" và xác nhận rằng sẽ ngay lập tức xóa tất cả các bản dịch chia sẻ của trang web, và kho lưu trữ cá nhân trong trình duyệt của người dùng vẫn còn. Xem [Dịch web](https://www.sa2web.com/docs/vi/ai/browser#cache).
+- **Setting AI Locator** Tên thuộc tính công khai cần thiết để bổ sung CSS địa phương hoặc kết hợp XPath. Đầu tiên mở ra các chuỗi thuộc tính định vị được xây dựng trong các sợi, sau đó thêm các thuộc tính như `data-section` theo yêu cầu, mỗi dòng được phân chia một hoặc bằng dấu chấm. Có thể ghi được tối đa 64 chữ cái, mỗi chữ cái dài 80 chữ cái. Tên thuộc tính bắt đầu bằng chữ cái hoặc đường dọc, còn lại có thể sử dụng chữ cái, số, đường dọc, điểm, dấu đầu và các ký tự liên kết. Không thể sử dụng `value`  `srcdoc`, hoặc tên bắt đầu với `on`. Các tính năng mới sẽ không tự động được thêm vào mô hình chụp ảnh. Xem [Element Locator](https://www.sa2web.com/docs/vi/ai/agent#locators).
+
+### Làm thế nào để điền vào thuộc tính vị trí
+
+Giả sử danh sách và chi tiết đặt hàng đều có các nút thấm xuất khẩu, khu vực mà các nút trang chi tiết có thuộc tính ổn định `data-section="order-detail"`. Open **Built-in locator attributes** Check the built-in list. Nếu không có thuộc tính này trong danh sách, hãy điền vào hộp nhập ở trên `data-section`. Sau khi lưu và mở lại trang web, xác minh vị trí sẽ phân biệt hai khu vực.
+
+![Thêm vào thuộc tính data-section trong AI Locator và mở danh sách thuộc tính trong](/images/v2/site-config-ai-en.png)
+
+Đơn vị này là tên thuộc tính. Chỉ cần dùng các nút để phù hợp với các vùng chi tiết trong trang Script `[data-section="order-detail"] button` khi sử dụng bộ chọn CSS hoàn chỉnh như vậy.
+
+## Máy chủ đại diện, thời gian và truy cập trang web
+
+Chọn cách proxy sau khi "Enable proxy" được chọn. Chọn `fixed_servers` khi khởi động lần đầu tiên. Chọn cách xóa cài đặt proxy trong biểu mẫu hiện tại, trước khi lưu, hãy xác nhận xem bạn muốn xóa proxy của trang này hay không.
+
+| Cách đại diện | Cách cấu hình |
+| --- | --- |
+| `direct` | Sử dụng trực tiếp. |
+| `system` | Các máy chủ đại diện hệ thống sử dụng trình duyệt để điều hành môi trường. |
+| `auto_detect` | Tự động xác định cấu hình máy chủ đại diện. |
+| `pac_script` | Đền vào URL của chương trình trình duyệt có thể truy cập được trong các ví dụ của chương trình duyệt. |
+| `fixed_servers` | Đấp đầy máy chủ đại diện, ví dụ `http://proxy.example.com:8080`: Hỗ trợ HTTP, HTTPS và SOCKS5. Đơn tên người dùng và mật khẩu khi cần xác nhận, tùy chỉnh để đi vòng qua danh sách các máy chủ đại diện. |
+
+### Sử dụng máy chủ cố định để truy cập vào hệ thống đặt hàng
+
+Giả sử hệ thống đặt hàng yêu cầu truy cập thông qua máy chủ đại diện của công ty, cửa hàng nội bộ `intranet.example.com` cần phải được kết nối trực tiếp.
+
+1. Chọn "Tích hoạt đại diện" và chọn `fixed_servers` - Tôi đang... **Proxy Server** Đơn `http://proxy.example.com:8080` Không cần phải điền vào địa chỉ của PAC trong trường hợp này.
+2. Trong **Bypass List** Điền `intranet.example.com`. Khi các máy chủ đại diện yêu cầu chứng nhận, bạn sẽ điền bằng chứng của máy chủ đại lý riêng biệt trong các trường tên người dùng và mật khẩu.
+3. Bảo quản và truy cập lại vào hệ thống đặt hàng, hoàn thành đăng nhập, truy vấn đặt hàng và tải xuống phụ lục. Kiểm tra tên miền đặt hàng trong nhật ký của máy chủ đại diện, truy cập vào cổng nội bộ và xác nhận nó được kết nối trực tiếp như mong đợi.
+
+![Địa chỉ máy chủ trục trặc cố định, vượt qua danh sách các máy chủ tr trục trêu và các lĩnh vực chứng thực máy chủ trặc trặc độc lập](/images/v2/site-config-proxy-en.png)
+
+Nếu một trang đăng nhập được mở nhưng chờ đợi sau khi gửi, hãy kiểm tra dịch vụ đăng nhập, trang nhảy trở lại và tài nguyên tĩnh có sử dụng tên miền khác không. Từng xác định tên miền này phải được truy cập hoặc liên kết trực tiếp bởi máy chủ đại diện, sau đó điều chỉnh để đi vòng quanh danh sách.
+
+### Thời gian, giao tiếp và truy cập qua các điểm
+
+- **Định hướng thời gian** Hỗ trợ tìm kiếm theo thành phố hoặc khu vực, cũng có thể được đặt lại theo giờ địa phương. Ngày và giờ kiểm tra trang kinh doanh sau khi sửa đổi.
+- **WebRTC** Trong trang web, các mạng lưới giao tiếp webRTC của các trang bị bị tắt được điều khiển và hiển thị các mục danh sách trắng sau khi mở. Các trang web dựa trên các cuộc gọi âm thanh và video nên được thử nghiệm trước. Các loại máy tính có cấu hình cao cấp cho phép WebRTC và Canvas là một lựa chọn khác.
+- **Ẩn các từ nhạy cảm** Hỗ trợ nhập một từ trong mỗi dòng, và sau khi điền vào nút nhấn thêm các từ nhạy cảm. **Đặt danh sách URL bị chặn** Dùng để thêm địa chỉ cần bị chặn. Khi thử nghiệm, kiểm tra các mục tiêu được che chắn và các trang bình thường được giữ lại.
+- **Trang web của bên thứ ba** Đặt các trang web tự động chuyển đổi hoặc tự động thêm địa chỉ. Được sửa đổi để xác minh đăng nhập của bên thứ ba, quyền nhảy lại và liên kết đến cửa sổ mới.
+
+## Cấu trúc cao cấp
+
+Bảng dưới đây liệt kê các giá trị ban đầu của biểu mẫu giao diện quản lý khi không lưu các lĩnh vực tương ứng. Các trang web đã có, hãy đặt theo cài đặt thực tế sau khi tải.
+
+| Cài đặt | Giá trị ban đầu và mô tả |
+| --- | --- |
+| Cửa sổ mới | Tầm mở lời nhắc, vượt quá 20000 millisecond, số cửa sổ lớn nhất là 3. Kiểm tra các cửa sổ nổ và nhảy trở lại khi đăng nhập nhiều cửa sổ. |
+| Tải xuống và tải lên | Các tùy chọn mặc định là "Giới hạn tải xuống". Tối đa kích thước tải lên là 2147483648 bytes ((2 GiB) và thực tế, truyền tải cũng bị hạn chế bởi các trang web và gateway kinh doanh. |
+| Dán | Độ dài văn bản được dán là `2097152` và độ dài file được dán là `20971520`. Kiểm tra văn bản và dán các tài liệu riêng biệt. |
+| Canvas | Bạn có thể chọn WebRTC, True Color hoặc Rich Color. Rich Color mặc định, khoảng cách là 0 millisecond. Không hiển thị các trường khoảng cách khi chọn WebRTC. |
+| Session and Page | Tự mặc định bật các biểu tượng Session Cheat và Cheat URL Change Event Cheat, và tắt các biểu tượng hỗ trợ Cheat trong các hình ảnh Cheat Video. Thiết lập và kiểm tra đăng nhập, truy cập lại và nhảy vào trang sau khi sửa đổi. |
+| Khóa CSP | Dụng tắt. Khởi động các chiến lược bảo mật nội dung của trang web sẽ được thả, chỉ được sử dụng sau khi xác nhận có vấn đề tương thích và đánh giá tác động. |
+
+### Kiểm tra cửa sổ và hạn chế tài liệu
+
+![Các cửa sổ mới trong cấu hình cao cấp đã được vượt thời gian, số cửa sổ tối đa, giới hạn tải xuống, giới hạn upload và paste và Canvas](/images/v2/site-config-advanced-en.png)
+
+- **Nhập vào cửa sổ nổ**. Nhập vào từ trang đặt hàng, xem liệu trang đăng nhập đã được mở cùng lúc hay không, xác nhận và trang chi tiết. Nếu bạn có thể tiếp tục sau khi đóng cửa sổ cũ, hãy ưu tiên kiểm tra số cửa sổ tối đa. Nếu cửa sổ mở nhưng nhảy trở lại mất nhiều thời gian hơn, hãy kiểm tra cài đặt quá thời gian. Trong biểu đồ `20000` mi giây là 20 giây.
+- **Tải lên phụ kiện**. Nếu bạn muốn đặt giới hạn tối đa 10 MiB, hãy điền vào các byte `10485760` trong các thùng kích thước tải lên tối đa. Chuẩn đoán các tài liệu thử nghiệm 9 MiB và 11 MiB, và xác minh các hạn chế của hệ thống kinh doanh và đường cổng.
+- **Cài đặt phụ kiện**. Sau khi tải lên thành công bằng bộ chọn file, bạn sẽ dán cùng một file từ bảng clip. Chỉ khi dán không thành công, kiểm tra độ dài lớn nhất của các tệp được dán. Khi dán chữ dài, hãy kiểm tra độ dài văn bản lớn nhất.
+
+### Ẩn và xóa các điều khiển trang
+
+Ví dụ: để giúp trang đặt hàng ẩn, hãy điền vào URL phù hợp `https://orders.example.com/orders/` trong hộp kiểm ẩn trên trang đặt hàng, và nhập bộ chọn `.help-banner`. Nhấp vào "Thiết thêm bộ chọn" trước, và "Thiếp thêm bộ điều khiển ẩn" sau đó, và cuối cùng lưu lại cấu hình trang web.
+
+Trong biểu đồ dưới đây, `.help-banner` đã được thêm vào danh sách các bộ chọn. Bạn cũng cần phải nhấp vào **Add Hide Control** để xác nhận địa chỉ và bộ chọn sẽ xuất hiện trong danh sách quy tắc dưới đây.
+
+![Các đường lệnh và các chọn bấm hỗ trợ đã được điền, chờ thêm các quy tắc điều khiển ẩn](/images/v2/site-config-hide-en.png)
+
+Sau khi được lưu giữ `https://orders.example.com/orders/123` mở, xác nhận banner đã bị ẩn, chi tiết đặt hàng vẫn có thể hoạt động. Sau đó mở các thư mục khác của cùng một trang web, xác nhận không có sự sai lầm ẩn các yếu tố có cùng tên. Nếu bạn muốn khôi phục banner, xóa các quy tắc tương ứng từ danh sách quy tắc điều khiển ẩn và mở lại trang sau khi lưu lại.
+
+Trang vỏ xóa vỏ điều khiển bằng cách sử dụng các bước cấu hình tương tự, nhưng sẽ loại bỏ các yếu tố phù hợp, có thể ảnh hưởng đến các Script phụ thuộc vào yếu tố đó. Các quyền điều khiển trang chỉ thay đổi trang, và quyền hoạt động kinh doanh vẫn phải được kiểm soát bởi trang web mục tiêu.
+
+## Configuration Script
+
+Các trang cấu hình trang web được sử dụng để thêm một bộ quy tắc Script cho trang web mục tiêu. Mỗi script được thực hiện dựa trên URL và loại script phù hợp khi hệ thống trình duyệt truy cập trang web mục tiêu.
+
+| Trường | Loại | Mô tả |
+| --- | --- | --- |
+| `name` | string | Script name, đề xuất sử dụng các định dạng trang web - sử dụng - phiên bản file, ví dụ như `crm-login-v1`. |
+| `url` | string | Đáp nhập URL. Các chuỗi không có gì sẽ phù hợp với tất cả các địa chỉ, và khuyến cáo môi trường sản xuất được viết càng chính xác càng tốt. |
+| `pageScript` | boolean | Có phải là Script cho trang không? JavaScript được thực hiện trong môi trường trang sau khi khởi động, có thể sử dụng `window.api`. |
+| `sseScript` | boolean | Có phải là SSE/WebSocket Script không? Chỉ hiển thị và hiệu lực khi `pageScript = false`. |
+| `selector` | string | Điều kiện thực hiện trang Script. Sau khi được điền, chỉ có một trang mới thực hiện Script khi trang phù hợp với bộ chọn CSS hoặc XPath. |
+| `content` | string | JavaScript Script Content. Các loại Script khác nhau có giá trị nhập và trở lại khác nhau. |
+
+### Ví dụ: Thêm dấu vào tiêu đề trang đặt hàng
+
+Khi các hệ thống kinh doanh của khách hàng được mở cùng lúc, bạn có thể thêm dấu tiền vào tiêu đề trang đặt hàng để dễ dàng nhận ra cửa sổ. Trước tiên xác nhận trang đặt hàng có chứa `.main-panel`, mở hộp cấu hình cao cấp, tìm hộp cấu hình JavaScript.
+
+1. Đơn tên kịch bản `orders-title-v1` và Đơn URL phù hợp `https://orders.example.com/orders/`.
+2. Chọn "Page script" và selector điền vào `.main-panel`.
+
+```js
+if (!document.title.startsWith('[Orders] ')) {
+  document.title = '[Orders] ' + document.title;
+}
 ```
 
-Cấu hình trang và cấu hình trang nội bộ cung cấp các khả năng cốt lõi tương tự. Cấu hình trang nội bộ thường dùng cho ERP, CRM, hệ thống đơn hàng, backend dữ liệu và các hệ thống intranet khác của doanh nghiệp. Cấu hình trang thường dùng cho trang SaaS, trang kinh doanh bên ngoài hoặc các điểm truy cập web cần kiểm soát thống nhất.
+![Thêm orders-title-v1 vào trang Script, đường lệnh giới hạn và bộ chọn main-panel](/images/v2/site-config-script-en.png)
 
-::: {.callout-note}
-Chương này bao gồm cấu hình hành vi truy cập và chính sách bảo mật, không phải việc thêm trang cơ bản. Để biết luồng trang nội bộ cơ bản, xem Chương 6. Để biết phân quyền, xem Chương 7.
-:::
+3. Nhấp vào các phím trong vùng Script để thêm phím (Add). Kiểm tra tên, địa chỉ phù hợp, loại kịch bản và bộ chọn trong danh sách sau đây. Khi sửa đổi đã có Script, hãy nhấp vào hộp biên tập của trang này và sau đó nhấp vào bộ lưu trữ của khu vực biên tập.
+4. Click vào phần dưới của trang **Save Config**: Lên vào trang chi tiết đơn đặt hàng để xác nhận tiêu đề xuất hiện một lần `[Orders]` và mở các thư mục khác để xác nhận không thay đổi tiêu đề.
 
-## Khác biệt Đối tượng Cấu hình
+![Sau khi thêm Script vào danh sách, nhấp vào Save Config ở dưới cùng của trang](/images/v2/site-config-save-en.png)
 
-Các đối tượng cấu hình dễ nhầm lẫn trong Sa2web chia thành ba loại chính:
+Nếu bạn muốn tạm thời hủy bỏ điều chỉnh này, hãy giữ lại nội dung của Script trước khi xóa script khỏi danh sách và lưu cấu hình. Mở lại tiêu đề xác minh trang đặt hàng.
 
-| Đối tượng cấu hình | Điểm vào | Phạm vi |
-|---|---|---|
-| Cấu hình thể hiện trình duyệt | Quản lý trình duyệt > Danh sách trình duyệt > Cấu hình | Ảnh hưởng kernel, thương hiệu, hệ thống, tham số khởi động, cache và hành vi liên quan phần cứng của một thể hiện trình duyệt |
-| Cấu hình trang | Quản lý trang > Danh sách trang > Cấu hình | Ảnh hưởng hành vi truy cập khi user truy cập trang SaaS hoặc trang bên ngoài |
-| Cấu hình trang nội bộ | Quản lý trang > Danh sách trang nội bộ > Cấu hình | Ảnh hưởng hành vi truy cập khi user truy cập hệ thống nội bộ |
+### PageScript
 
-Cách hiểu đơn giản:
+Khi `pageScript = true`, Script hoạt động như một trang Script, phù hợp để xử lý DOM, biểu mẫu, nhấp chuột, page bounce, cover layer, user data read and page enhancement.
 
-- Cấu hình thể hiện trình duyệt quyết định môi trường trình duyệt nào chạy trang.
-- Cấu hình trang và trang nội bộ quyết định cách truy cập trang đó được kiểm soát.
-- Quyền nhóm quyết định user nào có thể thấy và dùng các điểm vào này.
+Hành vi hoạt động:
 
-## Cấu hình Thể hiện Trình duyệt
+1. Hệ thống trình duyệt truy cập vào trang mục tiêu.
+2. Hệ thống khởi động trong trang và iframe truy cập `window.api`.
+3. Nếu được cấu hình `selector`, chỉ có thể thực hiện Script khi bộ chọn phù hợp với các yếu tố.
+4. Script có thể được sử dụng trực tiếp `api.config`, `api.user`, `api.dom`, `api.utils` và `api.header()`. Full API [API tập lệnh](14-script-api.qmd).
 
-Cấu hình thể hiện trình duyệt chủ yếu đến từ trang cấu hình trong danh sách trình duyệt. Nó không dành cho một URL cụ thể; nó áp dụng cho một thể hiện trình duyệt từ xa cụ thể.
+Ví dụ: chờ các yếu tố xuất hiện để ẩn khu quảng cáo và đọc cấu hình sản phẩm.
 
-| Cài đặt | Mục đích | Khuyến nghị |
-|---|---|---|
-| Phiên bản kernel | Chọn kernel Chromium thực sự chạy | Ưu tiên phiên bản tích hợp, đã xác minh |
-| Hệ điều hành | Đặt loại hệ thống trình bày bởi môi trường trình duyệt | Giữ nhất quán với chiến lược kiểm soát rủi ro của trang mục tiêu |
-| Thương hiệu | Chrome, Edge, Opera, Vivaldi và các thương hiệu trình duyệt khác | Thường chọn Chrome hoặc thương hiệu yêu cầu bởi kinh doanh |
-| Phiên bản thương hiệu | Chọn phiên bản thương hiệu tương ứng | Khớp với phiên bản kernel và tương thích trang mục tiêu |
-| Mô hình di động | Mô phỏng thiết bị di động | Chỉ bật khi trang mục tiêu cần bố cục di động |
-| Múi giờ | Đặt múi giờ môi trường trình duyệt | Khớp với khu vực tài khoản kinh doanh |
+```js
+await api.utils.wait(
+  () => !!api.dom.querySelector(document, '.main-panel'),
+  10000,
+  200
+);
 
-Cài đặt nâng cao cũng có thể điều chỉnh tham số khởi động và cài đặt runtime Chrome.
+const envName = api.config.envName || 'default';
+console.log('current env:', envName);
 
-### Tham số Khởi động
-
-Tham số khởi động được ghi vào tập tham số dùng khi trình duyệt khởi động. Mặc định phổ biến bao gồm:
-
-| Tham số | Mục đích |
-|---|---|
-| `disable-gpu` | Tắt GPU, thường hữu ích như dự phòng tương thích trên máy chủ |
-| `no-sandbox` | Tham số runtime Chromium phổ biến trong môi trường container |
-| `ignore-certificate-errors` | Bỏ qua lỗi chứng chỉ, phù hợp cho test hoặc môi trường chứng chỉ tự ký |
-| `lang` | Chỉ định ngôn ngữ trình duyệt, ví dụ `en-US` |
-| `autoplay-policy` | Kiểm soát chính sách tự động phát media |
-
-::: {.callout-warning}
-Tham số khởi động ảnh hưởng độ ổn định và ranh giới bảo mật của trình duyệt. Trừ khi bạn rõ ràng biết trang mục tiêu hoặc môi trường runtime yêu cầu, đừng tùy ý xóa tham số mặc định hoặc thêm tham số lạ.
-:::
-
-### Cài đặt Runtime Chrome
-
-| Cài đặt | Mục đích |
-|---|---|
-| Thư mục tạm | Vị trí file tạm runtime trình duyệt |
-| Thư mục cache | Vị trí file cache trình duyệt |
-| Kích thước ảnh tối đa | Kiểm soát kích thước tối đa cho chụp hoặc truyền ảnh |
-| Số phần cứng | Mã định danh phần cứng dùng để phân biệt môi trường trình duyệt; chỉ số |
-| Tăng tốc phần cứng | Có bật tăng tốc phần cứng không |
-| Xóa dữ liệu user khi khởi động | Xóa dữ liệu user trình duyệt mỗi lần trình duyệt khởi động |
-
-Nếu trang mục tiêu phụ thuộc mạnh vào trạng thái đăng nhập hoặc cache cục bộ, đừng nhẹ dạ bật **Xóa dữ liệu user khi khởi động**. Nếu bạn quan tâm hơn đến phiên một lần và môi trường sạch, bạn có thể bật nó.
-
-## Cài đặt Cơ bản
-
-Cài đặt cơ bản trên trang cấu hình trang và trang nội bộ kiểm soát trình bày trình duyệt, watermark bảo mật và thông tin hiển thị cho user khi truy cập.
-
-| Cài đặt | Mục đích | Tình huống phổ biến |
-|---|---|---|
-| Bật mô phỏng | Bật mô phỏng thương hiệu trình duyệt hoặc thiết bị di động | Trang mục tiêu hiển thị trang khác nhau theo trình duyệt hoặc loại thiết bị |
-| Mô phỏng thương hiệu trình duyệt | Mô phỏng Chrome, Edge, Opera hoặc Vivaldi | Tương thích trang hoặc yêu cầu kinh doanh cần thương hiệu trình duyệt cố định |
-| Mô hình thiết bị di động | Mô phỏng mẫu điện thoại | Portal admin di động, trang H5 hoặc tính năng chỉ dành cho di động |
-| Ẩn tên tài khoản | Ngăn lộ tên tài khoản trong frontend | Chia sẻ đa tài khoản, truy cập nhà thầu, vận hành hỗ trợ khách hàng |
-| Mã hóa URL | Tránh hiển thị trực tiếp URL gốc thực | Hệ thống nội bộ, portal nhà cung cấp, SaaS nhạy cảm hoặc trang bên ngoài |
-| Watermark hiển thị | Watermark hiển thị trên trang | Nhắc nhở người truy cập và truy vết |
-| Watermark ẩn | Watermark ẩn | Truy vết sau khi ảnh chụp lan truyền |
-| Vô hiệu hóa copy | Giới hạn copy nội dung trang | Thông tin khách hàng, dữ liệu đơn hàng, nội dung hợp đồng |
-| Vô hiệu hóa in | Giới hạn in | Ngăn xuất hàng loạt ra giấy hoặc PDF |
-| Vô hiệu hóa chỉnh sửa | Giới hạn thao tác chỉnh sửa | Truy cập xem và kiểm toán chỉ đọc |
-
-::: {.callout-tip}
-Bật cài đặt bảo mật theo nguyên tắc tối thiểu cần thiết. Ví dụ, nếu bạn chỉ muốn tránh lộ địa chỉ thực, bật mã hóa URL trước. Nếu chia sẻ ảnh chụp cũng là mối quan ngại, thêm watermark. Nếu nội dung bản thân nhạy cảm, cân nhắc vô hiệu hóa copy, in và chỉnh sửa.
-:::
-
-## Cài đặt Proxy
-
-Cài đặt proxy quyết định lưu lượng đi ra đâu khi truy cập trang mục tiêu.
-
-Sau khi bật proxy, bạn có thể chọn:
-
-| Chế độ proxy | Mô tả |
-|---|---|
-| `direct` | Kết nối trực tiếp |
-| `auto_detect` | Tự động phát hiện proxy |
-| `pac_script` | Dùng script PAC |
-| `fixed_servers` | Dùng proxy server cố định |
-| `system` | Dùng proxy hệ thống |
-
-Định dạng proxy server cố định thường là:
-
-```text
-http://host:port
-https://host:port
-socks5://host:port
+const banner = api.dom.querySelector(document, '.ad-banner');
+if (banner) {
+  banner.style.display = 'none';
+}
 ```
 
-Bạn cũng có thể cấu hình:
+### SSE và WebSocket Script
 
-| Cài đặt | Mô tả |
-|---|---|
-| URL script PAC | Dùng trong chế độ `pac_script` |
-| Danh sách bỏ qua proxy | Ví dụ `<local>,<loopback>,192.168.0.0/16,172.16.0.0/12,10.0.0.0/8` |
-| Tên user proxy | Điền khi proxy yêu cầu xác thực |
-| Mật khẩu proxy | Điền khi proxy yêu cầu xác thực |
+Tháo bỏ chọn "Script page" và chọn "SSE/Websocket script". Đưa URL phù hợp đến địa chỉ kết nối của event stream hoặc WebSocket. Động cơ sử dụng quy tắc phù hợp đầu tiên, **Đồng bộ** thực hiện mã điền, có thể đọc `data`, `url` và `type`. Đơn giản chỉ cần điền vào các hàm, không sử dụng `await`.
 
-Trang nội bộ thường không cần proxy internet công khai; chúng phụ thuộc hơn vào khả năng truy cập định tuyến từ nút trình duyệt đến hệ thống intranet. Trang SaaS bên ngoài có thể cần proxy cố định nếu chúng yêu cầu IP ra cụ thể.
+| Tình huống | Dữ liệu được nhận bởi Script | Phục hồi giá trị |
+| --- | --- | --- |
+| SSE | Các đoạn văn `text/event-stream` của dữ liệu tin nhắn hoặc fetch từ EventSource | Trả lại văn bản đã xử lý. Giữ các dấu phân biệt sự kiện để tránh phá vỡ định dạng dòng. |
+| WebSocket được gửi | `type` Để `send`, `data` để gửi dữ liệu | Thả lại giá trị được chuyển cho phương thức gửi gốc, không cần sửa đổi, trả lại `data`. |
+| WebSocket nhận | `type` Đối với `message`, `data` cho thông điệp nhận được | Script đọc tin nhắn, trả lại không thay thế dữ liệu được nhận trên trang. |
 
-## Cài đặt Múi giờ
+Ví dụ, chỉ thay thế văn bản thử nghiệm trong giao diện SSE phù hợp, và các dữ liệu khác sẽ trở lại như trước.
 
-Múi giờ ảnh hưởng môi trường thời gian trình duyệt mà trang mục tiêu thấy và cũng có thể ảnh hưởng hiển thị thời gian và phạm vi dữ liệu kinh doanh mặc định trên một số trang.
-
-Khuyến nghị:
-
-- Nếu không dùng proxy, dùng múi giờ nơi doanh nghiệp đặt.
-- Nếu dùng proxy, dùng múi giờ khu vực IP proxy.
-
-## Cài đặt WebRTC
-
-Cấu hình trang bao gồm hai loại tùy chọn liên quan WebRTC:
-
-| Cài đặt | Mục đích |
-|---|---|
-| Vô hiệu hóa truyền thông WebRTC trên trang | Chặn trang dùng trực tiếp truyền thông WebRTC |
-| Whitelist địa chỉ WebRTC | Cho phép ngoại lệ địa chỉ cụ thể khi WebRTC bị tắt |
-| Bật WebRTC | Cài đặt nâng cao kiểm soát khả năng hiển thị hoặc truyền thông liên quan Sa2web |
-
-Nếu trang mục tiêu không cần âm thanh/video, truyền thông thời gian thực hoặc tính năng WebRTC trình duyệt, tắt WebRTC trang có thể giảm lộ môi trường mạng thực. Nếu trang mục tiêu phụ thuộc vào WebRTC, như họp video, hỗ trợ khách hàng trực tuyến hoặc backend âm thanh/video thời gian thực, đừng tắt WebRTC. Thay vào đó, dùng trang mục tiêu bên trong thể hiện trình duyệt có mạng cô lập.
-
-## Kiểm soát Nội dung Nhạy cảm và URL
-
-Cấu hình trang và trang nội bộ cung cấp ba khả năng kiểm soát trực tiếp.
-
-| Cấu hình | Mục đích | Ví dụ |
-|---|---|---|
-| Ẩn từ khóa nhạy cảm | Ẩn văn bản nhạy cảm xuất hiện trên trang | Số điện thoại khách hàng, token, tên nhà cung cấp |
-| Danh sách chặn URL | Chặn truy cập URL khớp | API xuất, đường dẫn admin nguy hiểm |
-| Trang thứ ba | Cho phép hoặc liên kết địa chỉ trang thứ ba có thể chuyển hướng khi truy cập | Trang đăng nhập, SSO, thanh toán, domain vé |
-
-Ẩn từ khóa nhạy cảm hỗ trợ thêm nhiều dòng, một từ khóa nhạy cảm mỗi dòng. Chặn URL nên bắt đầu từ đường dẫn rủi ro cao như xuất, tải xuống, xóa hàng loạt, cài đặt hệ thống.
-
-::: {.callout-warning}
-Ẩn từ khóa nhạy cảm và kiểm soát ẩn là kiểm soát lớp trang; chúng không thay thế quyền backend. Hoạt động rủi ro cao vẫn nên vô hiệu hóa hoặc gating phê duyệt trong chính hệ thống mục tiêu.
-:::
-
-## Kiểm soát Truy cập Nâng cao
-
-Cấu hình nâng cao kiểm soát cửa sổ, tải xuống, hành vi paste, truyền màn hình và sự kiện thay đổi URL.
-
-| Cài đặt | Xu hướng mặc định | Mô tả |
-|---|---|---|
-| Nhắc cửa sổ mới | Bật | Nhắc user khi trang mục tiêu mở cửa sổ mới |
-| Timeout cửa sổ mới | `20000` ms | Thời gian chờ tạo hoặc phản hồi cửa sổ mới |
-| Số cửa sổ tối đa | `3` | Giới hạn số cửa sổ mở đồng thời |
-| Giới hạn tải xuống | Bật | Kiểm soát tải file từ trang từ xa |
-| Kích thước tải lên tối đa | `2147483648` bytes | Kiểm soát kích thước file tải lên |
-| Độ dài văn bản paste tối đa | `2097152` | Kiểm soát kích thước văn bản paste một lần |
-| Độ dài file paste tối đa | `20971520` | Kiểm soát kích thước file paste |
-| Phương pháp truyền Canvas | `richcolor` | Kiểm soát chế độ truyền màn hình |
-| Khoảng cách Canvas | `0` ms | Khoảng cách làm mới cho chế độ truyền không dùng WebRTC |
-| Chiều rộng/cao Canvas tối đa | Phụ thuộc chế độ truyền | Giới hạn kích thước truyền màn hình |
-| Sự kiện thay đổi URL | Bật | Lắng nghe thay đổi URL trang cho script hoặc chính sách |
-
-Đối với hệ thống nội bộ nhạy cảm, trước tiên giới hạn tải xuống và kiểm soát số cửa sổ tối đa, sau đó nới lỏng kích thước tải lên và paste dựa trên nhu cầu kinh doanh. Đối với hệ thống đồ họa nặng, tập trung test phương pháp truyền Canvas và chất lượng ảnh.
-
-## Header Yêu cầu và Phản hồi
-
-Cấu hình header yêu cầu và header phản hồi chỉ định tên header cần được đọc hoặc xử lý bởi script.
-
-Cách dùng phổ biến:
-
-- Xác định tenant, môi trường hoặc tài khoản bằng header yêu cầu.
-- Xác định kiểu trả về giao diện bằng header phản hồi.
-- Cung cấp ngữ cảnh cho script trang hoặc script giao diện.
-- Gỡ lỗi hành vi trang mục tiêu sau các gateway, hệ thống SSO hoặc CDN khác nhau.
-
-Chỉ điền tên header ở đây, không phải nội dung yêu cầu hoặc phản hồi hoàn chỉnh.
-
-## Kiểm soát Xóa Trang và Ẩn Trang
-
-Quy tắc kiểm soát trang chia thành hai loại:
-
-| Loại | Hiệu quả |
-|---|---|
-| Kiểm soát xóa trang | Xóa phần tử khỏi trang theo URL khớp và XPath/CSS selector |
-| Kiểm soát ẩn trang | Ẩn phần tử theo URL khớp và XPath/CSS selector |
-
-Mỗi quy tắc chứa:
-
-| Trường | Mô tả |
-|---|---|
-| URL khớp | `*` nghĩa là tất cả trang. Xem @sec-matchUrl cho quy tắc URL khớp |
-| Selector | XPath/CSS selector. Có thể thêm nhiều selector. Xem @sec-matchSelector cho quy tắc selector |
-
-Cách dùng phổ biến:
-
-- Xóa nút như **Xuất**, **Tải xuống**, **Xóa**, **Cài đặt hệ thống**.
-- Ẩn giá chi phí, chi phí và trường quyền riêng tư khách hàng.
-- Ẩn khu vực rủi ro cao trên trang URL cụ thể.
-- Cung cấp giao diện đơn giản cho nhà thầu, nhân viên tạm thời và user cộng tác.
-
-Selector có thể trở nên vô hiệu sau khi trang mục tiêu thay đổi. Hãy test lại các quy tắc này sau mỗi lần nâng cấp hệ thống mục tiêu.
-
-## Cấu hình Script
-
-Cấu hình script phù hợp cho xử lý hành vi trang, đăng nhập phức tạp, phản hồi giao diện và nâng cao trang.
-
-Mỗi script chứa:
-
-| Trường | Mô tả |
-|---|---|
-| Tên script | Giúp quản trị viên nhận diện script |
-| URL khớp | Phạm vi URL script có hiệu lực. Xem @sec-matchUrl |
-| Script trang | Chạy trong môi trường trang; phù hợp cho thao tác DOM, xử lý nút, hỗ trợ form và nâng cao trang |
-| Script SSE | Xử lý luồng sự kiện do server gửi |
-| Selector | Script trang có thể kết hợp selector để định vị phần tử chính xác. Xem @sec-matchSelector |
-| Mã JavaScript | Nội dung script để thực thi. Xem @sec-site-customization cho viết script |
-
-Test script trên trang test hoặc tài khoản test trước khi cấp quyền cho nhóm sản xuất. Lỗi script có thể làm trang không dùng được, nên mỗi script nên có tên rõ ràng và phạm vi khớp thực tế nhất có thể.
-
-## Kết hợp Cấu hình Khuyến nghị
-
-Bắt đầu với các kết hợp sau cho các tình huống khác nhau:
-
-| Tình huống | Cấu hình khuyến nghị |
-|---|---|
-| Truy cập chỉ đọc ERP/CRM nội bộ | Mã hóa URL, watermark hiển thị, giới hạn tải xuống, vô hiệu hóa copy, ẩn từ khóa nhạy cảm |
-| Nhà thầu truy cập backend khách hàng | Ẩn tên tài khoản, mã hóa URL, watermark hiển thị, watermark ẩn, kiểm soát xóa trang, ghi âm và phát lại |
-| Sử dụng đa tài khoản SaaS | Proxy cố định, múi giờ, thương hiệu trình duyệt, mô hình thiết bị di động, ẩn tên tài khoản |
-| Backend admin rủi ro cao | Danh sách chặn URL, kiểm soát xóa trang, giới hạn tải xuống, kiểm toán script |
-| Truy cập AI / MCP | Mã hóa URL, ẩn từ khóa nhạy cảm, chặn URL rủi ro cao, kiểm soát ẩn trang, cấp quyền nhóm tối thiểu |
-
-## Quy tắc URL Khớp {#sec-matchUrl}
-
-Khi giá trị là `*`, tất cả URL được khớp. Các quy tắc khác:
-
-1. Nếu bắt đầu bằng `regex:`, nội dung sau dùng làm biểu thức chính quy khớp URL, ví dụ `regex:https\:\/\/www.sa2web.com\/.+`.
-2. Nếu bắt đầu bằng `extract:`, URL khớp bằng sự bằng nhau chính xác, ví dụ `extract:https://www.sa2web.com`.
-3. Nếu bắt đầu bằng `script:`, biểu thức JavaScript dùng để khớp URL. Script có biến tên `url`; khi kết quả script là `true`, nó khớp. Ví dụ: `script:url.endsWith('pricing')`.
-4. Nếu không áp dụng các điều kiện trên, URL khớp bằng tiền tố, ví dụ `https://www.sa2web.com/my`.
-
-## Selector XPath/CSS {#sec-matchSelector}
-
-Selector XPath/CSS được nhắc đến trong hướng dẫn này là định dạng selector thống nhất được thiết kế để giảm tham số truyền. Nó mở rộng selector thông thường với các quy tắc sau:
-
-Định dạng:
-
-```text
-(xpath:)?<xpath/css selector><:p<number>>?
+```js
+if (type === 'send' || type === 'message' || typeof data !== 'string') {
+  return data;
+}
+return data.replace('old text', 'new text');
 ```
 
-Nếu bắt đầu bằng `xpath:`, đó là quy tắc XPath. Ngược lại là CSS selector. Phần `:p<number>` tùy chọn nghĩa là tìm kiếm ngược từ phần tử mục tiêu theo số cấp tổ tiên đó.
+### Giao diện thông thường chặn Script
 
-Ví dụ:
+Khi `pageScript = false` và `sseScript = false`, Script được sử dụng để chặn phản ứng giao diện thông thường. Hệ thống sử dụng các mã lệnh chặn thông thường để kết hợp URL giao diện đầu tiên.
 
-```text
-// xpath selector
-xpath://body[contains(text(),sa2web)]:p1
-// css selector
-.article
-.article:p1
+Các hình thức thực hiện kịch bản:
+
+```js
+async (data, api, url, window, log) => {
+  // content Nội dung kịch bản được điền vào
+}
 ```
 
-## Khuyến nghị Quy trình Cấu hình
+| Nhập | Loại | Mô tả |
+| --- | --- | --- |
+| `data` | string | Cơ thể phản ứng nguyên thủy. |
+| `api` | object | Script API, cấu trúc xem [API tập lệnh](14-script-api.qmd): |
+| `url` | string | URL giao diện đang bị chặn. |
+| `window` | object | Các đối tượng có chứa `windowUrl`, `responseHeaders` và `responseCode` không thể sử dụng nó để điều khiển DOM trang. |
+| `log` | object | Script log tool. Tránh ghi nhận bằng chứng hoặc chính thức kinh doanh. |
 
-1. Xác nhận trang mục tiêu mở bình thường.
-2. Cấu hình cài đặt môi trường truy cập như proxy, múi giờ và mô phỏng trình duyệt.
-3. Bật chính sách hiển thị như mã hóa URL, watermark và ẩn tên tài khoản.
-4. Thêm từ khóa nhạy cảm, chặn URL, kiểm soát trang và script.
-5. Xác minh qua frontend với user test hoặc Agent test.
-6. Sau xác nhận, cấp quyền nhóm sản xuất.
+Giá trị trở lại phải là chuỗi body mới đáp ứng.
 
-## Danh sách Kiểm tra Chấp nhận
+Ví dụ: Tải lại phản ứng giao diện JSON.
 
-- [ ] Trang mục tiêu hoặc trang nội bộ mở bình thường.
-- [ ] Proxy, múi giờ và mô phỏng trình duyệt khớp yêu cầu tài khoản kinh doanh.
-- [ ] Mã hóa URL, watermark và ẩn tên tài khoản hoạt động như kỳ vọng.
-- [ ] Hạn chế như vô hiệu hóa copy, in, chỉnh sửa không chặn luồng kinh doanh bắt buộc.
-- [ ] Từ khóa nhạy cảm và chặn URL khớp nội dung rủi ro cao.
-- [ ] Kiểm soát ẩn/xóa trang hoạt động trên trang mục tiêu.
-- [ ] Script chỉ có hiệu lực trên URL kỳ vọng.
-- [ ] Cấp quyền nhóm giới hạn cho user hoặc Agent cần nó.
+```js
+const obj = JSON.parse(data);
+obj.debug = true;
+obj.fromScript = url.includes('/api/');
+return JSON.stringify(obj);
+```
+
+### Đáp lại quy tắc URL
+
+`url` Các trường hỗ trợ các quy tắc sau:
+
+| Viết | Mô tả | Ví dụ |
+| --- | --- | --- |
+| `*` | Đáp nhập toàn bộ URL | `*` |
+| `regex:<EXPRESSION>` | Sử dụng biểu hiện chính xác để phù hợp URL | `regex:/api/chat` |
+| `exact:<URL>` | Đáp lại chính xác URL hoàn chỉnh | `exact:https://example.com/api/user` |
+| `script:<EXPRESSION>` | Cần dùng URL hiện tại như là biến `url` để thực hiện biểu thức | `script:url.includes('/api/')` |
+| Dòng thông thường | Đánh giá URL mục tiêu có bắt đầu từ chuỗi này hay không | `https://example.com/api/` |
+
+Cố gắng sử dụng các đường dẫn chính xác hoặc ổn định các đường dẫn để làm giảm nguy cơ ảnh hưởng đến các trang và giao diện không liên quan.
+
+### Đầu yêu cầu và đầu phản ứng
+
+Các đầu yêu cầu và đầu phản ứng trong cấu hình trang web được sử dụng để ghi lại các tiêu đề được chỉ định, và các trangScript có thể đọc qua `api.header()`. Các tham số đầy đủ xem [API tập lệnh](14-script-api.qmd):
+
+Sử dụng các bước:
+
+1. Thêm tên đầu yêu cầu cần ghi lại vào tiêu đề yêu cầu của con người, ví dụ như `accept-language`:
+2. Thêm tên đầu câu trả lời cần được ghi lại vào tiêu đề phản ứng của cục, ví dụ như `content-type`:
+3. Bảo quản cấu hình và truy cập trang web mục tiêu thông qua hệ thống trình duyệt.
+4. Đọc trong trang Script.
+
+```js
+const language = await api.header('accept-language', true);
+const contentType = await api.header('content-type', false);
+```
+
+Chú ý:
+
+- Tên Header sẽ chuyển thành chữ viết nhỏ khi đọc.
+- Chỉ có các header được cấu hình và thực sự được duyệt qua hệ thống trình duyệt mới có thể đọc được.
+- Đầu phản ứng có thể là một bộ chuỗi, vàScript nên phù hợp với các bộ và giá trị không.
+
+### Ngữ pháp máy chọn
+
+Chọn thư và Chọn kiểm soát trang hỗ trợ CSS và XPath.
+
+| Viết | Mô tả |
+| --- | --- |
+| `.button.primary` | CSS Selector. |
+| `xpath://div[@id="app"]` | XPath Selector. |
+| `.dialog:p` | Trả lại các nguyên tố cha của các yếu tố phù hợp. |
+| `.dialog:p2` | Trở lại các nguyên tố bậc cha ở cấp hai trên các nguyên tố phù hợp. |
+| `.header:bottom` | Các phương pháp bao gồm các lớp giới hạn là lấy các mục tiêu dưới giới hạn. |
+| `.sidebar:right` | Trong phương pháp phủ sóng đường biên giới, lấy đường biên bên phải của các yếu tố mục tiêu. |
+
+## Xuất khẩu Plugin
+
+Nhấp vào "Export Plugin" ở trên cùng của trang, điền tên, phiên bản và các tùy chọn để tải xuống `Name_VERSION.json`. • Xuất nội dung từ các biểu mẫu hiện tại, bao gồm tên đầu yêu cầu và tên đầu trả lời, danh sách các trang web bên thứ ba, kịch bản, ẩn và xóa các điều khiển, từ nhạy và URL bịtấm.
+
+Ví dụ, sau khi thêm các quy tắc ẩn và tiêu đềScript vào danh sách trên trang đặt hàng, hãy điền tên `orders-ui`, phiên bản `1.0.0` và ghi trong các lưu ý cho cả hai mục đích. Sau khi nhấp vào nút Thích dẫn phần mềm, tên của file được tải xuống là `orders-ui_1.0.0.json`.
+
+![Xuất khẩu các lệnh-ui, điền vào phiên bản 1.0.0 và sử dụng](/images/v2/site-config-export-en.png)
+
+Xuất cả tất cả các lệnh và quy tắc kiểm soát trên trang web hiện tại trước khi xác minh. Các nội dung chưa được thêm vào danh sách trong hộp chỉnh sửa sẽ không được xuất khẩu theo plugin. Sau khi xuất khẩu, nếu cần phải thực hiện thay đổi trên trang web hiện tại, vẫn cần lưu trữ cấu hình trang web.
+
+Các file xuất không bao gồm tất cả các thiết lập trang web như máy chủ đại diện, vùng thời gian, trình duyệt mô phỏng. Kiểm tra các script và từ nhạy cảm trước khi phân phối, xác định không có dữ liệu không nên chia sẻ. Cách cài đặt và quản lý xem [Tập lệnh và plugin](13-site-customization.qmd).
+
+## Xác minh và khắc phục lỗi
+
+| Hiện tượng | Cách kiểm tra |
+| --- | --- |
+| Đưa ra tính năng vị trí không hiệu quả khi lưu | Kiểm tra số lượng thuộc tính, độ dài và giữ tên. Bạn có thể điền tên thuộc tính mà không cần phải điền vào bộ chọn CSS hoàn chỉnh. |
+| Không có quyền kiểm soát sau khi lưu hoặc không có Script | Quay lại vào trang cấu hình, xác nhận quy tắc đã được thêm vào danh sách. Kiểm tra URL thực tế, loại script và bộ chọn, sau đó mở lại trang web. |
+| Chỉ có một số người dùng trên cùng một trang web gặp vấn đề | So sánh phân loại tài khoản, tài khoản hoặc cấu hình Workspace. Việc chặn quảng cáo cũng kiểm tra xem người dùng có bao gồm các giá trị mặc định của trang web không. |
+| Không thể nhảy sau khi đăng nhập | Kiểm tra các máy chủ đại diện vượt qua danh sách, chặn quảng cáo ngoại lệ, chặn URL, trang web của bên thứ ba và thiết lập cửa sổ mới. |
+| Giao diện hoặc dòng sự kiện cho thấy bất thường | Kiểm tra xem nhiều quy tắc có phù hợp với địa chỉ tương tự không. Các giao diện thông thường phải trả lại chuỗi phản ứng đầy đủ, và SSE cần giữ định dạng dòng sự kiện. |

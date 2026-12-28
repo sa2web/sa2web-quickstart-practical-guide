@@ -1,35 +1,127 @@
-# FAQ and Troubleshooting
+# Troubleshooting
 
-## Admin Console Cannot Open
+Record the access time, entry point, user, instance and last successful action. Remove login links, tokens and business data from logs before sharing them.
+
+## Goal
+
+Provide regular maintenance instructions, health check methods and typical problem check paths after deployment.
+
+## Common commands
+
+Go to the actual deployment directory. The following examples are for Linux and WSL2 default installs, and macOS will change the first line to `cd ~/sa || exit 1`:
 
 ```bash
-docker compose ps
-docker compose logs --tail 200
+cd /opt/sa || exit 1
+docker compose ps -a
+docker compose logs --tail 200 sa-app
 ```
 
-Check the domain, ports 80/443, certificates, and application logs.
+[Keeping up with the logs, updating the city database and maintaining downtime](https://www.sa2web.com/docs/en/operations/maintenance) · [Data directory](https://www.sa2web.com/docs/en/operations/storage) · [Restore the backup](23-operations.qmd)
 
-## Users Cannot See SaaS Sites
+## Health check
 
-Check in order: site status -> user group -> SaaS site authorization -> account type.
+| Check the object | Command or input | Normal results |
+| --- | --- | --- |
+| Container status | `docker compose ps` | Key services for running/up |
+| Applied health | `https://<APP_DOMAIN>/status/health` | Return `{"status":1,"msg":"ok"}` and do [User component checks](23-operations.qmd) |
+| Management interface | `/admin/login` | Open the login page |
+| Front end of user | `/app/login` | Open the login page |
+| HTTPS | Browser addresses | Certificate valid or compliant with the Internet self-signing strategy |
+| Recycle resources | `/__replay__/...` | Enterprise resources can be loaded |
 
-## Users Cannot See Workspaces
+## Typical problems
 
-Check workspace authorization in the group.
+| Symptom | Possible reasons | Handling suggestions |
+| --- | --- | --- |
+| Can't find the collection media or old attachments | Changes in storage or upload | Checked [Location of files](https://www.sa2web.com/docs/en/operations/storage) and [Old version migration](https://www.sa2web.com/docs/en/operations/upgrade#legacy) |
+| A feature missing after logging in | Version, Role or User Group not matched | Contrast [Features and versions](https://www.sa2web.com/docs/en/features) And [Authorized source](07-users-permissions.qmd) |
+| Page not open | Domain name not resolved, port not opened, Caddy not started | Check DNS, 80/443, firewall and container logs |
+| Access to streams, public network headers slow or multiple windows simultaneously | Frp tunnels are unpacked, public network exits are clogged or underground bandwidth is available | [Check frp and public TCP transmissions](https://www.sa2web.com/docs/en/operations/troubleshooting#tcp-tuning) |
+| Administrator can't log in | Password errors, initialization not completed, browser cache | Verify the current administrator credentials, check the installation information when you first log in, and check the application log |
+| Users cannot see the website | Unlicensed user groups, website downloadability, classification without website | Check the authorization and status of SaaS websites for user groups |
+| Users cannot see Workspace | User group not authorized Workspace | Adding permissions in the user group Workspace management |
+| No isolated instances found in cloud browsing | Lack of cloud browsing permissions or instance permissions | Checked [User group authorization and user access](https://www.sa2web.com/docs/en/admin/isolated-network#access) |
+| WebAgents are not available, page steps are queued up or targets are suspended | AI gateways down, lack of authorization, browser unreadiness, insufficient numbers or budget | By [WebAgents Check steps](https://www.sa2web.com/docs/en/ai/webagents#troubleshooting) Verified |
+| Isolation instances fail to start, domain names cannot be parsed or exported | TUN not ready, DNS inaccessible, proxy server authentication failure or hit-line rules | Verify the network card, routing and two-level proxy server logs according to [Steps to isolate network failures](https://www.sa2web.com/docs/en/admin/isolated-network#troubleshooting) |
+| Unusual access to the site | Account classification, scripts, changes to target site policies | Check the site configuration, account classification configuration and script matching URL |
+| Automatic certificate fails | Domain names that do not refer to public IP or port | Confirm domain name resolution and 80/443 entry rules |
+| Recycling not available | Unopened recording, session indexing or archiving resources not available | First check [Record range and date of access](10-record-replay.qmd), then check if ClickHouse's `packet_info`, Garage object storage and `/__replay__/` request was successful |
 
-## Inner Site Cannot Open
+## The first screen is slow or WebSocket Carton
 
-1. First confirm that the target URL is reachable from the network where the Sa2web Browser node is located, then check DNS, routes, firewall, and ACL.
-2. Check inner site authorization in the group.
+When running according to [Local deployment schemes](https://www.sa2web.com/docs/en/install/topologies#local-stack) the page data is transmitted from the local frpc to the public frps and then from the public internet gateway to the browser. Check if the on-site broadcast bandwidth is full. The following two optimizations have not been able to increase the bandwidth limit of the lines.
 
-## MCP Cannot Connect
+Open two windows on the same network, one with a large page loaded and the other continuously clicking and scrolling. Record the time of the first screen, response delays in another window and WebSocket re-connections. Only one item is adjusted each time, and three times repeated under the same caching conditions, compared to the time-consuming average and the number of repetitions.
 
-Check Node.js, `@sa2web/mcp`, Playwright, `SA2_LOGIN_URL`, clientId/clientSecret, Agent permissions, and HTTPS.
+### When multiple windows are simultaneously mapped, the TCP multicast duplication of the test to close frp
 
-## Passkey Fails
+frpc allows multiple proxy servers to share a TCP connection when connecting to frps via TCP. The loss of the re-package could keep other connections waiting. Closing duplication can reduce this impact, but increases the cost of building connections and the use of file descriptors, leaving a single WebSocket with only one connection.
 
-Check the target domain, HTTPS trust, browser origin, Passkey binding state, and target-site compatibility first.
+The public Internet server is pre-backuped `frps.toml` and all connected to it `frpc.toml`: [Service end](https://gofrp.org/zh-cn/docs/reference/server-configures/) and [Client](https://gofrp.org/zh-cn/docs/reference/client-configures/) must be consistent. Add or modify this row before the first header of each file (e.g. `[[proxies]]`).
 
-Official documentation:
+```toml
+transport.tcpMux = false
+```
 
-- https://www.sa2web.com/docs/en/operations/troubleshooting
+When a table is already `[transport]` set directly within the table `tcpMux = false` to avoid being redefined. Installation directory verification configuration at both ends.
+
+```bash
+# Public network server
+./frps verify -c frps.toml
+
+# Every customer
+./frpc verify -c frpc.toml
+```
+
+Reboot disconnects existing channels. Restart frps during maintenance, restart all frpc, and confirm that the proxy server is back on again. If the connection fails or the delay is raised, restore both end backups and restart in the same order.
+
+### Test BBR + fq when the public Internet server sends data to the browser slowly
+
+Operations on the TCP data directly to the browser **Open network Linux host**. When input is reversed by the Caddy proxy server, select to run the Caddy host on the public network. [BBR](https://github.com/google/bbr/blob/master/Documentation/bbr-quick-start.md) Broadband and back-to-back delay adjustment of the transmission rate, [fq](https://man7.org/linux/man-pages/man8/tc-fq.8.html) flow-based packing adjustment of packs. These system defaults will also affect other services on the same machine. No need to run on a local Mac.
+
+First record the current values and export queues. In the example `eth0` please change the actual public network export card.
+
+```bash
+sysctl net.ipv4.tcp_congestion_control net.core.default_qdisc
+sysctl net.ipv4.tcp_available_congestion_control
+tc qdisc show dev eth0
+```
+
+If there is no `bbr` in the list of available, run `sudo modprobe tcp_bbr` and check again. Skip this when not available. Provisional changes to the default value after confirmation of support.
+
+```bash
+sudo sysctl -w net.core.default_qdisc=fq
+sudo sysctl -w net.ipv4.tcp_congestion_control=bbr
+```
+
+Reopen the page and check the actual connections and queues during transmission. If the HTTPS port is changed, please replace it. `443`.
+
+```bash
+ss -tin '( sport = :443 )'
+tc qdisc show dev eth0
+```
+
+- [TCP clogged control](https://docs.kernel.org/networking/ip-sysctl.html) The default value for new connections. Check whether the corresponding connection is displayed `bbr`. The monitoring suffix for other algorithms that have been connected or designated may still use the original algorithm.
+- [Default queue](https://docs.kernel.org/admin-guide/sysctl/net.html#default-qdisc) The changes will not replace the existing queue. Check if the display `qdisc fq` is shown, see the sub-coordinates below `mq` for the multi-row network card. `fq_codel` and `fq` Different. If the queue is unchanged, the effects of BBR can only be assessed temporarily. When a queue needs to be switched, it can be reset during maintenance while maintaining the host, retaining the existing custom speed limit rules.
+
+**Sustainability**. The required settings will be written in `/etc/sysctl.d/99-sa2web-network.conf` and the files have been pre-backuped. Execute `sudo sysctl -p /etc/sysctl.d/99-sa2web-network.conf` Check the load results.
+
+```ini
+net.core.default_qdisc = fq
+net.ipv4.tcp_congestion_control = bbr
+```
+
+**Back to Back**. Revocate the current written configuration and execute the values in the above two `sysctl -w` commands after the original value of the record is replaced. Reconnect and check the export queue. If the grid card queue has been switched, restore the original queue and check it during maintenance.
+
+## In-app chat issues
+
+- [No chat bubbles or search for user input](https://www.sa2web.com/docs/en/chat/admin#permissions)
+- [Chat repeatedly, attachments failed, calls failed](https://www.sa2web.com/docs/en/chat/notifications#troubleshooting)
+- [The lock screen does not receive notification or cannot open Web Push](https://www.sa2web.com/docs/en/chat/notifications#deploy)
+
+## Proposed changes
+
+- Record the old configuration before modifying the website's Script, plugins, proxy server or Workspace.
+- The major version upgrades pre-backup `$INSTALL_PATH/volumes`  `$INSTALL_PATH/logs`, and database data.
+- Before the external distribution collaboration link, the user must open up the entire test using the unprivileged test.
+- After the script is enabled on the production site, business staff should be arranged to sign in and accept key pages.

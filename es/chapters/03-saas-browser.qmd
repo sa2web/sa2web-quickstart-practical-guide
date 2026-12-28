@@ -1,0 +1,249 @@
+# Dar acceso a los pedidos al equipo de soporte
+
+Dar acceso a `alice` al servicio al cliente → Pedidos desde el portal de usuario y pedirle que busque un pedido específico. Entonces, inicie como `bob`, quien no tiene permiso, y compruebe si puede ver la misma entrada. Deja la actualización automática, los proxies y los espacios de trabajo no configurados por ahora.
+
+## Averigüe quién se inscribió y dónde.
+
+Los administradores están asignando recursos al Panel de Control. Los empleados utilizan el `alice` Log en Sa2web. El sitio web de la orden identifica la cuenta de negocio en función de la sesión de inicio de sesión guardada en el sistema del navegador. Para facilitar la comparación, este capítulo nombra la cuenta de negocio y sus registros de control de gestión como `support01`, sin contraseñas asociadas.
+
+| Objetos | Ejemplo | Propósito |
+| --- | --- | --- |
+| Clasificación del sitio web | Servicio al cliente | Ayuda a los usuarios a encontrar el sistema de pedidos en el extremo delantero |
+| Sitio | Las órdenes | Guarde la dirección de negocio `https://orders.example.com/` y el mismo sitio web sólo necesita [Regístrese una vez.](https://www.sa2web.com/docs/es/admin/sites) |
+| Clasificación de cuentas | Nombre `support`, etiqueta "Servicio al cliente" | Decide qué enlaces de acceso se proporcionan a los usuarios para el grupo de cuentas y qué objetos se seleccionan al autorizar el grupo de usuarios |
+| Cuenta de navegador web | `support01` | Sitio web relacionados, clasificación de cuentas y ejemplos de navegadores. Los administradores inician sesión desde este registro en el sitio web de la empresa y completan el registro |
+| Ejemplos de navegadores | `orders01` | Ejecutar el sistema de pedidos y mantener el estado de inicio de sesión en el entorno |
+| Grupo de usuarios | El primero es el "Apoyo" | Decidir qué plataformas pueden utilizar el portal de servicio al cliente |
+
+## Preparando dos empleados y un navegador
+
+1. En "Gestión del navegador → Lista del navegador", confirme que `orders01` está funcionando. Cuando no existan instancias disponibles, complete el ejercicio de arranque para [Capítulo 2](02-cloud-browser.qmd).
+2. Añadir `alice` y `bob` respectivamente a la "Gestión de usuarios → Lista de usuarios". Rellenar las casillas de correo de prueba, contraseñas, seleccionar "Habilitar" y guardar.
+3. Ingrese la lista de grupos de usuarios → Gestión de grupos de usuarios, haga clic en Agregar grupo de usuarios, cree `Support` (Grupo de servicio al cliente). Haga clic en el "Usuario" en el grupo, seleccione `alice` y guarde. Reabrir la lista de miembros, confirmando que `bob` no ha sido añadido.
+
+![Nombre del grupo de soporte utilizado para crear un grupo de clientes](/images/v2/groups-add-en.png)
+
+Prepare un sitio web de prueba al que pueda accederse repetidamente. Si utiliza la página de práctica con el libro, asegúrese de que el sistema de navegador puede acceder al sitio web de acuerdo con las instrucciones proporcionadas. La página de práctica verifica los resultados de entrada y consulta, y la autenticación de los registros y sesiones requiere una verificación adicional en el sitio de prueba habilitado para iniciar sesión.
+
+## Crear una clasificación y sitio web
+
+Los administradores deben administrar la lista de páginas web y páginas web para la lista de permisos de menú. Si no puede encontrar la entrada, por favor revise el [Role y permisos de los administradores](https://www.sa2web.com/docs/es/admin/users#admins-and-roles). No se requiere que las instancias de navegador estén vinculadas a un sitio web o que se requiera una contraseña de cuenta de empresa para registrarse.
+
+Por ejemplo, utilice el sistema de pedidos: en inglés, los bocetos `Customer Service` el ranking correspondiente del servicio al cliente, `Orders` el sitio web correspondiente del ranking del sistema de pedidos. Ejemplo de cambio de nombre de dominio a dirección de negocio real.
+
+### Paso 1: Creación o reutilización de una clasificación
+
+Ingrese el **Gestión de sitios → Clasificación de sitios**. Si ya existe una categoría de servicio al cliente, puede clasificarse directamente como [Añadir un sitio web](https://www.sa2web.com/docs/es/admin/sites#add-site). Una sola categoría puede albergar múltiples sitios web, como sistemas de pedidos, sistemas de pedidos y consultas de devoluciones.
+
+![Lista de administradores de clasificación de sitios web, clasificación del servicio al cliente antes de la financiación, edición y eliminación de operaciones a la derecha](/images/v2/sites-catesite-en.png)
+
+Haga clic en el botón de la esquina superior derecha para añadir el botón de categoría (Añadir categoría), complete los siguientes dos elementos y envíe.
+
+| Campo de trabajo | Ejemplo | Qué entrar |
+| --- | --- | --- |
+| Nombre de la categoría | `Customer Service` | Se requiere, no puede renombrarse con las clasificaciones existentes. Se recomienda utilizar nombres de empresas reconocibles por el usuario |
+| Un tipo | `10` | El pequeño número está en la primera fila, y el tiempo libre se ahorra por `0`. 10/20/30 con inserción de reserva |
+
+![Clasificación agregada de servicio al cliente con un valor de clasificación de 10](/images/v2/sites-addcatesite-en.png)
+
+Enviar la lista y devolverla para confirmar el nombre y el orden de la clasificación. Por ejemplo, para poner el servicio postventa entre el servicio al cliente en el puesto 10 y el financiero en el puesto 20, puede clasificarse como 15. Cuando cambie el orden, haga clic en la pluma del lado derecho de la clasificación.
+
+**La clasificación de los sitios web es diferente de la clasificación de las cuentas SaaS.** El servicio al cliente se utiliza para sitios web de clasificación. El servidor de servicio al cliente sólo puede leer las configuraciones para distinguir las cuentas comerciales en el sistema de pedidos, configurado en [Sitio de servicios de SaaS](https://www.sa2web.com/docs/es/admin/saas). La creación de una clasificación de sitios web por sí sola no otorga derechos de acceso.
+
+### Paso 2: Registre su entrada en el sitio web
+
+1. Ingrese el número **Gestión de sitios → Lista de sitios** y busque por nombre de sitio web o nombre de dominio para confirmar si el mismo sitio ya está disponible. Editación directa o configuración de acceso cuando se graba.
+2. Haga clic en Agregar sitio, complete el nombre del sitio web y la dirección completa, y seleccione la categoría que va a crear a continuación.
+3. La primera vez que accede a ella, puede dejar dos campos de actualización en blanco, manteniendo la "Separación de cuentas de escritorio móvil" sin seleccionar. Haga clic en "Enviar" y vuelva a la lista de sitios web para verificar los resultados.
+
+![Añadir el sitio web del sistema de pedidos, rellenar la dirección de la puerta de entrada y seleccionar la clasificación del servicio al cliente, actualizar las configuraciones y mantenerlas vacías](/images/v2/sites-addsites-en.png)
+
+| Campo de trabajo | Ejemplos o sugerencias | Cosas que debes tener cuidado |
+| --- | --- | --- |
+| Nombre | `Orders` | Es necesario. El mismo nombre no puede usarse repetidamente, ni una nueva categoría puede ser renombrada |
+| URL | `https://orders.example.com/` | Requerido, las direcciones no pueden duplicarse con los sitios web existentes. Rellenar las direcciones estables que los usuarios pueden usar cada vez que se conectan, y mantener los puertos y rutas necesarias para los negocios |
+| Categoría | `Customer Service` | - Eso depende de ti. Si la lista de descargas carece de una nueva clasificación, confirme que la clasificación se ha guardado y vuelva a abrir la ventana Agregar |
+| Logotipo | Haga clic en el botón para subir la imagen | Es opcional. Se recomienda utilizar una imagen cuadrada de 100 × 100 píxeles para comprobar la vista previa después de subir |
+| Introducción | Pedidos de consulta y estado de entrega | Es opcional. Explicar el uso del sitio web y distinguir entre sistemas que están cerca de nombres |
+
+No guardar el número URL de un solo boleto de entrada, firma temporal o credencial de reunión como entrada. Si se pasa a la página de detalles de un pedido después de iniciar sesión, se recomienda volver a abrir la página de inicio de la empresa y confirmar que la dirección puede ser reutilizada y luego registrarse de nuevo.
+
+### Paso 3: Compruebe la lista de sitios
+
+![Lista de sitios web que muestran la clasificación de los pedidos, la dirección, el intervalo de actualización y el estado de separación de la cuenta de escritorio móvil](/images/v2/sites-sites-en.png)
+
+El cuadro de búsqueda admite la búsqueda por nombre o dirección, sin ninguna diferencia de tamaño. La entrada `orders.example.com` es la ubicación del sitio de muestra. Haga clic en el botón para restablecer el botón para eliminar las condiciones del filtro.
+
+Verifique la clasificación, el nombre y la dirección. El intervalo de actualización en el ejemplo se muestra como una línea corta, y la separación de la cuenta de escritorio móvil se muestra como No. **Los enlaces de direcciones en la lista se abrirán directamente en la nueva página de etiquetas**. Para verificar la autorización del grupo de usuarios, el entorno del navegador y la identidad de la empresa, acceder desde la entrada principal del usuario real.
+
+## Dar al sitio una cuenta de cliente
+
+Necesitas crear una lista de sitios SaaS y un inicio de sesión SaaS. Primero, crea una clasificación de cuentas y añada un registro de cuentas de navegador a esa clasificación.
+
+### Gestionar la clasificación de cuentas
+
+1. Ir a **Gestión de sitios → Lista de sitios SaaS** y hacer clic en el enlace de la pestaña de clasificación de cuentas en la parte superior de la página.
+2. Para encontrar el sitio objetivo por el nombre del sitio web o URL, haga clic en la pestaña de clasificación de la cuenta de administrador del banco.
+3. Rellenar un nombre y una etiqueta para cada línea. El nombre ([[`name`]) solo se usa en letras y números y no se puede repetir en el mismo sitio web. La etiqueta ((`label` ) se utiliza para mostrar al usuario final del frente.
+4. Por ejemplo, añadir `support` y pegar la capa de servicio al cliente. La lista de sitios web SaaS se guarda y devuelve.
+
+![La página de clasificación de la cuenta de administrador, donde se encuentra el sistema de pedidos, tiene clasificadores de cuenta de administrador y configuración de clasificador de cuenta dos botones](/images/v2/saas-types-en.png)
+
+Dos botones adyacentes en la página web. Haga clic en **Gestionar las categorías de cuentas** para agregar etiquetas de eliminación o modificación. El lado derecho **Configuración de la categoría de cuenta** se utiliza para ajustar las configuraciones ya clasificadas. Seleccione el primero al crear la clasificación.
+
+![Ordenes Editar la ventana de clasificación de cuentas, rellenar soporte a la izquierda y el soporte de etiquetas de la parte frontal a la derecha](/images/v2/saas-type-en.png)
+
+En la lista de los salvos después de los cheques `support:Support`. El prefijo a la izquierda es el nombre de clasificación, y a la derecha es la etiqueta de visualización. Cuando se agrega una cuenta de navegador, la casilla desplegable muestra la etiqueta. Si la etiqueta está cercana, consulte el nombre y el sitio web correspondiente aquí.
+
+::: {.callout-warning}
+**Compruebe las referencias antes de cambiar la clasificación**
+
+Sólo cambie el nombre y la etiqueta cuando cambie el texto. El cambio de nombre se suprimirá y se realizará el nuevo proceso de clasificación en consecuencia. El sistema se negará a eliminar el contenido colaborativo o la cuenta del navegador de la página web cuando todavía se refiera a la clasificación original. La eliminación exitosa de la categoría también elimina los registros de autorización de grupo de usuarios y de asignación de cuentas de usuario correspondientes.
+:::
+
+### Añadir una cuenta y iniciar sesión en el sitio web de la empresa
+
+Añadir Cuenta en la esquina superior derecha de la caja en **Gestión de sitios → Lista de sitios SaaS**. Rellenar cuatro elementos de arriba a abajo y hacer clic en Enviar. Este formulario no requiere la contraseña del sitio web de la empresa.
+
+![En Orders, seleccione el navegador orders01 y la categoría Support. Escriba support01 como nombre de cuenta](/images/v2/saas-add-en.png)
+
+| Campo de trabajo | Valor de ejemplo | Metodos de selección |
+| --- | --- | --- |
+| Seleccione el navegador | `192.0.2.10/orders01` | Instancias de confirmación basadas en la dirección de la máquina y el navegador ID, especialmente atención a múltiples navegadores en la misma máquina |
+| Seleccione el sitio | `Orders` | Verificar al mismo tiempo el nombre y la dirección del sitio web para evitar una selección errónea del entorno de ensayo |
+| Seleccione la categoría de cuenta | `Support` | El sitio se clasifica como una categoría sólo después de que el sitio se seleccione. Reverificar la clasificación después de cambiar el sitio |
+| Nombre de cuenta | `support01` | Se recomienda que sea coherente con la identidad empresarial, fácil de buscar y comunicarse. Nombre de cuenta no utilizado para rellenar automáticamente los formularios de registro en el sitio web de la empresa |
+
+#### El primer inicio de sesión completado
+
+Al utilizar una página de práctica basada en libros, simplemente haga clic en la página "inscribirse" del panel de control de administrador para abrir la página y consultar manualmente A100.
+
+1. Vuelve a la lista, busca por nombre de cuenta `support01`. La nueva grabación es que la banda se ha retirado. Después de verificar la dirección del sitio web, el navegador ID y la clasificación de la cuenta, haga clic en la flecha verde en la columna de operaciones para iniciar sesión.
+2. Ingrese al sistema de pedidos en un navegador abierto y complete la verificación requerida por el sitio web de la empresa. Abrir un menú de perfil o cuenta, verificar el nombre de usuario real, las organizaciones afiliadas y los permisos de servicio al cliente.
+3. Vuelve al estado de verificación de la interfaz de administrador. Para actualizar la etiqueta, haga clic en el botón Editor de lápiz, seleccione el botón Ingresado y envíe. Una vez más, abra el inicio de sesión desde la puerta de inicio de sesión, confirmando que la sesión sigue siendo válida.
+
+![La lista SaaS muestra support01 con estado Logged In, navegador orders01 y categoría support](/images/v2/saas-list-en.png)
+
+::: {.callout-tip}
+**Distinguir las etiquetas de estado, las sesiones reales y los permisos de acceso**
+
+Modificar el menú de inicio de sesión o salida de sesión solo actualiza las etiquetas de interfaz de administración. Para salir de un sitio web de negocios, ejecuta la operación de salida del sitio web en el navegador correspondiente. Para dejar de proporcionar acceso a un grupo de usuarios, modifique la autorización SaaS para ese grupo. Si el sitio web está habilitado [Renovado a tiempo](https://www.sa2web.com/docs/es/admin/sites#refresh), confirme que la cuenta está marcada como una cuenta de inicio de sesión y que las instancias están funcionando.
+:::
+
+### Autorizado por clasificación de cuentas
+
+1. El número de usuarios que ingresaron **Clasificación de la lista → Clasificación de las listas** fue de sólo `alice` entre los "usuarios" de `Support`.
+2. Haga clic en el sitio web de SaaS del grupo. Se muestran las diferentes ramas de clasificación de cuentas del mismo sitio web. Verifique el nombre del sitio web, la dirección y la clasificación de la cuenta seleccionando la línea "Servicio al cliente" en el sistema de pedidos y guardándola.
+3. Usando el extremo delantero del inicio de sesión `alice`, abra el "Sistema de pedidos" de la categoría "Servicio al cliente" para verificar el estado de inicio de sesión real. Cuando necesite abrir la entrada de sólo lectura al mismo tiempo, prepare la cuenta para la categoría "sólo lectura" y luego autorice la cuenta correspondiente.
+
+![El equipo de atención al cliente selecciona la línea de soporte para pedidos solamente, y la línea de lectura solo no se selecciona](/images/v2/saas-group-en.png)
+
+Las direcciones de los dos enlaces de acceso de la tabla anterior son exactamente las mismas, con la distinción en la última columna, "Clasificación de cuentas". La luz azul indica que se ha seleccionado.
+
+**Guardar por página cuando se cambia entre páginas.** El cuadro de selección completo en el encabezado sólo cambia el estado seleccionado de la página actual. Envíe la selección de página actual y la clasificación no seleccionada cuando se guarde. Antes de cambiar el código de la página, buscar otros sitios web o volver a filtrar, guarde los cambios en la página actual y luego vuelva a introducir la confirmación.
+
+Otros permisos funcionales, servidores proxy y espacio de trabajo deben establecerse por separado en [Gestión del grupo](07-users-permissions.qmd). Para el acceso temporal a través del enlace, véase [Gestión de la colaboración](04-collaboration.qmd):
+
+## Confirmar los resultados de dos sesiones
+
+Abrir `https://<APP_DOMAIN>/app/login` desde el perfil del navegador independiente y cambiar la ubicación al nombre o dirección de dominio real. El administrador hace clic directamente en la dirección de la lista de sitios para omitir la entrada de usuario que se verifica principalmente.
+
+| ¿Quién viene a hacerlo? | Operaciones | Lo que hay que ver en el éxito |
+|---|---|---|
+| - ¿Qué quieres decir? | Introduzca "Servicio al cliente", abra el sistema de pedidos y ingrese el número del formulario de prueba después de la consulta. | La página de práctica regresa a la solicitud de devolución A100, con el estado entregado. |
+| - ¿Qué quieres decir? | Cerrar ventanas de negocios y volver a entrar a través de la puerta | El sitio real todavía muestra la identidad esperada. Si desea iniciar sesión, compruebe la sesión de los registros de cuentas del panel de control de administradores. |
+| Bob, ¿ qué es eso ? | Ingrese a otro perfil de navegador nativo | No puedes ver esta entrada de invitados. Si puedes verlo, echa un vistazo a las otras categorías de Bob y las categorías de autorización. |
+
+Si ambos no pueden ver la entrada, vuelva a abrir las dos tablas de miembros del grupo y autorización SaaS, buscando `alice` y `support` respectivamente. Si puede ver la entrada pero no puede entrar, compruebe el estado de `orders01` y el enlace de `support01`. Dos controles separados de si el aluminio correspondiente es elegible para el aluminio y de qué aluminio medioambiental se utiliza después de la introducción del aluminio.
+
+Es un buen lugar para empezar. [Enlaces de colaboración](04-collaboration.qmd) Lo siguiente explica por qué el mismo empleado puede seguir teniendo acceso a la cuenta original después de que se haya añadido la cuenta o cambiado la configuración.
+
+## Cómo asignan las cuentas los usuarios cuando abren un sitio web
+
+Cuando un usuario ordinario accede a un navegador desde una entrada SaaS y no se especifica, el sistema busca la cuenta asignada a ese usuario en la categoría de cuenta autorizada. Cuando no se encuentran los registros originales de la cuenta, el sistema intentará buscar por el nombre de la cuenta guardada. Cuando todavía no pueda encontrarlo, seleccione una cuenta de la categoría y guarde la relación de distribución, con acceso priorizado para replicación posterior.
+
+**Las cuentas de la misma categoría pueden ser compartidas por varios usuarios.** Por ejemplo, cuando un servidor de servicio al cliente se clasifica como una sola cuenta, varios usuarios autorizados pueden acceder al sistema de pedidos utilizando esa cuenta. Cuando se requieren permisos de negocio para ser aislados, las cuentas con diferentes permisos se colocan en diferentes categorías y se autorizan por separado. La nueva cuenta no redistribuirá automáticamente a los usuarios.
+
+### Ejemplo: Dos cuentas de la misma categoría
+
+Supongamos que Alice, miembro del equipo de atención al cliente, es asignada a `support01` cuando visita por primera vez. Más tarde, los administradores agregaron la misma categoría. `support02`.
+
+| Acción | Resultado esperado |
+| --- | --- |
+| Alice vuelve a abrir la página después de que se cierra | Uso continuo mientras la asignación original sigue siendo válida `support01` |
+| Los nuevos miembros abren la entrada al restaurante Jiajing por primera vez | Puede utilizarse `support01` o puede utilizarse `support02` sin garantizar una distribución rotativa |
+| El administrador sólo marcará `support01` como un registro de salida | La distribución original todavía puede ser señalada. La página vista por el usuario depende del estado de inicio de sesión real |
+| Los registros originales de cuentas han sido eliminados y no hay cuentas de reemplazo con el mismo nombre | La próxima vez que visite, trate de seleccionar entre las cuentas restantes de esta categoría. Si no hay una cuenta en la categoría, la solicitud no estará disponible |
+
+Por lo tanto, las cuentas de la misma categoría deben tener privilegios comerciales cercanos y rangos de datos. No se puede esperar que un nombre de cuenta que contenga sólo lectores se asigne a los lectores solamente.
+
+## Clasificación y contabilidad de cuentas
+
+| Qué hacer | Entradas y notas de funcionamiento |
+| --- | --- |
+| Configuración por separado para una cuenta específica | En la lista de sitios web SaaS → Gestionar la pestaña de clasificación de cuentas, encuentra la página web, haga clic en la pestaña de configuración para la clasificación de cuentas y seleccione Modificar y guardar después de que se haya realizado la clasificación. |
+| Configurar servidores proxy, palabras sensibles o scripts para una sola cuenta | Haga clic en la pestaña de la pestaña de configuración Java en la lista de sitios web de Java SaaS y guarde la configuración después de la modificación. |
+| Ver el proceso de uso de la cuenta | Abierto en la configuración de cuenta [Grabación y reproducción](10-record-replay.qmd) y guardado. Vuelve a la lista y haz clic en el icono de juego verde de la cuenta para ver la sesión. |
+| Reemplazar el navegador | Haga clic en el botón de edición, seleccione nuevas instancias y guardelas. La sesión de inicio de sesión del navegador original no se migrará, así que por favor vuelva a verificar el estado de inicio de sesión en la nueva instancia. Las ventanas de edición no pueden cambiar el sitio web o la clasificación de la cuenta. |
+| Eliminar los datos de la cuenta | Confirmar que se está ejecutando la instancia correspondiente, verificar la cuenta y el navegador ID, notificar al usuario relevante del trabajo guardado y hacer clic en el icono de rasguño para eliminar los datos. La operación no es revocable y es posible que deba registrarse de nuevo después de su finalización. |
+
+### Cambiar el navegador de la cuenta
+
+Por ejemplo, la instancia original `orders01` está a punto de ser descontinuada y requiere que `support01` se vuelva a vincular a `orders02`. En primer lugar, confirme que las nuevas instancias pueden acceder al sistema de pedidos y organizar para que las personas que ya usan la cuenta para guardar el trabajo.
+
+1. Busque en `support01` y grabe el navegador original ID, la clasificación del sitio web y la cuenta, y haga clic en el botón de edición.
+2. Seleccione desde el menú del navegador `orders02`. El siguiente diagrama cambia el estado a " LED " a " LAD " para marcar el nuevo entorno que aún se está verificando. Envíe después de que se salve el nombre de la cuenta.
+3. Vuelve a la lista, comprueba que el navegador ID está actualizado. La nueva instancia se utiliza para completar el registro de negocios y verificar la identidad y actualizar las etiquetas de estado.
+4. El usuario que haya accedido previamente a esta entrada reabre la cuenta para confirmar que ha ingresado a la cuenta comercial prevista. Si se utiliza la misma cuenta para el contenido de la colaboración, verifique simultáneamente la entrada de colaboración.
+
+![Al asociar support01 a orders02, un aviso indica que la sesión no se transfiere al nuevo navegador](/images/v2/saas-edit-en.png)
+
+### Eliminar, borrar datos y restaurar permisos
+
+| Propósito | Operaciones que se realizarán |
+| --- | --- |
+| Un trabajador está en coma. | Verificar los permisos necesarios para verificar las relaciones de membresía de sus grupos de usuarios y las nuevas posiciones para evitar afectar a otros miembros de las cuentas compartidas |
+| Un grupo ya no necesita información de servicio al cliente | Eliminar la selección de las categorías correspondientes y guardarlas en el grupo "Sitio web de SaaS" para verificar si los miembros están autorizados por otros grupos |
+| Despejar los datos del navegador de las cuentas especificadas | Uso de caucho de goma roja. Reverifique la sesión después de la limpieza, ingrese según sea necesario. No lo utilice para cancelar permisos |
+| Eliminar los registros de cuentas no utilizados | El uso de la lata de basura roja. En primer lugar, confirme si existen cuentas disponibles en esta categoría y qué estado de negocio puede introducir el usuario afectado a continuación. |
+
+El botón `</>` en la columna Operaciones se utiliza para "administrar API personalizado" para ver el nombre de la cuenta API, el camino de la página, el tiempo de espera y el estado habilitado. El acceso SaaS normal no requiere configurar API personalizado.
+
+## Actualización en tiempo real y separación de cuentas móviles y de escritorio
+
+Haga clic en el lápiz amarillo a la derecha del sitio web para abrir la página de edición. La siguiente tabla muestra dos configuraciones separadas. El sistema de pedidos requiere un acceso regular a la página de visión general, al tiempo que requiere login móvil y de escritorio, respectivamente.
+
+![Editar el sitio web, actualizar 30 minutos de distancia, actualizar la dirección en el panel de control y seleccionar Separación de cuentas de escritorio móvil](/images/v2/sites-edit-en.png)
+
+### Cómo rellenar las configuraciones de actualización
+
+- **Refrena el URL** Es una página visitada regularmente en la interfaz de administrador, que es diferente de la página de inicio donde los usuarios acceden al sitio. Seleccione una página segura y de lectura única, de acceso reaccesible, después de iniciar sesión, como `https://orders.example.com/dashboard` : Evite utilizar las direcciones para iniciar sesión, enviar pedidos o modificar datos.
+- **Intervalos de actualización (minutos)** Entablar el número entero positivo, por ejemplo `30`. La interfaz de administración se calcula en 20 minutos cuando el URL se actualiza pero no se llena en intervalos. La tarea se verifica una vez al minuto y se añade una pequeña cantidad de latencia aleatoria a la siguiente ejecución, con tiempos de acceso reales probablemente un poco tarde.
+- **No se actualice a tiempo** El tiempo de limpieza actualiza URLs y los ahorra. Solo el espaciamiento claro puede ejecutarse por defecto. No ajuste el intervalo a 0 o negativo.
+
+Las mismas configuraciones de actualización de sitios web se utilizarán para las cuentas SaaS y Workspace calificadas. Antes de modificar la nueva dirección, compruebe que ambas entradas son accesibles.
+
+| Modo de acceso | Verifique antes de actualizar |
+| --- | --- |
+| Sitio de servicios de SaaS | La cuenta del navegador está marcada como un navegador conectado, y la instancia del navegador vinculado está ejecutada |
+| Espacios de trabajo | Espacio de trabajo habilitado, la instancia del navegador está atada, y la instancia todavía existe y está disponible |
+
+No se garantiza el acceso oportuno para garantizar que el estado de inicio de sesión de un sitio web de negocios siga siendo válido. Si la dirección de actualización ya ha saltado a la página de inicio de sesión, primero se debe verificar la reunión de la cuenta de negocio y la estrategia de inicio de sesión del sitio web y luego decidir si se debe ajustar el intervalo de actualización.
+
+### Cuándo separar las cuentas móviles y de escritorio
+
+Cuando un sitio web de la empresa solicite que un dispositivo móvil y un escritorio mantengan el estado de inicio de sesión, seleccione "Cuenta de escritorio móvil separada" y guárdate. El usuario abre entonces el mismo enlace de acceso comercial desde su computadora y teléfono móvil, respectivamente, para verificar la identidad de inicio de sesión real, los permisos de página y si volver a iniciar sesión. Si sólo desea ajustar la visualización de la página, primero puede ver las configuraciones relevantes en [Configuración del sitio](12-sites-inner-sites-config.qmd).
+
+## Preguntas frecuentes
+
+| Síndrome | Pasos para solucionar problemas |
+| --- | --- |
+| No hay búsqueda de sitios web o cuentas | Busca por nombre o dirección del sitio web, búsqueda por nombre de cuenta en la lista de sitios web SaaS. Utilice la palabra clave correspondiente después de cambiar la página. |
+| No puede eliminar o cambiar el nombre de la clasificación de la cuenta | Compruebe el número [Contenido de la colaboración](04-collaboration.qmd) y las cuentas del navegador en esta categoría. Sólo se puede cambiar el nombre original cuando se muestra la parte delantera del texto. |
+| No hay clasificación de cuentas disponible al sumar cuentas | Confirmar el sitio web correcto y guardar la categoría para el sitio en la lista de sitios web SaaS → Gestionar la clasificación de cuentas. |
+| El administrador ve la cuenta pero no hay botón de inicio de sesión | Compruebe si el rol de administrador tiene permisos de inicio de sesión SaaS independientes. |
+| Los usuarios no pueden ver la entrada | Compruebe los miembros del grupo de usuarios y las líneas de autorización, especialmente para verificar la clasificación de la cuenta con el mismo nombre. |
+| No está disponible para la clasificación de cuentas | Compruebe si hay cuentas en esta categoría, si todavía hay instâncias de un navegador que está vinculado, y confirme que se pueden iniciar instâncias. |
+| Abierto y todavía requiere inicio de sesión | Compruebe si se ha reemplazado el navegador, se han eliminado los datos, se habilitado la separación de la cuenta de escritorio móvil o se han expirado las sesiones del sitio web de negocios. Reverifique el inicio de sesión y la entrada de sesión de la cuenta correspondiente. |
+| Usuario ID después de abrir no se espera | Primero verifique la etiqueta de entrada y la autorización de grupo de usuarios, luego verifique la autenticidad de los registros reales en cada navegador de esta categoría. No juzgues por el nombre de tu cuenta de interfaz de administrador. |
+| No puedo encontrar el icono de juego verde | Verifique si se ha abierto la configuración de cuenta para registrar la reutilización y el almacenamiento. Las flechas verdes se utilizan para iniciar sesión, en lugar de tocar botones. |

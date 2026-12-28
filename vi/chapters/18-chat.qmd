@@ -1,0 +1,164 @@
+# Bật trò chuyện và thông báo trên thiết bị
+
+Đặt khách hàng và quản lý sử dụng một tài khoản thử nghiệm. Trước khi xác minh hai bên có thể gửi tin nhắn cho nhau, sau đó kiểm tra các thiết bị nhắc nhở một trong hai bên rời khỏi trang hiện tại.
+
+Khi mở đầu tiên, bạn sẽ kiểm tra cuộc trò chuyện riêng tư bằng hai tài khoản thử nghiệm, sau đó bạn sẽ có thể configure, cộng tác, tiếp nhận và thông báo theo nhu cầu thực tế. Các cuộc trò chuyện trên mạng thông thường không cần thiết bị đẩy hoặc dịch vụ AI.
+
+| Làm việc | Nơi bắt đầu | Làm thế nào để xác nhận |
+| --- | --- | --- |
+| Cho phép nhân viên liên lạc với đồng nghiệp | [Danh sách người dùng → chỉnh sửa trò chuyện](https://www.sa2web.com/docs/vi/chat/admin#permissions) | Tìm tài khoản thử nghiệm và gửi tin nhắn |
+| Chỉ giới hạn những người có thể liên lạc với các nhân viên AI bên ngoài | [Danh sách các đại lý → Hàm giao tiếp cộng tác](https://www.sa2web.com/docs/vi/chat/admin#agent-chat) | Định hướng được cho phép và người nhận mặc định phù hợp với quy định |
+| Cho phép người tham quan cộng tác liên lạc trực tiếp với người tiếp nhận | [Liên kết hợp tác → Cố gắng chào đón tin nhắn](https://www.sa2web.com/docs/vi/chat/admin#guests) | Nhận được một cuộc trò chuyện riêng tư có thể trả lời khi lần đầu tiên vào |
+| Điều chỉnh kích thước phụ kiện, thời hạn rút và giữ | [Setting → Chat Configuration](https://www.sa2web.com/docs/vi/chat/admin#policy) | Tạo lại trang để xác minh giá trị lưu và xác minh tài khoản thử nghiệm |
+| Giao thức toàn trang hoặc chào đón người dùng mới | [Thông tin hệ thống và thông tin chào đón](https://www.sa2web.com/docs/vi/chat/admin#announcements) | Các ứng dụng sẽ thấy nội dung trong hộp tin chỉ đọc của hệ thống tin nhắn |
+
+## Open Chat để mở tài khoản
+
+Sử dụng giao diện quản lý đăng nhập tài khoản có quyền quản lý menu tương ứng. Tài khoản có thể sử dụng trò chuyện hay không, có thể quản lý cấu hình trò chuyện trên nền tảng, được phép và kiểm soát bởi trò chuyện [Quyền quản lý vai trò](07-users-permissions.qmd) tương ứng.
+
+| Đối tượng | Cấp nhập hoạt động | Cách thiết lập |
+| --- | --- | --- |
+| Người dùng thông thường, người dùng đã có cộng tác | Quản lý người dùng → Danh sách người dùng | Nhấp vào hộp chat trong hàng điều khiển, mở "Tập chat" và chọn "Tạo chat", chọn "Cả phép chat tìm kiếm người dùng" và lưu |
+| Quản trị viên | User Management → Danh sách quản trị viên | Nhấp vào chat bubble, mở chat. Có thể có một lần nữa được cấp phép để hiển thị thông tin khách hàng của người khác |
+| Agent | Danh sách các đại lý | Nhấp vào nút Chat Status để chuyển đổi trạng thái mở trên các đường tương ứng. Chuyển đổi tính năng người dùng và nhóm cho phép giao tiếp |
+| Người dùng cộng tác được tạo ra bằng liên kết | Quản lý nội dung hợp tác → Danh sách liên kết hợp tác hoặc siêu liên kết hợp đồng | Định hướng trò chuyện, tìm kiếm và tin nhắn chào đón riêng tư khi tạo liên kết |
+
+### Ví dụ: Alice liên hệ với Sam
+
+1. Chuẩn bị hai tài khoản thông thường đã được kích hoạt `alice` và `sam`: Trong **Quản lý người dùng → Danh sách người dùng** tìm `alice`, nhấp vào hộp thoại trong hàng hoạt động, kiểm tra tên người dùng trong tiêu đề cửa sổ nổ.
+2. Chọn **Tham gia cuộc trò chuyện** (Enable chat) và **Cho phép hộp trò chuyện tìm người dùng** (Allow user search in chat) và nhấp vào **Bảo tồn** (Save).
+3. Mở `sam` vào "Tạo cuộc trò chuyện" và chỉ cần chọn "Tạo cuộc nói chuyện" và lưu nó.
+
+![Tài khoản thông thường của Alice cho phép trò chuyện, đã mở trò chuyện và tìm kiếm người dùng](/images/v2/admin-chat-users-en.png)
+
+Các hàng trong danh sách người dùng **Trạng thái trò chuyện** cho thấy kết quả ủy quyền. Không gian trống cho thấy không mở, bong bóng cho thấy đã mở, thêm kính mở rộng cho thấy cho phép tìm kiếm người dùng. Trong khi tải hoặc xuất hiện lỗi, trạng thái hiện tại chưa được xác nhận, mở hộp chỉnh sửa và sửa đổi sau khi tải lại.
+
+Tấm chat cho phép hộp tìm kiếm người dùng Tấm kiểm soát tài khoản có thể tìm kiếm người khác không. Sau khi đóng cửa, bạn vẫn có thể tìm kiếm, mở các cuộc họp và nhận tin nhắn. Việc đối tác có thể tìm kiếm tài khoản này cũng phụ thuộc vào quyền hạn, trạng thái tài khoản và phạm vi giao tiếp của đối tác.
+
+### Tự động nói chuyện với hai tài khoản
+
+Đăng nhập trong hai trình duyệt hoặc cấu hình trình duyệt độc lập để tránh thay đổi tài khoản và thay thế phiên đăng nhập tương tự.
+
+| Thao tác | Kết quả mong đợi |
+| --- | --- |
+| Alice mở trò chuyện, sử dụng con chuột tìm kiếm người dùng tìm kiếm `sam` và gửi con chuột để xác nhận đã nhận được tin nhắn thử nghiệm con chuột | Sam nhận được một cuộc trò chuyện riêng tư, mở ra và thấy người gửi và nội dung hoàn chỉnh |
+| Sam trả lời trong buổi họp trước rằng con mẹ đã nhận được con mẹ | Alice nhận được câu trả lời. Sam không cần phải tìm Alice trước |
+| Sam đã mở lại cửa sổ trò chuyện sau khi đóng cửa, tìm kiếm đã có buổi họp | Tôi vẫn có thể tìm thấy những cuộc trò chuyện riêng tư mới đây. Nếu bạn cần tìm kiếm người dùng khác, hãy cho Sam mở tìm kiếm người sử dụng |
+
+Nếu hai bên đã có cuộc họp, hãy tìm một tài khoản thử nghiệm chưa được liên lạc để xác minh tìm kiếm của người dùng. Nhận mục nhập cụ thể xem [Trò chuyện và gọi điện](https://www.sa2web.com/docs/vi/chat/usage#first-contact).
+
+### Thông tin khách hàng trong cuộc trò chuyện
+
+Trong **User Management → Danh sách quản trị viên** Nhấp vào bàn tán của người quản lý mục tiêu. Phần thứ hai trong cửa sổ mà người quản trị xuất hiện là **hiển thị thông tin khách hàng của người khác** (Show peer client information). `support-alex` trong biểu đồ đã mở chat và chưa được cấp quyền xem. Chỉ có người quản lý cần kiểm tra các vấn đề kết nối mới được khuyến cáo chọn loại này.
+
+![Các cửa sổ quyền trò chuyện của người quản trị, mở trò chuyện và hiển thị thông tin khách hàng của người khác có thể được chọn riêng biệt](/images/v2/admin-chat-admins-en.png)
+
+Người quản trị đã mở trò chuyện và được cấp phép bổ sung có thể mở hộp thông tin bên phải của cuộc trò chuyện riêng để xem địa chỉ IP, User-Agent, ngôn ngữ, giờ và thời gian cập nhật gần đây nhất của người khác. Các thiết bị khác nhau được đăng nhập theo cập nhật gần đây nhất. Các ngôn ngữ, thời gian và thông tin trong trình duyệt được cung cấp bởi khách hàng chỉ để tham khảo.
+
+Quyền này độc lập với chủ sở hữu nhóm. Các nút chat chat thông thường chỉ hiển thị tên người dùng và tên người dùng. Khi người khác không kết nối các bản ghi, con số thông tin sẽ cho thấy không có thông tin.
+
+### Set up the recipient for Agent
+
+Agent ở đây là [Người dùng của AI Agent](https://www.sa2web.com/docs/vi/admin/users#agent), được sử dụng để đăng nhập khách hàng bên ngoài. Nhân viên sử dụng AI AI agent trong trình duyệt, theo danh tính của người đăng nhập hiện tại.
+
+1. Tìm tài khoản mục tiêu, kiểm tra trạng thái Chat, và nhấp vào nút trạng thái khi không mở ở **User Management → Danh sách Agent**.
+2. Nhìn vào **Hoạt động cộng tác** (Communication). Chọn "user" hoặc "group" để tìm kiếm và chọn mục tiêu. Chứng minh tên và số trong **Mục tiêu được cho phép**, tối đa 200 tùy chọn. ** Khi danh sách trống, Agent không thể gửi tin nhắn. **
+3. Những người nhận được thông báo mặc định, chấp thuận mặc định và hỗ trợ nhân tạo mặc định được xác định trong danh sách. Các mục tiêu không cần thiết được giữ lại không đặt mục tiêu mặc định. Nhấp vào Save, mở lại xác nhận.
+
+![Đặt giao tiếp cộng tác với Agent, thông báo cho đội hỗ trợ, chấp thuận và hỗ trợ nhân tạo cho Alex Chen](/images/v2/admin-chat-agent-en.png)
+
+Các thông báo hàng ngày được gửi đến `Support team` nhóm, phê duyệt và hỗ trợ nhân tạo được gửi đến `Alex Chen` trên biểu đồ. Mục tiêu mặc định chỉ quyết định ai được chuyển tin nhắn, không cấp quyền phê duyệt hoặc quyền truy cập trình duyệt. Khi gửi tin nhắn cho nhóm, Agent phải là thành viên có hiệu lực và không bị cấm nói. Nếu danh sách cho thấy mục tiêu không thể sử dụng, hãy kiểm tra trạng thái của tài khoản hoặc nhóm và chọn lại.
+
+## Lần đầu tiên gửi tin nhắn
+
+1. Nhập vào Sa2web trang đầu tiên của người dùng, click chat bubble. Trong hệ thống trình duyệt có lối vào trò chuyện, bạn cũng có thể nhấp vào các bong bóng bên cạnh địa chỉ.
+2. Kiểm tra tài khoản đăng nhập trong hộp tiêu đề. Sau khi chọn cuộc họp, giữa các tiêu đề sẽ hiển thị tên hoặc tên nhóm của người khác và số người.
+3. Bạn có thể chọn một cuộc họp với một bài viết của mình, gửi cho mình một tin nhắn hoặc một tài liệu để xác nhận việc nhập, tải lên và tải xuống là bình thường.
+4. Chuyển vào cuộc họp của đồng nghiệp, nhập văn bản, nhấn **Enter** hoặc nhấp vào biểu tượng gửi. Theo **Shift + Enter** Chuyển đường. Một chữ cái tối đa là 2.000 ký tự.
+
+Trong biểu đồ dưới đây, góc trên bên trái `sam-Chat` cho thấy tài khoản đăng ký hiện tại, ở giữa phía trên **Alice Chen** là người nhận. Dòng màu xanh bên trái cho thấy cuộc họp đang diễn ra, **Support team** và số đỏ bên cạnh cho thấy nhóm còn hai tin nhắn chưa được đọc.
+
+![Phiên bản tiếng Anh của cửa sổ trò chuyện, bên trái chọn Alice Chen, bên phải cho thấy các công cụ đầu vào riêng tư và dưới cùng về vật liệu A100 được trả về](/images/v2/usage-main-en.png)
+
+| Khu vực cửa sổ | Hoạt động thường xuyên |
+| --- | --- |
+| góc bên trái | Mở hoặc mở cửa hội nghị, thiết lập [Thông báo hệ thống của thiết bị hiện tại](https://www.sa2web.com/docs/vi/chat/notifications) |
+| Trên danh sách họp | Tạo nhóm trò chuyện, tìm kiếm các cuộc họp đã có, tìm kiếm người dùng |
+| Trên dialog area | Đưa ra cuộc gọi bằng giọng nói hoặc video, xem chi tiết cuộc họp, đặt dịch, tìm hồ sơ trò chuyện và phụ kiện |
+| Trên hộp nhập | Đưa vào biểu hiện, gửi hình ảnh hoặc phụ kiện, ghi âm giọng nói. Các nút chuyển đổi và dịch ngữ cũng được hiển thị khi có thể |
+
+**Gửi cho bản thân một tin nhắn thử nghiệm trước.** Chọn phiên có **(Me)** và nhập hộp đựng vật liệu được trả về của Vinyl A100, chuyển đổi theo **Shift + Enter** và nhập hộp số đặt hàng và hộp đựng ảnh của hàng hóa. Sau khi gửi, bạn sẽ thấy một tin nhắn được chia thành hai dòng. Một lần nữa, hãy kiểm tra người nhận trước khi chuyển sang cuộc họp của đồng nghiệp.
+
+Nếu chỉ thấy một dòng tin nhắn của hệ thống tin nhắn đọc-chỉ, hãy kiểm tra cho người quản lý [Tài khoản Chat](https://www.sa2web.com/docs/vi/chat/admin#permissions). Khi không mở trò chuyện và không có tin nhắn hệ thống hiệu quả hoặc tin nhắn chào đón, trang đầu sẽ không hiển thị bong bóng.
+
+Khi trang web mở, bạn muốn nghe tin nhắn mới, kiểm tra tiếng nói trò chuyện. Nếu bạn muốn được nhắc nhở khi cắt vào giao diện quản lý, màn hình khóa hoặc tắt trang thẻ, bạn cần phải mở thông báo hệ thống trên mỗi thiết bị. Nếu không mở thông báo, bạn vẫn có thể mở các thư gửi và xem các ghi chép chưa được đọc.
+
+## Xem trung tâm thông báo
+
+Nhấp vào trang đầu tiên của người dùng để mở cửa của Trung tâm thông báo của người dùng. Bạn có thể xem thông báo kinh doanh tại đây. Để tìm các cuộc trò chuyện cá nhân hoặc tin nhắn nhóm của đồng nghiệp, hãy mở [Cuộc trò chuyện](https://www.sa2web.com/docs/vi/chat/usage). Ngay cả khi thiết bị hiện tại không mở thông báo hệ thống, bạn có thể xem các hồ sơ trên trang web.
+
+1. Chọn " chỉ hiển thị không đọc" để xem thông báo không đọc ở các điểm màu xanh. Khi cần truy cập lại danh sách, nhấp vào nút tươi mới bên phải.
+2. Nhấp vào tiêu đề để xem chi tiết, hệ thống sẽ đánh dấu thông báo này là đã đọc. Nếu bạn muốn xử lý một vài trong số đó, hãy mở từng đoạn. Các thông báo được đánh dấu là những thông báo chưa được đọc của trung tâm thông báo, và sẽ không xóa các bài chưa được đọc trong cuộc trò chuyện.
+
+![Các nút không đọc, lọc và làm mới của Trung tâm thông báo tiếng Anh](/images/v2/notifications-inbox-en.png)
+
+Ví dụ, khi mở thông báo cập nhật thư viện dịch vụ khách hàng, bạn có thể xác nhận hướng dẫn về việc trả lại mới này bằng chữ chính thức. Khi thông báo về trang mục tiêu, hãy nhấp vào nút mở trang liên quan và tiếp tục xem. Nếu liên kết đã hết hạn hoặc tài khoản hiện tại không có quyền truy cập, vui lòng liên hệ với nhà phát hành để xác nhận.
+
+![Nhóm thư dịch vụ khách hàng cập nhật thông báo chính thức và các trang liên quan](/images/v2/notifications-detail-en.png)
+
+Sau khi quay lại danh sách, thông báo mới được đọc có thể không bao giờ đọc danh sách.
+
+## Tiếng động và âm thanh tĩnh
+
+Các trình duyệt có thể chặn các gợi ý trước khi hoạt động lần đầu tiên. Nhấp vào trang trước, nếu biểu tượng âm thanh xuất hiện trong hộp thoại tiêu đề, nhấp vào hộp thoại để kích hoạt hộp thoại gợi ý.
+
+Nhấp vào nút phải hoặc Long theo cuộc họp, chọn âm thanh âm thanh âm thư. Trong cùng menu, chọn Phòng phục hồi tin nhắn Phòng nghe có thể bị hủy.
+
+![Mute message sounds trong menu cuộc trò chuyện](/images/v2/usage-menu-en.png)
+
+Nếu bạn muốn giảm các lời nhắc nhở về một nhóm dự án sau khi đi làm, nhưng vẫn giữ cho người quản lý dự án nói chuyện riêng, hãy truy cập **Nhóm dự án**.
+
+| Object âm thanh | Phạm vi ảnh hưởng |
+| --- | --- |
+| Tin nhắn riêng | Các thông điệp của người dùng, bao gồm cả thông điệp của đối tác trong nhóm |
+| Nói chuyện | Các tin nhắn trong nhóm và các cuộc họp khác không bị ảnh hưởng |
+
+Những người nói chuyện có thể không nghe được tiếng nói và không nghe được lời nói. Tuy nhiên, các thông điệp vẫn có thể được nhận, tích lũy không được đọc, điện thoại và lời nhắc âm thanh được xử lý riêng lẻ. Nếu bạn muốn hạn chế ngôn ngữ của thành viên, hãy sử dụng [Nhóm cấm nói](https://www.sa2web.com/docs/vi/chat/groups).
+
+## Lấy thông báo mở trên thiết bị hiện tại
+
+1. Đánh ra trang đầu tiên của người dùng bằng địa chỉ HTTPS mà thiết bị tin tưởng. **iPhone hoặc iPad** Hãy chia sẻ trên màn hình chính với Safari, mở và đăng nhập từ biểu tượng màn hình chính. Android và máy tính sử dụng trình duyệt hỗ trợ Web Push.
+2. mở Trung tâm thông báo về máy tính để biết → Thông báo về cài đặt máy tính để hiểu, hoặc nhấp vào hộp thoại để tìm thấy hộp thông báo của hệ thống thiết bị hiện tại.
+
+   ![Lưu ý cài đặt trên là tùy chọn hiển thị chính thức tài khoản, và dưới đây là nút thông báo mở thiết bị này](/images/v2/notifications-ready-en.png)
+
+3. Nhấp vào nút mở hộp thông báo và chọn cho phép trong cửa sổ phát nổ của trình duyệt hoặc hệ thống. Nhấp vào hộp kiểm trạng thái của hộp số và xác nhận rằng hộp số hiện tại đã được bật trong hộp số thông báo hệ thống.
+4. Nhấp vào máy bay để gửi thông báo thử nghiệm. Nhấp vào nó sau khi thấy thông báo hệ thống và xác nhận có thể quay lại ứng dụng. Các thông báo thử nghiệm được sử dụng để xác minh thiết bị, và các cuộc trò chuyện thực tế cần phải được xác minh bằng cách gửi tin nhắn qua một tài khoản khác.
+
+![Thiết bị hiện tại đã mở thông báo, ẩn nội dung thông báo, thông báo thử nghiệm đã được gửi vào hàng rào](/images/v2/notifications-enabled-en.png)
+
+### Bảo mật màn hình khóa và quản lý thiết bị
+
+Ví dụ về máy tính chung trên. Người dùng đã mở thông báo hệ thống, đồng thời xóa các tùy chọn hiển thị chính thức ở trên. Vì vậy, bạn có thể biết thông tin mới và mở lại ứng dụng khi đọc văn bản chính thức.
+
+Trong cài đặt thông báo của trung tâm thông báo, có thể tắt **Hiển thị nội dung tin nhắn trong thông báo**. Đây là một thiết bị được bật bằng mặc định, được lưu trữ theo tài khoản và hoạt động trên tất cả các thiết bị trong tài khoản đó. Sau khi đóng, thông báo mới chỉ hiển thị thông báo chung, và thông báo cũ đã được hiển thị sẽ không được viết lại. Khi chia sẻ thiết bị hoặc không muốn hiển thị bản tóm tắt màn hình khóa, nên đóng cửa.
+
+Nếu khung chọn lại được phục hồi sau khi sửa đổi, hãy cho biết cài đặt không thể lưu lại. Kiểm tra trạng thái đăng nhập và mạng, thiết lập lại và xác nhận.
+
+Nếu bạn chỉ muốn điện thoại của mình nhận được cảnh báo, hãy nhấp vào nút tắt thông báo trong trình duyệt máy tính. Điều này chỉ xóa đăng ký của trình duyệt hiện tại. Khi đăng ký ra khỏi mạng thường xuyên, các thiết bị hiện tại cũng được giải quyết và các thiết bị khác có thể tiếp tục nhận. Sau khi đổi tài khoản, hãy kiểm tra trạng thái đăng ký tài khoản hiện tại.
+
+### Làm thế nào để xác nhận thông báo trò chuyện hiệu quả
+
+Đăng nhập với hai tài khoản đã mở trò chuyện. Xin Xin Xin gửi tin nhắn, Xin Xin xin nhận trên điện thoại để xác minh. Trong quá trình thử nghiệm, hãy chuyển cửa sổ trò chuyện trên máy tính của bạn sang các cuộc họp khác để tránh máy tính trước khi đánh dấu tin nhắn là đã đọc.
+
+| Các bước kiểm tra | Kết quả mong đợi |
+| --- | --- |
+| Nhỏ Cần Nhấp vào máy bay để gửi thông báo về thử nghiệm | Các ứng dụng đã được thêm vào để gửi hàng, cho biết hệ thống đã chấp nhận yêu cầu. Đảm bảo máy tính nhận được thông báo |
+| Xinh Tử, Xinh Tạng gửi một tin nhắn mới | Giữ tin nhắn chưa được đọc, chờ vài giây. Điện thoại nên được nhắc nhở. Chỉ hiển thị thông báo chung sau khi tắt văn bản |
+| Nhấp vào cảnh báo | Nên mở cuộc họp với Trần Cỏ. Khi đăng nhập hết hạn, bạn đăng nhập vào tài khoản gốc và hệ thống sẽ kiểm tra lại quyền truy cập |
+| Xinh Tử đã nói chuyện một cách tĩnh lặng và lại đóng màn hình, Xinh Tạng lại gửi một tin nhắn | mở chat vẫn có thể nhìn thấy tin tức mới và chưa được đọc, tin nhắn này sẽ không kích hoạt tiếng động hay đẩy trò chuyện |
+| Xinh Tử Cứu Tinh, Xinh Tôn Thất Một Thông điệp | Đảm bảo được phục hồi bằng tin nhắn mới. Ngoài ra, bạn có thể cắt vào giao diện quản lý hoặc lặp lại bài kiểm tra sau khi đóng trang thẻ |
+
+Chuyển tiếp trò chuyện thông thường được sử dụng cho văn bản, tài liệu, hình ảnh và tin nhắn thoại. Những tin nhắn thông thường được gửi cho bản thân, tin nhắn đã đọc hoặc đã bị rút lại, cũng như ghi chép nhóm, ghi lại bản cập nhật bằng giọng nói, thay đổi nhiệm vụ nhóm và ghi lại cuộc gọi đều không phù hợp để phối hợp để đẩy mẫu thử nghiệm.
+
+Khi thiết bị đọc tin nhắn đúng thời gian trên tiền điện thoại, các thiết bị có thể hủy việc chờ để gửi thông báo. Không đọc góc tùy thuộc vào thiết bị và trình duyệt, hãy xem hồ sơ trong cửa sổ trò chuyện để xác minh thông điệp đã được gửi hay không.

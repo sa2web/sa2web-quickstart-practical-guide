@@ -1,0 +1,365 @@
+# Gravar fluxos de trabalho e criar automatizações
+
+Dê ao fluxo de trabalho um número de ordem. Deve preencher o campo, clicar em Pesquisa, esperar e ler o título. Regista com A100 e repete com B200. Se ambas as corridas retornarem A100, verifique os passos de entrada e extração mesmo que o fluxo de trabalho termine.
+
+Primeiro, reproduza em uma página e verifique se mudar o número de ordem altera o resultado. Depois, adicione o fluxo de trabalho guardado a uma automação para que um colega possa pesquisar em um formulário. Nenhum exercício requer AI.
+
+::: {.callout-warning}
+**Reprodução de atos na página ao vivo**
+
+Clices durante a gravação, depuração em um único passo e reprodução completa podem alterar dados. Use uma conta de teste e mantenha desativadas as etapas de submissão, pagamento e mensagens. Parar o fluxo de trabalho não pode anular as ações que o site já recebeu.
+:::
+
+## Primeiro, preparar contas e páginas
+
+1. Os administradores verificam as permissões do grupo de utilizadors no [Gestão de grupo](07-users-permissions.qmd). **Registrar os fluxos de trabalho** Para gravação, edição e armazenamento, **Operação automática** para reposicionamento e execução. São necessárias duas permissões para completar o exercício.
+
+2. A consulta manual é praticada apenas quando a consulta manual é aberta diretamente no computador doméstico. Primeiro, a consulta manual A100 e, em seguida, atualizar para a janela atual Pronto para pesquisar para garantir que a janela atualizada é controlada por si mesma.
+
+3. Abra o menu ao lado do endereço do sistema do navegador e selecione **Fluxo de trabalho** (Flow de trabalho). O ícone pode ser suspenso para ver o seu uso. Arraste cabeçalhos para mover o quadro, arrasta bordas para ajustar o tamanho. O navegador pode usar a imagem para manter o painel no topo da página quando suportado.
+
+Ao gravar, o sistema registra o início do site. O fluxo de trabalho deste site é classificado pelo nome de domínio registrado, e.g. `news.example.com` e `www.example.com` e pode ser inserido em `example.com`. IP, localhost ou entradas de porta não padrão devem verificar o endereço real. O fluxo de trabalho pode ser encontrado na lista, não todas as páginas que a conta corrente pode acessar.
+
+## Dois, registem uma busca
+
+1. Clique no canto superior esquerdo do painel **Círculo vermelho** para começar a gravar novos fluxos de trabalho. Guardar alterações que precisem ser mantidas. Para adicionar operações aos fluxos de trabalho existentes, use o [Adicionar botão ao lado do passo](https://www.sa2web.com/docs/en/automation/workflow#record-here).
+
+2. Introduza `A100` em **Número da encomenda** e clique em **Pesquisar**. Pare a gravação quando aparecer **A100 Pedido de devolução**. Não grave contas reais nem códigos de verificação.
+3. Verifique a navegação inicial, preencha, clique em três passos. Se você gravar vários cliques não relacionados, pare de gravar, verifique e elimine as etapas restantes. O selector seguinte é consistente com a página do livro e deve ser substituído ao mudar de site.
+
+## Declarar variáveis de entrada, local e saída
+
+Clique na área correspondente do painel de fluxo de trabalho **Adicionar variáveis**. Neste caso, são selecionadas três variáveis, cada tipo selecionando o texto.
+
+| Regionais | Chave variável | Propósito |
+| --- | --- | --- |
+| Variaveis de entrada | `keyword` | Cada rodada é preenchida pelo utilizador ou inserida automaticamente. |
+| Variaveis locais | `firstTitle` | Salve o texto desta página extraída para a leitura posterior |
+| Variavel de saída | `title` | O resultado da chamada é escrito para o chamador executando a saída da variável |
+
+Abre o **Variaveis de entrada**, preencha o **- A chave** como `keyword`, tipo **Texto**, e selecione o **Requerido**.
+
+![Definição de palavras-chave para variáveis de texto](/images/v2/workflow-input-en.png)
+
+A chave variável começa com uma letra, seguida de letras, números e linhas minúsculas, com um máximo de 64 caracteres. Não posso mudar de nome dentro da mesma área. **Nome** É possível preencher o chinês fácil de ler, como a palavra-chave " ". Na ausência de parâmetros externos, as variáveis de entrada não podem ser construídas.
+
+## Editar os passos e publicar os resultados
+
+Selecione uma linha, modifique a ação em **Propriedades de degraus**. Clique em **Passo adicionado** para inserir a opção abaixo. Os primeiros passos podem ser feitos diretamente a partir dos resultados da gravação, e a espera, extração e saída geralmente exigem adição manual.
+
+| Ordem | Ação | Selector de elementos | Localização da fonte e do destinatário |
+| --- | --- | --- | --- |
+| 1 | [Navegação](https://www.sa2web.com/docs/en/appendix/workflow-actions#navigate) | Não há nenhum | Endereço da página de pesquisa inicial que mantém a gravação |
+| 2 | [Preencha](https://www.sa2web.com/docs/en/appendix/workflow-actions#fill) | `#keyword` | Selecione o filtro de variável de entrada para converter a palavra fixa gravada para a variável de entrada `keyword` |
+| 3 | [Clique em](https://www.sa2web.com/docs/en/appendix/workflow-actions#click) | `#search` | Não é necessário valor |
+| 4 | [Elementos de espera](https://www.sa2web.com/docs/en/appendix/workflow-actions#waitFor) | `.result-title` | Aguarde o primeiro resultado aparecer, valor deixado em branco |
+| 5 | [Extrair texto](https://www.sa2web.com/docs/en/appendix/workflow-actions#extractText) | `.result-title` | Defina a variável de atribuição ou saída para `firstTitle` |
+| 6 | [Variavel de saída](https://www.sa2web.com/docs/en/appendix/workflow-actions#emitOutput) | Não há nenhum | Selecione as variáveis locais `firstTitle` e preencha o alvo `title` |
+
+Passo 2 é selecionado **Preencher**. Preencha o selector da caixa de pesquisa em **Selectores de elementos** e selecione **Variavel de entrada** em **Fonte de valor** e depois selecione `keyword`.
+
+![Preencha os passos para inserir a variável de palavra-chave ligada à caixa de pesquisa # palavra-chave](/images/v2/workflow-fill-en.png)
+
+**Os resultados extraídos não serão automaticamente transmitidos para o fluxo inferior.** O passo 5 coloca o resultado no fluxo de trabalho e o passo 6 dá-o ao chamador.
+
+Passo 6, selecção **Emissão de saída**. Definir **Fonte de valor** a **Variavel local**, selecionar `firstTitle` e preencher **Variavel de destino** com `title`.
+
+![Escreva a variável local firstTitle para o título da variável de saída](/images/v2/workflow-bind-en.png)
+
+A única coisa que pode ser feita é criar uma página com um livro após uma consulta bem-sucedida. `.result-title` Os resultados da pesquisa foram publicados na revista Science and Technology. `.result-title:nth(1)` Selecione o primeiro. `.result-title` É verdade.
+
+## Cinco etapas, modelagem em um passo, armazenamento e reedição
+
+1. Regressar à página de início prevista, ponto **Um passo**, preencher as palavras-chave e executar. Cada vez que você verificar a operação real, os elementos selecionados e página mudam. Se o único passo for bem sucedido e houver mais etapas, a modificação será suspensa e o primeiro ponto será editado **Parem!**.
+2. O ponto **Replay** altera a variável de entrada para `B200`. Confirme que a página mostra novos resultados e que a saída `title` é a mesma que o título das cabeçalhas da página web. Se você ver o título antigo, você deve esperar para a marca completa desta consulta e extrair os resultados.
+3. No ponto **Salva o dia**, introduzir o único nome, como "título da ordem requerida". Guardar toda a estrutura e gerar uma versão do fluxo de trabalho.
+
+## Verificar com outro número de encomenda
+
+Sempre que você olha para os resultados na página, veja a saída do fluxo de trabalho e descubra os primeiros passos que são incompatíveis com os dois.
+
+| Entrada `keyword` | Páginas Web que mostram | O que deve ser verificado no final? |
+|---|---|---|
+| A100 | A100 Pedido de devolução · Entregue | `title` = A100 Pedido de devolução |
+| B200 | B200 Estado da entrega · Em trânsito | `title` = B200 Estado da entrega |
+| Z999 | Encomenda não encontrada | O tempo de espera pelo título expira. Não passe o resultado anterior aos passos seguintes. |
+
+![Após a consulta de página de prática do livro B200, o título e o status são atualizados com o número de ordem](/images/v2/order-lab-B200.png)
+
+Se o B200 ainda exibe o A100, verifique se o passo 2 mantém um valor fixo. Se a página mudar, mas a saída não mudar, a única etapa verifica `firstTitle` na etapa 5 e `title` na etapa 6. As variáveis locais só são utilizadas neste fluxo de trabalho.
+
+![Depois de interrogar o Z999, a área resultante só tinha a Ordem não encontrou pistas.](/images/v2/order-lab-Z999.png)
+
+**The next step is to practice**. Esta página de exercício é atualizada imediatamente quando você clica na consulta. O quarto passo é esperar incondicionalmente a substituição do níquel, se existir. `.result-title` ”. No estabelecimento do ramo, a extracção e a saída são mantidas, caso contrário, a linha de texto fixa Ordem não encontrada é directamente emitida para `title`. Reativar a entrada de três grupos. Os locais verdadeiros assimétricos terão que esperar até o final da rodada, caso contrário o plug-in que ainda não foi carregado será julgado erroneamente como um bug sem resultados.
+
+## O comissário é responsável pela execução do pedido.
+
+A segunda rodada da conta só está disponível quando o outro utilizador do teste tiver um site-alvo e permissões de operação automatizadas. A Alice pode continuar quando pratica sozinha.
+
+Uma automação pode conter múltiplos fluxos de trabalho e um nó de fluxo de trabalho pode ligar múltiplos recursos de execução. Por exemplo, leia um título e uma fonte da base de dados e preencha o mesmo documento em dois espaços de trabalho. **O conector determina quando executar, que mapa de parâmetros de entrada determina transmitir e quais contas o executor decide executar.**
+
+| O que fazer | Introdução | Permissões exigidas |
+| --- | --- | --- |
+| Criar e modular fluxos de trabalho | Sistema de navegador → [Fluxo de trabalho](https://www.sa2web.com/docs/en/automation/workflow) | Permissões de fluxo de trabalho para grupos de utilizadors gravarem, permissões de operação automatizadas |
+| Configurar nós, guardar rascunho e publicar | Gerenciar a interface → Gestão de automação → Lista de design automatizado | Permissões de lista de design autônomo para funções de administrador |
+| Especificar executivos, gerenciar planos e ver execução | Gerenciar a interface → Automatizar a gestão → Automatizar lista | Permissões de listagem automatizadas para funções de administrador |
+| Correr com os seus próprios recursos | Nome de utilizador → clique no nome de utilizador → Lista automática | Permissões de operação autônomas para grupos de utilizadors |
+| Veja o snapshot do passo, definir o número para manter ou cancelar | Gerenciar a interface → Gerenciamento automático → Gerenciamentos de versões do fluxo de trabalho | A atribuição separada de permissões de gestão de fluxo de trabalho em gestão automática de gestão de autorizações |
+
+A capacidade dos administradores de projetar automação não significa que o executivo tenha uma conta-alvo. Nenhum grupo de utilizadors é obrigado a ser vinculado quando projetado, e o executivo verifica as permissões de grupo de utilizadors atuais, sites, espaço de trabalho, redes e permissões funcionais ao executar. As bibliotecas de chat ou de mídia para ligar ao AI também devem ter as permissões correspondentes.
+
+## Automatização recém-construída
+
+1. Clique em **Lista de projetos automatizados** Criar um novo ícone de maquiagem automático para preencher o nome e a descrição. A caixa de edição pode ser maximizada e o ícone pode ser visto suspendendo o nome.
+2. No ponto **Adição de fluxo de trabalho**, procure pelo nome ou pelo nome de domínio inicial e selecione a versão do fluxo de trabalho guardada. Na prática inicial, selecione "Título de ordem de consulta" e execute através de um nó.
+3. Selecione o nó, abra **Configurações de nós → recursos de execução**. Selecione uma conta de teste registrada ou espaço de trabalho para o exercício e verifique a entrada para corresponder ao local de início quando gravar.
+4. Abre **Parâmetros de entrada automatizados** e confirme que há parâmetros de texto `keyword`. Regressar ao nó e confirmar o fluxo de trabalho na matriz de mapeamento de parâmetros de entrada `keyword` para inserir automaticamente `keyword`.
+5. Abra **Parâmetros de saída automatizados**, clique no botão para adicionar o botão de saída, preencha o nome do parâmetro `searchTitle`, selecione o nó de consulta para o nó de origem e selecione o fluxo de trabalho de saída `title`.
+6. Clique no **Salva o esboço** e no **Libertação** na versão verificada e no estado de redação da lista. A confirmação está habilitada na lista automática, e [Correr instantaneamente](https://www.sa2web.com/docs/en/automation/management#run). Espera-se que a manchete volte ao alvo em detalhes no momento da execução.
+
+As opções de design só estão disponíveis após o fluxo de trabalho ser salvo. A redacção automática é utilizada apenas para edição e execução utilizando versões publicadas. Uma automação permite 1 tonelada de 30 nós, com suporte a múltiplos nós de partida. A posição na ecrã à esquerda só afeta o layout.
+
+Clique no nó **Busque um guia** na guia e no lado direito **Configurações de nós** verifique o nome e a versão do fluxo de trabalho.
+
+![Edição em inglês de fluxo de trabalho de classificação ecrã e definições de nós](/images/v2/automation-design-en.png)
+
+## Correr instantaneamente
+
+1. A automação está disponível em **Listações automatizadas** e está habilitada. O administrador seleciona a linha **Executivo** e, em seguida, clica no ícone Executa. O nome de utilizador é usado pelo utilizador para se identificar quando ele faz login no menu de nome de utilizador.
+2. Antes do painel verifique o executor, preencha a variável. O exemplo da consulta acima é preenchido apenas em `keyword`.
+3. O ponto **Espetáculo de antevisão e âmbito de execução** verifica cada recurso de execução, em especial todos os espaços de trabalho, várias publicações de contas e notificações de bate-papo em grupo. Os exames prévios são utilizados para verificar os objetivos e não são pressionados no botão piloto de um site empresarial.
+4. Manter a execução oportuna não selecionada, item **Execução imediata**. • O navegador de programação do lado do servidor, abrindo os links de acesso correspondentes na janela de execução dedicada e executando o fluxo de trabalho. • A tarefa continuará após o painel de gestão ser fechado. • O tempo necessário para parar é "stop".
+
+No diagrama abaixo, o executor é `publisher` e o termo de busca é `Installation guide`. O primeiro ponto **Execução de antevisão** é o intervalo de verificação e o segundo ponto é o ponto de confirmação **Corra agora.**.
+
+![A versão em inglês exibiu imediatamente executivos, termos de busca e botões de visualização no painel de controle](/images/v2/automation-run-en.png)
+
+Ao fazer isso, o executor na digitalização é substituído por um utilizador de teste autorizado e a palavra de busca é substituída por `B200`. No quadro das informações de funcionamento, verifique se a automação do `searchTitle` é para B200 toneladas de estado de entrega. Se a saída do nó `title` for correta e a saída automática estiver vazia, verifique qual nó a cadeia de parâmetros de saída automática está ligada a qual versão.
+
+## Como editar o fluxo de trabalho
+
+Após o primeiro jogo de repetição ser bem sucedido, é necessário considerar adições, ajustes de tipos variáveis e posicionamento de elementos complexos.
+
+O menu é aberto quando o mouse é movido para dentro, e o ponteiro é parado no menu durante a gravação, suspenso sob a gravação **Alt + Shift + H**, e, em seguida, clique no sub-item. O movimento do rato normal não é registrado em sequência. O rolamento registra a localização e pode ser usado para confirmar se o clique pode rolar para o alvo por si só se o botão só é permitido entrar no visor.
+
+Quando foi lançado, o [Encriptação URL](12-sites-inner-sites-config.qmd) do servidor de fluxo de trabalho de endereço do site e os valores fixos de ações de navegação exibidos endereços criptografados. Os endereços gerados pela janela atual são usados ao editar. O sistema combina e executa os endereços restaurados antes de guardar e recargar o site, sem combinar cadeias de criptografia ou usar endereços externos de página de controle do navegador como objetivo comercial.
+
+### Nova construção, adição e continuação após a suspensão
+
+| Localização | Útil |
+|---|---|
+| Círculo vermelho no canto superior esquerdo | Gravar um novo fluxo de trabalho |
+| Pontos vermelhos ao lado do número de passos mais azul mais | Selecione os seguintes subtítulos |
+| Triângulos que surgem após a suspensão | Continua a gravar esta. |
+
+A tabela a seguir mostra o fluxo de trabalho após as operações de extracção e saída. Depois de selecionar a etapa 2, clique no ponto vermelho mais número ao lado de **Passo (6)** para adicionar antes de clicar em Pesquisa.
+
+![Versão em inglês do conjunto de ferramentas de fluxo de trabalho e seis passos, selecionado Encher #keyword](/images/v2/workflow-steps-en.png)
+
+**Exemplos de adições** Suponha que uma página de pesquisa tenha uma caixa descontraída de classificação e a classificação esteja faltando ao gravar. Para completar esta operação entre a palavra-chave preenchendo a palavra-chava e clicando na chave de busca, basta gravar a etapa que falta.
+
+1. O primeiro passo é preparar a página para uma palavra-chave preenchida e ainda não pesquisada. Os passos selecionados apenas determinam a posição do inserto, e a página web não retornará automaticamente a esse passo.
+2. Selecione **Preencha as palavras-chave** da lista de passos, clique ao lado do número de passos **Ponto vermelho mais azul mais o número** e selecione a categoria na página web.
+3. Clique no **Conclusão da gravação**. Confirme a ordem dos passos para preencher a palavra-chave → Selecione a categoria → Clique no botão Buscar e salve-a depois de verificar novamente.
+
+Para adicionar a operação no final, selecione o último passo e, em seguida, pressione o mesmo botão adicionar. Para configurar manualmente a ação, clique no passo "Clique" no cabeçalho "Relógio" no lado direito da linha, com o (s) add-on (s) separado (s) **Passo adicionado** ).
+
+### Selecione o tipo de variável
+
+| Tipo de fluxo de trabalho | O que colocar | Exemplo |
+| --- | --- | --- |
+| Texto `text`, HTML `html` | Conteúdo comum, em formato de texto formal | O título está em HTML com texto e a imagem está em HTML |
+| Números `number`, valores de touro `boolean` | Quantidade, condições | `3`, `true` e não escrever o valor bul como uma cadeia |
+| Documentos `file`, documentos múltiplos `files` | Referências a ficheiros gerados pelo sistema | Cobertura, lista de adesivos. Selecionar de bibliotecas de mídia ou dispositivos locais |
+| JSON `json` | Objetos estruturados, feedback de serviço | `{"name":"Manual","count":2}` |
+| Array `array` | Um conjunto de valores que podem ser lidos pressionando a etiqueta | `["Manual","News"]` - Adicionar ou remover elementos de matrizes locais |
+| Formulário `table` | Arranjas de linhas | `[["Name","Count"],["Manual","2"]]` |
+
+As variáveis de ficheiro podem ser limitadas a nomes de extensão ou tipos MIME, como `.pdf,image/png` : As etapas de upload na página são para ligar a variável de ficheiro e não pode escrever o caminho de ficheiro local. Os controles em [Tabelas de execução automáticas](https://www.sa2web.com/docs/en/automation/management#inputs) variam de um tipo para outro.
+
+### Como localizar elementos
+
+Acesso ao caminho [Selecione o elemento para obter o localizador](https://www.sa2web.com/docs/en/ai/agent#locators) do menu da página web. Tente selecionar um atributo estável ID ou de negócio o máximo possível. O "selector de elementos" do fluxo de trabalho digita um candidato cada vez, sem a necessidade de adicionar um braço binário no prompt de agente AI.
+
+```text
+#search
+button[data-action="search"]
+xpath://button[@name="search"]
+```
+
+Só a última linha sem um golpe vai tentar a próxima. A linha correta é um erro gramatical, o objeto não é único ou as características do elemento não são compatíveis com a gravação. XPath deve devolver o elemento e extrair a cadeia de atributos com a cadeia de extratos. Quando o alvo está em um framework incorporado ou Shadow DOM, o campo de caminho correspondente é preenchido do exterior do framework ou host e, em seguida, os elementos internos são localizados.
+
+- `.item:nth(2)` O segundo elemento de correspondência pode ser tomado na ordem do documento e nos nós interparentes. CSS `:nth-child(2)` é julgado pela posição abaixo de cada nó-mãe.
+- `.item:nth(2):p` Pegue o elemento-mãe do segundo, `:p2` mova as duas camadas para cima. As tabelas a seguir estão em ordem por escrito.
+- Clicar, preencher e extrair um valor são os únicos objetivos necessários. Para extrair conjuntos inteiros de caracteres ou atributos, use [Array recebe resultados de lote](https://www.sa2web.com/docs/en/appendix/workflow-actions#extractAttribute).
+
+### Como selecionar uma fonte de valor
+
+| Fonte de valor | Escrita e aplicação |
+| --- | --- |
+| Valor fixo | Não inserir variáveis. A caixa de valor normal pode analisar JSON, como `true` para seleção. |
+| Variaveis de entrada | A selecção directa `keyword` e o seu tipo. Não preencher expressões na chave variável |
+| Variaveis locais | Referências a passos anteriores como `firstTitle` |
+| Expressões de modelo | Escrever texto, ler campos ou calcular valores numéricos. Selecione a variável com a chave para inserir a chave |
+| JavaScript | Não acessar a página DOM com base nos cálculos e retornos de `inputs` e `locals` |
+| Não definido | Os parâmetros de serviço selecionáveis não são enviados. Parâmetros necessários para a configuração |
+
+O modelo é numericamente simples `input`, `local`. Abaixo estão quatro valores independentes, que devem ser declarados com antecedência. Subconjunto de array a partir de 0.
+
+```text
+O primeiro resultado para ${input.keyword} é ${local.firstTitle}
+${input.price * input.quantity}
+${(input.count + 2) / 3}
+${local.rows[0].title}
+```
+
+As quatro operações exigem que o número do operador seja um número, e apenas escreva uma expressão ao receber o número. Os modelos não podem chamar o método do objeto. A fonte do valor JavaScript é usada para classificar o texto, e o resultado é devolvido explicitamente nomeando múltiplas variáveis em um ambiente segregado.
+
+```js
+return inputs.keyword.trim().replace(/\s+/g, ' ')
+```
+
+Para ler ou operar elementos da página web atual, use um [Execução de ações JavaScript](https://www.sa2web.com/docs/en/appendix/workflow-actions#executeJavaScript) separado.
+
+### Modificar o processo guardado
+
+Da próxima vez que abrir o "Flow de Trabalho do Estado" de **Lista de fluxos de trabalho** na caixa de título, pesquise pelo nome, passe pela página e carregue o ponto **O editor**. O nome é apenas para leitura por padrão e a caneta ao lado do ponto de tempo precisa ser renomeada. Verifique a referência automática antes de excluir.
+
+| Mudanças a efectuar | Ação |
+| --- | --- |
+| Adicionar no meio ou no final | Selecione o próximo passo para inserir a posição e clique ao lado do número de passos **Ponto vermelho mais azul mais o número**. Veja [Exemplos de adições](https://www.sa2web.com/docs/en/automation/workflow#record-here) |
+| Ajustar a ordem | Parar de gravar ou colocar de novo, arrastar a manobra de passagem ou mensagem para o plug-in azul. O julgamento de arrastar ou o ponto de partida do loop move todo o bloco, e a marca final não pode ser arrastada sozinha |
+| Salto temporário | Selecione "Desativar esta etapa". Se houver passos subsequentes que dependem da variável que escreve, primeiro ajuste a dependência. |
+| Em vão | O botão de parada do ícone remove todos os passos e salva a versão a ser salva |
+
+Se for solicitado a fazer um conflito de versão, mantenha as suas próprias alterações e reabra a verificação de versão mais recente. Modificar e guardar diretamente quando a modulação falhar. Permissões encontradas ou erros cometidos, ver [Verificação sintomática](https://www.sa2web.com/docs/en/automation/management#troubleshooting).
+
+## De consultas únicas a objetivos múltiplos
+
+### Selecionar a execução de recursos
+
+| Como escolher | Casos de utilização | Exercício de pré-verificação |
+| --- | --- | --- |
+| Recursos especificados, múltiplas opções | Instalações de SaaS, sites internos, espaços de trabalho ou navegação em nuvem | Nome de domínio, conta, rede e status de login do site. Navegação em nuvem ao longo de conexões diretas executivas, servidores proxy ou permissões de rede isoladas |
+| Todos os espaços de trabalho pertencentes ao operador | Espaço de trabalho aberto por executivo em um site | Selecione o local primeiro. A alteração da autorização pode alterar o número de objectivos em seguida, e dever-se-á também observar tarefas oportunas |
+
+Neste caso, apenas **Exemplo / Sala de Notícias** sob **Espaços de trabalho** é selecionado, de modo que a consulta é executada apenas uma vez.
+
+![Teste selecionado da lista de recursos para executar o espaço de trabalho](/images/v2/automation-resources-en.png)
+
+Dois espaços de trabalho são selecionados pelo mesmo nó, e os detalhes de execução listam dois itens executáveis, respectivamente. Se desejar realizar uma auditoria apenas uma vez, deve colocar a auditoria num nó ascendente de apenas um alvo, para não enviar uma única solicitação de auditoria a cada espaço de trabalho.
+
+## Mapa de ligação e parâmetros
+
+Arraste o círculo azul do lado superior direito do nó para cima para o lado esquerdo, ou clique em ambos os portos. Selecione o link para ver **Mapeamento de parâmetros de conexão** ou selecione o nó para ver **Mapeamento de parâmetros de entrada**. Incapaz de se conectar a si mesmo ou formar uma dependência circular. É solicitado o re-processamento dos mesmos conjuntos de dados para utilização no fluxo de trabalho [Ação circular](https://www.sa2web.com/docs/en/appendix/workflow-actions#control).
+
+Por exemplo, para coletar a saída de fluxo de trabalho `headline` e `body`, outra entrada de fluxo de trabalhos `section` e o editor de interface do administrador requer três entradas. As duas ligações ascendentes estão ligadas à guia rascunhos e os rascunhos são definidos em cada linha.
+
+| Introdução de projecto | Fonte de valor | Nodos de fonte | Parâmetros de saída | Como transmitir |
+| --- | --- | --- | --- | --- |
+| `title` (Texto) | Output upstream | Coleção de artigos | `headline` | Valor único |
+| `content`(HTML) | Output upstream | Coleção de artigos | `body` | Valor único |
+| `category` (Texto) | Output upstream | Buscar diretórios | `section` | Valor único |
+
+Neste caso, os dois que estão acima do rio têm apenas um objetivo. O nó para preencher o nó de esboço tem que esperar por dois nós pré-definidos, e não pode ser amarrado com uma linha de conexão em vez de três entradas. Se o diretório estiver fixo, você pode remover a busca para o nó do diretório e alterar `category` para um valor fixo. Se quiser executá-lo, selecione o endereço padrão e altere a entrada automática.
+
+**Não ver a saída necessária** Verifique se, nos detalhes da versão do fluxo de trabalho, a corrente superior declarou uma variável de saída, se existe uma variável correspondente, `emitOutput`, e verifique, em seguida, os tipos e métodos de entrega a jusante. A nova saída é salvada no fluxo de trabalho e o nó de projeto é cortado para a nova versão. As variáveis locais não podem ser lidas diretamente entre nós.
+
+### Como selecionar resultados múltiplos quando carregado
+
+| Como transmitir | Como combinar | Exemplo |
+| --- | --- | --- |
+| Valor único | A carga pode ser selecionada automaticamente quando há apenas um resultado. Os múltiplos resultados especificam os recursos a montante | Leia um documento de uma conta especificada e distribui-o em duas contas |
+| Resultados da mesma fonte | Leia os resultados dos recursos correspondentes a montante | Um espaço de trabalho usa um link de rascunho, B usa B. Os dois lados devem ter objetivos iguais. |
+| Resumir todos os resultados dos recursos | Entregar resultados múltiplos para entrada de uma coleção que pode recebê-los | Múltiples cabeçalhos são passados para matrizes, e os resultados estruturados podem ser resumidos usando uma tabela ou JSON, ficheiro ou vários ficheiros `files` |
+
+Se o propósito é esperar que o upload seja concluído, ele só pode conectar. Para tomar o resultado de um nó como o resultado final de toda a automação, selecione o nó fonte e a chave de saída em outro **Parâmetros de saída automatizados**.
+
+## Desenho de tabelas de execução
+
+A entrada do nó de partida é automaticamente agregada e os mesmos nomes e tipos de parâmetros podem ser compartilhados. Quando o nome é diferente, a entrada de diferentes nós pode ser mapeada para o mesmo parâmetro de automação. Os nós também podem selecionar para adicionar uma cadeia para inserir automaticamente uma cadeia de valores fixos ou uma cadeia de valor padrão ou omitir uma cadeia. Os artigos obrigatórios devem estar disponíveis para utilização.
+
+Este exemplo utilizará os parâmetros **- A chave** The `keyword` The label **Rótulo** The `Search term`. Selecione o **Requerido** e cancele o **Multilínea** para exibir uma caixa de busca obrigatória de linha única ao executar.
+
+![Introdução automática de nomes, tipos e definições obrigatórias de palavras-chave](/images/v2/automation-inputs-en.png)
+
+| Tipo | Configuração no projeto | Como preencher quando estiver em execução |
+| --- | --- | --- |
+| O texto | Preencher o nome e a etiqueta dos parâmetros. O título curto elimina "texto de várias linhas" e seleciona-o no original. | Caixa de texto de linha única ou domínio de texto. Subtítulos podem ser inseridos ou escritos usando AI |
+| O texto | Selecionar HTML | No SunEditor, você pode editar, inserir imagens e vídeos, ajustar tamanhos e alinhamentos |
+| Números, valores de bul | Defina o valor padrão para os tipos de correspondência | Caixa de número, caixa de selecção |
+| Ficheiros únicos, múltiplos | Os tipos de ficheiros permitidos, que podem ser preenchidos, e o número de ficheiros que podem ser limitados pela separação com vírgula entre vários tipos | Ponto de upload, prontidão de ficheiro, biblioteca de mídia ou dispositivo local, etc. a partir da fonte do ficheiro na guia de seleção |
+| Tabelas, matrizes | Usando matrizes JSON que correspondem ao tipo | Por exemplo, a tabela é `[["ID","Title"],["1","Notice"]]`, a matriz é `["A","B"]`. |
+| Parâmetros JSON existentes | A lista de tipos de parâmetros recém-construídos não fornece JSON | Conteúdo legalmente estruturado a inserir com o editor JSON |
+
+O valor padrão deixado em branco não é fornecido e não é necessário preencher `null`. Os valores `0` e `false` são válidos. A entrada sensível não pode guardar o valor padrão. Após a exclusão de um nó ou a alteração de um parâmetro para uma saída upstream, verifique o filtro para limpar o filtro de entrada não referenciado, de modo que o formulário em execução ainda precise de reabastecimento.
+
+- **Materiais** Opcional [Coleção de textos](https://www.sa2web.com/docs/en/user/favorites) e [Ficheiros de texto em bibliotecas de mídia](https://www.sa2web.com/docs/en/user/library) e HTML também. Ponto para a esquerda, inserido após a verificação de antecedência. A entrada para o domínio de texto está abaixo, e a entrada para o texto rico está na barra de ferramentas.
+- **AI reescrever** Com base na linguagem formal actual, **Criar artigos baseados em bases de conhecimento** é necessário estar disponível [Base de conhecimentos](21-knowledge.qmd). Adopção de fontes, conteúdos e meios de comunicação previamente verificados.
+- **Ficheiros** Selecionar a partir de tabelas ou listas de mídia. Permite que o tipo afete os ficheiros visíveis. Após a alteração do executor, o acesso aos anexos e aos meios de comunicação oficiais deve ser verificado novamente.
+- **Vídeo** Carregado pelo editor-alvo. O fluxo de trabalho do projeto é aumentado após a colagem do HTML. [Carregar vídeos em HTML](https://www.sa2web.com/docs/en/appendix/workflow-actions#uploadVideos).
+
+## Execução oportuna
+
+Selecione **Implementação em tempo hábil** no mesmo painel de execução, selecione como executar, preencha a futura primeira hora de execução, verifique o fuso horário e marque **Salva o dia**. O tempo máximo de execução é fixado em 366 dias.
+
+| Requisitos | Como executar | Intervalos mínimos | Intervalo máximo |
+| --- | --- | --- | --- |
+| Exercer apenas em horários especificados | Executa-se uma vez | Não preenchido | Não preenchido |
+| Uma vez por hora. | Intervalos fixos | 60 | 60 |
+| 30 a 45 minutos por vez | Intervalos fixos | 30 | 45 |
+
+Por exemplo, 30 a 45 minutos. Selecione **Intervalo fixo**, o intervalo mínimo é preenchido `30` e o intervalo máximo é preenchida `45`. Por favor, selecione a hora da primeira execução no futuro, de acordo com o fuso horário real.
+
+![Tempo, fuso horário e intervalos para a primeira execução no painel de cronometragem](/images/v2/automation-schedule-en.png)
+
+Preencha o intervalo **Minutos totais** e observe o valor mínimo exibido no painel. O limite superior deve ser pelo menos o limite inferior. Cada vez que a programação é re-selecionada no intervalo, o tempo é calculado de acordo com a hora da programação. A mesma rodada do plano ainda está a ser implementada e não será lançada mais nenhuma. No fluxo de trabalho [Esperando acaso](https://www.sa2web.com/docs/en/appendix/workflow-actions#sleep) só a execução corrente é suspensa, unidades por segundo.
+
+Acesse **Lista automática → Execução oportuna** para ver executores, próximos horários de execução e programas executados recentemente, editáveis ou excluídos. O programa preserva a versão automática e a entrada do tempo. Após a versão nova ser lançada, o programa é verificado e reinicializado conforme necessário. Remover o programa não para de funcionar. Uma falha de calibração programada pode suspender o programa e salvá-lo novamente após erros de processamento.
+
+## Leia e execute mapas e história em tempo real
+
+- **Execução em tempo real do gráfico** Aparece quando uma atividade está em execução. Várias corridas podem ser distinguidas correndo ID. Após a abertura, veja as dependências front-back pelo link, clique no item de execução para posicionamento do nó, verifique os objetivos, passos atuais, resumos de ação, erros e saída.
+- **Registos históricos** O ícone mostra apenas a história da automação. A página **História de execução** é totalmente automatizada e permite a pesquisa, navegação e visualização de detalhes. O painel web é reubicado separadamente do fluxo de trabalho.
+- **Executa links de compartilhamento de janelas** O administrador é indicado na secção Execução de atividades com links disponíveis. Após a abertura, a página pode ser verificada para ver se está à espera de registo ou verificação. Os Windows podem conter dados empresariais e só estão disponíveis para pessoas autorizadas. Os detalhes podem ser exportados para JSON ou CSV.
+
+| Estado | Próximos passos |
+| --- | --- |
+| Na linha `QUEUED` | Ainda à espera do executor. Verifique o estado on-line do navegador e os recursos disponíveis enquanto continua a fazer a fila |
+| - A execução `RUNNING` | Veja as ações atuais. A exibição "Espera que o fluxo de trabalho comece" ainda não iniciou o primeiro passo. |
+| Esperando por utilizadores `WAITING_FOR_USER` | Verificação de chat ou cartões de assistência abertos, processados a pedido |
+| Sucesso, sucesso parcial, fracasso ou salto | Verificar cada alvo e dependências upstream separadamente, registando posições falhadas e alvos bem-sucedidos |
+| Cancelação, cancelação ou tempo de espera | Verificar as operações recebidas no site para confirmar se existem inscrições inacabadas |
+| Precisa de verificação `NEEDS_REVIEW` | Ação enviada e resultados incertos. Verifique o site da empresa e decida se deve executá-lo |
+
+### Só para completar metas falhadas
+
+Por exemplo, apenas B falhou em espaços de trabalho A, B e B. O primeiro passo é verificar se o projecto foi gerado e evitar que seja reescrito. Abra o item de execução B após a execução original ter terminado e reexecute a execução do fluxo de trabalho de destino **Passo Um** após a confirmação se for exibido **Execução deste fluxo de trabalho**. A execução original e a saída atual são usadas para gerar registos independentes.
+
+A partir dos resultados de verificação "View Manual Running", clique em "Return to original run". O sucesso de uma corrida completa não irá automaticamente refazer outras desvantagens. Se os resultados ainda forem entregues, executar manualmente a correspondente corrente descendente na corrida original, utilizando a saída de sucesso atualizada. Se quiser alterar a versão de entrada, executor ou fluxo de trabalho, comece com a lista automatizada.
+
+## Versões e ficheiros gerenciados
+
+| Ação | Efeitos |
+| --- | --- |
+| Visualizar a versão do fluxo de trabalho | Na versão do fluxo de trabalho Java do conjunto de gerenciamento, pesquise pelo nome e aponte para o ícone detalhado. Os passos de busca à esquerda, os parâmetros de posicionamento e as condições à direita. A guia de página variável mostra a declaração da versão. Editar conteúdo de volta para o painel de fluxo de trabalho Web |
+| Renomeado | O lápis ao lado do nome do ponto é excluído inserindo ou clicando no Esc. O nome deve ser único, não superior a 128 caracteres. Os nomes que afetam as versões não mostram nenhuma alteração à versão ID e já estão vinculados |
+| Defina o número de reservas | Por padrão, salve até 3 versões de cada fluxo de trabalho. Salve as definições para limpar as versões não referenciadas. As versões automatizadas, programadas ou historicamente referenciadas serão mantidas |
+| Versao revogada | Bloquear a continuação da tarefa usando esta versão. Verificação prévia da automação e da programação das suas referências, passando às versões disponíveis a pedido |
+| Automatização atualizada | Selecione novas versões do fluxo de trabalho, verifique o mapeamento de recursos e parâmetros, salve e publique os esboços de documentos no nó. Apenas na Web não guardar e substituir o nó que foi automatizado |
+| Discontinuado, arquivado e restaurado | A interrupção temporária da nova operação está disponível como "desempregado". Preservação da história após a arquivagem. Na lista de projeto automatizado, selecione "rearched", "reset" e pontos de restauração, que ainda estão fora de uso após a recuperação e precisam ser ativados alternadamente. |
+
+## Verificação sintomática
+
+| Fenômenos ou códigos de erro | Primeiro verifique. |
+| --- | --- |
+| Não consigo encontrar um menu de fluxo de trabalho `WORKFLOW_ACCESS_DENIED` | Acesso atual, autorização de grupo de utilizadors, conexão, controles. Distinguir entre os privilégios do menu do administrador e as capacidades executivas |
+| `AUTOMATION_TARGET_DENIED`, `AUTOMATION_WINDOW_TARGET_MISMATCH` | Se o executor pode abrir manualmente a entrada selecionada, se o espaço de trabalho, conta e rede reais são consistentes com os nós |
+| `WORKFLOW_ORIGIN_DENIED` | Verifique o registo da página de partida, o endereço de navegação e os redirecionamentos de login. Outro site de negócios pode gravar fluxos de trabalho separadamente e se conectar em automação |
+| `WORKFLOW_INVALID_VARIABLE`, `WORKFLOW_UNKNOWN_OUTPUT` | Verifique a chave, o tipo e a área de referência da variável para ver se a variável de saída aponta para a saída declarada. |
+| `AGENT_STALE_REF_TAKE_SNAPSHOT` | A mudança de página ou a atualização assíncrona substitui os elementos. Selecione o selector para novos recursos da página antes da ação |
+| `WORKFLOW_TARGET_PRIVATE`, `DLP_BLOCKED` | Verifique se o alvo é um elemento de privacidade para confirmar [Estratégias de cópia, edição e documentação](17-dlp.qmd) : Carregar variáveis de ficheiro e carregar movimentos |
+| `WORKFLOW_NOT_RUNNING` | Confirmar se a linha foi interrompida, desconectada ou se houve uma falha anterior. Depois de verificar os resultados do site, re-postar a página original corretamente |
+| A seguir com o antigo conteúdo | Verifique a versão de salvação do fluxo de trabalho, versão do nó de projeto, versão de lançamento automática, versão de ligação de programa cronometrada |
+
+Ao verificar, continue a executar IDs, metas, versões de fluxo de trabalho, passos e códigos de erro. O utilizador também pode acessar a conta do utilizador, e-mail e outras informações sensíveis antes de fornecer uma captura de ecrã ou exportar resultados. Para mais exemplos, veja [Aquisição, auditoria e liberação transnacional](https://www.sa2web.com/docs/en/automation/examples).

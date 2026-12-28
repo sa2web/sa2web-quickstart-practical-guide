@@ -1,0 +1,49 @@
+# Introdução à segunda edição {.unnumbered}
+
+Uma equipa de apoio compartilha um sistema de pedidos. Um novo empregado precisa procurar pedidos, um supervisor avalia respostas e um convidado pode ver páginas selecionadas apenas durante o teste de aceitação. Todos os três abrem o mesmo URL, mas cada um precisa de uma identidade de negócio diferente e de um conjunto de permissões. Este guia leva-o desde a configuração da página de encomenda até a análise e revogação do acesso.
+
+O Sa2web é um sistema de navegadores que funciona num ambiente controlado. Cada colaborador inicia sessão no seu dispositivo. Uma instância do navegador no servidor acede ao site das encomendas. Os administradores gerem as sessões, os acessos e as políticas em separado. Verifique o que cada pessoa vê no portal, que conta o site reconhece e o que essa conta pode fazer.
+
+![Como Sa2web separa dispositivos de utilizador de sites de negócios](images/01-overview.svg){#fig-overview}
+
+## Escolha um percurso {.unnumbered}
+
+| O seu objetivo | Leia | Verifique o resultado |
+|---|---|---|
+| Configurar o sistema de encomendas | [Instalação](chapters/01-install-deploy.qmd), [Navegadores](chapters/02-cloud-browser.qmd), [Contas de apoio](chapters/03-saas-browser.qmd) | A equipa de apoio pode pesquisar. Quem está fora do grupo não vê a ligação. |
+| Convide um convidado ou mude de lojas | 4–7 | Os hóspedes só veem itens acordados. Os funcionários entram na loja correta. |
+| Investigar um erro | 8–10, 17 | Combina marcas de água, repetição e DLP eventos. Identifique o que não foi gravado. |
+| Conectar um cliente ou personalizar um site | 11–15 | Verificar as permissões de login, leitura e escrita e reverter com uma conta de teste. |
+| Gerenciar rotas de rede e mensagens de equipa | 16–18 | Verifique a rota de saída e os destinatários da mensagem de ensaio. |
+| Automatizar as buscas, elaborar respostas e comparar os sites | 19–22 | Traçar resultados para a fonte. Tenha um revisor humano para submissões importantes. |
+| Manter uma instalação | [Ensaios de melhoria](chapters/23-operations.qmd) e [Resolução de problemas](chapters/a-troubleshooting.qmd) | Restaurar em isolamento e verificar o acesso. |
+
+## Pesquisar uma encomenda fictícia {.unnumbered}
+
+Use as duas ordens fictícias no exercício independente. A página não tem login, banco de dados ou botão de envio. Refrescar a página ou iniciar uma nova pesquisa limpa o esboço.
+
+::: {.content-visible when-format="html"}
+[Abre o exercício de pesquisa de pedidos](labs/orders.html)
+:::
+
+Abra `labs/orders.html`, introduza `A100` em **Número da encomenda** e clique em **Pesquisar**. Confirme que aparecem «A100 Pedido de devolução» e «Entregue». Repita com `B200` e `Z999`. Compare o valor introduzido com o resultado antes de automatizar a pesquisa.
+
+![O resultado do A100 mostra uma pergunta do cliente e um esboço não enviado](images/v2/order-lab-A100.png)
+
+### Abrir o exercício no sistema de navegadores {.unnumbered}
+
+1. **Explore a página localmente.** Clique duas vezes no ficheiro HTML. Se estiver a ler a edição PDF, Word ou EPUB, abra o ficheiro que acompanha e compare os resultados com as capturas de ecrã.
+2. **Use o Sa2web.** Alojar o ficheiro HTML num local de teste estático e copiar o seu HTTPS URL completo. Verifique se a instância do navegador pode alcançá-lo, e depois registre o site como mostrado em [Capítulo 3](chapters/03-saas-browser.qmd). Um caminho local de ficheiro ou `localhost` não apontará para o seu computador do servidor.
+3. **Test de inscrição.** Utilize um sistema de ensaio com autenticação e uma conta dedicada. A página de exercícios permite testar o acesso ao portal, pesquisar, localizar elementos e rascunhos de respostas. Não pode verificar as sessões no local ou as funções de negócios. Nunca introduzir dados reais.
+
+### Altere uma condição de cada vez {.unnumbered}
+
+Use perfis de navegador locais separados para o administrador, agente de suporte `alice` e não membro `bob`. Nomear o registo da conta de negócios `support01` e a instância do navegador `orders01`. Depois de guardar cada troca, feche a janela antiga e reentre do portal. Se alguma coisa diferir do que espera, grava quem assinou, onde entraram e o primeiro passo que diferia.
+
+As capturas de ecrã do console e da barra de ferramentas provêm da documentação oficial e mostram a interface em inglês. Procure pedidos, suporte e espaço de trabalho. As imagens rotuladas Practice site mostram a página de exercício em execução em um navegador.
+
+## Para leitores da primeira edição {.unnumbered}
+
+Para uma nova implantação, comece com os capítulos 1 e 2. O método de instalação, a fonte inicial da palavra-passe e o porto padrão Keeper mudaram. Para atualizações, mantenha as definições de implantação originais e verifique primeiro as montagens de dados. Tente gravar um fluxo de trabalho no Capítulo 19 sem um modelo. Para tarefas que exigem um modelo, use o agente da página atual ou WebAgents para vários sites.
+
+Esta edição baseia-se no [Sa2web documentação](https://www.sa2web.com/docs/en/) e na implementação do console de administração e do sistema de navegador. Os menus podem variar de acordo com a liberação, licença e permissões de grupo. Siga os links em cada capítulo para obter os detalhes completos da configuração.

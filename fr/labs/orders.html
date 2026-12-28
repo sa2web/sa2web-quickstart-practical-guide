@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recherche de commandes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#192e48;font:16px/1.65 "Noto Sans","Microsoft YaHei",sans-serif}
+main{max-width:880px;margin:auto;padding:28px 20px}
+header,form,article{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:20px}
+h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:20px}
+small{color:#486078}header small{background:#e1e9f4;padding:4px 12px;border-radius:6px}
+section{background:white;border:1px solid #d6e0ee;border-radius:12px;padding:24px}
+input,button,textarea{font:inherit;border:1px solid #9cacc1;border-radius:6px;padding:8px 14px}
+input{flex:1;min-width:130px}button{background:#1659ae;color:white;border:0;cursor:pointer;padding:9px 28px}
+.help-banner{font-size:14px;color:#486078;margin-top:12px}
+#order-results{border-top:1px solid #e0e7ef;padding-top:20px;margin-top:20px}
+article{justify-content:space-between}
+strong{color:#12654d;background:#e3f6ed;padding:4px 14px;border-radius:30px}
+#question{margin:16px 0;padding:12px 16px;background:#f2f6fb;border-left:4px solid #6192ce}
+textarea{width:100%;display:block;resize:vertical;margin:6px 0}
+footer{margin-top:12px;color:#52667e;font-size:14px}
+</style>
+<main>
+<header><h1>Recherche de commandes</h1><small>Exercice · Données fictives</small></header>
+<section>
+<form>
+<label for="keyword">Numéro de commande</label>
+<input id="keyword" required autocomplete="off" placeholder="Saisissez un numéro de commande">
+<button id="search" type="submit">Rechercher</button>
+</form>
+<p class="help-banner">Essayez A100 ou B200. Saisissez Z999 pour simuler une recherche sans résultat.</p>
+<div id="order-results" aria-live="polite">
+<p id="message">En attente de recherche</p>
+<template id="order">
+<article><h2 class="result-title"></h2><strong></strong></article>
+<p id="question"></p>
+<label for="draft">Brouillon de réponse</label>
+<textarea id="draft" rows="3" placeholder="Exercice uniquement. Aucun envoi."></textarea>
+<small>Une nouvelle recherche ou un rechargement de la page efface le brouillon.</small>
+</template>
+</div>
+</section>
+<footer>Sa2web · Deuxième édition · Sans connexion. Ne saisissez pas de données réelles.</footer>
+</main>
+<script>
+const orders = new Map([
+  ['A100',['A100 Demande de retour','Livrée','Client : Après réception de A100, de combien de jours est-ce que je dispose pour demander un retour ? Quels justificatifs faut-il ? Qui paie le transport ?']],
+  ['B200',['B200 Suivi de livraison','En transit','Client : Où se trouve mon colis ?']]
+]);
+const result = document.querySelector('#order-results');
+const template = document.querySelector('#order');
+document.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault();
+  const row = orders.get(document.querySelector('#keyword').value.trim().toUpperCase());
+  if (!row) {
+    result.textContent = 'Commande introuvable';
+    return;
+  }
+  const content = template.content.cloneNode(true);
+  content.querySelector('h2').textContent = row[0];
+  content.querySelector('strong').textContent = row[1];
+  content.querySelector('#question').textContent = row[2];
+  result.replaceChildren(content);
+});
+</script>
+</html>

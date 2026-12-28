@@ -1,0 +1,249 @@
+# Dem Support Zugriff auf Bestellungen geben
+
+Geben Sie `alice` Zugang zum Kundendienst → Bestellungen aus dem Benutzerportal und bitten Sie sie, eine bestimmte Bestellung zu suchen. Dann melden Sie sich als `bob` an, der keine Erlaubnis hat, und überprüfen Sie, ob er die gleiche Einmeldung sehen kann. Lassen Sie Auto-Erfrischungen, Proxies und Arbeitsplätze für jetzt nicht konfiguriert.
+
+## Finden Sie heraus, wer sich eingeschrieben hat und wo.
+
+Die Administratoren verteilen Ressourcen auf das Kontrollpanel. Die Mitarbeiter nutzen `alice` Log in Sa2web. Die Bestell-Website identifiziert das Geschäftskonto auf der Grundlage der im Browser-System gespeicherten Login-Sitzung. Um den Vergleich zu erleichtern, benennt dieses Kapitel das Geschäftskonto und seine Verwaltungskontrollen als `support01` ohne damit verbundene Passwörter.
+
+| Gegenstände | Beispiel | Zweck |
+| --- | --- | --- |
+| Webseitenklassifizierung | Kundenservice | Hilfe bei der Suche nach dem Bestellsystem am Frontend |
+| Standort | Aufträge | Speichern Sie die Geschäftsadresse `https://orders.example.com/` und die gleiche Website braucht nur [- Schreib dich ein.](https://www.sa2web.com/docs/en/admin/sites) |
+| Konto-Klassifizierung | Name `support`, Tag "Kundendienst" | Entscheidet, welche Zugriffsknüpfungen für die Nutzergruppe der Konten bereitgestellt werden und welche Objekte bei der Berechtigung der Nutzergruppe ausgewählt werden |
+| Webbrowser-Konto | `support01` | Verwandte Websites, Kontoklassifizierung und Browserbeispiele. Administratoren melden sich von diesem Datensatz auf die Unternehmenswebsite an und führen die Registrierung ab |
+| Browserbeispiele | `orders01` | Betrieb des Bestellsystems und Aufrechterhaltung des Log-in-Status in der Umgebung |
+| Benutzergruppe | Die erste ist die "Unterstützung" | Entscheidung über die Plattform, auf der die Nutzer das Kundendienst-Gateway nutzen können |
+
+## Zwei Mitarbeiter und ein Browser vorbereiten
+
+1. In "Browser Management → Browser Listing" bestätigen Sie, dass `orders01` ausgeführt wird. Wenn keine verfügbaren Instanzen vorhanden sind, absolvieren Sie die Boot-Übung für [Kapitel 2](02-cloud-browser.qmd).
+2. Fügen Sie `alice` bzw. `bob` in die "Benutzerverwaltung → Benutzerliste" hinzu. Füllen Sie die jeweiligen Test-Mailboxen, Passwörter aus, wählen Sie "Aktivieren" und speichern.
+3. Geben Sie die Benutzergruppeverwaltung → Benutzergruppeliste ein, klicken Sie auf Benutzergruppe hinzufügen, erstellen Sie `Support` (Kundendienstgruppe). Klicken Sie auf "Benutzer" in der Gruppe, wählen Sie `alice` aus und speichern Sie es. Wiedereröffnen Sie die Mitgliederliste und bestätigen, dass `bob` nicht hinzugefügt wurde.
+
+![Name der Supportgruppe, die bei der Erstellung einer Kundengruppe verwendet wird](/images/v2/groups-add-en.png)
+
+Bereiten Sie eine Test-Website vor, die wiederholt zugänglich ist. Wenn Sie die Übungsseite mit dem Buch verwenden, bestätigen Sie bitte, dass das Browser-System gemäß den angegebenen Anweisungen auf die Website zugreifen kann. Die Praxisseite überprüft die Eingabe- und Abfrageergebnisse, und die Authentifizierung von Logins und Sessions erfordert eine zusätzliche Überprüfung auf der Login-fähigen Testseite.
+
+## Erstellen Sie eine Klassifikation und eine Website
+
+Administratoren müssen die Liste der Webseiten und Webseiten für die Liste der Menüberechtigungen verwalten. Wenn Sie den Eingang nicht finden, rufen Sie bitte [Funktionen und Berechtigungen von Administratoren](https://www.sa2web.com/docs/en/admin/users#admins-and-roles) an. Für die Registrierung sind keine Browser-Instanzen an eine Website gebunden oder ein Passwort für ein Geschäftskonto erforderlich.
+
+Verwenden Sie beispielsweise das Bestellsystem: In englischen Skizzen `Customer Service` das entsprechende Kundenservice-Ranking, `Orders` die entsprechende Bestellsystem-Ranking-Website. Beispiel: Domain-Name-Änderung auf die tatsächliche Geschäftsadresse.
+
+### Schritt 1: Erstellen oder wiederverwenden einer Klassifikation
+
+Eingabe **Webseitenmanagement → Einstufung von Webseiten**. Wenn bereits eine Kundenservice-Kategorie besteht, kann sie direkt als [Eine Website hinzufügen](https://www.sa2web.com/docs/en/admin/sites#add-site) eingestuft werden. Eine einzige Kategorie kann mehrere Websites wie Bestellsysteme, Bestellsysteme und Rücksendungsfragen aufnehmen.
+
+![Die Liste der Webseiten-Klassifizierungsmanager, Kundendienst-Ranking vor der Finanzierung, Bearbeitung und Löschung von Operationen rechts](/images/v2/sites-catesite-en.png)
+
+Klicken Sie auf die oben rechts hohe Ecke, um die Kategorie-Taste (Kategorie hinzufügen) hinzuzufügen, füllen Sie die folgenden beiden Elemente aus und senden Sie ein.
+
+| Feld | Beispiel | Was ist zu betreten |
+| --- | --- | --- |
+| Kategorie-Name | `Customer Service` | Erforderlich, kann nicht mit bestehenden Klassifikationen umbenannt werden. Empfehlung zur Verwendung von Benutzernamen, die von den Benutzern erkennbar sind |
+| - So etwas | `10` | Die kleine Zahl befindet sich in der ersten Reihe und die freie Zeit wird durch `0` gespart. |
+
+![Zusätzliche Kundenservice-Klassifizierung mit einem Rankingwert von 10](/images/v2/sites-addcatesite-en.png)
+
+Die Liste ist zu übermitteln und zurückzugeben, um den Namen und die Reihenfolge der Einstufung zu bestätigen. Zum Beispiel kann der Nachverkaufsservice zwischen dem Kundenservice Rang 10 und dem Finanzservice Rang 20 als 15. Klicken Sie beim Wechseln der Reihenfolge auf den Stift rechts in der Klassifizierung.
+
+**Die Klassifizierung von Websites unterscheidet sich von der SaaS-Konto-Klassifizierung.** Der Kundendienst wird für Klassifizierungsseiten verwendet. Der Kundenservice-Server kann die Einstellungen nur lesen, um Geschäftskonten im Bestellsystem zu unterscheiden, das in [SaaS-Sites](https://www.sa2web.com/docs/en/admin/saas) konfiguriert ist. Die Einrichtung einer Website-Klassifikation allein gewährt keine Zugangsrechte.
+
+### Schritt 2: Registrieren Sie Ihren Eintrag auf die Website
+
+1. Geben Sie **Webseitenverwaltung → Liste der Webseiten** ein und suchen Sie nach Website- oder Domainnamen, um zu bestätigen, ob die gleiche Website bereits verfügbar ist. Direktbearbeitung oder Konfiguration des Zugriffs bei Aufzeichnung.
+2. Klicken Sie auf "Site hinzufügen", füllen Sie den Namen und die vollständige Adresse der Website aus und wählen Sie die nächste Kategorie aus.
+3. Das erste Mal, wenn Sie darauf zugreifen, können Sie zwei Aktualisierungsfelder leer lassen, so dass die "Mobile Desktop Account Separation" nicht ausgewählt wird. Klicken Sie auf "Senden" und gehen Sie zur Liste der Websites zurück, um die Ergebnisse zu überprüfen.
+
+![Fügen Sie die Website des Bestellsystems hinzu, füllen Sie die Gateway-Adresse aus und wählen Sie die Kundenservice-Klassifizierung aus, aktualisieren Sie die Einstellungen und halten Sie sie leer](/images/v2/sites-addsites-en.png)
+
+| Feld | Beispiele oder Vorschläge | Dinge, auf die man achten muss |
+| --- | --- | --- |
+| Name | `Orders` | Das ist notwendig. Die gleiche Bezeichnung kann nicht wiederholt verwendet werden, noch kann eine neue Kategorie umbenannt werden. |
+| URL | `https://orders.example.com/` | Anforderung: Adressen können nicht mit bestehenden Websites dupliziert werden. Füllen Sie die stabilen Adressen aus, die Benutzer jedes Mal verwenden können, wenn sie sich anmelden, und speichern Sie die Ports und Routen, die für das Geschäft erforderlich sind |
+| Kategorie | `Customer Service` | Das liegt an dir. Wenn die Downloadliste keine neue Klassifizierung enthält, bestätigen Sie, dass die Klassifizierung gespeichert wurde und öffnen Sie das Add-Fenster erneut |
+| Logo | Klicken Sie auf den Button, um das Bild hochzuladen | - Das ist optional. Es wird empfohlen, ein quadratisches Bild von 100 × 100 Pixel zu verwenden, um die Vorschau nach dem Upload zu überprüfen |
+| Einführung | Anfragen und Lieferstatus | - Das ist optional. Erklären Sie die Nutzung der Website und unterscheiden Sie zwischen Systemen, die den Namen nahe stehen |
+
+Die Nummer URL eines Eintrittstickets, einer vorübergehenden Unterschrift oder eines Treffungsbescheinigungsbescheinigungss nicht als Eintrittsnummer aufbewahren. Wenn Sie nach dem Anmelden auf die Detailsseite einer Bestellung überspringen, wird empfohlen, die Geschäftsseite wieder zu öffnen und zu bestätigen, dass die Adresse wiederverwendbar ist und sich dann erneut zu registrieren.
+
+### Schritt 3: Überprüfen Sie die Liste der Standorte
+
+![Liste der Websites, auf denen die Bestellklassifizierung, Adresse, die Erfrischungsintervalle und der Status der Trennung des mobilen Desktop-Kontos angezeigt werden](/images/v2/sites-sites-en.png)
+
+Das Suchfeld unterstützt die Suche nach Namen oder Adressen ohne Größenunterschied. Input `orders.example.com` ist der Standort der Stichprobenstelle. Klicken Sie auf die Taste, um die Taste zurückzusetzen, um die Filterbedingungen zu löschen.
+
+Überprüfen Sie die Klassifizierung, den Namen und die Adresse. Der Erfrischungsintervall im Beispiel wird als kurze Zeile angezeigt, und die Trennung des mobilen Desktop-Kontos wird als Nr. **Die Adressverbindungen in der Liste werden direkt auf der neuen Tag-Seite geöffnet**. Um die Benutzergruppenberechtigung, die Browserumgebung und die Geschäftsidentität zu überprüfen, ist der Zugriff vom tatsächlichen Benutzervorgang zu erhalten.
+
+## Geben Sie der Website ein Kundenkonto
+
+Sie müssen eine SaaS-Website-Liste und ein SaaS-Login erstellen. Erstens erstellen Sie eine Konto-Klassifikation und fügen Sie dieser Klassifikation eine Browser-Konto-Aufzeichnung hinzu.
+
+### Verwaltung der Kontoklassifizierung
+
+1. Gehen Sie zu **Webseitenmanagement → Liste der SaaS-Webseiten** und klicken Sie auf den Link zum Registerkarten zur Kontoklassifizierung oben auf der Seite.
+2. Um die Zielseite nach dem Namen der Website oder URL zu finden, klicken Sie auf die Registerkarte für die Klassifizierung des Bank-Admin-Kontos.
+3. Füllen Sie einen Namen und ein Etikett für jede Zeile aus. Der Name ([[`name`]) wird nur in Buchstaben und Zahlen verwendet und kann nicht auf derselben Website wiederholt werden. Das Tag ((`label` ) wird verwendet, um den Frontend-Benutzer anzuzeigen.
+4. Fügen Sie beispielsweise `support` hinzu und fügen Sie die Kundenservice-Schicht ein. Die Liste der SaaS-Websites wird gespeichert und zurückgegeben.
+
+![Die Seite zur Einstufung von Administratorkonten, auf der sich das Bestellsystem befindet, enthält Administratorkonten-Klassifizierer und Konto-Klassifizierkonfiguration zwei Tasten](/images/v2/saas-types-en.png)
+
+Zwei angrenzende Tasten auf der Webseite. Klicken Sie auf **Verwalten Sie Kontokategorien** um Lösch- oder Modifikationstags hinzuzufügen. Die Rechte Seite **Konto-Kategorie-Konfiguration** wird verwendet, um die bereits klassifizierten Einstellungen anzupassen. Wählen Sie die erste, wenn Sie die Klassifikation zuerst erstellen.
+
+![Befehle Bearbeiten Sie das Konto-Sortierungsfenster, füllen Sie Support links aus und den Tag-Support am rechten Ende](/images/v2/saas-type-en.png)
+
+In der Liste der nach den Kontrollen gespeicherten `support:Support`. Das Vorkörper auf der linken Seite ist der Klassifikationsnamen, und auf der rechten Seite ist das Display-Label. Wenn Sie ein Browserkonto hinzufügen, wird das Drop-Down-Box das Tag angezeigt. Wenn das Etikett dicht ist, überprüfen Sie bitte hier den Namen und die entsprechende Website.
+
+::: {.callout-warning}
+**Überprüfen Sie die Referenzen, bevor Sie die Klassifizierung ändern**
+
+Nur wenn Sie den Text ändern, ändern Sie den Namen und das Tag. Die Namensänderung wird gelöscht und der neue Klassifizierungsprozess entsprechend durchgeführt. Das System weigert sich, den Inhalte oder das Browserkonto der Zusammenarbeit zu löschen, wenn es sich immer noch auf die ursprüngliche Klassifizierung bezieht. Die erfolgreiche Löschung der Kategorie entfernt auch die entsprechenden Benutzergruppenberechtigungen und Benutzerkontenvergabeaufzeichnungen.
+:::
+
+### Fügen Sie ein Konto hinzu und loggen Sie sich auf der Geschäftswebsite an
+
+Fügen Sie Konto in der oberen rechten Ecke des Schatzes unter **Webseitenmanagement → Liste der SaaS-Webseiten** hinzu. Füllen Sie vier Elemente von oben nach unten aus und klicken Sie auf Absenden. Dieses Formular erfordert nicht das Passwort der Geschäftswebsite.
+
+![Für Orders den Browser orders01 und die Kategorie Support auswählen und als Kontonamen support01 eingeben](/images/v2/saas-add-en.png)
+
+| Feld | Beispielwert | Auswahlverfahren |
+| --- | --- | --- |
+| Wählen Sie Navigator aus | `192.0.2.10/orders01` | Bestätigungsfälle auf der Grundlage von Adresse der Maschine und Browser ID, insbesondere Aufmerksamkeit auf mehrere Browser auf derselben Maschine |
+| Wählen Sie die Website | `Orders` | Überprüfen Sie gleichzeitig den Namen und die Adresse der Website, um zu vermeiden, dass die Prüfumgebung falsch ausgewählt wird |
+| Wählen Sie die Konto-Kategorie aus | `Support` | Die Website wird erst nach der Auswahl der Website als Kategorie eingestuft. Überprüfen Sie die Klassifizierung nach dem Wechseln der Website |
+| Konto-Name | `support01` | Es wird empfohlen, dass sie mit der Geschäftsidentität übereinstimmen, leicht zu suchen und zu kommunizieren sind. Name des Kontos, der nicht zur automatischen Ausfüllung von Registrierungsformularen auf der Unternehmensseite verwendet wird |
+
+#### Erster Login abgeschlossen
+
+Wenn Sie eine Buch-basierte Praxisseite verwenden, klicken Sie einfach auf die "Login"-Seite des Admin-Steuerpaneels, um die Seite zu öffnen und manuell A100 abfragen zu können.
+
+1. Zurück auf die Liste, suchen Sie nach Konto-Namen `support01`. Die neue Aufnahme ist, dass die Band ausgeschlossen ist. Nach der Überprüfung der Website-Adresse, des Browsers ID und der Konto-Klassifizierung klicken Sie auf den grünen Pfeil in der Betriebspalte, um sich anzumelden.
+2. Melden Sie sich in einem offenen Browser in das Bestellsystem ein und absolvieren Sie die von der Geschäftswebsite erforderliche Verifizierung. Öffnen Sie ein Profil- oder Konto-Menü, überprüfen Sie den tatsächlichen Benutzernamen, die verbundenen Organisationen und die Kundendienstberechtigungen.
+3. Zurück zum Admin-Schnittstellen-Verifizierungsstatus. Um das Tag zu aktualisieren, klicken Sie auf den Stifteditor-Button, wählen Sie den Logged In-Button aus und senden Sie ihn ein. Öffnen Sie erneut das Login-Gate und bestätigen Sie, dass die Sitzung noch gültig ist.
+
+![Die SaaS-Liste zeigt support01 mit Status Logged In, Browser orders01 und Kategorie support](/images/v2/saas-list-en.png)
+
+::: {.callout-tip}
+**Unterscheidung zwischen Statustags, tatsächlichen Sitzungen und Zugriffsberechtigungen**
+
+Das eingeloggene oder ausgeloggene Menü zu ändern aktualisiert nur die Management-Schnittstellen-Tags. Um eine Geschäftswebsite zu verlassen, führen Sie bitte die Ausgangssysteme der Website im entsprechenden Browser durch. Um den Zugriff einer Benutzergruppe zu beenden, ändern Sie die SaaS-Authentifizierung für diese Gruppe. Wenn die Website [Pünktlich erneuert](https://www.sa2web.com/docs/en/admin/sites#refresh) aktiviert ist, bestätigen Sie, dass das Konto als ein angemeldetes Konto gekennzeichnet ist und dass Instanzen laufen.
+:::
+
+### Berechtigt durch Konto-Klassifizierung
+
+1. Die Zahl der Nutzer, die **Klassifizierung der Liste → Klassifizierung von Listen** eingegeben wurden, betrug nur `alice` unter den "Nutzern" von `Support`.
+2. Klicken Sie auf die SaaS-Website der Gruppe. Die verschiedenen Konto-Klassifizierungszweige derselben Website werden angezeigt. Überprüfen Sie den Namen, die Adresse und die Konto-Klassifizierung der Website, indem Sie die Zeile "Kundenservice" im Bestellsystem auswählen und sie speichern.
+3. Mit dem Vorderende des Logins `alice` öffnen Sie das "Bestellsystem" aus der Kategorie "Kundenservice", um den tatsächlichen Loginsstatus zu überprüfen. Wenn Sie gleichzeitig den nur zu lesen-Eintrag öffnen müssen, bereiten Sie das Konto für die Kategorie "nur zu lesen" vor und autorisieren Sie dann das entsprechende Konto.
+
+![Das Kundendienstteam wählt nur die Support-Linie für Bestellungen aus, und die nur Lesen-Linie bleibt nicht ausgewählt.](/images/v2/saas-group-en.png)
+
+Die Adressen der beiden Zugangsverbindungen in der obigen Tabelle sind exakt gleich, mit der Unterscheidung in der letzten Spalte "Klassifizierung des Kontos". Das blaue Highlight zeigt an, dass es ausgewählt wurde.
+
+**Speichern Sie nach Seite, wenn Sie sich auf Seiten ändern.** Das vollständige Auswahlfeld in der Überschrift ändert nur den ausgewählten Status der aktuellen Seite. Übermitteln Sie die aktuelle Seite-Auswahl und die nicht ausgewählte Klassifizierung, wenn sie gespeichert werden. Bevor Sie den Seitencode wechseln, nach anderen Websites suchen oder neu filtern, speichern Sie die Änderungen auf der aktuellen Seite und geben Sie dann erneut die Bestätigung ein.
+
+Andere Funktionsberechtigungen, Proxy-Server und Arbeitsplatz müssen in [Gruppenmanagement](07-users-permissions.qmd) separat eingestellt werden. Für den vorübergehenden Zugang über den Link siehe [Zusammenarbeit zu verwalten](04-collaboration.qmd):
+
+## Bestätigen Sie die Ergebnisse von zwei Sitzungen
+
+Öffnen Sie `https://<APP_DOMAIN>/app/login` aus dem unabhängigen Browserprofil und ändern Sie den Standort zum tatsächlichen Domainnamen oder Adresse. Der Administrator klickt direkt auf die Adresse in der Site-Liste, um den Benutzer-Eintrag zu überspringen, der in erster Linie verifiziert wird.
+
+| Wer kommt, um es zu tun? | Operationen | Was man im Erfolg sehen kann |
+|---|---|---|
+| Alice. | Geben Sie "Kundendienst" ein, öffnen Sie das Bestellsystem und geben Sie nach der Anfrage die Prüfformularinummer ein. | Die Praxisseite wird auf A100 zurückgefordert, wobei der Status ausgeliefert wird. |
+| Alice. | Schließung von Geschäftsfenstern und Wiedereingehen durch das Tor | Der eigentliche Standort zeigt immer noch die erwartete Identität. Wenn Sie sich anmelden möchten, überprüfen Sie die Sitzung aus den Konto-Aufzeichnungen des Admin-Control-Panels. |
+| Bob, das ist alles. | Melden Sie sich in ein anderes natives Browserprofil ein | Sie können diesen Gast-Eintrag nicht sehen. Wenn Sie es sehen können, schauen Sie sich Bobs andere Kategorien und Berechtigungskategorien an. |
+
+Wenn beide die Eingabe nicht sehen können, öffnen Sie die beiden Tabellen von Gruppenmitgliedern und SaaS-Authentifizierung erneut und suchen Sie nach `alice` bzw. `support`. Wenn Sie den Eingang sehen, aber nicht reinkommen können, überprüfen Sie den Status von `orders01` und die Verbindung von `support01`. Zwei separate Kontrollen, ob das entsprechende Aluminium für Aluminium berechtigt ist und welches Umweltaluminium nach dem Eintritt des Aluminium verwendet wird.
+
+Es ist ein guter Anfang. [Zusammenarbeit](04-collaboration.qmd) Folgendes erklärt, warum derselbe Arbeitnehmer nach Hinzufügen des Kontos oder Änderung der Konfiguration möglicherweise immer noch auf das ursprüngliche Konto zugreifen kann.
+
+## Wie Benutzer Konten beim Öffnen einer Website zuweisen
+
+Wenn ein normaler Benutzer von einem SaaS-Eingang auf einen Browser zugreift und nicht angegeben wird, sucht das System nach dem Benutzer zugewiesenen Account in der Kategorie autorisierter Konten. Wenn die ursprünglichen Konto-Aufzeichnungen nicht gefunden werden, wird das System versuchen, nach dem gespeicherten Konto-Namen zu suchen. Wenn Sie es noch nicht finden können, wählen Sie ein Konto aus der Kategorie aus und speichern Sie die Verteilungsschicht, wobei der Zugriff für die spätere Replikation priorisiert wird.
+
+**Konten in derselben Kategorie können von mehreren Benutzern geteilt werden.** Wenn beispielsweise ein Kundendienstserver als einziges Konto eingestuft wird, können mehrere autorisierte Nutzer mit diesem Konto auf das Bestellsystem zugreifen. Wenn Geschäftsberechtigungen isoliert werden müssen, werden Konten mit unterschiedlichen Berechtigungen in unterschiedliche Kategorien platziert und separat autorisiert. Das neue Konto wird die Nutzer nicht automatisch umvertreiben.
+
+### Beispiel: Zwei Konten in derselben Kategorie
+
+Angenommen, Alice, ein Mitglied des Kundendienstteams, wird beim ersten Besuch auf `support01` zugewiesen. Spätere Administratoren fügten die gleiche Kategorie hinzu. `support02`.
+
+| Aktion | Erwartetes Ergebnis |
+| --- | --- |
+| Alice öffnet die Seite wieder, nachdem sie geschlossen ist. | Weiterverwendet, solange die ursprüngliche Zuteilung noch gültig ist `support01` |
+| Neue Mitglieder öffnen zum ersten Mal den Eingang zum Jiajing Restaurant. | `support01` oder `support02` verwendet werden können, ohne eine Rotationsverteilung zu garantieren |
+| Der Administrator markiert nur `support01` als ausgeschaltetes Protokoll | Die ursprüngliche Verteilung kann noch darauf hingewiesen werden. Die von dem Benutzer angezeigte Seite hängt vom tatsächlichen Login-Status ab |
+| Die ursprünglichen Kontounterlagen wurden gelöscht und keine Ersatzkonten mit demselben Namen wurden ersetzt. | Wählen Sie beim nächsten Besuch aus den übrigen Konten in dieser Kategorie aus. Wenn kein Konto in der Kategorie vorhanden ist, ist die Anforderung nicht verfügbar |
+
+Daher sollten Konten in derselben Kategorie enge Geschäftsbereiche und Datenbereiche haben. Es ist nicht möglich zu erwarten, daß ein Konto, der nur Leser enthält, nur den Lesern zugeordnet wird.
+
+## Aufrechterhaltung der Kontoklassifizierung und der Konten
+
+| Was man tun sollte | Betriebsintritts- und Notwendigkeitsstellen |
+| --- | --- |
+| Konfiguration für einen bestimmten Konto separat | In der Liste der SaaS-Websites → Verwalten Sie die Konto-Klassifizierung Tab, finden Sie die Website, klicken Sie auf die Konfigurations-Tab für die Konto-Classification, und wählen Sie Modifizieren und Speichern, nachdem die Klassifizierung erfolgt ist. |
+| Konfiguration von Proxy-Servern, sensiblen Wörtern oder Skripten für ein einziges Konto | Klicken Sie auf das Tab der Java-Konfigurationskarte in der Liste der Java SaaS-Websites und speichern Sie die Konfiguration nach der Änderung. |
+| Anzeige des Benutzerverfahrens des Kontos | In Konto-Konfiguration [Aufnahme und Wiedergabe](10-record-replay.qmd) geöffnet und gespeichert. Gehen Sie zur Liste zurück und klicken Sie auf das grüne Spiel-Symbol des Kontos, um die Sitzung anzuzeigen. |
+| Browser ersetzen | Klicken Sie auf die Bearbeitungsknopf, wählen Sie neue Instanzen aus und speichern Sie sie. Die Login-Sitzung des ursprünglichen Browsers wird nicht migriert, also überprüfen Sie bitte den Login-Status in der neuen Instanz erneut. Bearbeiten-Fenster können die Webseite oder die Konto-Klassifikation nicht ändern. |
+| Löschen von Konto-Daten | Bestätigen Sie, dass die entsprechende Instanz ausgeführt wird, überprüfen Sie das Konto und den Browser ID, informieren Sie den relevanten Benutzer über die gespeicherte Arbeit und klicken Sie auf das Schraub-Symbol, um die Daten zu entfernen. Die Operation ist nicht widerrufbar und muss möglicherweise nach Abschluss wieder protokolliert werden. |
+
+### Ändern Sie den Browser mit dem Konto
+
+Zum Beispiel ist die ursprüngliche Instanz `orders01` kurz davor, abgebrochen zu werden und verlangt, dass `support01` wieder auf `orders02` gebunden wird. Erstens bestätigen Sie, dass neue Instanzen auf das Bestellsystem zugreifen können und ordnen Sie für Personen, die das Konto bereits nutzen, die Arbeit zu speichern.
+
+1. Suchen Sie nach `support01` und erfassen Sie den ursprünglichen Browser ID, die Website und die Konto-Klassifikation und klicken Sie auf den Bearbeitungs-Button.
+2. Wählen Sie aus dem Menü des Browsers `orders02` aus. Das folgende Diagramm ändert den Status auf " LED " in " LAD " um die neue Umgebung zu markieren, die noch überprüft wird. Übermitteln Sie, nachdem der Konto-Name gespeichert ist.
+3. Zurück zur Liste, überprüfen Sie, ob der Browser ID aktualisiert ist. Die neue Instanz wird verwendet, um die Geschäftsprotokolle zu vervollständigen, die Identität zu überprüfen und die Statustags zu aktualisieren.
+4. Der Nutzer, der zuvor auf diesen Eintrag zugegriffen hat, öffnet das Konto erneut, um zu bestätigen, dass er das erwartete Geschäftskonto eingegeben hat. Wenn für die Inhalte der Zusammenarbeit das gleiche Konto verwendet wird, überprüfen Sie bitte gleichzeitig den Eintrag zur Zusammenarbeit.
+
+![Beim Wechsel von support01 zu orders02 weist das System darauf hin, dass die Sitzung nicht übertragen wird](/images/v2/saas-edit-en.png)
+
+### Löschen, löschen und wiederherstellen von Berechtigungen
+
+| Zweck | Auszuführen sind |
+| --- | --- |
+| Ein Arbeiter ist im Koma. | Überprüfen Sie die benötigten Berechtigungen, um die Mitgliedschaftsbeziehungen und die neuen Positionen der Benutzergruppe zu überprüfen, um zu vermeiden, dass andere Mitglieder der geteilten Konten beeinträchtigt werden |
+| Eine Gruppe braucht keine Kundenservice mehr | Löschen Sie die Auswahl der entsprechenden Kategorien und speichern Sie sie in der Gruppe "SaaS-Websites", um zu überprüfen, ob Mitglieder von anderen Gruppen autorisiert sind |
+| Daten des Browsers aus angegebenen Konten zu löschen | Verwendung von rotem Gummi. Überprüfen Sie die Sitzung nach der Reinigung, melden Sie sich nach Bedarf an. Verwenden Sie es nicht, um Berechtigungen zu stornieren |
+| Entfernen Sie nicht genutzte Konto-Aufzeichnungen | Verwendung von roten Müllflaschen. Erstens bestätigen Sie, ob es unter dieser Kategorie verfügbare Konten gibt und welchen Geschäftsstatus der betroffene Benutzer als nächstes eingeben kann. |
+
+Die Taste `</>` in der Spalte Operations wird verwendet, um "Custom API zu verwalten", um den Namen, den Seitenweg, die Auslaufzeit und den aktivierten Status des Kontos API anzuzeigen. Normaler SaaS-Zugriff erfordert keine konfigurierte Anpassung API.
+
+## Aktualisierung in Echtzeit und Trennung von mobilen und desktop-Konten
+
+Klicken Sie auf den gelben Bleistift rechts auf der Website, um die Bearbeitungsseite zu öffnen. Die folgende Tabelle zeigt zwei separate Einstellungen. Das Bestellsystem erfordert regelmäßigen Zugriff auf die Übersichtsseite und erfordert gleichzeitig mobile und Desktop-End-Logins.
+
+![Bearbeiten Sie die Website, aktualisieren Sie 30 Minuten Abstand, aktualisieren die Adresse auf dem Dashboard und wählen Sie Mobile Desktop Account Separation](/images/v2/sites-edit-en.png)
+
+### Wie die Einstellungen für die Erneuerung ausfüllen
+
+- **Erfrischen Sie die URL** Es ist eine regelmäßig besuchte Seite in der Admin-Schnittstelle, die sich von der Homepage unterscheidet, auf der Benutzer auf die Website zugreifen. Wählen Sie nach dem Anmelden eine sichere, wiederzugängliche, nur zu lesen-Lese-Seite aus, wie z.B. `https://orders.example.com/dashboard` : Vermeiden Sie die Verwendung der Adressen zum Abmelden, zur Einreichung von Bestellungen oder zur Änderung von Daten.
+- **Erfrischungsintervalle (minuten)** Füllen Sie die positive ganze Zahl aus, z.B. `30`. Die Admin-Schnittstelle wird mit 20 Minuten berechnet, wenn die URL aktualisiert wird, aber nicht in Intervallen ausgefüllt wird. Die Aufgabe wird einmal pro Minute überprüft und der nächsten Ausführung eine kleine Menge zufälliger Latenz hinzugefügt, wobei die tatsächlichen Zugriffszeiten wahrscheinlich etwas verspätet sein werden.
+- **Verfrischen Sie sich rechtzeitig** Reinzeit erfrischt URLs und spart sie. Nur ein klares Abstandsbereich kann weiterhin standardmäßig ausgeführt werden. Setzen Sie das Intervall nicht auf 0 oder negativ.
+
+Für qualifizierte SaaS-Konten und Workspace werden die gleichen Website-Update-Einstellungen verwendet. Bevor Sie die neue Adresse ändern, überprüfen Sie, ob beide Eingänge zugänglich sind.
+
+| Zugriffsmodi | Überprüfen Sie vor der Erneuerung |
+| --- | --- |
+| SaaS-Sites | Das Browserkonto ist als ein eingeloggtes Browser gekennzeichnet, und die verlinkte Browser-Instanz läuft |
+| Arbeitsräume | Arbeitsplatz aktiviert, Browser-Instanz verbunden, und die Instanz existiert noch und ist verfügbar |
+
+Der rechtzeitige Zugang ist nicht garantiert, um sicherzustellen, dass der Login-Status einer Geschäftswebsite gültig bleibt. Wenn die Aktualisierungsadresse bereits auf die Login-Seite gesprungen ist, sollten zunächst die Sitzung des Geschäftskontos und die Login-Strategie der Website überprüft und dann entschieden werden, ob der Aktualisierungsintervall angepasst wird.
+
+### Wann müssen mobile und desktop-Konten getrennt werden
+
+Wenn eine Geschäftswebsite verlangt, dass ein mobiler Gerät und ein Desktop den Login-Status beibehalten, wählen Sie "Separate Mobile Desktop Account" aus und speichern Sie es. Der Benutzer öffnet dann den gleichen Geschäftszugriffsknüpf von seinem Computer bzw. Mobiltelefon, um die tatsächliche Login-Identität, die Seitenberechtigungen und die Möglichkeit zu überprüfen, sich erneut zu melden. Wenn Sie nur die Darstellung der Seite anpassen möchten, können Sie zuerst die entsprechenden Einstellungen in [Konfiguration der Website](12-sites-inner-sites-config.qmd) anzeigen.
+
+## Häufig gestellte Fragen
+
+| Symptome | Fehlerbehebungsschritte |
+| --- | --- |
+| Keine Suche nach Websites oder Konten | Suche nach Website-Namen oder Adresse, Suche nach Konto-Namen in der Liste der SaaS-Websites. Bitte verwenden Sie das entsprechende Schlüsselwort nach dem Wechsel der Seite. |
+| Konto-Klassifizierung nicht löschen oder umbenennen | Überprüfen Sie [Inhalte der Zusammenarbeit](04-collaboration.qmd) und Browserkonten in dieser Kategorie. Nur wenn die Vorderseite des Textes angezeigt wird, kann der ursprüngliche Name geändert werden. |
+| Keine Konto-Klassifizierung bei der Zugabe von Konten verfügbar | Bestätigen Sie die richtige Website und speichern Sie die Kategorie für die Website in der Liste der SaaS-Websites → Account Classification. |
+| Der Administrator sieht das Konto, aber keine Anmeldeknopf | Überprüfen Sie, ob die Administrator-Rolle unabhängige SaaS-Loginberechtigungen hat. |
+| Benutzer können den Eingang nicht sehen | Überprüfen Sie die Mitglieder der Benutzergruppe und die Berechtigungslinien, insbesondere um die Konto-Klassifizierung unter demselben Namen zu überprüfen. |
+| Nicht zur Berechnung der Konten | Überprüfen Sie, ob unter dieser Kategorie Konten vorhanden sind, ob es noch Beispiele für einen Browser gibt, der gebunden ist, und bestätigen Sie, dass Beispiele gestartet werden können. |
+| Öffnen und immer noch einloggen | Überprüfen Sie, ob der Browser ersetzt wurde, Daten gelöscht wurden, die Trennung von mobilen Desktop-Konten aktiviert ist oder Geschäftswebsitesessions abgelaufen sind. Überprüfen Sie erneut den Login- und Login-Eingang des entsprechenden Kontos. |
+| Benutzer ID nach der Öffnung nicht erwartet | Überprüfen Sie zunächst das Eintragstag und die Benutzergruppenberechtigung und überprüfen Sie dann die Authentizität der tatsächlichen Logins in jedem Browser dieser Kategorie. Richten Sie nicht nach dem Namen Ihres Admin-Interface-Kontos. |
+| Ich finde das grüne Spiel-Ikon nicht. | Überprüfen Sie, ob die Kontokonfiguration für die Aufzeichnung von Wiederverwendung und Speicherung geöffnet wurde. Grüne Pfeile werden für das Anmelden verwendet, im Gegensatz zu Tasten. |

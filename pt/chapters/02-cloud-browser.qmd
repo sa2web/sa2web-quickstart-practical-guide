@@ -1,0 +1,255 @@
+# Ligar o Keeper e ativar a navegação na nuvem
+
+Registre um host que está a executar o Keeper no console de administração, e depois inicie uma instância do navegador chamada `orders01`. O **lista de máquinas** mostra quais hosts podem executar navegadores. O **lista de navegadores** mostra quais instâncias estão a correr em cada hospedeiro. Verifique-os para distinguir falhas de conexão de falhas de instância.
+
+No snippet inglês, Machine representa a máquina, Navigator representa a instância do navegador e Chrome ID representa o navegador ID. A captura de ecrã é apresentada com a representação `team_a_01`, e quando feita, o uniforme `orders01` é preenchido. Se tiver um exemplo disponível, anote o ID e use este ID no texto seguinte.
+
+## Pre-requisitos
+
+- Se você usar as implementações do Docker Compose, o diretório de instalação é executado primeiro `docker compose ps` para confirmar que o serviço está iniciado. A primeira implantação ainda precisa ser concluída [Registo de licença](https://www.sa2web.com/docs/en/appendix/license).
+- Os administradores podem acessar **Gestão do navegador → Lista de máquinas** e **Gestão do navegador → Lista de navegadores**.
+- A máquina-alvo iniciou o Keeper e o serviço de gestão pode acessar o IP e o porto. Os portos utilizados na implantação veja [Instalação e atualizações](01-install-deploy.qmd).
+
+## Iniciar orders01
+
+### Máquina de adição
+
+1. Digite **Gestão do navegador → Lista de máquinas** e clique no botão para adicionar o botão da máquina.
+2. Preencha as portas IP e Keeper da máquina a que o serviço administrativo pode aceder. O porto padrão é `6061` e pode ser preenchido no intervalo de `1` a `65535`. Já está instalado Verifique a porta real. A mesma combinação de IP e de porta só pode ser adicionada uma vez.
+3. Quando guardado, o serviço de administrador consulta o estado da máquina e chama a interface de ligação Keeper para acessar automaticamente a versão embutida. Retorno à lista de versões verificadas IP, port e incorporadas. Ao escolher executar uma máquina, pode-se fazer referência à memória livre, memória total, número CPU e carga.
+
+![Adicionar a máquina e preencher o endereço e o porto Keeper ' s IP](/images/v2/machines-machine-add-en.png)
+
+**Como escolher uma máquina**
+
+Procure na lista de máquinas pelo modelo IP ou CPU. No diagrama abaixo, a máquina tem 4 CPU núcleos, 8 GiB de memória e 6 GiB de vácuo. Ao se preparar para adicionar instâncias, observe a memória livre e a carga CPU durante o pico de negócios, e, em seguida, lance uma instância que abre uma página regular, em oposição às mudanças de recursos. As páginas de videoconferência e de várias etiquetas podem ocupar mais recursos do que uma única página estática.
+
+![Versions incorporadas da lista de máquinas, memória vazia, memória total, número CPU e carga](/images/v2/machines-machine-en.png)
+
+O IP é apenas para leitura na janela de edição da máquina. Se apenas a porta mudar, clique em Editar a atualização da porta e guardar. Se você mudar o IP para outro IP, adicionar uma nova máquina primeiro e, em seguida, criar uma instância para ele.
+
+### Criar um exemplo de navegador
+
+Digite **Gestão do navegador → Lista de navegadores** e clique no botão para adicionar o botão do navegador, e depois pressione as tabelas para preencher.
+
+| Campo | Como preencher |
+| --- | --- |
+| Máquinas | A máquina que executa a instância por IP e seleção de porta. |
+| Verão do navegador | Por padrão selecione a versão integrada do plugin. Outras versões disponíveis foram devolvidas pelo Keeper da máquina. Depois de trocar a máquina, por favor, verifique novamente a versão. |
+| Browser ID | O sistema é único em que usa apenas letras, números e linhas de letras menores, como `orders01`. |
+| Modo de rede | As redes comuns utilizam redes host. Selecione [Rede isolada](16-network.qmd) quando os servidores proxy DNS e outbound precisarem ser definidos separadamente para instâncias. |
+
+Quando verificado pela primeira vez, selecione o recém-adicionado `192.168.10.20:6061`, mantenha a "versão integrada" (Version integrada), preencha o `orders01` e selecione a "rede comum" (Host Network) no modo de rede. Se várias máquinas na caixa de download usarem o mesmo IP, verifique a porta simultaneamente.
+
+![Adicionar um navegador, selecionar máquinas, versões incorporadas e redes normais, e preencher o team_a_01](/images/v2/machines-browser-add-en.png)
+
+Selecione o isolamento de rede e preencha os únicos números inteiros positivos no sistema, DNS e servidores proxy de saída. Ativar o servidor de agente intermediário quando são necessários servidores proxy de dois níveis. Os nomes de domínio que devem estar diretamente conectados podem ser adicionados à parte de trás do domínio em torno do servidor proxy. Para exemplos mais detalhados, ver [Redes isoladas e proxies de relaxe](16-network.qmd).
+
+Depois de clicar no hash criou o hash, o estado inicial da instância é `stopped`. Os editores das listas podem modificar versões e definições de rede, e a máquina e o navegador IDs são determinados no momento da criação.
+
+::: {.callout-warning}
+**Por favor, grava a configuração original antes de voltar à rede normal.**
+
+Depois de mudar de uma rede isolada para uma rede normal e salvá-la, o sistema posicionará a fenda de rede para 0, eliminando a configuração de rede isolada DNS e servidor proxy na instância. Recarregado quando a rede de isolamento estiver ativada novamente.
+:::
+
+### Iniciação e entrada em actividade
+
+Na lista do navegador, clique no bot para iniciar o bot, procurando por exemplo pelo navegador ID, IP ou versão, e confirmar o status torna-se `running`. Depois de modificar a rede ou mudar para uma versão de uma instância que já está em execução, confirme que nenhum utilizador está em operação, clique em Parar a execução e espere que o estado mude para `stopped` e reinicie após a execução.
+
+![Instanças comuns de uma rede que foi interrompida na lista de navegadores e instâncias de redes isoladas em operação](/images/v2/machines-browser-en.png)
+
+Dois exemplos no diagrama mostram diferentes entradas operacionais.
+
+- **team_a_01** Usando uma rede normal, o slot é exibido como `0`. O estado é `stopped`, e clique no botão do triângulo verde à direita para começar. Confirmação da alteração para `running` e verificação posterior das operações.
+- **team_b_01** Usando uma rede de isolamento, o slot é `2`. Clique na guia Detalhes da rede para ver a configuração da rede. O quadrado vermelho à direita é usado para parar instâncias e o lixo é usado para remover instâncias.
+
+## Aqui está o próximo passo.
+
+Volta à lista de navegadores e procura o `orders01`. A primeira vez que vi o vídeo foi no fundo. Encontre a máquina, a versão incorporada, a rede normal e o status de `running` que verificou. O status ainda é `stopped`, ver o prompt de lançamento da página e o log de Keeper no capítulo 1.
+
+- **Limitar o acesso ao sistema de pedidos.** Vai para [Capítulo 3](03-saas-browser.qmd) e liga a instância em execução à conta do navegador do site. O pessoal de apoio não precisa de permissão para navegar em URLs arbitrário.
+- **Os empregados precisam inserir o seu próprio endereço** Continuar com o exercício seguinte para verificar a navegação em nuvem com um conjunto de testes separado.
+- **Os empregados têm de escolher as suas próprias lojas**. Primeiro, registar o site no Capítulo 3 e depois ir para [Capítulo 5](05-multi-account.qmd) para ligar espaço de trabalho.
+
+## Exploração em nuvem aberta para testes de utilizadors
+
+Criar e ativar o utilizador de teste dedicado `surf01` em "Gestão de utilizadors → Lista de utilizadors" e, em seguida, clicar em "User" para se juntar à conta em "Gestões de grupo → Lista de grupo". Abra "Autoridades" no grupo e selecione navegação e armazenamento em nuvem. Se quiser especificar uma exportação, atribuir um proxy ou isolar uma instância de rede. Só os utilizadors de SaaS podem ignorar a licença de navegação em nuvem.
+
+Faça login na sessão `https://<APP_DOMAIN>/app/login` usando o navegador independente e selecione a linha usando o seguinte método:
+
+A navegação em nuvem é adequada para fins auto-descritos. A prioridade é dada à identidade empresarial que exige um registo prévio. [Entrega autorizada de empresas](https://www.sa2web.com/docs/en/user/site-access).
+
+## Selecione a linha e abra o endereço
+
+1. Faça login na página inicial do utilizador e abra o menu de nós ao lado da caixa de pesquisa. Se não houver um menu, consulte o administrador [Permissões de navegação em nuvem](07-users-permissions.qmd).
+2. Selecione conexão direta, uma etiqueta de servidor proxy autorizado ou uma barra de rede isolada de navegação em nuvem. A opção atual é verificada no dispositivo compartilhado e o navegador pode manter a opção anterior.
+3. Insira o endereço completo, por exemplo, `https://example.com/`. Se o site sugerir, confirme que não foram selecionados outros resultados e clique em volta. Quando você precisa abrir uma sugestão, você pode usar o botão para cima e para baixo para selecionar a direção do retorno.
+4. Verifique a página-alvo depois de entrar em uma nova janela. Ao alternar as linhas, reinicie o acesso a partir da página inicial e verifique as exportações com as páginas de ensaio fornecidas pela organização.
+
+## Como lidar com as entradas nas caixas de pesquisa
+
+| Introdução | Comportamento esperado |
+| --- | --- |
+| Resultados selecionados do site | Abre a entrada do negócio. |
+| Endereço completo HTTP ou HTTPS | Acesso direto aos alvos |
+| `example.com` | Adicionar automaticamente HTTPS quando identificado como um nome de domínio |
+| Palavras-chave comuns | Configurado para Administradores [Motores de busca](https://www.sa2web.com/docs/en/admin/search-engines) |
+
+Recomenda-se o nome interno do host curto e o endereço do porto para escrever o protocolo completo. Os termos de pesquisa podem ser submetidos a serviços externos de pesquisa, mas não devem ser inseridos em nenhum diretório, informações de clientes ou credenciais em links internos.
+
+## Re-registo após a troca de linhas
+
+A navegação em nuvem distingue entre os navegadores de utilizador e linha. Após a mudança para o servidor proxy ou isolamento de instâncias, os cookies e armazenamento local na linha original não serão migrados com ele. Quando precisar continuar com o seu trabalho original, verifique primeiro a conta e o nó selecionado anteriormente e abra o endereço de destino.
+
+## Não atender às expectativas
+
+- Só quando conectados em linha reta, verifique [Autorizado pelo agente geral](https://www.sa2web.com/docs/en/admin/cloud-proxy) e [Autorização de rede isolada](https://www.sa2web.com/docs/en/admin/isolated-network#access) respectivamente. Os dois são atribuídos separadamente.
+- Quando o endereço especificado estiver aberto, a pesquisa de palavras-chave não verifica o modelo de pesquisa e a disponibilidade do serviço de pesquisa.
+- Quando os sites de negócios são diferentes das exportações de navegação em nuvem, verifique o [Configure o próprio servidor proxy do site](12-sites-inner-sites-config.qmd) e não julgue pelas opções da primeira página.
+
+## Identificar as janelas locais e as páginas remotas
+
+Após entrar a partir do [Aplicações](https://www.sa2web.com/docs/en/user/site-access) ou do [Navegamento em nuvem](https://www.sa2web.com/docs/en/user/cloud-browser), primeiro identifique a área de funcionamento de duas camadas. A plataforma de gerenciamento do navegador da web é etiquetada e descarregue as ferramentas remotas na página para gerenciar as páginas da empresa atuais.
+
+No diagrama abaixo, a região com a página de tag acima pertence ao navegador nativo, e a linha abaixo mostra o endereço da página remota. O diagrama mostra o ambiente interno da rede com um sinal de certificado, que é utilizado antes do uso real [Configuração da confiança de certificado](https://www.sa2web.com/docs/en/appendix/internalcert).
+
+![A navegação na nuvem abre os resultados da pesquisa e a barra de endereços locais abaixo mostra a barra de navegação remota da web](/images/v2/cloud-browser.png)
+
+## Navegação e janelas
+
+- O interruptor de ferramentas remoto muda o registo de navegação usando um interruptor de ferramenta remoto. Guardar antes de refrescar ou deixar o formulário. Se encontrar um prazo, verifique os registos comerciais e decida se deve reanalisar e evitar submissões repetidas.
+- A barra de endereços pode ser editada e o endereço completo é inserido após a devolução do veículo. O site pode conter endereços ocultos, exibir endereços criptografados ou restringir o acesso. A entrada original pode ser aberta a partir da primeira página quando precisar entrar novamente.
+- Quando uma página web solicita abrir uma nova janela, verifique o endereço de destino no prompt. Quando não ver uma página, verifique as outras páginas de tags e as indicações da janela pop-up na ecrã inicial. Se o salto de login ainda falhar, verifique pelo administrador [Novas janelas e sites de terceiros criados](12-sites-inner-sites-config.qmd).
+
+## Comparar dois conteúdos na mesma página
+
+Na barra de ferramentas remota, selecione mais guias de menu para selecionar a ecrã dividida. Arraste a guia título para ajustar a posição, determinar em que página o foco cai, e depois rolar ou inserir. Os navegadores que suportam imagens também podem mover o painel para uma janela separada. Após o check-in, feche a ecrã dividida e volte à página original.
+
+Se não houver ecrã dividida, volte à janela original que se abre na página inicial. A página na ecrã dividida e a janela de execução do fluxo de trabalho AI não fornecem este link de acesso.
+
+Ecrã dividida usada para ajustar o modo de exibição. Para alterar a identidade da empresa, volte à página inicial do utilizador para selecionar a entrada da empresa correspondente.
+
+### Prática: Ordens de contraste e ordens de trabalho
+
+Guardar a página original, abrir a ecrã dividida, arrastar a borda do painel para ajustar a largura. Abre outro registo de teste do mesmo local dentro da ecrã dividida, verifique os números de ordem em ambos os lados. Nenhum link de acesso à ecrã dividida aparecerá novamente dentro da ecrã dividida.
+
+## Mais menus
+
+| Ação | Como utilizar |
+| --- | --- |
+| Guardar endereços ou texto | Abre [Favoritos](https://www.sa2web.com/docs/en/user/favorites), verifique o âmbito pessoal ou compartilhado |
+| Interceptar uma região | Selecione a faixa de ecrãs para exibir a parte de trás da ecrã. Texto extraído [Características de exame](https://www.sa2web.com/docs/en/ai/browser) |
+| Ler páginas em língua estrangeira | Abre o [Tradução de páginas](https://www.sa2web.com/docs/en/ai/browser) e corte em baixo a pedido |
+| Operação repetida | Abre após confirmação da autorização para gravação [Fluxo de trabalho](19-workflow.qmd) |
+
+O botão de seleção no painel de captura de ecrã pode especificar os elementos da página a serem exibidos. O gráfico a seguir mostra a área de comunicação selecionada, e depois de clicar na captura de ecrã, primeiro verifique o escopo e, em seguida, decida se deve salvá-lo.
+
+![Selecione o elemento relatório na janela de captura de ecrã e o botão de seleção é fornecido à direita](/images/v2/browser-capture-en.png)
+
+Antes de usar o plug-in para copiar um link compartilhado, feche a página que contém as informações de privacidade e verifique o destinatário. Os participantes que compartilham podem ver alterações na página atual. Quando for exigida uma entrada independente de prazo para os visitantes, o administrador deve criar um [Relações de colaboração](04-collaboration.qmd).
+
+## Quando as páginas não respondem
+
+Verifique se há opções de ficheiro, confirmações ou dicas de segurança para esconder a página. Regista a última operação e hora, verifique se outros sites são normais. A automação já está disponível para verificar o estado de execução da mesma janela e não clicar novamente nela. Várias janelas são vistas simultaneamente no Cartoon Time [Verificação da conexão](https://www.sa2web.com/docs/en/operations/troubleshooting#tcp-tuning).
+
+## Lecturas: Ajuste de instâncias existentes
+
+Os seguintes conteúdos estão disponíveis para a manutenção de exemplos online. Os leitores que acabam de concluir a primeira visita podem pular o link.
+
+## Configuração do navegador
+
+Para a manutenção do sistema, marca e modelo de telemóvel disponível, ver [Ambiente do navegador e emulação do dispositivo](https://www.sa2web.com/docs/en/admin/browser-environment).
+
+Clique na coluna de operação de exemplo para a configuração do ícone do mouse para abrir as definições do navegador. Para alternar a versão em execução do pacote na máquina, volte à lista clicando no botão de edição. A versão do kernel do plugin está no ambiente do navegador.
+
+Por exemplo, as páginas de negócios devem estar em inglês e os relatórios são verificados pelo horário de Pequim. Após abrir a configuração, primeiro confirme o ID no título como `team_a_01`, procure o `Shanghai` na configuração do fuso horário e selecione o fuso horário correspondente, na língua. `American English (en-US)`. Após a salvação e reinicialização, abra um registo do tempo conhecido para verificar os resultados da exibição. Se a conta do site também tiver linguagem ou fusos horários definidos, verifique simultaneamente.
+
+![A configuração do navegador para team_a_01 é Shanghai, a língua é Inglês Americano](/images/v2/machines-config-en.png)
+
+| Configuração | Utilizações e considerações |
+| --- | --- |
+| As versões essenciais, os sistemas operacionais, as marcas e as versões de marca | Selecionar de acordo com os requisitos de compatibilidade do local-alvo. A alteração da marca limpará a versão original da marca e terá de ser re-selecionada. |
+| Modelo de telefone, fuso horário e língua | Selecione o dispositivo e a área de acordo com a cena de acesso. Os fusos horários suportam a pesquisa e podem ser resetados para fusos horários locais. |
+| Parâmetros de inicialização, diretórios temporários e diretórios de cache | Abra a barra de configuração avançada e clique nos valores-chave para manter os parâmetros de inicialização. O caminho do diretório deve estar disponível na máquina que executa a instância. |
+| Número de hardware | Os únicos campos que permitem que o número e o navegador ID sejam preenchidos ao criar uma instância são dois campos. |
+| Cartões gráficos integrados, aceleração de hardware e otimização do renderização de páginas | Ajustado para o hardware da máquina e efeitos de exibição de páginas. Recomenda-se alterar apenas um item de cada vez e, em seguida, utilizar a mesma página de comparação. |
+| Endereço do serviço do DOH | DNS sobre HTTPS é usado para configurar navegadores. Os endereços múltiplos são separados por espaços ou vírgulas em inglês, não deixando espaço com o DoH. Os endereços DNS e os caminhos do servidor proxy para redes isoladas são definidos na caixa de edição. |
+
+Após abrir a guia Config Avançado, digite o nome e o valor dos parâmetros separadamente após iniciar o parâmetro e clique na guia Adicionar para adicioná-lo à lista. As seguintes definições do Chrome definem as opções para ajustar diretórios, aceleração de hardware e renderização. Quando a página é verificada por anomalias, o valor original é registrado e restaurado após um teste fácil.
+
+![Parâmetros de inicialização de configuração de alto nível, diretórios de cache, aceleração de hardware, otimização de renderização e exclusão de botões de dados do navegador](/images/v2/machines-advanced-en.png)
+
+Clique no link guardado após a modificação. Após ajustar o parâmetro de início, pare e reinicie a instância e verifique novamente a configuração.
+
+### Excluir os dados do navegador
+
+::: {.callout-important}
+**Esta operação não pode ser restaurada.**
+
+Após abrir "Configuração Avançada", clicar em "Remover dados do navegador" e confirmar, o sistema fechará imediatamente a página da instância, removendo o status de login, o cache e outros dados do navegador. Verifique o navegador ID antes de usar a instância e notifique o utilizador do trabalho salvo. Por favor, use "Stop" e "Start" nas listas quando só precisar reiniciar.
+:::
+
+A instância deve estar no estado de `running` ao executar a exclusão, e a versão do motor suporta esta função. Depois de concluído, reabra a página de negócios e entre novamente conforme necessário.
+
+## Gerenciar versão do navegador
+
+Gerencie a versão do navegador clicando no **Gestão do navegador → Lista de navegadores**. Estes são os pacotes em execução armazenados no serviço de administração. A lista de versões na janela de edição de instância vem de uma máquina específica, e as duas versões podem diferir temporariamente.
+
+1. Confirme que o serviço de gestão tem licença para acessar o serviço e tem permissões de leitura e escrita em diretórios que são direcionados para `app.keeperbase`.
+2. Encontre a versão necessária e verifique o motor e o status do cliente, respectivamente. Clique no botão para baixar um pacote completo que está faltando ou atualizado e espere que o progresso seja concluído.
+3. Aguarde que o nó seja sincronizado, depois volte à instância de edição da lista do navegador, selecione a versão alvo e salve-a. Verifique a página de negócios após reiniciar a instância.
+
+![Motor desligado na gestão de versões, atualizações do cliente e ambos os pacotes são os últimos exemplos](/images/v2/machines-versions-en.png)
+
+Por exemplo, o motor no diagrama `v2.0.1` mostra que o mouse não baixou o mouse, e o cliente mostra que o teclado atualizou o mouse. Clique nesta linha para verificar o status das duas colunas respectivamente. Para permitir que o `team_a_01` use esta versão, a última opção é selecionar o `v2.0.1` na janela de edição da instância. O pacote de execução de download não muda automaticamente instâncias da versão embutida do plugin para a versão especificada.
+
+A página de gerenciamento de versões mostrará o nome da versão, o status do motor, o status do cliente e as operações de download. O significado do status é o seguinte:
+
+| Estado | Significação |
+| --- | --- |
+| Não descarregado | O Serviço de Licença devolveu a versão, mas `app.keeperbase` nenhum tipo correspondente de pacotes de execução estão no diretório local |
+| Atualizado | A versão funciona localmente, mas a versão embutida no serviço de licença é mais alta |
+| Atualizado | Uma versão construída localmente é maior ou igual a uma versão construída devolvida pelo serviço de licença, ou uma versão construida localmente não aparece na lista de devolução do serviço de licença |
+
+Ao fazer o download, o sistema executa a tarefa de download no fio do painel de controle e exibe o progresso do download na página. O processo de download suporta a transmissão interrompida e os ficheiros temporários são salvos em diretórios temporários. Depois de o download concluído, vá para o diretório `app.keeperbase/<VERSION_NAME>/`. O telemóvel limpará o mesmo tipo de pacotes operacionais do diretório de versões antigas antes de se mover, evitando manter vários pacotes de cliente ou motor sob a mesma versão.
+
+Os nomes de ficheiros comuns de pacotes em execução são os seguintes:
+
+```text
+client_<version>_<buildVersion>.tar.gz
+engine_<version>_<buildVersion>.tar.gz
+```
+
+`version` é o nome da versão do navegador e `buildVersion` é a versão de construção. O sistema identifica o nome do ficheiro por tipo: `client` indica o cliente do navegador, `engine` indica o motor de navegação.
+
+## Keeper Interface interna
+
+O serviço de gestão fornece a interface de consulta e download de versão do controlador para atualizações automáticas dos nós do motor e do cliente. Para ligar a estas interfaces é necessário o uso de tokens JWT para interfaces internas.
+
+| Interface | Descrição |
+| --- | --- |
+| `GET /internal/navi/keepers` | A partir de `app.keeperbase` coletar pacotes de execução locais, versões de devolução, tipos, versões de construção e nomes de ficheiros |
+| `GET /internal/navi/downKeeper?version=<version>&type=<type>` | Descarregar pacotes de execução local de versões e tipos especificados, com suporte a HTTP Downloads de interrupção de alcance |
+
+Os nós do motor solicitarão imediatamente o `/internal/navi/keepers` e verificarão o `keeperBag.config.enginePath` no catálogo de versões correspondente dos ficheiros `BUILD` abaixo. Se a versão local de construção for menor que a versão de construção do motor devolvida pelo extremo do servidor, ou se a versão local não estiver disponível, ligue para `/internal/navi/downKeeper` para baixar o pacote do motor e descomprimir-o no diretório do motor.
+
+O nó cliente também faz pedidos em tempo real `/internal/navi/keepers` e verifica `/var/sa/caddy/client` o catálogo de versão correspondente `BUILD` ficheiros abaixo. Se a versão local de construção for menor que a versão de construção do cliente devolvida pelo final do serviço, ou a construção local não existir, ligue para `/internal/navi/downKeeper` para baixar o pacote do cliente e descomprimir-o no diretório do cliente.
+
+## Verificar o resultado
+
+- Na lista de máquinas, verifique a versão incorporada e na lista de navegadores, verifique se existem instâncias de máquinas, versões, modos de rede e estado de funcionamento.
+- Abre a entrada de negócio real, verifique a página e a identidade de login de um utilizador comum autorizado. Em casos isolados, clique nos detalhes da rede para visualizar os servidores internos IP, DNS e proxy, e, em seguida, clique em [Verificar a sua eficácia](https://www.sa2web.com/docs/en/admin/isolated-network#verify) para verificar a saída real.
+
+Por exemplo, um site SaaS verificará primeiro o ID vinculativo na conta do navegador do site como `orders01`. O utilizador autorizado pode abrir o site a partir da frente do utilizador enquanto verifica a janela aberta em **As seguintes páginas têm links para a lista de páginas:**. Se os utilizadors verem a entrada e inserirem a conta de negócios errada, priorizar a verificação da relação de ligação entre a conta do navegador do site e a instância para evitar a leitura errada dos dados de login para outras instâncias.
+
+## Perguntas frequentes
+
+| Sintoma | Passo de solução de problemas |
+| --- | --- |
+| Adição de uma versão de máquina falhada ou sem integrado | Verifique para IP e duplicação de porta para confirmar o status de Keeper e conectar-se à interface a partir do ambiente em que o serviço de administração está localizado. |
+| Não criação de instâncias | Verifique se o navegador ID é duplicado ou contém caracteres ilegais. A rede isolada verifica também se o espaço foi ocupado por instâncias em outras máquinas. |
+| Ainda exibido após o lançamento `stopped` | Reinterroga o ID, verifique o estado do Keeper da máquina e a memória disponível. Se tiver mudado para a versão original, verifique se a máquina ainda fornece a versão-alvo e, se necessário, volte para verificar a versão original. |
+| As páginas podem ser abertas, mas as exportações de casos isolados não atendem às expectativas | Verifique o navegador ID real, slots de rede e servidores proxy de saída usados para verificar se o nome de domínio alvo está tentando contornar as regras. Salve a configuração e reinicie a verificação de instância. |
+| O serviço de administração descarregou a versão, que ainda não é selecionada nas instâncias | Confirme a máquina correta selecionada, verifique se os nós podem acessar as duas interfaces internas acima e se a configuração JWT é correta. Reabra a janela de edição após a sincronização. |
+| Instanças em execução e os utilizadors ainda não podem ver a entrada | Verifique a autorização do grupo de utilizadors, a alocação da conta do site ou o status de espaço de trabalho habilitado. Se quiser verificar a ocupação de instâncias, pode ver a janela atual na lista de janelas. |

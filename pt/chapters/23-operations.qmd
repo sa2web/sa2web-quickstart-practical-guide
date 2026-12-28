@@ -1,0 +1,141 @@
+# Monitorização, cópias de segurança e testes de atualização
+
+O teste de recuperação passa quando você pode procurar ordens novamente. Antes de atualizar, grava as versões do aplicação e do navegador, as permissões da conta de teste e uma sessão que você pode reproduzir. Repita as mesmas verificações após a recuperação.
+
+## Decidir o que fazer hoje
+
+- **Visitas diárias** São efectuadas apenas verificações sanitárias e verificações de componentes, não é necessária interrupção do serviço
+- **Recuperação do exercício** · Primeiro, verifique os ficheiros nos recipientes carregados e históricos e, em seguida, organize uma janela de backup · Verifique o ambiente de isolamento e mantenha o ambiente original ·
+- **Planejamento de atualização**. Confirmar que o mesmo lote de cópias de segurança foi restaurado e anotar as condições de devolução. Se uma encomenda tiver acesso a um link, anexo histórico ou reprodução, qualquer um dos quais não pode ser restaurado, deve ser pré-controlado e alterado temporariamente.
+
+No [Directório de instalações reais](https://www.sa2web.com/docs/en/operations/maintenance), em `docker compose ps -a`. O nome do serviço é definido para `docker compose config --services`. Primeiro, teste o ponto final da rede do utilizador, e depois verifique os serviços no host de implantação.
+
+## Aplicações e bases de dados
+
+Substitua o nome de domínio da instância com a entrada real. Primeiro, o ambiente interno do certificado [Instalar certificados root confiáveis](https://www.sa2web.com/docs/en/appendix/internalcert).
+
+```bash
+curl -fsS --max-time 10 https://portal.example.com/status/health
+```
+
+Exemplos de respostas bem sucedidas:
+
+```json
+{"status":1,"msg":"ok"}
+```
+
+O serviço de gestão conecta a execução da base de dados `select 1`. O monitoramento deve verificar simultaneamente o status de sucesso e o conteúdo da resposta do HTTP para evitar que o HTML seja devolvido à página de login ou ao servidor proxy quando estiver normal. A verificação não envolve a programação do navegador, a leitura de objetos ou o raciocínio do modelo.
+
+## Verificação do componente de utilizador
+
+| Níveis | Como confirmar | Verificação após falha |
+| --- | --- | --- |
+| HTTPS entrada | A interface do administrador e a página de login do utilizador estão abertas | DNS, certificado, `sa-caddy` diário |
+| Aplicações e bases de dados | Verificações de saúde bem-sucedidas, contas de teste conectadas | `sa-app` `sa-db` Registos de estado e ligação |
+| Browser | Abra uma nova página web com a conta de teste, rolem e clique | `sa-keeper` estado de instância, exportações de rede |
+| Ficheiros | Leia os anexos históricos, carregue e descarregue documentos de ensaio não sensíveis | Carregamentos, espaços, armazenamento de objetos e eventos estratégicos |
+| Reciclagem | Abre uma sessão durante o período de reserva e verifique os recursos | ClickHouse, Garagem e entrada reciclada |
+| AI | Enviar um pequeno pedido de teste e confirmar os resultados | Portas de entrada, autorizações, modelos e orçamentos |
+| Ligação | Dois locais de ensaio conectados entre redes | Endereços, portas e estratégias de rede de TURN |
+
+## Mantenha a base de dados verificada
+
+Registrar o tempo da primeira falha, a entrada afetada, o estado da resposta e o tempo gasto. Usando o tempo coordenado `docker compose logs --since 15m --tail 200 sa-app sa-db`. Falha contínua, aumento de reinicialização ou esgotamento de recursos para notificar o pessoal de turno. O valor limite é determinado pelo pico normal da implantação, ver [Avaliação da capacidade](https://www.sa2web.com/docs/en/operations/capacity).
+
+Tempos de perda de dados aceitáveis e tempo de inatividade mais longo acordado com antecedência. Os registos de backup devem incluir tempo, instalação do utilizador, versões de aplicaçãos e banco de dados, identificação de imagem do Docker, carregamento de listas e resultados de verificação restaurados.
+
+## Versão verificada antes da atualização
+
+Use o painel de controle "Operações → Sobre" para gravar versões e permissões, gravar os utilizadors instalados originais, implantar diretórios e imagens do Docker atuais. `docker compose images` Visualize a imagem do Docker e salve a versão antiga que pode ser removida. [Exercícios de backup e restauração](https://www.sa2web.com/docs/en/operations/backup-restore).
+
+## Verifique o ficheiro do recipiente antigo antes de fazer backup
+
+Verificação [Na verdade instalado](https://www.sa2web.com/docs/en/operations/storage) e, em especial, `/var/sa/agent-files`, `/var/sa/chat/attachments`, `/var/sa/dlp/files` e `/var/sa/media/favorites`. Pesquisa de diretório personalizada por configuração padrão. Se os ficheiros históricos contêm apenas camadas a serem escritas, os recipientes reconstruídos podem perder dados.
+
+## Confirme o limite de reserva
+
+1. Cada um dos seguintes serviços é prestado: instalação no catálogo, fora do catálogo, volume de nomeação e serviços externos de acordo com a norma [Controle de armazenamento](https://www.sa2web.com/docs/en/operations/storage). Vários navegadores precisam confirmar os dados separadamente.
+2. Além do diretório de instalação e dos utilizadors originais, o `.sa` também inclui MySQL, dados do utilizador do navegador, todos os anexos, ClickHouse, dados da garagem e metadados. As referências aos documentos da base de dados devem ser acompanhadas pelo conteúdo do objeto.
+3. Os volumes originais de dados `AI_MASTER_KEY`, gateway e Qdrant são mantidos quando o AI Infra é implantado separadamente. Model Runner, veja [Componentes de backup](https://www.sa2web.com/docs/en/install/deploy#upgrades-and-backups).
+4. Selecione um local de backup com espaço limitado e fora da fonte. O backup contém o status de login, palavra-passe e chave, que devem ser criptografados e uma cópia do alienígena deve ser mantida.
+
+### Ficheiros antigos só estão disponíveis quando estão em camadas em recipientes
+
+As seguintes etapas só são realizadas quando a instalação estiver ausente. Sem este problema, o backup pode ser acessado diretamente.
+
+Durante a janela de manutenção, pause escreve e execute `docker compose stop sa-app`. Fica com o recipiente antigo. Este exemplo copia apenas o diretório de mídia padrão para um novo local de colocação.
+
+```bash
+(
+  set -eu
+  umask 077
+  old=$(docker compose ps -aq sa-app)
+  test -n "$old"
+  stage=$(mktemp -d "$HOME/sa-media-XXXXXXXX")
+  printf '%s\n' "$stage"
+  docker cp "$old:/var/sa/media/favorites/." "$stage/"
+)
+```
+
+Exemplo para contêineres de gestão única. O conteúdo é copiado, verificado e amostragado por número, tamanho e ausência. Mantenha backup separados, coloque os ficheiros no diretório de hospedeiros correspondente que está recentemente instalado e verifique as permissões do utilizador do serviço. Se existe um ficheiro com o mesmo nome, compare primeiro os dois ficheiros para evitar a sobreescrever.
+
+## Criando um backup de interrupção
+
+Na janela de manutenção, escreva isoladamente e pare tarefas oportunas. Siga o [Parar e começar os passos](https://www.sa2web.com/docs/en/operations/maintenance) para parar o projeto regularmente e confirmar que a base de dados foi limpa. As fontes de escrita externas e os serviços independentes também deverão ser coordenados para o mesmo ponto de recuperação. Se não conseguir parar, use o banco de dados e armazenamento correspondentes com ferramentas de backup consistentes.
+
+Os seguintes exemplos do Linux só arquivam o diretório de instalação padrão e a configuração do utilizador atual instalado. Primeiro, confirme que o disco de backup está instalado, o diretório está pronto e o utilizador atual pode ler todos os ficheiros fonte. Os directórios personalizados, os volumes de nomeação e os serviços externos devem ser apoiados como alternativas.
+
+```bash
+(
+  set -eu
+  umask 077
+  target=/mnt/backup
+  mountpoint -q "$target"
+  batch=$(mktemp -d "$target/sa-XXXXXXXX")
+  tar -cpf "$batch/install.tar" -C /opt sa
+  tar -cpf "$batch/user.tar" -C "$HOME" .sa
+  cd "$batch"
+  sha256sum install.tar user.tar > SHA256SUMS
+  sha256sum -c SHA256SUMS
+  printf '%s\n' "$batch"
+)
+```
+
+Qualquer falta de leitura deve ser considerada incompleta. Os volumes de nomes são extraídos por ferramentas de backup de rolos, mantendo o nome real da rolos, uso e proprietário de ficheiro. Identificador de imagem de armazenamento externo. Após a conclusão, inicie o serviço original, verifique o estado e o acesso ao negócio.
+
+## Restaurar o exercício em ambiente isolado
+
+1. Preparação da mesma versão, arquitetura e ambiente espacial compatíveis. Bloquear a escrita em locais de produção, serviços de notificação ou sistemas externos e evitar a repetição oportuna das tarefas.
+2. É executado no diretório de batches de backup `sha256sum -c SHA256SUMS` e usa `tar -tf install.tar` para ver a estrutura de ficheiro. Verifique se os outros volumes e instantâneos pertencem ao mesmo lote.
+3. Desembacar o proprietário original e a autorização no diretório vazio. Por exemplo, criar um branco `/srv/restore` primeiro, executar `tar -xpf install.tar -C /srv/restore` e obter `/srv/restore/sa`. O utilizador configura o desempacotamento separado no diretório isolado do utilizador e, em seguida, confirma-o.
+4. Manter o serviço desligado, restaurar os diretórios excluídos, nomes dos volumes, bases de dados e armazenamento de objetos. Verificar os caminhos absolutos, as chaves e os objetivos de ligação em `.env` para garantir que não sejam apontados recursos de produção.
+5. Instalação do diretório restaurado `docker compose config --quiet` O primeiro é a confirmação do espelho e o mapeamento do rolo e o segundo é a operação. `docker compose up -d` - Vou embora. [Verificações de saúde](https://www.sa2web.com/docs/en/operations/monitoring) O primeiro é a verificação dos dados.
+6. Contas de teste para verificar grupos de utilizadores, entradas de negócios, dados do navegador e um anexo de histórico. Verifique os cronogramas e os recursos de arquivamento quando a reprodução estiver habilitada e valida as antigas bases de conhecimento quando o AI estiver habilitado. Registrar o tempo de recuperação, os prazos de data e os itens perdidos.
+
+Só depois de a verificação concluída, arranja uma troca formal. O ambiente original é mantido até ao final do recebimento, evitando que ambos os ambientes recebam a escrita ao mesmo tempo.
+
+## Após a recuperação, os resultados da verificação são dados à segunda pessoa.
+
+| Teste | Requisitos de qualificação |
+|---|---|
+| Alice e Bob fazem login separadamente | Intervalo disponível após recuperação consistente com os registos de pré-backup |
+| Pedindo a mesma ordem | A identidade e o estatuto da empresa são corretos e pode ser lido um anexo histórico |
+| Salto do meio da repetição | A documentação está disponível no seguinte formato: |
+| Verifique o horário da missão. | O ambiente de prática não escreve para o sistema real ou envia mensagens repetidamente |
+
+Escreva o item de falha juntamente com o tempo, lote de backup e localização no registo de práticas. Quando uma determinada habilidade não estiver ativada, note que a tarefa não está ativando a tarefa, e não gravar como passagem.
+
+## Atualizar ou migrar o host original
+
+1. Suspende a tarefa e grava a última vez que foi escrita. A máquina original foi atualizada para [Instalação e atualizações](https://www.sa2web.com/docs/en/install/deploy#upgrades-and-backups) usando o utilizador original e diretório. Mantenha a chave original, compare novas variáveis e não cobre as definições existentes com ficheiros de exemplo.
+2. Ao migrar o host, o ambiente isolado é restaurado à sua versão original e depois atualizado separadamente. Verifique o nome de domínio, certificado, autorização, endereço Keeper, porta de rede e caminho de rolagem.
+3. Executa primeiro no diretório-alvo `docker compose config --quiet` Após confirmar a versão-alvo, execute como instruído no pacote de instalação `bash apply.sh`.
+4. Teste os acessórios novos e antigos, logins, janelas de negócios, automação e AI e reprodução antes de mudar de tráfego. Confirmar que apenas um conjunto de ambientes realiza uma tarefa cronometrada.
+
+## Como voltar atrás quando falhas
+
+Se os serviços críticos não podem ser iniciados ou os dados históricos não podem ser lidos, pare de continuar a escrever e mantenha registos errados, novos dados e instantâneos de ambiente falhados. Determinar se ocorreu uma migração de base de dados ou alteração de formato de objeto.
+
+- Quando os dados ainda não foram reescritos e a versão é compatível, restaurar a configuração antiga verificada e imagem do Docker, e verificar novamente os resultados.
+- Quando a estrutura dos dados muda ou a compatibilidade é desconhecida, o mesmo lote de bases de dados, objetos, dados do navegador, chaves e versões antigas do programa são restaurados em um ambiente independente antes de serem atualizados. Não conecte diretamente programas antigos a bases de dados atualizadas.
+- Confirmar o processamento de novos dados após a atualização e, em seguida, reduzir para a entrada original. Registrar o ponto de recuperação real e notificar os utilizadores afetados.

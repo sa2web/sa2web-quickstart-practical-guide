@@ -1,0 +1,23 @@
+# Configurar y comprobar marcas de agua
+
+Las configuraciones de marcas de agua difieren entre el sistema de pedidos y la navegación en la nube. Prueba primero un método de acceso, y luego repita el control con el otro.
+
+## Configurar el texto verificable
+
+Ingrese la configuración básica de la configuración del sistema, rellene el `$UID · $DATETIME` en el texto del marcador de agua y guárdele. El primero indica el número de usuario, el segundo indica la fecha y la hora. Evite añadir un número de teléfono móvil o una contraseña comercial en la marca de agua.
+
+![Marca de agua y botones de guardar en configuración básica](/images/system-settings-watermark.png)
+
+## Compruebe las dos entradas por separado
+
+1. Abre la configuración de destino en la lista de sitios o la lista interna de sitios, y habilite el signo de agua claro, el signo de water dark y guarde según sea necesario en las configuraciones básicas.
+2. Que los dos usuarios autorizados reabran la página de pedido, respectivamente. Compruebe si el número de marca de agua coincide con el visitante actual, incluso si comparten una cuenta comercial.
+3. Consulte las opciones de navegación en la nube y marcas de agua en "Gestión distribuida → Lista distribuida → autenticación". Utilice el mismo usuario para ingresar la prueba URL desde la página de inicio para verificar la visualización en los navegadores en la nube.
+
+![Marca de agua del sitio web](/images/site-with-watermark.png)
+
+![Verificación de entrada de navegación en la nube para mostrar resultados](/images/cloud-browser-watermark.png)
+
+## Resultados y restricciones de la verificación
+
+La inspección ocular sólo puede verificar la marca de agua visible. Si la opción falta, primero compruebe la licencia y los permisos del administrador. La marca de agua ayuda a rastrear la fuente de la imagen, y no puede detener la foto. Si necesita comprobar las salidas de copia, pegar o archivos, siga leyendo [DLP práctica](17-dlp.qmd).

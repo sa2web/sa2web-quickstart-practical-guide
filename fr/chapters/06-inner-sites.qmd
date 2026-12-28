@@ -1,0 +1,94 @@
+# Connecter un site interne
+
+Utilisez un système interne de billetterie pour cet exercice. Testez la résolution DNS et la connectivité depuis le réseau de l'instance du navigateur. Ensuite, inscrivez-vous comme deux employés différents et comparez les billets que chacun peut voir.
+
+Les sites Web internes sont utilisés pour ouvrir le système d'affaires interne d'une entreprise à des utilisateurs spécifiques. Par exemple, après avoir logé le personnel du service clientèle sur SA2WEB, il l'ouvre dans la case système située à l'intérieur de la case `Help Desk` et entre dans la liste des feuilles de calcul. L'administrateur contrôle l'entrée par le biais du groupe d'utilisateurs, et le système de commande de travail décide toujours quelles commandes de travail l'utilisateur peut voir ou traiter en fonction du compte commercial réel connecté.
+
+## Préalabilités
+
+- Les administrateurs ont le droit de gérer les listes de groupes d'utilisateurs et les autorisations correspondantes des groupes d'utilisateur sur le site.
+- En [Machines et navigateurs](02-cloud-browser.qmd) confirmez qu' au moins une instance de réseau ordinaire est dans l' état de `running`.
+- Confirmez que le nœud de navigateur peut analyser et accéder au système de flux de travail, au service de connexion unifié et à l'adresse de rebond après la connexion. L'ordinateur administrateur peut ouvrir une page Web et ne prouver que le réseau est disponible sur le serveur.
+
+**Comment les instances de navigateur sont-elles liées ?** Lorsqu'un utilisateur ordinaire accède à un site Web interne depuis le front-end, le système attribue ou réutilise l'instance normale du navigateur Web en fonctionnement. Vous n'avez pas besoin de spécifier un Chrome ID lors de l'ajout d'un site Web. Si vous avez plusieurs machines candidates, vérifiez les politiques internes DNS, de routage et d'accès séparément pour éviter que seulement quelques utilisateurs puissent accéder à la page.
+
+## Ajout de sites internes
+
+Allez au **Gestion du site → Liste des sites internes** et cliquez sur Ajouter le site. La capture d'écran en anglais suivante utilise des données d'échantillon, veuillez modifier l'adresse à l'adresse commerciale réelle.
+
+![Ajouter le nom, l'adresse complète, le profil et le logo du système de flux de travail du bureau d'aide](/images/v2/inner-sites-add-en.png)
+
+| champ | Comment remplir le poste |
+| --- | --- |
+| Nom | Obligatoire, par exemple `Help Desk`. Utilisez des noms reconnus par les utilisateurs et ne renommez pas les sites internes existants |
+| URL | Obligatoire, par exemple `https://help.intra.example/tickets`. Remplissez l'adresse contenant le protocole, les ports nécessaires et les chemins d'accès, et ne pouvez pas répéter le URL qui a été enregistré |
+| C'est la première fois que je vois ça. | Sélectable, indiquant l'objectif du lien d'accès, comme "Sentir une commande de travail, voir l'état de traitement" |
+| Logo | Sélectible, cliquez sur le bouton pour télécharger l'image. Taille recommandée d'interface de 200 x 100 pixels |
+
+Cliquez sur Soumettre et retournez à la liste par nom ou recherche URL. Le système extrait l'adresse source du URL (Origine). L' origine est `https://help.intra.example` et les chemins `/tickets` ne sont trouvés que dans le URL. Si vous utilisez un port non par défaut, par exemple `:8443`, veuillez vérifier que l'adresse source contient également le port.
+
+![Adresse d'entrée, adresse source et bouton d'exploitation de l'aide-déchec dans la liste des sites internes](/images/v2/inner-sites-list-en.png)
+
+Cliquez sur le stylo pour modifier les informations de base, cliquez sur le turbocharger pour accéder à la configuration du site. Le graphique ci-dessus `Help Desk` a été ouvert, le bouton vert de lecture est donc affiché. Le nouveau site Web n'affiche pas le bouton lorsqu'il n'est pas encore enregistré.
+
+## Configuration du comportement de la page
+
+### Paramètres de base
+
+Vérifiez le nom du site et le numéro URL en haut de la page de configuration et ajustez-le en fonction des exigences de l'entreprise. Il est recommandé d'abord d'accéder pour vérifier les connexions, les demandes, les modifications et les soumissions, puis d'ouvrir les restrictions d'accès une par une. Cliquez sur le lien enregistré et rouvrez la vérification du site.
+
+![Simulation, marque d'eau, restrictions d'impression de copies et caches de traduction dans les paramètres de base du site Web interne](/images/v2/inner-sites-basic-en.png)
+
+| Exigence | Opération et vérification |
+| --- | --- |
+| Accès mobile aux systèmes d'entreprise de bureau | Le modèle peut être utilisé uniquement sur la version de bureau ou simulé et sélectionné à l'aide de l'appareil. Vérifiez les cases du journal, les listes de tâches et les boutons de soumission pour voir si elles fonctionnent correctement |
+| Identification des visiteurs | Marque d'eau ouverte ou marque d'eau aveugle selon les besoins. Revenir à la page avec des utilisateurs réguliers pour vérifier les effets d'affichage |
+| Restrictions à la copie, à l'impression ou à l'édition | Sélectionnez selon les besoins. Lorsque le service clientèle doit remplir un formulaire de travail, activer l'édition pré-interdite pour vérifier si les entrées et les soumissions sont affectées. |
+| Partager le cache de traduction de page Web | Les utilisateurs du même site peuvent utiliser les mêmes traductions de texte. Gardez fermée si la page contient du contenu qui ne doit pas être partagé |
+
+### Login unifié et sites Web tiers
+
+Si le système de classeur passe à `https://login.intra.example` pour compléter la certification et retourne ensuite à la page de classeur, veuillez vérifier les paramètres de conversion dans le navigateur Web tiers. Le diagramme suivant montre comment maintenir le manuel.
+
+1. Supprimer l'option "Convertir automatiquement les sites tiers".
+2. Entrez l'adresse complète du service de connexion, cliquez sur le bouton Ajouter, confirmez que l'adresse apparaît dans la liste ci-dessous et sauvegardez la configuration.
+3. À partir de l'extrémité avant de l'utilisateur, entrez à nouveau dans le système de la station de travail, complétez la connexion et confirmez le retour à la liste des stations de travail. Si la page de connexion ouvre une nouvelle fenêtre, vérifiez le nombre de fenêtres et les paramètres de temps d'arrêt dans la configuration avancée.
+
+![Ajouter manuellement l'adresse du service de connexion unifié et vérifier la liste des sites Web tiers](/images/v2/inner-sites-third-en.png)
+
+Seuls lorsque les nœuds de navigateur doivent accéder au système d'entreprise via le serveur proxy, effectuez les serveurs proxy dans la boîte de configuration proxy. Si le service de logging et le système d'espace de travail fonctionnent sur différents réseaux, vérifiez le serveur proxy un par un pour contourner la liste et les résultats des deux noms de domaine. Lorsque vous devez ajuster l'en-tête de la demande, bloquer le URL ou ajouter un script de page, consultez les paramètres correspondants dans [Configuration du site](12-sites-inner-sites-config.qmd).
+
+### Enregistrement et lecture ouverts
+
+Ouvrez Configuration avancée, sélectionnez enregistrer et reproduire, puis enregistrez la fenêtre. Laissez l'utilisateur du test ouvrir une nouvelle session, exécuter des requêtes, etc. Revenez à la liste interne du site, cliquez sur le bouton vert de lecture et recherchez les enregistrements par visiteur et heure de visite.
+
+![Reprise d'enregistrement dans la configuration de haut niveau, commutation, nouvelle fin de fenêtre et nombre maximum de fenêtres](/images/v2/inner-sites-replay-en.png)
+
+Si vous voulez enregistrer l'accès d'un groupe spécifique, vous pouvez régler l'enregistrement à [Autorisations de groupe d'utilisateurs](https://www.sa2web.com/docs/fr/admin/groups#feature-permissions). Vérifiez pourquoi il y a encore des enregistrements tout en vérifiant les paramètres du site Web et les stratégies de groupe d'utilisateurs. Voir [Enregistrement et reproduction](10-record-replay.qmd).
+
+## Autorisation de groupe d'utilisateurs et accès des utilisateurs
+
+1. Entrez **Gestion du groupe → Liste du groupe** et trouvez le groupe de service à la clientèle `Support` et cliquez sur le bouton utilisateur pour confirmer que l'utilisateur fait partie du groupe.
+2. Retournez à la liste des groupes d'utilisateurs et cliquez sur le site Web interne du groupe. Rechercher par nom ou adresse, vérifier l'origine et compléter les chemins d'accès.
+3. Sélectionnez seulement `Help Desk` et gardez-le. Le portail `Employee Portal` des employés figurant dans le diagramme n'est pas sélectionné et ce groupe ne sera pas autorisé à accéder au portail des employés par l'intermédiaire de cette disposition.
+
+![Les groupes de soutien ne sélectionnent que le site Web interne du bureau d'aide](/images/v2/inner-sites-group-en.png)
+
+4. Pour que les utilisateurs autorisés reflètent la partie avant ou se connectent à nouveau, trouvez la zone par défaut du système dans le plugin `Help Desk` et cliquez sur le plugin pour entrer le plugin. Si le système d'entreprise exige une inscription, la certification doit être complétée à l'aide du compte d'entreprise correspondant.
+
+## Vérifiez le résultat
+
+- L'utilisateur du groupe ouvre un formulaire de travail qui est autorisé à être consulté, vérifie la connexion et le saut-in, la page de détails et les pièces jointes sont normales.
+- Veuillez confirmer que vous n'avez pas vu l'entrée à l'aide d'un compte qui n'a pas été autorisé par aucun groupe.
+- Lorsque vous devez révoquer l'ensemble de l'accès du groupe, supprimez la sélection et enregistrez-la dans le " site Web interne " du groupe. Si seuls les utilisateurs individuels sont réglés, vérifiez [Relations d'adhésion au groupe d'utilisateurs](07-users-permissions.qmd) pour éviter d'affecter les autres membres.
+
+## Questions fréquemment posées
+
+| Symptome | Pas de dépannage |
+| --- | --- |
+| Nom ou URL déjà existant lors de la sauvegarde | Recherchez les noms et le numéro complet URLs dans les listes internes du site. Enregistrements d'édition directe si seule l'entrée initiale est mise à jour |
+| Les utilisateurs ne peuvent pas voir l'entrée | Vérifiez le groupe d'utilisateurs et les sites Web internes enregistrés pour le groupe. Vérifiez si l'autorisation est incorrecte sur la page du site SaaS |
+| Conseils `No running browser instance` | Vérifiez les instances réseau normales en cours d'exécution dans la liste des navigateurs. L'utilisateur régulier peut encore rencontrer cette demande lorsque des instances réseau isolées sont en cours d' exécution |
+| Certains utilisateurs peuvent ouvrir et d'autres peuvent prendre un temps d'arrêt. | Vérifiez l'utilisation réelle de l'instance dans la liste de fenêtres et comparez les itinéraires réseau correspondants de la machine au site Web d'entreprise et aux services de connexion |
+| Page vide ou rebond après réussite de connexion | Vérifiez les adresses sources, les sites Web tiers, les serveurs proxy qui contournent la liste et les nouvelles restrictions de fenêtre pour confirmer que le service de connexion retourne à l'adresse commerciale réelle |
+| Lors de la suppression, un contenu de collaboration rapide est utilisé | Vérifiez d' abord la référence dans [Gestion de la collaboration](04-collaboration.qmd). Supprimer l'autorisation de groupe uniquement lorsqu'un groupe est arrêté |

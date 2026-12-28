@@ -1,0 +1,141 @@
+# Giám sát, sao lưu và diễn tập nâng cấp
+
+Để có thể khôi phục các truy vấn đặt hàng để xác minh kết quả mục tiêu. Trước khi nâng cấp, ghi lại phiên bản ứng dụng và trình duyệt, phạm vi quyền của tài khoản thử nghiệm và một phiên bản có thể chơi.
+
+## quyết định bước đi hôm nay
+
+- **Quá trình hàng ngày** Chỉ thực hiện kiểm tra sức khỏe và xác minh phân tích, không cần phải ngừng dịch vụ.
+- **Hoạt động phục hồi** Trước tiên kiểm tra các tài liệu được lắp đặt và trong hộp lịch sử, sau đó sắp xếp cửa sổ dự phòng kiểm tra môi trường cách ly, giữ lại môi trường gốc
+- **Chương trình nâng cấp**. Cảm nhận đã khôi phục các bản sao lưu cùng một loạt, và viết điều kiện quay lại. Nếu đơn đặt hàng truy cập các liên kết, phụ kiện lịch sử hoặc replay có bất kỳ thứ gì không thể khôi phục, hãy kiểm tra trước và tạm thời chuyển đổi.
+
+Trong [Đồ mục cài đặt thực tế](https://www.sa2web.com/docs/vi/operations/maintenance) Hoạt động `docker compose ps -a`. Tên dịch vụ là `docker compose config --services`. Trước tiên, bạn sẽ kiểm tra các cửa hàng từ mạng của người dùng và sau đó xem dịch vụ từ máy chủ triển khai.
+
+## Ứng dụng và cơ sở dữ liệu
+
+Thay thế tên miền ví dụ thành nhập cảnh thực tế. Môi trường chứng chỉ nội bộ trước [Cài đặt chứng chỉ gốc đáng tin cậy](https://www.sa2web.com/docs/vi/appendix/internalcert):
+
+```bash
+curl -fsS --max-time 10 https://portal.example.com/status/health
+```
+
+Ví dụ về phản ứng thành công:
+
+```json
+{"status":1,"msg":"ok"}
+```
+
+Dịch vụ quản lý sẽ kết nối các cơ sở dữ liệu thực hiện `select 1`. Giám sát nên kiểm tra HTTP thành công và phản ứng nội dung cùng lúc, để tránh đưa HTML trở lại bình thường khi đăng nhập hoặc máy chủ đại diện. Việc kiểm tra không liên quan đến việc điều chỉnh trình duyệt, đọc đối tượng hoặc lý luận mô hình.
+
+## User Component Verification
+
+| Cấp độ | Làm thế nào để xác nhận | Check after failure |
+| --- | --- | --- |
+| HTTPS | Mở cả giao diện quản lý và trang đăng nhập người dùng | DNS, chứng chỉ, `sa-caddy` nhật ký |
+| Ứng dụng và cơ sở dữ liệu | Kiểm tra sức khỏe thành công, tài khoản kiểm tra có thể đăng nhập | `sa-app`, `sa-db` Lịch trạng thái và kết nối |
+| Trình duyệt | Mở trang web mới với tài khoản thử nghiệm, cuộn và nhấp vào | `sa-keeper` trạng thái trường hợp, xuất mạng |
+| File | Đọc các tài liệu thử nghiệm không nhạy cảm, tải lên và tải về các tài liệu kết nối lịch sử | Cài đặt, không gian, lưu trữ đối tượng và sự kiện chiến lược |
+| Tái phát | mở một phiên trong thời gian dự phòng, kiểm tra tài nguyên | ClickHouse, Garage và lối vào tái tạo |
+| AI | gửi một yêu cầu thử nghiệm nhỏ và xác nhận kết quả | Đường dẫn, quyền, mô hình và ngân sách |
+| Tiếp tục gọi | Hai điểm thử nghiệm kết nối qua mạng | địa chỉ, cổng và chiến lược mạng TURN |
+
+## Lưu trữ kiểm tra cơ sở
+
+ghi lại thời gian thất bại lần đầu, thời gian nhập cảnh bị ảnh hưởng, trạng thái phản ứng và thời gian mất. Sử dụng `docker compose logs --since 15m --tail 200 sa-app sa-db` thời gian điều chỉnh. Các vụ thất bại liên tục, khởi động lại tăng số lần hoặc nguồn lực sắp hết, thông báo cho nhân viên làm việc. Thâm nhập được xác định theo mức cao bình thường của việc triển khai này, xem [Capacity Assessment](https://www.sa2web.com/docs/vi/operations/capacity).
+
+Thời gian mất dữ liệu và thời gian ngừng hoạt động được chấp nhận trước. Các hồ sơ sao lưu phải bao gồm thời gian, phiên bản cài đặt người dùng, ứng dụng và cơ sở dữ liệu, nhãn hình ảnh Docker, đăng danh sách và kết quả xác minh phục hồi.
+
+## Chuyển đổi trước khi nâng cấp
+
+Sử dụng `docker compose images` xem hình ảnh Docker và giữ lại phiên bản cũ có thể thu hồi được. [Lập trình dự phòng và khôi phục](https://www.sa2web.com/docs/vi/operations/backup-restore) trước khi nâng cấp.
+
+## Kiểm tra các tệp container cũ trước khi sao lưu
+
+Đánh giá [Thực sự được gắn](https://www.sa2web.com/docs/vi/operations/storage), đặc biệt là `/var/sa/agent-files`, `/var/sa/chat/attachments`, `/var/sa/dlp/files` và `/var/sa/media/favorites`. Tìm danh mục tùy chỉnh theo cấu hình ban đầu. Nếu các tệp lịch sử chỉ có một lớp chứa để viết, thì việc xây dựng lại một tủ có thể làm mất dữ liệu.
+
+## Xác định biên giới dự phòng
+
+1. Các dịch vụ bên ngoài, trong, ngoài danh mục, tên miền và dịch vụ bên trong theo [Lưu trữ bảng kiểm soát](https://www.sa2web.com/docs/vi/operations/storage). Nhiều máy duyệt cần xác nhận riêng tư các tài liệu được lưu trữ độc lập.
+2. Ngoài danh mục cài đặt và người dùng gốc `.sa`, nó cũng bao gồm MySQL, dữ liệu người dùng trình duyệt, tất cả các phụ kiện, dữ liệu ClickHouse, dữ liệu Garage và metadata. Các tài liệu trong thư viện dữ liệu phải được trích dẫn theo nội dung của đối tượng.
+3. Các bộ dữ liệu của AI Infra được lưu giữ khi được triển khai riêng lẻ `AI_MASTER_KEY`, các tệp dữ liệu của TNT và Qdrant. Model Runner có phạm vi xem [Bảng sao lưu thành phần](https://www.sa2web.com/docs/vi/install/deploy#upgrades-and-backups):
+4. Chọn một vị trí có đủ không gian, truy cập hạn chế và nằm ngoài danh mục nguồn. Các bản sao lưu có trạng thái đăng nhập, mật khẩu và khóa, cần được mã hóa và lưu lại một bản sao khác của máy tính ngoại tuyến.
+
+### Các tài liệu cũ chỉ có thể được viết trong các hộp
+
+Chỉ khi phát hiện ra một sự cố gắn, thực hiện các bước sao chép sau đây. Không có vấn đề này, bạn có thể trực tiếp truy cập vào bản sao lưu dừng.
+
+Trong cửa sổ bảo trì, bạn sẽ ngừng viết và thực hiện `docker compose stop sa-app` và giữ lại các container cũ. Dưới đây chỉ mô tả sao chép danh mục truyền thông mặc định vào vị trí tạm thời mới.
+
+```bash
+(
+  set -eu
+  umask 077
+  old=$(docker compose ps -aq sa-app)
+  test -n "$old"
+  stage=$(mktemp -d "$HOME/sa-media-XXXXXXXX")
+  printf '%s\n' "$stage"
+  docker cp "$old:/var/sa/media/favorites/." "$stage/"
+)
+```
+
+Ví dụ về các container quản lý đơn lẻ. Các bản sao, kiểm tra số lượng, kích thước và mẫu nội dung được đăng theo thiếu sót. Cung cấp các bản sao lưu riêng, đặt các tài liệu vào danh mục máy chủ tương ứng được cài đặt mới, kiểm tra quyền sử dụng dịch vụ. Các tài liệu có tên tương tự trước khi được đăng, tránh được bao phủ.
+
+## Tạo backup dừng
+
+Thư viết trong cửa sổ bảo trì, dừng nhiệm vụ theo thời gian. Theo [Bước tắt](https://www.sa2web.com/docs/vi/operations/maintenance) thường dừng dự án và xác nhận cơ sở dữ liệu đã được xóa sạch. Các nguồn văn bản bên ngoài và các dịch vụ độc lập cũng được phối hợp đến cùng một điểm phục hồi. Nếu không thể ngừng hoạt động, hãy sử dụng các công cụ lưu trữ và cơ sở dữ liệu tương ứng.
+
+Ví dụ dưới đây chỉ ghi lại danh mục cài đặt mặc định và cấu hình của người dùng cài đặt hiện tại. Đảm bảo đĩa đệm đã được cài đặt, thư mục đã sẵn sàng, người dùng hiện tại có thể đọc tất cả các tài liệu nguồn. Các thư mục tùy chỉnh, danh sách tên và dịch vụ bên ngoài cần được sao lưu thay thế.
+
+```bash
+(
+  set -eu
+  umask 077
+  target=/mnt/backup
+  mountpoint -q "$target"
+  batch=$(mktemp -d "$target/sa-XXXXXXXX")
+  tar -cpf "$batch/install.tar" -C /opt sa
+  tar -cpf "$batch/user.tar" -C "$HOME" .sa
+  cd "$batch"
+  sha256sum install.tar user.tar > SHA256SUMS
+  sha256sum -c SHA256SUMS
+  printf '%s\n' "$batch"
+)
+```
+
+Bất kỳ thất bại đọc nào cũng phải được coi là bản sao chưa hoàn thành. Naming scroll được sử dụng để xuất bản các toolback scroll từng scroll, giữ lại tên scroll thực tế, mục đích và tài liệu thuộc sở hữu. Biểu tượng chụp ảnh ghi lại lưu trữ bên ngoài. Sau khi hoàn thành, khởi động dịch vụ gốc, kiểm tra trạng thái và truy cập kinh doanh.
+
+## Khôi phục các bài tập trong môi trường cách ly
+
+1. Chuẩn bị cùng một phiên bản, không gian không gian phù hợp với cấu trúc. Thiết lập các chương trình để ngăn chặn việc viết vào các trang web sản xuất, dịch vụ thông báo hoặc hệ thống bên ngoài, tránh việc lặp lại nhiệm vụ theo thời gian.
+2. Cài đặt hàng được chạy trong danh mục hàng lưu trữ `sha256sum -c SHA256SUMS` và xem cấu trúc lưu trữ bằng `tar -tf install.tar`. Thử nghiệm xem các tập và ảnh chụp khác có thuộc cùng nhóm không.
+3. Tháo gỡ thư mục không gian, kiểm tra chủ sở hữu và quyền hạn của chủ sở hữu gốc. Ví dụ: tạo ra không gian trước `/srv/restore`, thực hiện `tar -xpf install.tar -C /srv/restore` và nhận được `/srv/restore/sa`. Người dùng configure các gói riêng biệt để tách khỏi danh mục không gian của người dùng, và sử dụng sau khi xác nhận.
+4. Giữ dịch vụ dừng lại, khôi phục danh mục bị bỏ, tập tên, cơ sở dữ liệu và lưu trữ đối tượng. Kiểm tra các đường, khóa và kết nối tuyệt đối trong `.env` để đảm bảo không hướng đến nguồn sản xuất.
+5. Cải nghiệm trong thư mục cài đặt được khôi phục `docker compose config --quiet` - Đảm nhận ảnh và bản đồ xoay, và chạy `docker compose up -d` - Đúng rồi. [Kiểm tra sức khỏe](https://www.sa2web.com/docs/vi/operations/monitoring) Đăng ký từng phần.
+6. Sử dụng tài khoản thử nghiệm để xác minh nhóm người dùng, mục nhập kinh doanh, thông tin trình duyệt và một phụ lục lịch sử. Kiểm tra dòng thời gian và tài nguyên lưu trữ khi bật phát, và xác minh cơ sở dữ liệu kiến thức cũ khi bật AI. ghi lại thời gian phục hồi, thời gian kết thúc dữ liệu và các mục bị mất tích.
+
+Chỉ có thể sắp xếp việc chuyển chính thức sau khi xác minh hoàn thành. Môi trường gốc được giữ lại cho đến khi nhận được kết thúc, tránh hai môi trường nhận được văn bản cùng một lúc.
+
+## Kết quả xác minh sau khi phục hồi cho người thứ hai
+
+| Thử nghiệm | Điều kiện qua |
+|---|---|
+| Alice và Bob đăng nhập riêng | Hình ảnh sau khi phục hồi phù hợp với hồ sơ trước khi sao lưu |
+| Tìm kiếm cùng một đơn đặt hàng | Định dạng và tình trạng kinh doanh đúng, có thể đọc một phụ lục lịch sử |
+| Chuyển từ phần replay | Khả năng xem hoạt động và hình ảnh lưu trữ gốc của môi trường đã được bật để ghi lại |
+| Đánh giá nhiệm vụ theo thời gian | Không có bản ghi và không gửi tin nhắn cho hệ thống thực tế |
+
+Đặt mục thất bại cùng thời gian, hàng dự phòng và vị trí nhật ký vào hồ sơ tập luyện. Khi một khả năng không được bật, ghi dấu hiệu không được bật và đừng ghi nó như là thông qua.
+
+## Nâng cấp máy chủ gốc hoặc di chuyển máy chủ
+
+1. Đặt lại nhiệm vụ và ghi lại thời gian viết cuối cùng. Máy gốc được nâng cấp theo [Cài đặt và nâng cấp](https://www.sa2web.com/docs/vi/install/deploy#upgrades-and-backups) sử dụng người dùng gốc và danh mục. Giữ khóa gốc, so sánh các biến mới, không sử dụng các file ví dụ để bao gồm các cấu hình hiện có.
+2. Khi di chuyển máy chủ, trước tiên bạn sẽ khôi phục lại môi trường cách ly và nâng cấp riêng. Kiểm tra tên miền, chứng chỉ, quyền, địa chỉ Keeper, cổng mạng và đường vòng.
+3. Đặt mục tiêu `docker compose config --quiet` Cần xác nhận phiên bản mục tiêu, chạy theo hướng dẫn cài đặt `bash apply.sh` Bước này sẽ kéo ảnh và khởi động dịch vụ.
+4. Trước khi chuyển lưu lượng, thử nghiệm các phụ kiện cũ, đăng nhập, cửa sổ kinh doanh mới, tự động hóa và AI và phát lại đã được bật. Xác nhận chỉ có một bộ môi trường thực hiện nhiệm vụ theo thời gian.
+
+## Làm thế nào để quay lại khi thất bại
+
+Nếu các dịch vụ quan trọng không khởi động hoặc dữ liệu lịch sử không thể đọc được, hãy ngừng viết và giữ lại nhật ký sai, dữ liệu mới và chụp ảnh môi trường thất bại. Hãy xem liệu có phải có sự di chuyển cơ sở dữ liệu hay thay đổi định dạng đối tượng hay không.
+
+- Khi dữ liệu chưa được viết lại và phiên bản tương thích, khôi phục cấu hình cũ đã được xác minh và hình ảnh Docker, xác minh lại kết quả.
+- Khi không biết về sự thay đổi cấu trúc dữ liệu hoặc tính tương thích, các bộ dữ liệu, đối tượng, tài liệu trình duyệt, khóa và các chương trình phiên bản cũ được cùng một tập trước khi được nâng cấp lại trong môi trường độc lập. Không cho phép các chương trình cũ liên kết trực tiếp với các cơ sở dữ liệu đã được nâng cấp.
+- xác nhận cách xử lý dữ liệu mới sau khi nâng cấp, và cắt lại đầu vào gốc. ghi lại các điểm phục hồi thực tế và thông báo cho người dùng bị ảnh hưởng.

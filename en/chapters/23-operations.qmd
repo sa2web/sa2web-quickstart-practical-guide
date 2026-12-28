@@ -1,0 +1,141 @@
+# Monitoring, backups and upgrade rehearsals
+
+The recovery test passes when you can look up orders again. Before upgrading, record the application and browser versions, the test account’s permissions and a session you can replay. Repeat the same checks after recovery.
+
+## Deciding What to Do Today
+
+- **Daily visit** Only health checks and component verification are performed, no service interruption is required
+- **Exercise recovery** · First, check the files in the uploaded and historical containers, and then arrange a backup window · Verify the isolation environment and keep the original environment ·
+- **Plans to upgrade**. Confirm that the same batch of backups has been restored and write down the rollback conditions. If an order has access to a link, historical attachment or replay, any of which cannot be restored, be pre-checked and temporarily switched.
+
+In [Actual installation directory](https://www.sa2web.com/docs/en/operations/maintenance) Running `docker compose ps -a`. The service name is set to `docker compose config --services`. First test the endpoint from the user’s network, then check the services on the deployment host.
+
+## Applications and databases
+
+Replace the instance domain name with the actual input. First the internal certificate environment [Install trusted root certificates](https://www.sa2web.com/docs/en/appendix/internalcert).
+
+```bash
+curl -fsS --max-time 10 https://portal.example.com/status/health
+```
+
+Successful response examples:
+
+```json
+{"status":1,"msg":"ok"}
+```
+
+The management service connects the database execution `select 1`. Monitoring should simultaneously check HTTP success status and response content to avoid returning HTML to the login page or proxy server when normal. The check does not involve browser scheduling, object reading or model reasoning.
+
+## User component verification
+
+| Levels | How to confirm | Check after failure |
+| --- | --- | --- |
+| HTTPS input | Both the admin interface and the user login page are open | DNS, certificate, `sa-caddy` diary |
+| Applications and databases | Health checks successful, test accounts logged in | `sa-app`  `sa-db` Status and connection logs |
+| Browser | Open a new web page with the test account, scroll and click | `sa-keeper` instance status, network exports |
+| Files | Read the historical annexes, upload and download non-sensitive test documents | Uploads, spaces, object storage and strategic events |
+| Recycling | Open a session during the reservation period and check resources | ClickHouse, Garage and recycled entrance |
+| AI | Send a small test request and confirm results | Gateways, authorizations, models and budgets |
+| Call | Two test sites connected across networks | addresses, ports and network strategies of TURN |
+
+## Keep the database checked
+
+Record the time of first failure, affected input, response status and time consumed. Using `docker compose logs --since 15m --tail 200 sa-app sa-db` coordinated time. Continuous failure, reboot increase or resource depletion to notify the shift personnel. The threshold value is determined by the normal peak of deployment, see [Capacity assessment](https://www.sa2web.com/docs/en/operations/capacity).
+
+Acceptable data loss times and longest downtime agreed in advance. The backup records should include time, user installation, application and database versions, Docker image identification, uploading lists, and restored verification results.
+
+## Verified version before upgrade
+
+Use the Control Panel "Operations → About" to record versions and permissions, record the original installed users, deploy directories and current Docker images. `docker compose images` View the Docker image and save the old version that can be removed. [Backup and Restore exercises](https://www.sa2web.com/docs/en/operations/backup-restore) .
+
+## Check the old container file before backup
+
+Verification [Actually installed](https://www.sa2web.com/docs/en/operations/storage) and in particular `/var/sa/agent-files`, `/var/sa/chat/attachments`, `/var/sa/dlp/files` and `/var/sa/media/favorites`. Custom directory search by default configuration. If the historical files only contain layers to be written, the reconstructed containers could lose data.
+
+## Confirm the backup boundary
+
+1. Each of the following services is provided: in-catalog installation, out-catalog, naming volumes and external services according to [Storage controls](https://www.sa2web.com/docs/en/operations/storage). Multiple browsers need to confirm the data separately.
+2. In addition to the installation directory and original users, `.sa` it also includes MySQL, browser user data, all attachments, ClickHouse, Garage data, and metadata. References to documents in the database must be accompanied by the content of the object.
+3. The original `AI_MASTER_KEY`, gateway and Qdrant data volumes are retained when AI Infra is deployed separately. Model Runner range see [Component backup](https://www.sa2web.com/docs/en/install/deploy#upgrades-and-backups).
+4. Select a space-restricted and out-of-source backup location. The backup contains the login status, password and key, which must be encrypted and a copy of the alien must be kept.
+
+### Old files are only available when they are layered in containers
+
+The following steps are performed only when the installation is found to be missing. Without this problem, the backup can be accessed directly.
+
+During the maintenance window, pause writes and run `docker compose stop sa-app`. Keep the old container. This example copies only the default media directory to a new staging location.
+
+```bash
+(
+  set -eu
+  umask 077
+  old=$(docker compose ps -aq sa-app)
+  test -n "$old"
+  stage=$(mktemp -d "$HOME/sa-media-XXXXXXXX")
+  printf '%s\n' "$stage"
+  docker cp "$old:/var/sa/media/favorites/." "$stage/"
+)
+```
+
+Example for single management containers. The content is copied, checked, and sampled by number, size and absence. Keep separate backups, then put the files in the corresponding host directory that is newly installed, and check the service's user permissions. If a file with the same name exists, compare the two files first to avoid overwriting it.
+
+## Creating a stop-gap backup
+
+In the maintenance window, write in isolation and stop timely tasks. Follow [Stop and start steps](https://www.sa2web.com/docs/en/operations/maintenance) regularly stop the project and confirm that the database has been cleaned out. External writing sources and independent services should also be coordinated to the same recovery point. If you cannot stop, use the corresponding database and storage supporting consistent backup tools.
+
+The following Linux examples only archive the default installation directory and the configuration of the current installed user. First confirm that the backup disk is installed, the directory is ready, and the current user can read all the source files. Custom directories, naming volumes and external services must be backed up as alternatives.
+
+```bash
+(
+  set -eu
+  umask 077
+  target=/mnt/backup
+  mountpoint -q "$target"
+  batch=$(mktemp -d "$target/sa-XXXXXXXX")
+  tar -cpf "$batch/install.tar" -C /opt sa
+  tar -cpf "$batch/user.tar" -C "$HOME" .sa
+  cd "$batch"
+  sha256sum install.tar user.tar > SHA256SUMS
+  sha256sum -c SHA256SUMS
+  printf '%s\n' "$batch"
+)
+```
+
+Any failure to read should be considered as incomplete. Name volumes are extracted by roll backup tools, retaining the actual roll name, use and file owner. External storage recording snapshot identifier. After completion, start the original service, check the status and business access.
+
+## Restore the Exercise in Isolated Environment
+
+1. Preparing the same version, compatible architecture and space environment. Blocking writing to production sites, notification services or external systems, and avoiding timely task repetition.
+2. It runs in the backup batch directory `sha256sum -c SHA256SUMS` and uses `tar -tf install.tar` to view the archival structure. Check whether the other volumes and snapshots belong to the same batch.
+3. Unpack the original owner and authorization in the empty directory. For example, create a blank `/srv/restore` first, execute `tar -xpf install.tar -C /srv/restore` and get `/srv/restore/sa`. The user configures the separate unpackage to the user's isolated directory, and then confirms it.
+4. Keeping the service shut down, restore the deleted directories, naming volumes, databases and object storage. Verify the absolute pathways, keys and connection targets in `.env` to ensure that no production resources are pointed.
+5. Installing the restored directory `docker compose config --quiet` The first is the confirmation of the mirror and the roll mapping and the second is the operation. `docker compose up -d` - I'm going to go. [Health checks](https://www.sa2web.com/docs/en/operations/monitoring) The first is the verification of the data.
+6. Test accounts to verify user groups, business entries, browser data and a history attachment. Check timelines and archiving resources when playback is enabled, and validate old knowledge bases when AI is enabling. Record recovery time, data deadlines and missing items.
+
+Only after verification is complete, arrange for a formal switch. The original environment is retained until the end of the receipt, avoiding both environments receiving writing at the same time.
+
+## After recovery, the results of the verification are given to the second person.
+
+| Testing | Qualifying requirements |
+|---|---|
+| Alice and Bob log in separately | Available range after recovery consistent with pre-backup records |
+| Asking for the same order | The company's identity and status are correct and a historical annex can be read |
+| Jump from the middle of the replay | The documentation is available in the following format: |
+| Check the timing of the mission | The practice environment does not write to the real system or send messages repeatedly |
+
+Write the failure item along with the time, backup batch and log location in the practice record. When a certain ability is not enabled, note that the task is not enabling the task, and do not record it as a pass.
+
+## Upgrade or migrate the original host
+
+1. Suspend the task and record the last time it was written. The original machine was upgraded to [Installation and upgrades](https://www.sa2web.com/docs/en/install/deploy#upgrades-and-backups) using the original user and directory. Keep the original key, compare new variables, and do not cover existing configurations with example files.
+2. When migrating the host, the isolated environment is restored to its original version and then upgraded separately. Check the domain name, certificate, authorization, Keeper address, network port and scroll path.
+3. Execute first in the target directory `docker compose config --quiet` After confirming the target version, run as instructed in the installation package `bash apply.sh` This step will pull the mirror and start the service.
+4. Test new and old accessories, logins, business windows, automation and AI and playback before switching traffic. Confirm that only one set of environments performs a timed task.
+
+## How to roll back when you fail
+
+If critical services cannot be started or historical data cannot be read, stop continuing to write and keep erroneous logs, new data and failed environment snapshots. Determine whether a database migration or object format change has occurred.
+
+- When the data has not yet been rewritten and the version is compatible, restore the verified old configuration and Docker image, and re-verify the results.
+- When data structure changes or compatibility is unknown, the same batch of databases, objects, browser data, keys and older versions of the program are restored to an independent environment before being upgraded. Do not directly connect old programs to upgraded databases.
+- Confirm the processing of new data after the upgrade and then cut back to the original input. Record the actual recovery point and notify affected users.

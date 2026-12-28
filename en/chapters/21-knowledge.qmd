@@ -1,0 +1,375 @@
+# Draft replies from a knowledge base and request approval
+
+For a return inquiry, locate the source text first and submit your reply to a supervisor for review. Save only a draft during the test. Leave the final send action to a staff member.
+
+Knowledge base for retrievable business information. After uploading, the system analyzes the files, breaks down the content and creates an index. **Documents that appear on the list may still be in process**. Please check the processing status and verify the original with a copy.
+
+## A validated answer is verified
+
+Inquiry followed the book's practice page A100, read through the customer's comments. It asked for the return time, materials required and shipping costs. The following test documentation only lists the first two. **Free shipping charges** was part of the verification results.
+
+Individual practice is to create a personal library, manually add `returns.md`, etc. After the index is completed, the team can skip the build library when they have the authorization library.
+
+Before starting, please confirm that AI services have been enabled and authorized in [AI gateway and user permissions](https://www.sa2web.com/docs/en/ai/setup#permissions). Uploading files also requires the available file parsing service. The index requires vector models and the corresponding application authorization for index storage, retrieval and query. Administrator can check by [Basic platform knowledge base configuration](https://www.sa2web.com/docs/en/ai/platform#configure-knowledge-base).
+
+## Select personal or shared libraries
+
+| Use case | Who Created It | Who can use |
+| --- | --- | --- |
+| Personal notes, materials in the process of being compiled | Users create personal libraries in the My Knowledge base folder | Creators with personal knowledge base rights. Other users in the same group will not automatically access |
+| Team system, product manual, unified response | Administrators create shared libraries in the knowledge base management suite | Read and write permissions for each library by user group |
+
+### Create a personal library
+
+1. After user logs in, click the headline image on the homepage → **Knowledge base**.
+2. Click on the button to create a personal knowledge base box, name the box after sale, and return rules for the A100. Create the add-on by clicking the bottom right corner.
+3. If only team information is visible, please check that the group is open and allows the personal information database to be opened. After the revocation of the authorization, personal libraries will be retained and will continue to be used after the renewal of authorization.
+
+In the English snippet, **Returns demo** the corresponding post-sale demonstration shows the shell. After creation, return to the list and confirm the range as `PRIVATE`. Note the library ID below the name, and use it to distinguish between the same library.
+
+![Create a personal knowledge base, fill in the name and use of the after-sales library](/images/v2/knowledge-personal-en.png)
+
+## Importing data
+
+Open the target library **Documents**. The user's homepage provides upload and add buttons at the top of the document list, and the admin interface can be operated in roots or specified directories. The mouse is suspended on the icon to view the button name.
+
+### Add a return note manually
+
+1. Click on the row where the box is located after sale, **Documents** and verify the library name of the area that opened. The selection box in the upper row of the search scope row controls only the search and query, and the upload location is determined by the library currently open.
+2. Click **Adding files** (Add file), enter `returns.md` and click on the right column. Only one blank draft is created at this time.
+
+   ![Add the file to the dialog box and fill in returns.md](/images/v2/knowledge-file-en.png)
+
+3. Click on the row where the new file is located **View content** and paste the following two lines of example text into the original text.
+
+   ```text
+   The return application for the A100 demonstrating goods must be submitted within 7 days of receipt of the visa.
+   Please provide order number and photo of the goods when applying.
+   ```
+
+4. Click **Keep the correct and synchronized index**. After returning to the list, click the refresh button in the upper right corner, so that the file's processing status changes to `COMPLETED`. The following table shows the status of the 1st edition after completion of the index.
+
+![List of documents in the after-sale library, returns.md 1st edition has been indexed, right-hand test recovery](/images/v2/knowledge-docs-en.png)
+
+### Verify the processing status
+
+1. Click on the Refresh process status button. The draft must be in the original form, `PENDING` indicating that the line is still in place, `COMPLETED` indicating that indexing is complete.
+2. In the filter test for the completed document, enter a word specific to the document in the filter, such as product number `A100`. Only mixed retrievals in this document are available here.
+3. Controlling the hit snippet confirms the correct content. The scanning component or complex form should be extracted from key numbers and paragraphs even when the processing is complete.
+4. If the treatment fails, see the reasons for the failure of the file below. After fixing the problem of the parsing service, model or file, click on the Parsing again tab.
+
+The query test in the document line only query the current document, using a mixed query and requesting a rearrangement. The following patterns and rearrangement switches affect only cross-book queries. If a single document test reports errors, you can select this library below, close the reorder and use the full text query `A100` to help distinguish between the correct, vector-received and reordered service problems.
+
+## Search and Answers
+
+Open the knowledge base on the user's homepage and select **1 to 20 libraries** from the "Rescue range" list. When first logged in, the system will default to the first 20 accessible libraries. Please delete the old version of the archive only when viewing the current system. To query the library after the 20th row, first delete the unnecessary option and then select the target library.
+
+### First limit the range, then check the original
+
+In this example, only **Returns demo** is selected, and **Support handbook** is deleted. In the following diagram, `PRIVATE` represents the personal library, and `GROUP` represents the shared library. Please also verify the name, library ID and selected status.
+
+![Retrieval scope for personal after-sales demonstration libraries only, not shared customer service manuals](/images/v2/knowledge-scope-en.png)
+
+| Models | Questions to Apply | Example |
+| --- | --- | --- |
+| Full text recovery | The exact words, type, number in the known source | `A100` |
+| Vector retrieval | Remember the meaning but don't know the original wording | How long can I return the shipment? |
+| Mixed retrieval | Both feature words and natural language problems | A100 What materials are to be returned? |
+
+Enter `A100` in **Keyword or problem** and click the magnifying glass **Searching**. When first verified, cancel option **Use reranker** if no re-routing service is configured. After finding the results, `returns.md` was launched to verify that the original contained both "7 days", "order number" and "photo of the goods".
+
+![Mixed retrieval A100 live returns.md, showing source identification and return rules](/images/v2/knowledge-search-en.png)
+
+The following scores are used to rank the hits. The original and related documents should be consulted when checking the business rules. If you are looking for the old rule, check the library name shown above this result and then check the path and version of the file with the same name. Please click again on Search after changing the range.
+
+### Query and verify references
+
+What materials are required to return the application for A100 in exchange for the contents of the input box? Click on the dialog bubble **The Knowledge Library Questions**. The answer is generated and the corresponding snippet of the reference number is opened. English version of the same example data used in the following diagram.
+
+![Knowledge base Q&amp;A lists order numbers and merchandise photos, with reference to 1 opening showing returns.md source](/images/v2/knowledge-ask-en.png)
+
+| Testing problems | Conclusions supported by the original text | Details to check |
+| --- | --- | --- |
+| How long can I apply for a refund? | Within 7 days of receipt of visa | The starting point is the receipt of the visa, without a single date or working day |
+| What materials are needed when applying? | Order number and photo of the goods | Two should appear at the same time |
+| Who pays for return shipping? | This information is not provided | shall be marked as valid and cannot be promised free of charge |
+
+When the resulting file is not retrieved to the referenced knowledge snippet, return to the single document test to confirm that the target version can be retrieved. If you want to answer the transmission interruption, please ask again and verify the full answer and reference.
+
+### Draft responses on the web page
+
+It also allows AI agents to use information on a web page. Please specify the database name or ID in the assignment, especially if there are multiple databases with the same name.
+
+```text
+Read the current work order questions and only present a draft response based on knowledge base after sales.
+Separate lists of content that can be found and those that need to be verified manually. Do not send.
+```
+
+It can also be used directly when a response is drafted based on a text on a web page. [Selected text generates responses](https://www.sa2web.com/docs/en/ai/browser#assist). Note the scope of the search that the function is set to separate.
+
+## Check the response with the order page
+
+Go back to A100 next to "Reply draft", and confirm that the AI agent only generated suggestions and did not send any content.
+
+| Questions from customers | The content of the draft is allowed |
+|---|---|
+| When to apply | Reserved for 7 days after receipt of visa |
+| What is needed | Order number and product photo, one missing, please redraft |
+| Who pays the shipping fee | The report does not state that further verification is needed. |
+
+To do this, please prepare a colleague or test group that has already opened [Talk in the station](18-chat.qmd). If you do not have a second account, you can skip to Update and Clean.
+
+## Selecting the Right Execution Method
+
+| Goal | Input | Use cases |
+| --- | --- | --- |
+| Immediate processing of current web pages | [AI is an AI agent](20-agent.qmd) | Read an article, draft a response, fill out a form |
+| Reopen the designated page to run after time | AI agent panel → Timed mission | Regularly organize announcements and inform yourself |
+| Cross-stage work by target, verify results and decide on follow-up steps | User homepage → [WebAgents](22-webagents.qmd) | One-time or cyclical work as needed |
+| Part of the fixed steps require model judgement | Workflow → AI agent missions | Extract the field, summarize it and pass it to the next step |
+| Synchronizing multiple saved workflows | Admin interface → automated management | The draft is taken from one site and filled in on another |
+
+### Check permissions before start
+
+1. The administrator enables the AI service on [AI Gateway and User Authorization](https://www.sa2web.com/docs/en/ai/setup#permissions), opens **AI is an AI agent** to the executive group, and authorizes the website or workspace to be accessed.
+2. When sending a message, requesting assistance or receiving notification at the time of appointment, confirmation of the recipient's location and ability to speak at the target meeting is required [In-app chat](18-chat.qmd).
+3. Alternatively, verify the recording workflow and automated operation permissions when placing tasks into the workflow. When a task uses a knowledge base, the executor also needs to have the reading permission of the target library.
+
+## Send messages, ask people to take over or check
+
+Please specify in the task **Users or groups** using the only username or group name. The nickname and display name may differ from the unique name. The following examples use fictional objects, and before actual operation, please replace them with test accounts or groups authorized to receive content.
+
+| Requirement | Tool | What the recipient sees | Follow-up |
+| --- | --- | --- | --- |
+| The results of the notification | `send_chat_message` | Common messages | Not Waiting for an Audit |
+| Requesting a page to be processed manually | `request_handoff` | Assisted card and remote assistance for entry | Wait for the process to be completed |
+| Ask people to decide whether to allow the draft | `request_approval` | Audit card, pending legal documents and audit instructions | Continue through post and stop refusing |
+
+### Select the recipient from the panel
+
+In the task input field, type `[[`, select **Sending a notification**, **Request for a review**, or **Request for assistance**, and search for users or group chats. It is also possible to search for objects first and then select operations. Select and check the object tags in the input field, then write down what the other party needs to process, and what the AI agent can do next.
+
+![AI agent sends notifications, requests for review, and requests for assistance menus in the input field](/images/v2/agent-chat-en.png)
+
+### Sending only normal messages
+
+```text
+The first three headings of the current page are combined into a common chat message, with the notification message below.
+The only user named demo-reader. Do not initiate assistance or audits.
+```
+
+### Please log in
+
+```text
+Open the report page. If you need to log in with a browser, ask for manual assistance from the only user named demo-operator.
+After the processing is completed, confirmation of the order has been entered on the report page and read the total order number for today.
+```
+
+The recipient opens the chat card **Requesting artificial assistance** and processes it in the following order:
+
+1. Click **Open browser system** to access the shared page to confirm the website and current account. Just do the scan or log in on the business page, and don't enter passwords or verification codes into tasks or chats.
+2. Confirm that the report has been uploaded and transferred control. The current status of the report is currently shown in the process instructions.
+3. Click **Handled, continue** (processed, continuous). After the AI agent is restored, the page should be checked first and the total order number read. This confirmation only means that the page has been processed and cannot be replaced by content auditing.
+
+![Access to the shared page in the AI assist card, process instructions and continue buttons](/images/v2/tasks-handoff-en.png)
+
+### First check and then fill in
+
+The first round of the review is the first to select the actual audit object from the panel, and the recipient is re-submitted for verification. The first round is the first to ask the colleague to reject the request, confirming that the draft box remains blank.
+
+```text
+Read the current worksheet and generate a response based on the knowledge base after sales.
+I have asked the test subject to review the content of the test.
+The reply, original question and reference material to be sent shall be included in the audit statement.
+Not passing is over. After passing, fill in the original audit in the reply box without clicking Send.
+```
+
+The following A100 return rules are used in [After-sales demonstration](https://www.sa2web.com/docs/en/ai/knowledge#first-document): The auditor shall verify the goods number, the period of 7 days after receipt of the visa, the order number and the photo of the goods. The information does not indicate the party responsible for the transportation costs and the draft should not commit itself.
+
+![The content review card shows the A100 returns the original reply and the status by clicking the Refuse, Refresh button](/images/v2/tasks-approval-en.png)
+
+| Operations of the Auditor | How to continue the mission |
+| --- | --- |
+| Approve | Allowing the original to be used in the card. In this case, only fill in the reply box and the sending is still by artificial decision |
+| Reject | Mission completed. Explain what evidence is missing in the review notes, then reject the draft and request a revision |
+| Refresh status | See if the request is still being processed. The decision of the first authorized member of the group chat is effective and other members do not need to be re-processed |
+
+Only cards that are still under processing and have a response authorization to the current account will display the processing button. If you can see the card but do not have a button, update the status first and verify that you are the authorized recipient.
+
+The original questions and notes in the verification card should not be mixed with the contents to be filled in. If necessary, re-initiate the revision of the new draft once the audit has been approved. Check the card status and execute records when timeout, cancellation or inconsistency is verified. Remote-sharing access links may display current business pages, but only to those with access rights.
+
+If the prompt does not find a receiver or forbids sending, verify the type of receiver, unique name, chat open status, group membership and speech permissions. Check the white list of collaborative communications when using a dedicated Agent account.
+
+## Updated and cleaned
+
+- **Corrected text**. Open the folder to view the content folder, save it after editing. The system updates the original documents used to retrieve and re-indexes, keeping the original files uploaded. The original content of the downloaded content may differ from the original text after viewing the revised version.
+- **Modified in parallel**. If you are prompted to change the version when saved, keep the manual changes first and then open the latest version merger to avoid covering the content of colleagues.
+- **Renamed**. Use the file name folder to edit the file and keep the extension name, waiting for the reference title and index update.
+- **Delete**. The admin interface can be downloaded or deleted by directory packaging. Please verify the full path and sub-catalogue before deleting the directory. Before deleting the entire library, you need to complete the document cleaning. The information should be downloaded if you need to keep files.
+
+### How to confirm the new rules are in effect after the changes
+
+In the presentation library, "converted" to "converted to" within 10 days of receipt, save the correct and synchronized index. After updating verified version number and processing status. For example, the new version shows `COMPLETED`, first searching `A100` in the document line, then simply selecting the demo library, and then asking again "How long can I apply for a refund after receipt of the visa?" Both the answers and the references should point to the new deadline. After the exercise, the sample can be restored for 7 days.
+
+## Frequently asked questions
+
+| Symptom | Checking and processing |
+| --- | --- |
+| I can see the shared library, but I can't find the entrance to create a personal library | Access to personal knowledge base for user groups. Shared libraries `WRITE` are only available for licensed libraries |
+| File upload completed, but the number of files is not correct | Check the records of skips and failures in upload results. First check the name of the extension, then check the file size and relative path |
+| Test recovery button not available | After confirming that the draft has been preserved in its original form and updated to `COMPLETED`, enter non-empty keywords in the document line |
+| Full text recovery with results, mixed recovery fails | Turn off the re-routing after re-test. If it still fails, please check with the administrator for vector model authorization, indexing tasks and vector services |
+| Searching for the original hit, but failing to answer questions | Please ask administrators to check the application's `ASK` authorization and query model, which verifies failure records on the AI-based platform at the time of request |
+| The text is still in the old file after the revision | Open the filter to check the content and verify the current text. When saving a revised text, save the revised text as an alternative |
+
+::: {.callout-tip}
+**How to select libraries, collections, knowledge bases**
+
+[The library](https://www.sa2web.com/docs/en/user/library) The documentation is used for storage and use. [The collection](https://www.sa2web.com/docs/en/user/favorites) It is easy to go back to the web page or to view the text. To get information to participate in the search and answer questions, please enter the content in the knowledge base and confirm that the index is completed. [Sustainable storage](https://www.sa2web.com/docs/en/ai/extensions#storage) It is used to preserve the status of the task.
+:::
+
+## Team Expansion: Using Shared Libraries and Existing Documents
+
+### Create and License Shared Libraries
+
+1. Administrator accessed **AI management → Knowledge base management** and clicked on the Create a Knowledge Sharing Database tab. It is recommended to use names that are easily distinguishable, such as after-sales policy kites and after-sale training kites.
+2. Access **User group management → List of user groups → Authentication** and find this library in the permission box of the Shared Knowledge Database.
+3. The data is stored in the data maintenance group `WRITE` and the data consultation group `READ` and saved. Log in with two sets of test accounts, confirming that the review group can ask questions; the maintenance group can upload and modify the information.
+
+See below as an example of **Support handbook** (Customer Service Manual). The description can be written in the appropriate team, data scope and maintainer, which makes it easier for users to distinguish between current manuals and historical archives.
+
+![Manage the interface to create a knowledge sharing database Support handbook](/images/v2/knowledge-shared-en.png)
+
+| Authorized | Executable operations |
+| --- | --- |
+| `NONE` | The group does not grant access |
+| `READ` | View, download, search and answer |
+| `WRITE` | Includes read permissions, and can be added, modified, re-parsed, and deleted |
+
+The user is in multiple groups and has maximum rights to the same database. To change a group to `NONE` the authorization of the other groups must be checked. The write permissions for shared libraries do not include user group modification permissions. List of knowledge bases for managing interfaces that manage shared libraries only.
+
+In the following diagram, the support group can view the customer service manual `READ` and maintain the draft library `WRITE`). The financial library is set to `NONE`. **Allows personal knowledge** The only controls for personal library functions are shared libraries licensed by library below.
+
+![Support group shared knowledge base licensed, customer service manual read, draft library WRITE, financial library NONE](/images/v2/setup-group-en.png)
+
+**Use a regular account when verifying permissions.** Open the customer service manual with an account belonging only to the review group, confirm that you can view the official documents and search but no uploaded input. The user can access the same library using the maintenance group account to confirm that the files can be added. If the test accounts are in two groups at the same time, it is not possible to verify read-only permissions separately.
+
+### Upload files or add web pages
+
+| Action | How to use |
+| --- | --- |
+| Adding files | Create `.md` or `.txt` files. Newly created display the template drafts tab, click the template to view the content tab, type in the original and select the template to save the original and synchronize the index tab |
+| Upload files | Multiple options. The interface supports TXT, MD, HTML, PDF, DOCX, XLSX, CSV, PNG, JPG, JPEG and WebP. Actual parsing capabilities depend on the file parsing service |
+| Upload the folder | Select the directory containing the information. The system returns the supported files to process, retaining the relative path. Identical files in different directories can be distinguished by path |
+| Save the page selection | In the remote web page, select text and click "Access knowledge base" from the floating menu, select a target library with write permissions, and save it. |
+
+After the upload of the folder, check the skip and fail files, modify and supplement them separately on the basis of a prompt. If the upload fails, check the upper limit of single files given on the page. Both the management interface **AI management → Knowledge base management** and the AI service have limitations, with the effective maximum taking smaller values from the available configurations.
+
+For example, uploaded directories have `2025/returns.md` and `2026/returns.md` at the same time, and both files retain their respective paths. If the daily questions are to be answered only with reference to existing rules, it is recommended that the old version be placed in a separate archival library. The directory can distinguish between files and the range of cross-book questions is selected according to the knowledge base.
+
+## Create timed tasks
+
+### First use one-time mission verification notification
+
+For example, the hourly summary maintenance announcement. The following prompt is inserted into the AI agent panel and executed manually. Confirm the title, time and scope from the current page and set the same task to **One-time** and send the notification to yourself. This allows you to separate the verification of the web page readings, control of the control panel timing and chat notifications.
+
+```text
+Read the current page and the latest 3 announcements in the maintenance notice directory, listing the title, timing and scope of impact.
+Only the actual number of items is listed when less than 3 items are displayed, and the field markup that is not shown is not shown as a string.
+If the page requests to log in again, explain why it failed to read and stop. Do not send additional chat messages during the task.
+```
+
+1. Remote page opened **Every execution should start here**. Run a read-only task, verify the correct range and output format. If the run attempt has been skipped, go back to the start page.
+2. Enter tasks in the AI agent dashboard, select Think Mode, and click on the "TIME Task" icon in the header.
+3. Check read only **Task URL**. The system records the full address of the current browser system's main window, retaining access patterns and website parameters. To change the address, please switch to the correct page.
+4. Specify the time of first execution, which must be later than the current time and within one year. Select "single time" or "loop time". Fill in the interval of minutes during the loop and fill in the minimum value as instructed by the interface.
+5. Select the notified subject, the person who has opened the chat, other available users or groups of chats they join. The first verification suggests selecting an object with a nickel-or-coke label.
+6. Click **Set the current task to a fixed-time task**. See the following execution time in the task list. When the same parameters are saved again, the system will tell you that they have been saved.
+
+### Change to one check per hour
+
+After receiving the first notification, it can be changed to a loop in the execution setting of the saved task, and after saving it, check whether it is necessary to click on the restore button. You can also directly click on the newly created loop task. First, confirm that the list does not contain a single purpose of looping tasks to avoid repeated notifications.
+
+![Select a 60-minute loop execution from the timed task sheet to notify the object that it is a demo-reader](/images/v2/tasks-form-en.png)
+
+| Fields of forms | How to fill this example |
+| --- | --- |
+| Task URL | Read the address of the main window when opening the timing panel. The addresses in the diagram are only for demonstration and should be verified when used in Workspace and the destination page parameters |
+| First run | The local time zone of the browser when creating the task selects the future time. The first time you open the form, pre-fill it about 5 minutes later, and stay longer and check again when you save it |
+| Schedule | Select **Repeat** and fill in the integer `60` at **Interval (minutes)**. If only run once, select **Run once** and do not fill in the interval |
+| Notification recipient | Personal account of selected bands **(me)**. After confirming that the notification content is shared, consider using group chat |
+
+After expiration, the system starts the independent execution window in the browser with the current authorization of the creator. The creators do not have to keep the original tag page open. The log-in status of third party websites may still be outdated. Save the system results after the end of the run, notify the specified object and close the execution window. **The object being notified is the result of the task** If the mission is written in writing, it can receive two messages.
+
+### Verify the execution results in the user panel
+
+Open the timed task pane, click **Refresh my scheduled tasks** to update the list and then open the corresponding number. When the panel is visible, the list is also updated every 5 seconds or so.
+
+![User Activity 23: View execution process, maintain announcement results, schedule every 60 minutes and pause buttons](/images/v2/tasks-list-en.png)
+
+In the diagram `#23` for example, **Completed** an execution is completed and the following still shows repetition every 60 minutes, which can be clicked on **Pause**. If you do not need further checks, please suspend the plan. To locate the steps that fail to read, proceed **Execution progress**, check the page log status and task requirements.
+
+### Managing and troubleshooting
+
+The creator runs his/her own timed tasks in the dashboard. Administrators enter **AI management → AI agent task management** to verify the task by the creator, browser, task URL, status and next execution time, and to run the process and results.
+
+![Manage the interface by task number to see who created it, browser, execution results, object notifications and next execution time](/images/v2/tasks-admin-en.png)
+
+The creator is asked to provide the task number and approximately execution time when checking. After the administrator finds the corresponding line, open **Task** the check-save prompt, see **Execution progress** and **Execution result**, and then check the right side of the object and the program state notification. If the following results show a failure of notification, please check the chat delivery.
+
+#### Fixed and random intervals
+
+Click on the task line **Edit schedule**. The minimum and maximum intervals are filled once every hour. `60`. The goal is to fill in `30` and `45` at 30 to 45 minutes of interval. The system will arrange for the next execution at random within the range. The maximum value cannot be less than the minimum value.
+
+![Edit the loop schedule of Task 23, with a minimum interval of 30 minutes and a maximum interval of 45 minutes, and an automatic thinking pattern](/images/v2/tasks-edit-en.png)
+
+At the top of the admin page, **Minimum intervals between tasks of AI agents** is valid for the entire life of a looping task, and the subsequent operation of an existing task is also limited. The `3` below shows the shortest allowed interval of 3 minutes.
+
+![Control Panel unified setup of AI agent looping task minimum interval of 3 minutes](/images/v2/tasks-policy-en.png)
+
+#### Plans to suspend or stop operation
+
+| Action | Effects |
+| --- | --- |
+| Modify the execution settings | It is possible to change the way of execution, intervals and thinking. The management platform can set the minimum and maximum intervals, both of which represent the same fixed intervals, and at different times randomly arrange the next execution within the interval |
+| Suspended | Suspended follow-up scheduling. The task that has already started can be stopped separately, and the adjusted settings will not automatically restore the suspended task |
+| Close the execution window | The request to end the run is usually effective within 15 seconds. If you don't want to continue the next time, you can suspend the mission |
+| Delete | Cancel the follow-up timetable and request to stop the task running. The average user can only delete tasks they create |
+
+#### Check by phenomenon
+
+| Symptom | Next steps |
+| --- | --- |
+| Time or intervals are not valid when saved | Re-select the time of future first execution. The loop interval uses an integer of minutes, such that the panel is loaded out to the allowed range and then saved |
+| No execution records at the time | Check for suspensions, next execution times, whether the browser is online, and whether the creator can access the site |
+| The result of the task shows a login page or blank page | The same website is reopened with the account of the creator, logged in and verified manually. If the starting address is wrong, suspend the old task and create it from the correct page |
+| See results but no notification | Check for notification of objects and delivery errors, confirmation of chat permissions, group membership and speech permissions. Do not repeat the writing operation just because the notification failed |
+| Two notifications at the same time | Check for two activated programs and check for a prompt that requires sending a normal message at the same time |
+
+## Calling an AI agent in a workflow
+
+If you want to establish a workflow, see [Recording and debugging](19-workflow.qmd). The input and return values of each action are given in [Workflow action reference](https://www.sa2web.com/docs/en/appendix/workflow-actions#agentTask) and the cross-station transmission is given in [Automated design](https://www.sa2web.com/docs/en/automation/management#bindings):
+
+Suitable for combining fixed actions with steps that require understanding the content of a page, such as opening a specified worksheet and then attributing the processing points to an AI agent.
+
+1. Open the workflow in the browser system and add a local variable to the text `summary`:
+2. Added **AI agent missions** (`agentTask`) after the steps of opening the worksheet. Fill in the threshold box to read the current worksheet only, summarize the question and confirmation issues in two sentences, and do not modify the page box.
+3. Select models and think patterns for this step. Variables in the file or file list when attached are required. Workflow thinking patterns set separately.
+4. The results are written down `summary` and one-step modeling and checking the content. Text variable receives a response, selects the local variable in JSON and checks `status`, `answer` if it is necessary to judge the execution status simultaneously.
+5. References to results in subsequent steps. When the audit is required, the final form is submitted to the requesting entity and the page is filled in with the same content. Save the workflow after verification.
+
+![The AI agent task steps in the workflow use fixed task descriptions, default models and automatic thinking patterns to write results into summary](/images/v2/tasks-workflow-en.png)
+
+### Give the summary to the next step
+
+In the step property, **Value source** is set to **Literal** and fills in the task description. Save **Destination variable** Set to `summary`. If you need to automate the results, add a text output variable `ticketSummary` and click Link.
+
+| Steps | Configuration | One-step verification |
+| --- | --- | --- |
+| Waiting elements | Actual selector for the selected single-letter region | The page shows the target worksheet, which is already loaded |
+| AI agent missions | Read the general questions only and write the text results `summary` | Summary consistent with current job list, no page modified |
+| Output variable | Select local variables for value sources `summary` and target selections `ticketSummary` | After complete resetting, the output shows the summary |
+
+If you change the local variable with JSON `agentResult`, check `status` and then use template `${local.agentResult.answer}` to extract the answer. When the manual shutdown is required, the final draft is given to [Request for audit](https://www.sa2web.com/docs/en/appendix/workflow-actions#requestApproval) and the accepted text is saved to another text variable, followed by the filling step directly referring to that variable.
+
+If you only need to identify or translate, you can directly link the string snippet → text identification → translation string, and use the result of the previous step as the next input. When needed across the site, in **Automated management → List of automated design** new build automation, select saved workflow versions, bind goals and inputs, connect nodes, save and publish. Before running, check the workflow of the executive, target sites and AI permissions.

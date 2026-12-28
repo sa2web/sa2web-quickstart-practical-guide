@@ -1,35 +1,127 @@
 # 常见问题与排错
 
-## 管理后台打不开
+记录访问时间、入口、用户、实例和最后一次成功的操作。收集日志时先移除登录链接、令牌和业务数据。
+
+## 目标
+
+提供部署后常用运维命令、健康检查方法和典型问题排查路径。
+
+## 常用命令
+
+进入实际部署目录。以下示例适用于 Linux 和 WSL2 默认安装，macOS 请将第一行改为 `cd ~/sa || exit 1`。
 
 ```bash
-docker compose ps
-docker compose logs --tail 200
+cd /opt/sa || exit 1
+docker compose ps -a
+docker compose logs --tail 200 sa-app
 ```
 
-检查域名、80/443、证书和应用日志。
+[持续查看日志、更新城市数据库与维护停机](https://www.sa2web.com/docs/zh/operations/maintenance) · [数据目录](https://www.sa2web.com/docs/zh/operations/storage) · [恢复备份](23-operations.qmd)
 
-## 用户看不到 SaaS 站点
+## 健康检查
 
-依次检查：站点状态 → 用户分组 → SaaS 站点授权 → 账号类型。
+| 检查对象 | 命令或入口 | 正常结果 |
+| --- | --- | --- |
+| 容器状态 | `docker compose ps` | 关键服务为 running/up |
+| 应用健康 | `https://<APP_DOMAIN>/status/health` | 返回 `{"status":1,"msg":"ok"}`，再做[分组件检查](23-operations.qmd) |
+| 管理后台 | `/admin/login` | 可打开登录页 |
+| 用户前端 | `/app/login` | 可打开登录页 |
+| HTTPS | 浏览器地址栏 | 证书有效或符合内网自签策略 |
+| 回放资源 | `/__replay__/...` | 企业版资源可被加载 |
 
-## 用户看不到 工作空间
+## 典型问题
 
-检查分组中的工作空间授权。
+| 现象 | 可能原因 | 处理建议 |
+| --- | --- | --- |
+| 找不到收藏媒体或旧附件 | 存储方式或挂载发生变化 | 检查[文件所在位置](https://www.sa2web.com/docs/zh/operations/storage)和[旧版迁移](https://www.sa2web.com/docs/zh/operations/upgrade#legacy) |
+| 登录后缺少某项功能 | 版本、角色或分组不匹配 | 对照[功能与版本](https://www.sa2web.com/docs/zh/features)及[授权来源](07-users-permissions.qmd) |
+| 页面打不开 | 域名未解析、端口未开放、Caddy 未启动 | 检查 DNS、80/443、防火墙和容器日志 |
+| 本地访问流畅，公网首屏慢或多个窗口同时卡顿 | frp 隧道丢包、公网出口拥塞或本地上行带宽不足 | [分段排查 frp 和公网 TCP 传输](https://www.sa2web.com/docs/zh/operations/troubleshooting#tcp-tuning) |
+| 管理员无法登录 | 密码错误、初始化未完成、浏览器缓存 | 核对当前管理员凭据，首次登录时查看安装信息，检查应用日志 |
+| 用户看不到站点 | 未授权分组、站点停用、分类无站点 | 检查分组的 SaaS 站点授权和站点状态 |
+| 用户看不到工作空间 | 分组未授权工作空间 | 在分组工作空间管理中补充授权 |
+| 云浏览中找不到隔离实例 | 缺少云浏览权限或实例授权 | 检查[分组授权与用户访问](https://www.sa2web.com/docs/zh/admin/isolated-network#access) |
+| WebAgents 入口不可用、网页步骤排队或目标暂停 | AI 网关停用、缺少权限、浏览器未就绪、名额或预算不足 | 按 [WebAgents 排查步骤](https://www.sa2web.com/docs/zh/ai/webagents#troubleshooting)核对 |
+| 隔离实例启动失败、域名无法解析或出口不符 | TUN 未就绪、DNS 不可达、代理认证失败或命中直连规则 | 按[隔离网络排错步骤](https://www.sa2web.com/docs/zh/admin/isolated-network#troubleshooting)核对网卡、路由和两级代理日志 |
+| 站点登录异常 | 帐户分类、脚本、目标站点策略变化 | 检查站点配置、帐户分类配置和脚本匹配 URL |
+| 自动证书失败 | 域名未指向公网 IP 或端口不通 | 确认域名解析和 80/443 入站规则 |
+| 回放不可用 | 未开启录制、会话索引或归档资源不可用 | 先核对[录制范围与访问日期](10-record-replay.qmd)，再检查 ClickHouse 的 `packet_info`、Garage 对象存储和 `/__replay__/` 请求是否成功 |
 
-## 内部站点打不开
+## 公网首屏慢或 WebSocket 卡顿
 
-1、先从 Sa2web Browser 节点所在网络确认目标 URL 可达，再检查 DNS、路由、防火墙和 ACL。
-2、检查分组中的内部站点授权。
+按[本地部署方案](https://www.sa2web.com/docs/zh/install/topologies#local-stack)运行时，页面数据先从本地 frpc 传到公网 frps，再由公网入口发往浏览器。先检查本地上传带宽是否已用满。以下两项优化都无法提高线路的带宽上限。
 
-## MCP 无法连接
+在同一网络下打开两个窗口，一个加载大页面，另一个持续点击、滚动。记录首屏出现时间、另一个窗口的响应延迟和 WebSocket 重连次数。每次只调整一项，在相同缓存条件下重复三次，比较耗时中位数和重连次数。
 
-检查：Node.js、`@sa2web/mcp`、Playwright、`SA2_LOGIN_URL`、clientId/clientSecret、Agent 权限和 HTTPS。
+### 多个窗口同时卡顿时，测试关闭 frp 的 TCP 多路复用
 
-## Passkey 失败
+frpc 通过 TCP 连接 frps 时，默认让多条代理连接共享一条 TCP 连接。丢包重传可能让其他连接一起等待。关闭复用可以减少这种影响，但会增加建连开销和文件描述符用量，单条 WebSocket 仍只用一条连接。
 
-优先检查：目标域名、HTTPS 信任、浏览器 origin、Passkey 绑定状态以及目标站点兼容性。
+先备份公网服务器的 `frps.toml` 和连接到它的所有 `frpc.toml`。[服务端](https://gofrp.org/zh-cn/docs/reference/server-configures/)和[客户端](https://gofrp.org/zh-cn/docs/reference/client-configures/)必须保持一致。在各文件的第一个表头（如 `[[proxies]]`）之前添加或修改这一行。
 
-官方文档：
+```toml
+transport.tcpMux = false
+```
 
-- https://www.sa2web.com/docs/zh/operations/troubleshooting
+已有 `[transport]` 表时，直接在表内设置 `tcpMux = false`，避免重复定义。分别在两端的安装目录校验配置。
+
+```bash
+# 公网服务器
+./frps verify -c frps.toml
+
+# 每台客户端
+./frpc verify -c frpc.toml
+```
+
+重启会断开现有隧道。在维护时段先重启 frps，再重启所有 frpc，确认代理重新上线后复测。若连接失败或延迟上升，恢复两端备份并按相同顺序重启。
+
+### 公网服务器向浏览器发送数据慢时，测试 BBR + fq
+
+在直接向浏览器发送 TCP 数据的 **公网 Linux 主机** 上操作。入口由 Caddy 反向代理时，选运行公网 Caddy 的主机。[BBR](https://github.com/google/bbr/blob/master/Documentation/bbr-quick-start.md) 根据带宽和往返时延调整发送速率，[fq](https://man7.org/linux/man-pages/man8/tc-fq.8.html) 按流调度发包。这些系统默认值也会影响同机其他服务。无需在本地 Mac 上执行。
+
+先记录当前值和出口队列。示例中的 `eth0` 请换成实际公网出口网卡。
+
+```bash
+sysctl net.ipv4.tcp_congestion_control net.core.default_qdisc
+sysctl net.ipv4.tcp_available_congestion_control
+tc qdisc show dev eth0
+```
+
+若可用列表中没有 `bbr`，可运行 `sudo modprobe tcp_bbr` 后再查。仍不可用时跳过此项。确认支持后，临时修改默认值。
+
+```bash
+sudo sysctl -w net.core.default_qdisc=fq
+sudo sysctl -w net.ipv4.tcp_congestion_control=bbr
+```
+
+重新打开页面，在传输期间检查实际连接和队列。公网 HTTPS 端口若有变化，请替换 `443`。
+
+```bash
+ss -tin '( sport = :443 )'
+tc qdisc show dev eth0
+```
+
+- [TCP 拥塞控制](https://docs.kernel.org/networking/ip-sysctl.html)的默认值用于新连接。检查对应连接是否显示 `bbr`。已有连接或指定了其他算法的监听套接字可能仍使用原算法。
+- [默认队列](https://docs.kernel.org/admin-guide/sysctl/net.html#default-qdisc)的修改不会替换正在使用的队列。检查是否显示 `qdisc fq`，多队列网卡查看 `mq` 下的子队列。`fq_codel` 与 `fq` 不同。若队列未变，暂时只能评估 BBR 的效果。需要切换队列时，可持久化后在维护时段重启主机再核对，保留已有的自定义限速规则。
+
+**持久化**。将需要保留的设置写入 `/etc/sysctl.d/99-sa2web-network.conf`，已有文件先备份。执行 `sudo sysctl -p /etc/sysctl.d/99-sa2web-network.conf` 检查加载结果。
+
+```ini
+net.core.default_qdisc = fq
+net.ipv4.tcp_congestion_control = bbr
+```
+
+**回退**。撤销本次写入的配置，将上面两条 `sysctl -w` 命令中的值换成记录的原值后执行。重新建立连接并检查出口队列。若网卡队列已经切换，在维护时段恢复原队列并复查。
+
+## 站内聊天问题
+
+- [没有聊天气泡或搜索用户入口](https://www.sa2web.com/docs/zh/chat/admin#permissions)
+- [聊天反复重连、附件上传失败、通话无法接通](https://www.sa2web.com/docs/zh/chat/notifications#troubleshooting)
+- [锁屏收不到通知或无法开启 Web Push](https://www.sa2web.com/docs/zh/chat/notifications#deploy)
+
+## 变更建议
+
+- 修改站点脚本、插件、代理或工作空间前，先记录旧配置。
+- 大版本升级前备份 `$INSTALL_PATH/volumes`、`$INSTALL_PATH/logs` 和数据库数据。
+- 对外分发协作链接前，先使用无特权测试用户完整打开一次。
+- 对生产站点启用脚本后，应安排业务人员做登录和关键页面验收。

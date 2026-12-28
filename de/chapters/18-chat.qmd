@@ -1,0 +1,164 @@
+# Chat und Benachrichtigungen aktivieren
+
+Geben Sie einem Unterstützungsagent und einem Aufseher getrennte Testrechnungen. Überprüfen Sie, ob sie Nachrichten austauschen können. Dann lassen Sie eine die aktuelle Seite verlassen und die Messgeräte-Benachrichtigungen testen. Halten Sie beide Berichte für die menschliche Überprüfung.
+
+Bei der Eröffnung wurden zwei Testkonten verwendet, um private Chats zu verifizieren, und dann um Gruppenchats zu konfigurieren, Empfang und Benachrichtigungen nach Bedarf zusammenzuarbeiten. Normaler Web-Chat benötigt keine Geräte-Pushing- oder AI-Dienste.
+
+| Die zu erledigen Arbeiten | Wo man anfangen kann | Wie kann man bestätigen |
+| --- | --- | --- |
+| Die Mitarbeiter sollen sich aktiv mit ihren Kollegen in Verbindung setzen | [Benutzerliste → Chat bearbeiten](https://www.sa2web.com/docs/en/chat/admin#permissions) | Suchen Sie Testkonten und senden Sie Nachrichten |
+| Die Einschränkung von externen Agenten von AI auf diejenigen, mit denen Sie Kontakt aufnehmen können | [Liste der Agenten → Zusammenarbeit](https://www.sa2web.com/docs/en/chat/admin#agent-chat) | Zulassungszielen und Ausfallempfänger gemäß den Regelungen |
+| Lassen Sie den Besucher direkt mit der Rezeptionärin in Kontakt treten. | [Kooperationslinks → Chat Willkommensnachrichten](https://www.sa2web.com/docs/en/chat/admin#guests) | Erhält einen privaten Chat, der bei Ihrem ersten Eintrag beantwortet werden kann |
+| Anpassung der Größe der Anhänge, Rücknahme und Aufbewahrung der Dauer | [Einstellungen → Chat-Konfiguration](https://www.sa2web.com/docs/en/chat/admin#policy) | Öffnen Sie die Seite erneut, um den gespeicherten Wert zu überprüfen und dann das Testkonto zu überprüfen |
+| Veröffentlichen Sie vollständige Ankündigungen oder begrüßen Sie neue Benutzer | [Systemnachrichten und Willkommensnachrichten](https://www.sa2web.com/docs/en/chat/admin#announcements) | Der Benutzer kann Inhalte in der Nachrichtenleiste des nur zu lesen Messaging-Systems sehen |
+
+## Öffnen Sie den Chat für Konten
+
+Verwenden Sie eine Account-Login-Management-Schnittstelle mit den entsprechenden Management-Menüberechtigungen. Das konto kann chat verwenden und plattform-chat-konfigurationen verwalten, die jeweils von chat [Genehmigungen für die Verwaltung von Rollen](07-users-permissions.qmd) lizenziert und gesteuert werden.
+
+| Gegenstände | Betrieb der Eingabe | Einstellungsmethode |
+| --- | --- | --- |
+| Regelmäßige Nutzer, bereits kollaborative Nutzer | Benutzerverwaltung → Benutzerliste | Klicken Sie auf die Chat-Blase in der Betriebsspalte, um "Chat bearbeiten" zu öffnen. Wählen Sie "Open Chat", wählen Sie "Allow Chatbots to search for users" und speichern Sie. |
+| Administrator | Benutzerverwaltung → Liste der Administratoren | Klicken Sie auf die Chat-Blase, um den Chat zu öffnen. Es ist wahr, dass dem Kunden bei Bedarf ein Passwort gegeben werden kann, um die Informationen des Kunden anzuzeigen |
+| - Ich bin ein Agent. | Liste der Agenten | Klicken Sie auf den Status-Button zum Schalten ab und einschalten. Alternative Überprüfung des Benutzers und des Gruppenbereichs, die eine Kommunikation ermöglicht |
+| Zusammenarbeit mit Benutzern, die durch Verknüpfung erstellt wurden | Zusammenarbeit im Inhaltsmanagement → Liste der kollaborativen Links oder Superkollaborativen Links | Konfiguration von Chat, Suche und Privatchat beim Erstellen von Links |
+
+### Beispiel: Bitte Alice, sie soll Sam aktiv kontaktieren.
+
+1. Bereiten Sie zwei aktivierte Ordentliche Konten `alice` und `sam` vor. In **Benutzerverwaltung → Benutzerliste** finden Sie `alice`, klicken Sie auf die Chatblase in der Betriebsschaltfläche und überprüfen Sie den Benutzernamen im Glühbirnenfenster-Header.
+2. Wählen Sie **Eröffnen Sie das Gespräch** (Chat aktivieren) und **Chatbots können nach Benutzern suchen** (Benutzersuche im Chat erlauben) und klicken Sie auf **Rettet den Tag.** (Speichern).
+3. Öffnen Sie den `sam` "Edit Chat", wählen Sie "Open Chat" und speichern Sie ihn. Dadurch können Sie gleichzeitig überprüfen, ob Alice aktiv einen privaten Chat initiiert und Sam in einer bestehenden Sitzung reagiert.
+
+![Die Chat-Lizenz für das normale Konto von Alice ist offen und Suche Benutzer](/images/v2/admin-chat-users-en.png)
+
+Die Spalte **Chat-Status** der Benutzerliste zeigt die zugelassenen Ergebnisse an. Das Vakuum sagt, es sei nicht geöffnet, die Blase sagt, es werde geöffnet sein, und die zusätzliche Lupe sagt, es erlaubt den Benutzern zu suchen. Der aktuelle Status wurde beim Laden oder bei einem Fehler nicht bestätigt, und das Bearbeitungsfeld wird nach dem Neubau geöffnet und geändert.
+
+Das Chat-Box ermöglicht es Benutzern, nach dem Benutzer zu suchen und zu kontrollieren, ob das Konto von anderen gefunden werden kann. Nach dem Schließen können Sie nach, öffnen und erhalten Nachrichten, die bereits gesendet wurden. Ob die andere Partei nach diesem Konto suchen kann, hängt auch von der Zulassung, dem Status des Kontos und dem Umfang der Kommunikation der anderen Partei ab.
+
+### Überprüfen Sie den privaten Chat mit zwei Konten
+
+Loggen Sie sich in zwei Browsern oder in getrennten Browserkonfigurationen ein, um zu vermeiden, dass Sie Konten wechseln und die gleiche Login-Sitzung ersetzen.
+
+| Aktion | Erwartetes Ergebnis |
+| --- | --- |
+| Alice öffnet den Chat, sucht mit der Maus in der Browsersuche des Benutzers `sam` und sendet die Maus zur Bestätigung des Empfangs der Testmeldung Maus | Sam erhält einen privaten Chat, öffnet ihn und sieht den Absender und den vollen Inhalt |
+| Sam antwortete auf die Besprechung, dass die Mutter die Mutter empfangen hatte | Alice bekommt eine Antwort. Sam muss nicht zuerst nach Alice suchen. |
+| Sam öffnet das Chatfenster nach dem Schließen und die Suche ist bereits geöffnet. | Ich kann den neu geschaffenen privaten Chat immer noch finden. Wenn Sie aktiv nach anderen Benutzern suchen müssen, dann öffnen Sie die Benutzersuche mit Sam |
+
+Wenn die Parteien bereits ein Treffen abgehalten haben, finden Sie bitte ein anderes Testkonto, das noch nicht kontaktiert wurde, um die Benutzersuchungen zu überprüfen. Spezifische Eingabe siehe [Chat und Anrufe](https://www.sa2web.com/docs/en/chat/usage#first-contact).
+
+### Kundeninformationen im privaten Chat
+
+Die Chat-Blase des Tormanagers auf **Benutzerverwaltung → Liste der Administratoren** ist geklickt. Der zweite Punkt im Popupfenster für Administratoren ist **Anzeigen von Kundeninformationen** (Anzeigen von Peer-Client-Informationen). Die `support-alex` im Diagramm wurde geöffnet und ist noch nicht zugelassen worden. Diese Option wird nur von Administratoren empfohlen, die die Verbindungsprobleme überprüfen müssen.
+
+![Administrator-Chat-Zulassungsfenster, Chat öffnen und die Kontoinformationen des anderen Kunden separat anzeigen](/images/v2/admin-chat-admins-en.png)
+
+Administratoren, die den Chat geöffnet haben und zusätzliche Genehmigung haben, können die Registerkarte "Private Chat Information" öffnen, um die letzte Adresse IP, User-Agent, Sprache, Zeitzonen und die Zeit der Chatverbindung jeder Person zu sehen. Die Logging für mehrere Geräte wird auf das neueste Update aktualisiert. Die Sprache, die Zeitzone und die Browserinformationen werden vom Kunden nur zur Referenz bereitgestellt.
+
+Diese Genehmigung ist unabhängig vom Gruppeninhaber. Der Chat-Button zeigt nur Benutzernamen und Spitznamen an. Wenn die andere Partei nicht mit dem Datensatz verbunden ist, zeigt die Informationsleiste an, dass keine Informationen vorliegen.
+
+### Setzen Sie den Empfänger auf Agent
+
+Der Agent hier ist [AI Nutzer von Agenten](https://www.sa2web.com/docs/en/admin/users#agent), für externe Client-Logins. Die Mitarbeiter verwenden den AI-Agent in ihren Browsern mit der aktuellen eingeloggenen Benutzeridentität.
+
+1. Finden Sie im **Benutzermanagement → Liste der Agenten** das Zielkonto, überprüfen Sie den Status von Chat und klicken Sie auf die Status-Taste, wenn sie nicht geöffnet ist.
+2. Öffnen Sie die gleiche Linie **Zusammenarbeit** (Kommunikation). Wählen Sie "Benutzer" oder "Gruppe", suchen und wählen Sie das Ziel aus. Überprüfen Sie die Namen und Nummern in **Zulassungsziele** bis 200 für die Auswahl. ** Die Liste ist leer und der Agent kann keine Nachrichten senden. **
+3. Die Liste umfasst die Empfänger der Ausfallmeldung, der Ausfallgenehmigung und der ausfallenden künstlichen Hilfe. Eine unnötige Nutzung des Standardziels kann ohne Festlegung des Standardziels vorbehalten werden. Speichern und wieder öffnen Sie die Bestätigung.
+
+![Kommunikations- und Kommunikationskonfiguration für Agentensammenschlüsse, Benachrichtigung des Supportteams, Genehmigung und manuelle Unterstützung von Alex Chen](/images/v2/admin-chat-agent-en.png)
+
+Die tägliche Benachrichtigung im Diagramm wird an `Support team` Gruppen, die Genehmigung und die manuelle Unterstützung an `Alex Chen` gesendet. Die Standarddestination bestimmt nur, wer die Nachricht versendet, und gewährt weder Genehmigung noch Browserzugang. Der Agent muss ein aktives Mitglied sein und bei der Übermittlung von Nachrichten an die Gruppe nicht verboten sein, zu sprechen. Wenn die Liste zeigt, dass das Ziel nicht verfügbar ist, überprüfen Sie den Status des Kontos oder der Gruppe und wählen Sie dann erneut aus.
+
+## Erste Nachricht
+
+1. Melden Sie sich auf die Homepage von Sa2web, klicken Sie auf Chat Bubble. In einem Browser-System mit einem Chat-Eintrag können Sie auf die Blasche neben der Adresse klicken.
+2. Überprüfen Sie das Loginkonto in der Titelleiste. Nach der Auswahl einer Sitzung wird in der Mitte der Titelspalte die Namen oder Gruppennamen der anderen Person und die Anzahl der Personen angezeigt.
+3. Sie können sich entscheiden, eine Sitzung mit Ihrem eigenen Chat zu führen, sich einen Text oder eine Datei zu senden und zu bestätigen, dass die Eingabe, das Hochladen und das Herunterladen normal sind.
+4. Wechseln Sie zur Sitzung eines Kollegen, geben Sie Text ein, drücken Sie **Gehen Sie rein** oder klicken Sie auf das Symbol "Senden". Um **Verschiebung + Eingabe** auf die Linie zu wechseln. Die maximale Länge eines Buchstabens beträgt 2.000 Zeichen.
+
+Im folgenden Diagramm zeigt die oberen linken Ecken `sam-Chat` das aktuelle Loginkonto an, und die oberen Zentren **Alice Chen** sind der Empfänger. Die blaue Linie links stellt die aktuelle Sitzung dar, **Unterstützungsteam** Die roten Zahlen neben der Gruppe zeigen, dass es zwei weitere Nachrichten gibt, die nicht gelesen wurden.
+
+![Die englische Version des Chatfensters, links ausgewählt Alice Chen, rechts zeigt private Chat und unten Eingabe-Tools über A100 zurückgegebenen Material](/images/v2/usage-main-en.png)
+
+| Fensterbereich | Häufig verwendete |
+| --- | --- |
+| Oberer linker Ecke | Starten oder öffnen Sie die Registerkarte Sitzungszeit, setzen Sie [Systemnotifizierung der aktuellen Ausrüstung](https://www.sa2web.com/docs/en/chat/notifications) |
+| Auf der Liste der Treffen | Erstellen Sie Gruppenchats, suchen Sie nach bereits vorhandenen Sitzungen, suchen Sie nach Benutzern |
+| Über dem Dialogbereich | Starten Sie einen Sprach- oder Videokall, sehen Sie die Sitzungsdetails, stellen Sie Übersetzungen ein, suchen Sie nach Chat-Aufzeichnungen und Anhängen |
+| Inputbox oben | Fügen Sie Emoji ein, senden Sie Bilder oder Anhänge oder nahmen Sie eine Sprachnachricht auf. Wenn sie verfügbar sind, werden auch Sprachtranskriptions- und Übersetzungs-Taste angezeigt |
+
+Die erste Sitzung findet an der folgenden Adresse statt: **Schicken Sie sich zuerst eine Testnachricht.** Wählen Sie eine Sitzung mit **Ich...** und geben Sie das Zink A100-Rückgabematerial-Kiste ein, wechseln Sie dann zu **Verschiebung + Eingabe** und geben Sie die Bestellnummer und das Foto des Waren-Kiste ein. Die Nachricht sollte in zwei Zeilen gesendet werden. Der erste Schritt ist die Überprüfung der Identität des Empfängers, bevor man auf ein Kollegentreffen wechselt.
+
+Wenn Sie eine nur zu lesen Bar sehen, wenden Sie sich bitte an den Administrator [Konto-Chat-Zulassungen](https://www.sa2web.com/docs/en/chat/admin#permissions). Wenn ein Chat nicht geöffnet ist und keine gültige System- oder Willkommensnachricht vorliegt, wird auf der Startseite keine Blase angezeigt.
+
+Um Benachrichtigungen für neue Nachrichten zu hören, während die Seite geöffnet ist, überprüfen Sie den Chat-Notifikationsgerät. Wenn Sie eine Benachrichtigung erhalten möchten, nachdem Sie auf die Admin-Schnittstelle geklickt, den Schließbildschirm oder die Tag-Seite geschlossen haben, müssen Sie die Systembenachrichtigung auf jedem Gerät öffnen. Wenn keine Benachrichtigung geöffnet wird, können Sie die Webseite immer noch öffnen, um Nachrichten zu erhalten und ungeleste Aufzeichnungen anzuzeigen.
+
+## Siehe Benachrichtigungszentrum
+
+Klicken Sie auf die Homepage des Benutzers, um die Benachrichtigungs-Zentrum-Taste zu öffnen. Sie können die Geschäftsberichtung hier sehen. Für private oder Gruppennachrichten, die von Kollegen gesendet werden, öffnen Sie bitte [Chat-Sitzungen](https://www.sa2web.com/docs/en/chat/usage). Auch wenn das aktuelle Gerät die Systembenachrichtigung nicht öffnet, können Sie die Aufzeichnungen auf der Webseite anzeigen.
+
+1. Wählen Sie "Nur nicht geleste Anzeigen anzeigen" aus, um ungeleste Benachrichtigungen im blauen Punkt anzuzeigen. Wenn Sie die Liste abrufen möchten, klicken Sie rechts auf den Aktualisierungsbutton.
+2. Klicken Sie auf den Titel, um Details zu sehen, und das System markiert diese Benachrichtigung als gelesen. Wenn Sie nur wenige davon behandeln möchten, können Sie sie eins nach dem anderen öffnen. Alle Tags sind für nicht geleste Benachrichtigungen aus dem Benachrichtigungszentrum, die gelesen wurden und nicht gelöscht werden, nicht geleste Chat-Sitzungen.
+
+![Ungeleste Tags, Filter- und Aktualisierungs-Taste im Englischen Benachrichtigungszentrum](/images/v2/notifications-inbox-en.png)
+
+Nach der Öffnung der Benachrichtigung zur Aktualisierung des Kundendiensthandbuchs können die neu hinzugefügten Rücksendungsanweisungen beispielsweise schriftlich bestätigt werden. Wenn Sie die Zielseite benachrichtigen, klicken Sie auf den Link, um die entsprechende Seite zu öffnen und weiterzulesen. Wenn der Link abgelaufen ist oder Ihr Laufkonto nicht autorisiert ist, kontaktieren Sie bitte den Verlag, um ihn zu bestätigen.
+
+![Aktualisierung des Kundendiensthandbuchs zur offiziellen Mitteilung und der zugehörigen Seite](/images/v2/notifications-detail-en.png)
+
+Wenn Sie auf die Liste zurückkehren, kann die Benachrichtigung, die Sie gerade gelesen haben, die Liste nie lesen. Löschen Sie die Option "Show Unread Only" und sehen Sie sie erneut an.
+
+## Stille und laut
+
+Der Browser kann die Anforderung vor dem ersten Betrieb blockieren. Klicken Sie zuerst auf die Seite, und wenn auf der Chat-Titel-Taste ein Volumen-Ikon angezeigt wird, klicken Sie auf die Taste, um den Anrufton zu aktivieren.
+
+Klicken Sie mit der rechten oder langen Klick auf die Sitzung und wählen Sie die Schaltfläche "Stille Nachricht". Wählen Sie in demselben Menü die Nachrichtenwiederherstellungsknopf aus und Sie können die Klangknopf löschen.
+
+![Nachrichten schweigen im Konversationsmenü Option Schweigen Nachrichten Klängen](/images/v2/usage-menu-en.png)
+
+Wenn Sie nach der Arbeit die Anzahl der Erinnerungen für eine Projektgruppe reduzieren und die private Unterhaltung des Projektmanagers behalten möchten, klicken Sie bitte auf **Projektgruppen**.
+
+| Schweigende Objekte | Wirkungsschwerpunkt |
+| --- | --- |
+| Direktnachrichten | Der Benutzer sendet Nachrichten, einschließlich Nachrichten der anderen Partei in der Gruppe |
+| Gruppen-Chat | Die Nachrichten in der Gruppe und in anderen Sitzungen sind unberührt |
+
+Das Schweigen beeinflusst die Resonanz der Nachricht und den Chat-Push. Nachrichten kommen immer noch an und die ungelesenen Zahlen steigen. Die eingehenden Anrufe werden separat gesteuert. Wenn Sie die Rede der Mitglieder einschränken möchten, wenden Sie sich bitte an [Verblöcke Worte](https://www.sa2web.com/docs/en/chat/groups).
+
+## Offene Benachrichtigung auf dem aktuellen Gerät
+
+1. Öffnen Sie die Homepage des Benutzers mit der Adresse HTTPS, der das Gerät vertraut. **iPhone oder iPad** Teilen Sie den Hauptbildschirm mit Safari und öffnen und loggen Sie sich dann vom Hauptbildschirm-Icon an. Android und PCs verwenden Browser, die Web Push unterstützen.
+2. Öffnen Sie das Chat-Benachrichtigungszentrum → Benachrichtigung der Einstellung der Chat-Taste oder klicken Sie auf die Chat-Titel-Taste, um die aktuelle Notifizierungssysteme des Geräts zu finden.
+
+   ![Die oben angegebene Benachrichtigungsinstellung ist die Standard-Anzeigemöglichkeit des Kontos, und unten ist der Boot-Benachrichtigungs-Button des Geräts](/images/v2/notifications-ready-en.png)
+
+3. Klicken Sie auf die Schaltfläche, um die Benachrichtigungsknopf zu öffnen, und wählen Sie die Berechtigung im Browser- oder System-Pop-up-Fenster aus. Klicken Sie auf den Status-Check-Button, um zu bestätigen, dass das aktuelle Gerät aktiviert wurde.
+4. Klicken Sie auf die Schaltfläche, um der Schaltflächen eine Testmeldung zu senden. Klicken Sie darauf, um zu bestätigen, dass Sie den Antrag zurückgeben können. Testbenachrichtigungen werden verwendet, um das Gerät zu überprüfen, und tatsächliche Chat-Sprungen erfordern, dass eine Nachricht an ein anderes Konto gesendet wird, um zu überprüfen.
+
+![Das aktuelle Gerät hat die Benachrichtigung geöffnet, den Inhalt der Nachricht verborgen und die Prüfbenachrichtigung in die Absendzeile eingegeben](/images/v2/notifications-enabled-en.png)
+
+### Schließbildschirmprivatsphäre und Geräteverwaltung
+
+Zum Beispiel der oben gezeigte gemeinsame Computer. Der Benutzer hat die Systembenachrichtigung geöffnet und die oben genannte Option zur Anzeige des offiziellen Textes entfernt. Auf diese Weise können Sie wissen, ob es neue Neuigkeiten gibt und die App beim Lesen der offiziellen Sprache wieder öffnen.
+
+Das Benachrichtigungszentrum kann in der Benachrichtigungsinstellung **Anzeigen Sie den Inhalt der Nachricht in der Benachrichtigung** ausgeschaltet werden. Dies ist standardmäßig aktiviert und wird auf dem Konto gespeichert und funktioniert auf allen Geräten dieses Kontos. Nach Abschluss der neuen Mitteilung werden nur allgemeine Mitteilungen angezeigt, und die alte Mitteilung, die angezeigt wurde, wird nicht neu geschrieben. Es wird empfohlen, sich zu schließen, wenn Sie Geräte teilen oder keine Schließbildschirmübersicht wünschen.
+
+Wenn das modifizierte Kontrollkästchen in seinen ursprünglichen Zustand zurückgeführt wird, kann die Einstellung nicht gespeichert werden. Überprüfen Sie den Login-Status und das Netzwerk, zurücksetzen und bestätigen.
+
+Wenn Sie möchten, dass Ihr Telefon eine Erinnerung erhält, klicken Sie auf die Taste im Computerbrowser, um die Benachrichtigung auszuschalten. Diese Operation löscht nur aktuelle Browser-Abonnements. Regelmäßige Log-out löst auch das aktuelle Gerät ab, das andere Geräte weiterhin empfangen können. Nach dem Wechseln der Konten überprüfen Sie bitte den Status des Abonnements zum laufenden Konto.
+
+### Wie kann man bestätigen, dass Chat-Benachrichtigungen gültig sind
+
+Melden Sie sich mit zwei bereits geöffneten Konten an. Die Nachricht wurde Chen auf seinem Handy geschickt, die er überprüfen wollte. Während des Tests wird das Chatfenster des kleinen Computers auf andere Sitzungen geschaltet, um zu vermeiden, dass der Computer die Nachricht vorlesen kann.
+
+| Prüfschritte | Erwartetes Ergebnis |
+| --- | --- |
+| Klicken Sie auf die Maus, um die Messmeldung an die Maus zu senden | Das System wurde vom Benutzer akzeptiert. Sie müssen auch das Gerät benachrichtigen, um zu bestätigen, ob es eingegangen ist. |
+| Der jüngere Chen Look-Bildschirm schickte eine neue private Chat-SMS | Halten Sie die Nachricht ungelesen, warten Sie ein paar Sekunden. Das Telefon sollte alarmiert werden. Nachdem die offizielle Anzeige ausgeschaltet ist, werden nur allgemeine Hinweise angezeigt |
+| Klicken Sie auf die Warnung | Sollte ein Treffen mit dem Jungwald eröffnen. Wenn das Login abgelaufen ist, melden Sie sich auf das ursprüngliche Konto an und das System überprüft erneut die Zugriffsberechtigungen. |
+| Chen schaltet das direkte Gespräch still und schließt den Bildschirm wieder ein. Lin schickt eine weitere Nachricht. | Öffnen Sie den Chat und sehen Sie immer noch neue und ungeleste Nachrichten, die keinen Buzz oder Chat-Schub auslösen |
+| Die Nachricht wurde durch eine laute Stimme bestätigt, und Xin Xin schickte eine neue Nachricht | Eine neue Nachricht bestätigt, ob das System wiederhergestellt wurde. Außerdem können Sie auf die Admin-Schnittstelle schneiden oder den Test nach dem Schließen der Tag-Seite wiederholen |
+
+Der übliche Chat-Push ist für Text, Dokumente, Bilder und Sprachnachrichten. Manuale Nachrichten, die an sich selbst gesendet werden, gelesen oder zurückgezogene Nachrichten sowie Gruppenaufnahmen, Sprachübersetzungen, Änderungen der Gruppenaufgaben und Anrufregister sind nicht geeignet, bei der Übertragung von Testproben zu verwendet werden.
+
+Das Service-End kann die Benachrichtigung stornieren, wenn das Gerät die Nachricht rechtzeitig auf der Rezeption liest. Unlesene Winkel hängen von Gerät und Browser-Unterstützung ab, überprüfen Sie die Chatfenster-Aufzeichnungen, um zu sehen, ob Nachrichten gesendet werden.

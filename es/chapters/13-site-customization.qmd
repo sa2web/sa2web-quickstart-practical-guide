@@ -1,0 +1,122 @@
+# Depurar scripts y publicar complementos
+
+Añadir un marcador distintivo al título de la página de orden de ensayo. Antes de publicar, exporta la configuración original y registra las reglas de coincidencia del script. Abre otra página fuera del alcance y compruebe que su título permanece sin cambios.
+
+**Una sola configuración, uso multifuncional.** Por ejemplo, el equipo de atención al cliente quiere destacar los pedidos atrasados en la página de pedidos. Los administradores solo pueden importar plugins en el sistema de pedidos y el personal de atención al cliente puede acceder al sitio a través del SA2WEB en sus computadoras, teléfonos móviles o tabletas para ver las mismas sugerencias sin tener que instalar una extensión paso a paso.
+
+Los plugins de la página web SA2WEB tienen una mayor ventaja sobre la extensión Chrome tradicional en **Despliegue y mantenimiento unificado entre los dispositivos**. El script está cargado con sitios web en el sistema de navegador, lo que significa que el navegador móvil del usuario no admite la instalación de la versión de escritorio de la extensión de Chrome, pero también puede usar estas funciones. El administrador integra el plugin y los usuarios pueden volver a abrir el sitio web utilizando la nueva versión.
+
+## Qué pueden hacer los plugins
+
+| Capacidades | Ejemplo de aplicación |
+| --- | --- |
+| Mejorar la página | Localiza líneas de pedidos, marca pedidos obsoletos, añade sugerencias de operación o oculte controles no relacionados con el negocio actual. |
+| Funcionamiento de formularios asistidos | Espera a que el formulario se cargue, rellene previamente los campos comúnmente utilizados, compruebe los elementos requeridos y solicite al usuario que envíe después de la verificación. |
+| Tratamiento de datos de interfaz | Lea la cabeza de solicitud configurada y la cabeza de respuesta, reescriba el JSON devuelto por la interfaz de coincidencia y permita que la página muestre los datos necesarios para la empresa. |
+| Procesamiento de mensajes en tiempo real | Convierta el texto de la corriente de eventos SSE, procesar los datos WebSocket para enviar o leer los mensajes recibidos. |
+| Reutilización de la configuración del sitio | Exporta múltiples scripts, reglas de control de páginas, listas de sitios web de terceros y los nombres de los encabezados que deben registrarse en un archivo JSON, y los replica en otros sitios web o entornos. |
+
+Cuando se modifica un sitio web, se puede añadir un guión directamente a [Configuración del sitio](https://www.sa2web.com/docs/es/admin/site-config#script-configuration). Cuando el comportamiento debe distinguirse por la identidad de la empresa, puede configurarse por separado en [Clasificación o cuenta de cuentas SaaS](03-saas-browser.qmd), [Espacios de trabajo](05-multi-account.qmd) o [Sitios internos](06-inner-sites.qmd). Los plugins JSON están disponibles directamente cuando están disponibles. [Importar a la página web](https://www.sa2web.com/docs/es/admin/scripts-plugins#publish).
+
+## Descarga el editor y escribe el guión
+
+Vamos [Sa2web Edición de plugins Página principal del proyecto](https://github.com/sa2web/sa2web-plugin-editor), abran [Ediciones de la página de descarga](https://github.com/sa2web/sa2web-plugin-editor/releases), desplieguen **Activos** y descarguen los paquetes de distribución de editor para desarrollar computadoras. Sólo aquellos que escriben y sintonizan plugins necesitan instalar un editor.
+
+Abre el editor y llene el **Nombre**, `OrdersDemo` **Versión** `1.0.0`, **Descripción** `Mark the orders page`. Puedes escribir el guión localmente, y llenar los tokens y las direcciones de prueba cuando te conectas. Añadir los siguientes ejemplos al título de la página de orden `[Demo]` para ayudar a determinar directamente si un script está en vigor.
+
+### Ejemplo: Añadir etiquetas de prueba al título de la página de pedido
+
+En el área de configuración de script, ingrese el nombre de script `Mark orders` y seleccione **Escritura de página**. El URL correspondiente se establece en `https://orders.example.com/orders/` en la parte delantera de la página de negocios, y el selector en `h1`. Este es **Dirección del sitio web de la empresa**, que es diferente de la dirección del centro de usuario SA2WEB utilizada cuando se marca. Antes de realizar la prueba, haga un desplazamiento por debajo de la página real y confirme que la página tiene un título correspondiente.
+
+Introduzca lo siguiente en el área de código haciendo clic en **Añadir** : Haz clic en **Salvación** cuando el script ya esté disponible para editar. Los editores de código admiten la entrada `api.` Véase consejos [Escrito API](14-script-api.qmd).
+
+```js
+const title = document.querySelector('h1');
+if (title && !title.textContent.startsWith('[Demo] ')) {
+  title.prepend('[Demo] ');
+}
+```
+
+El guión sólo cambia el título que se muestra actualmente en la página. No se añade marcado repetido cuando se ejecuta repetidamente. Cuando necesite procesar una interfaz o un flujo de eventos, haga clic en el tipo seleccionado en la tabla de abajo.
+
+| Tipo de guión | Opciones de editor | Puntos de escritura |
+| --- | --- | --- |
+| PageScript | Seleccione el guión de página | El URLs puede combinarse para llenar el selector CSS o XPath. |
+| SSE / WebSocket Escrito | Eliminar el script de página y seleccionar SSE Script | Combinar las direcciones de conexión, sincronizar el procesamiento de datos. Cuando WebSocket recibe un mensaje, el valor de devolución no reemplaza el mensaje original. |
+| Scripts de respuesta de interfaz comunes | Ambos no son seleccionados. | Aparezca con la interfaz URL para devolver una respuesta completa a la cadena de texto correcta. |
+
+Para las reglas, parámetros y ejemplos de coincidencia, véase el punto [Descripción de guión en la configuración del sitio web](https://www.sa2web.com/docs/es/admin/site-config#script-configuration). Trate de usar un prefijo URL claro o `exact:` de coincidencia precisa tanto como sea posible, y evite la ejecución en páginas no relacionadas.
+
+## Abre el modo de conexión en la interfaz de administración
+
+Primero, [Crear un sitio web específico](03-saas-browser.qmd) en la consola de administración SA2WEB. Las cuentas vinculadas requieren el permiso para escanear una lista de sitios web y pueden acceder a la página de negocios para ser probada desde el extremo frontal del usuario.
+
+1. Acceda al **Gestión de sitios → Lista de sitios** y abra el **Gestión de plugins** haciendo clic en la barra de plug-in del panel de control en el sitio web objetivo.
+2. En **Nombre del plugin para el depuración en línea** ingrese `OrdersDemo` y haga clic en **Crear el complemento de desarreglamiento** (crear un plugin de modelado). El sistema creó una versión del plugin de modulación `1.0.0` y generó automáticamente los comandos de modulación.
+3. Immediatamente copia las fichas. `Debug only` indica que el plugin es para las sesiones de modelado sólo, `Enabled` indica que el modelado en línea está habilitado. El visitante regular no cargará este plugin de modulación.
+
+![La versión en inglés de la página de administración del plugin, OrdersDemo, muestra sólo Debug, Enabled, Generate token y Revoke](/images/v2/plugin-management-en.png)
+
+El plug-in oficial está disponible al hacer clic en el enlace **Generar el token** (generar tokens). La sesión fue modelada utilizando módulos sincronizados sincronizados, mientras que las otras sesiones continuaron utilizando la configuración formal del plugin.
+
+::: {.callout-warning}
+**Sólo una muestra de los tokens de desactivación**
+
+La generación de tokens desactiva los tokens antiguos y elimina las plantillas antiguas en el servidor. El clic en **Revocación** (revocación) también elimina los tokens y la entrevista, y la configuración formal permanece sin cambios. Por favor, guarde el borrador local y sincronice de nuevo después de usar los nuevos tokens.
+:::
+
+## Rellenar los tokens y verificar el guión
+
+Vuelve al editor y pega el token generado por la interfaz de administrador en **Títulos de desaceleración**, y rellene la dirección del centro de usuario SA2WEB en **Prueba URL**. Verifique las configuraciones en el diagrama de abajo, especialmente prestando atención al nombre de los plugins debe ser consistente con la interfaz de administración.
+
+![El editor de plugins Sa2web es un plugin con el nombre, pestaña de defecto, versión, descripción, dirección de prueba y botón de inicio](/images/v2/plugin-editor-en.png)
+
+| Campo de trabajo | Ejemplos y usos |
+| --- | --- |
+| Nombre | `OrdersDemo` El nombre del plug-in que genera el token debe ser totalmente consistente con el nombre del token, y note el tamaño. |
+| Títulos de desaceleración | Pegar una copia del siguiente paso del comando demo. Solo se requiere conectividad en línea. |
+| Versión | `1.0.0`, que debe completarse al momento de la exportación, correspondiente a JSON `ver`. |
+| Descripción | `Mark the orders page`, debe ser rellenado al exportarse, correspondiente `remark`. |
+| Prueba URL | `https://app.example.com/app/index` y rellenar **SA2WEB Centro de usuarios** en la dirección HTTP (S). La misma fuente debe introducirse después de iniciar sesión. `/app/index`. |
+
+1. Haga clic en el **Lanzamiento**. El editor guarda el borrador local y abre la ventana de prueba. Si aún no ha iniciado sesión, inicie sesión en la cuenta de administrador con permisos de lista de sitios web.
+2. Una vez que se introduce la ventana con la misma fuente que el Test URL, `/app/index` el editor sincroniza la configuración actual con el nombre y los tokens de los plugins. Una vez que la sincronización sea exitosa, la ventana se recargará a la dirección de prueba y mostrará brevemente el aviso de éxito.
+3. En esta ventana, abra el sitio web de destino y vaya a la página de pedidos para confirmar que el título aparece una vez. `[Demo]`. Abrir la página sin emparejar de nuevo y confirmar que el título no ha cambiado.
+4. Abre la misma página desde una sesión normal del navegador y confirme que no hay etiqueta de modulación. Después de modificar el guión, haga clic de nuevo en **Lanzamiento** para sincronizar la nueva versión. El reinicio cerrará la ventana de prueba, guardar el trabajo en la ventana primero.
+
+El editor guarda automáticamente el borrador local, que contiene las direcciones de prueba y la pestaña de orden de prueba. La ventana de ensayo utiliza sesiones independientes y persistentes, que pueden mantener el estado de inicio de sesión. Después de conectarse al dispositivo compartido, retire su cuenta, desmarque el token y vacíe el campo de token en el editor.
+
+## Exportar los plugins e importarlos al sitio objetivo
+
+**Solo lanza unidades de prueba sincronizadas.** Para permitir que los usuarios comunes usen los plugins, las configuraciones verificadas deben ser publicadas en el sitio objetivo.
+
+1. Envía el nombre del editor, la versión y la descripción, y revisa la lista de guiones. Haga clic en **Plugin de exportación** y llame al `Name_VERSION.json`. Al iniciar o exportar, el editor enviará automáticamente los borrados de guión actuales con el nombre o código completado. Por favor, rellene el código y añada el nombre del guión.
+2. Compruebe los archivos exportados. La capa superior contiene `name`, `ver`, `remark` y `content`. El editor no exportará la línea de comandos o la dirección de prueba, pero el script y las palabras sensibles se exportarán según la configuración. Por favor, compruebe si contiene datos que no deben ser distribuidos.
+3. Vuelve a **Las siguientes páginas se enlazan a las siguientes páginas:**, revisa el sitio objetivo, haz clic en **Cargar el complemento** (carga de plugins) y selecciona una extensión llamada `.json`.
+4. Verifique el nombre, la versión y la descripción del plugin, y elimine las pestañas de desactivación que ya no están en uso. La página de pedido se vuelve a abrir en PC y los teléfonos móviles en SA2WEB utilizando la cuenta de usuario regular. Las cabeceras deben aparecer en ambos extremos una vez que `[Demo]` y otras páginas no deben estar marcadas.
+
+Si el extremo de la computadora es normal, el extremo móvil no está funcionando, compruebe si el teléfono ha saltado a diferentes nombres de dominio o rutas y verifique que el título de la versión móvil sigue siendo `h1`. Si hay diferencias, se pueden añadir reglas de coincidencia separadas a la versión móvil en el mismo plugin.
+
+[Ver el complemento OrdersDemo_1.0.0.json](https://www.sa2web.com/docs/examples/OrdersDemo_1.0.0.json). Este ejemplo exportado desde el editor solo coincide con el dominio de ejemplo. Ajuste la dirección y pruébelo en un sitio de pruebas.
+
+::: {.callout-warning}
+**Cargar añade un nuevo registro de plugin**
+
+El sistema cargará todos los plugins aplicables en el sitio web objetivo. Cargar JSON con el mismo nombre o superior no reemplazará automáticamente los registros antiguos. Por favor, mantenga la versión anterior del expediente antes de actualizarla y compruebe las repetidas reglas del URL. La configuración actual se puede modificar haciendo clic en el turbocompresor de la pestaña para modificar la barra de configuración, y luego haciendo clic en Guardar la barra de configuraciones. Esta operación actualiza directamente el contenido oficial.
+:::
+
+### Reserva y respaldo
+
+- La versión original de JSON fue exportada desde la página de configuración del plugin antes de la modificación, y registra los sitios web y versiones. Cuando se respaldan los plugins oficiales, la confirmación de la exportación es la configuración oficial.
+- Si desea retirar la demostración, haga clic en el botón de retirada y vuelva a abrir la verificación del sitio web.
+- Si los plugins recién cargados se duplican con la versión anterior, verifique el nombre, la versión y la hora de creación, solo elimine los registros de errores recién añadidos. Si se ha eliminado la versión anterior, cargue la copia de seguridad y replicala en sesión regular.
+
+## Preguntas frecuentes
+
+| Síndrome | Método de comprobación |
+| --- | --- |
+| El lanzamiento está esperando | Verifique que el protocolo, el nombre de dominio y el puerto son los mismos que el Test URL después de iniciar sesión en la ventana de prueba, y que el camino es `/app/index`. |
+| Invita nombres o fichas inválidas | Verifique el nombre y el tamaño de los plugins, confirmando que los tokens son del mismo registro y no han sido reproducidos o revocados. |
+| Se le pide configurar demasiado grande | El panel de control limita la longitud de la secuenciación de configuración de modulación a 2 millones de caracteres. Intente de nuevo después de eliminar los scripts excesivos, grandes datos incrustados o repetir reglas. |
+| Sincronización es exitosa pero la página no ha cambiado | Confirme el acceso al sitio del plug-in desde la ventana de descomposición, compruebe la dirección real, el selector y el tipo de guión de la página. |
+| Los efectos de la página aparecen dos veces | Compruebe si el sitio mismo ha añadido las mismas reglas repetidamente en múltiples plugins oficiales y versiones demo actuales. |

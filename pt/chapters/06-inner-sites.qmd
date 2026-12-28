@@ -1,0 +1,94 @@
+# Ligar um site interno
+
+Use um sistema interno de venda de bilhetes para este exercício. Teste a resolução DNS e a conectividade da rede da instância do navegador. Depois, inscreva-se como dois funcionários diferentes e compara os bilhetes que cada um pode ver.
+
+Os sites internos são utilizados para abrir o sistema de negócios interno de uma empresa a utilizadores especificados. Por exemplo, após o pessoal do serviço ao cliente fazer login no SA2WEB, abre-o na caixa do sistema dentro da caixa `Help Desk` e inserir a lista de folhas de cálculo. O administrador controla a entrada através do grupo de utilizadors, e o sistema de pedidos de trabalho ainda decide quais pedidos de trabalho o utilizador pode visualizar ou processar com base na conta de negócio real conectada.
+
+## Pre-requisitos
+
+- Os administradores têm o direito de gerir as listas de grupos de utilizadors e as permissões correspondentes de grupos de utilizador no site.
+- No [Máquinas e navegadores](02-cloud-browser.qmd) confirme que pelo menos uma instância de rede ordinária está no estado de `running`.
+- Confirme que o nó do navegador pode analisar e acessar o sistema de fluxo de trabalho, o Serviço de Login Unificado e o endereço de rebote após a sessão. O computador administrador pode abrir uma página web e apenas provar que a rede está disponível no servidor.
+
+**Como as instâncias do navegador estão relacionadas?** Quando um utilizador regular acessa um site interno a partir do front-end, o sistema atribuirá ou reutilizará a instância do navegador web normal em funcionamento. Não é preciso especificar um Chrome ID quando adicionar um site. Se tiver várias máquinas candidatas, verifique as políticas internas DNS, roteamento e acesso separadamente para evitar que apenas alguns utilizadors possam acessar a página.
+
+## Adição de sites internos
+
+Vá para **Gestão do site → Lista de sites internos** e clique em Adicionar Site. A seguinte captura de ecrã em inglês usa dados de amostra, por favor, mude o endereço para o endereço de negócio real.
+
+![Adicionar o nome, endereço completo, perfil e logotipo do sistema de fluxo de trabalho do Help Desk](/images/v2/inner-sites-add-en.png)
+
+| Campo | Como preencher |
+| --- | --- |
+| Nome | Obligatório, por exemplo, `Help Desk`. Use nomes reconhecíveis pelo utilizador e não renomear sites internos existentes |
+| URL | Obligatório, por exemplo, `https://help.intra.example/tickets`. Preencher o endereço que contém o protocolo, as portas necessárias e os caminhos de acesso, e não pode repetir o URL que foi registrado |
+| É a primeira vez que vejo isto. | Selecionavel, indicando a finalidade do link de acesso, como "Enviar uma ordem de trabalho, ver o progresso do processamento" |
+| Logotipo | Selecionável, clique no botão para carregar a imagem. Tamanho recomendado da interface de 200 x 100 pixels |
+
+Clique em Enviar e volte à lista por nome ou pesquisa URL. O sistema extrai o endereço de origem do URL (Origin). A origem é `https://help.intra.example` e os caminhos `/tickets` só são encontrados no URL. Se utilizar um porto não padrão, por exemplo, `:8443`, verifique se o endereço de origem também contém o porto.
+
+![Endereço de entrada, endereço de fonte e botão de operação do Help Desk na lista de sites internos](/images/v2/inner-sites-list-en.png)
+
+Clique no caneta para modificar as informações básicas, clique no turbocompressor para acessar a configuração do site. O gráfico acima do `Help Desk` foi aberto, por isso o botão de reprodução verde é exibido. O novo site não exibe o botão quando ainda não está gravado.
+
+## Configurar o comportamento da página
+
+### Configurações básicas
+
+Verifique o nome do site e o URL no topo da página de configuração e ajuste-o de acordo com os requisitos do negócio. Recomenda-se primeiro o acesso para verificar os logins, consultas, edições e submissões, e depois abrir as restrições de acesso uma a uma. Clique no link guardado e reabra a verificação do site.
+
+![Simulação, marca de água, restrições de impressão de cópias e caches de tradução nas definições básicas do site interno](/images/v2/inner-sites-basic-en.png)
+
+| Requisitos | Operação e verificação |
+| --- | --- |
+| Acesso móvel a sistemas de negócios de desktop | O modelo pode ser utilizado apenas na versão desktop ou simulado e selecionado usando o dispositivo. Verifique as caixas de registo, listas de tarefas e botões de envio para ver se funcionam corretamente |
+| Identificação dos visitantes | Marca de água aberta ou marca de água cega, conforme necessário. Reentrada na página com utilizadors regulares para verificar os efeitos de exibição |
+| Restringir a cópia, impressão ou edição | Escolha conforme necessário. Quando o serviço de atendimento ao cliente precisar preencher um formulário de trabalho, ativar a edição pré-proibida para verificar se a entrada e a apresentação são afetadas. |
+| Compartilhar cache de tradução de página web | Os utilizadors do mesmo site podem usar as mesmas traduções de texto. Mantenha fechada se a página contém conteúdo que não deve ser compartilhado |
+
+### Login unificado e sites de terceiros
+
+Se o sistema do livro de trabalho saltar para `https://login.intra.example` para completar a certificação e depois voltar para a página do livro de trabalho, verifique as definições de conversão no navegador web de terceiros. O diagrama a seguir mostra como manter o manual.
+
+1. Eliminar a opção para "Converter automaticamente sites de terceiros".
+2. Digite o endereço completo do serviço de login, clique no botão Adicionar, confirme que o endereço aparece na lista abaixo e salve a configuração.
+3. A partir da frente do utilizador, entre novamente no sistema da estação de trabalho, complete o login e confirme voltar à lista da estação de trabalhos. Se a página de login abrir uma nova janela, verifique o número de janelas e as definições de timeout na configuração avançada.
+
+![Adicionar manualmente o endereço do Serviço de Login Unificado e verificar a lista de sites de terceiros](/images/v2/inner-sites-third-en.png)
+
+Somente quando os nós do navegador precisam acessar o sistema de negócios através do servidor proxy, faça os servidores proxy na caixa de configuração do proxy. Se o serviço de registo e o sistema de espaço de trabalho estiverem em execução em redes diferentes, verifique um por um o servidor proxy para contornar a lista e os resultados dos dois nomes de domínio. Quando você precisa ajustar o cabeçalho de solicitação, bloquear o URL ou adicionar um script de página, consulte as definições correspondentes em [Configuração do site](12-sites-inner-sites-config.qmd).
+
+### Gravação e reprodução aberta
+
+Abra Configuração Avançada, selecione Registo e Reprodução e salve a janela. Deixe o utilizador do teste abrir uma nova sessão, executar consultas, e assim por diante. Volte para a lista interna do site, clique no botão de reprodução verde e procure registos por visitante e hora de visita.
+
+![Reprodução de registos em configuração de alto nível, comutação, novo prazo de tempo de saída e número máximo de janelas](/images/v2/inner-sites-replay-en.png)
+
+Se só quiser gravar o acesso de um grupo específico, pode definir a gravação em [Permissões de grupo de utilizadors](https://www.sa2web.com/docs/en/admin/groups#feature-permissions). Verifique por que ainda há gravações ao verificar as definições do site e as estratégias de grupo de utilizadors. Veja [Gravação e reprodução](10-record-replay.qmd).
+
+## Autorização de grupo de utilizadors e acesso de utilizador
+
+1. Digite **Gestão do grupo → Lista do grupo** e encontre o grupo de atendimento ao cliente `Support` e clique no botão de utilizador para confirmar que o utilizador está no grupo.
+2. Regressar à lista de grupos de utilizadors e clicar no site interno do grupo. Pesquisa por nome ou endereço, verificação de origem e completos caminhos de acesso.
+3. Selecione apenas `Help Desk` e salve-o. O portal de empregados `Employee Portal` no diagrama não é selecionado e este grupo não terá permissão para acessar o portal de empregados através desta disposição.
+
+![Grupos de suporte apenas selecionam o site interno do Help Desk](/images/v2/inner-sites-group-en.png)
+
+4. Para os utilizadors autorizados atualizarem a parte frontal ou entrarem novamente, encontre a área padrão do sistema dentro do plugin `Help Desk`, e clique no plugin para entrar no plugin. Se o sistema empresarial exigir o registo, a certificação deve ser preenchida utilizando a conta comercial correspondente.
+
+## Verificar o resultado
+
+- O utilizador do grupo abre um formulário de trabalho que pode ser visualizado, verifica o login e o jump-in, a página de detalhes e os anexos são normais.
+- Confirme que não viu a entrada usando uma conta que não tenha sido autorizada por nenhum grupo.
+- Quando você precisar revogar todo o acesso do grupo, excluir a seleção e salvá-la no "website interno" do grupo. Se apenas os utilizadores individuais estiverem sintonizados, verifique o [Relações de associação de grupos de utilizadores](07-users-permissions.qmd) para evitar afectar outros membros.
+
+## Perguntas frequentes
+
+| Sintoma | Passo de solução de problemas |
+| --- | --- |
+| Nome ou URL já existente quando guardado | Pesquise os nomes e o número completo URLs nas listas internas do site. Registos de edição direta se apenas a entrada original for atualizada |
+| Os utilizadores não podem ver a entrada | Verificar o grupo de utilizadors e os sites internos que são salvos para o grupo. Verifique se a autorização é incorreta na página do site SaaS |
+| Dica `No running browser instance` | Verifique se existem instâncias normais de rede em execução na lista do navegador. O utilizador regular ainda pode encontrar este prompt quando instâncias de rede isoladas estão sendo executadas |
+| Alguns utilizadors podem abrir e outros podem parar. | Verifique a utilização real da instância na lista de janelas e compare os caminhos correspondentes da rede da máquina para o site da empresa e serviços de login |
+| Página em branco ou rebote após login bem sucedido | Verifique os endereços de origem, sites de terceiros, servidores proxy que ignoram a lista e novas restrições de janela para confirmar que o serviço de login retorna ao endereço de negócio real |
+| Ao excluir, o conteúdo de colaboração imediata está sendo usado | Verifique primeiro a referência em [Gerenciamento da colaboração](04-collaboration.qmd). Exclusão da autorização de grupo apenas quando um grupo é interrompido |

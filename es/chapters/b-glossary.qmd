@@ -1,0 +1,28 @@
+# Glosario
+
+## Ingreso y recursos
+
+| Nombre | Significados en el manual |
+| --- | --- |
+| Cuentas de la plataforma | Identidad del usuario de inicio de sesión. Los administradores obtienen permisos de menú por función en la interfaz de administración |
+| Cuenta de navegador web | Registros de cuentas comerciales para sitios web relacionados, clasificaciones de cuentas e instanciales de navegador |
+| Clasificación de sitios web / Clasificación de cuentas | El primero organiza el sitio web, mientras que el segundo distingue entre cuentas de negocios que se pueden asignar bajo el mismo sitio web. Clasificar cuentas usando el nombre de dominio a lo largo de la interfaz |
+| Ejemplo de navegador / ventana | Una instancia proporciona un entorno de ejecución, y una instancia puede tener varias ventanas. El cierre de ventanas tiene efectos diferentes a los casos de eliminación |
+| Espacios de trabajo | Entradas de negocio vinculantes en un entorno de navegador especificado, véase [Gestión del espacio de trabajo](05-multi-account.qmd) |
+| Contenido colaborativo / Enlaces colaborativos | El contenido determina qué proyectos son accesibles, los enlaces proporcionan acceso y control de acceso para los visitantes |
+
+## Red y acceso
+
+| Nombre | ¿Dónde elegir? |
+| --- | --- |
+| Sistema de navegador | El usuario opera Sa2web a través de un navegador nativo, que ejecuta instancias de navegador en un entorno controlado y accede a sitios web de negocios. "Menú del sistema de navegador" se refiere al menú en la barra de herramientas encima de la página de negocios. |
+| navegación en la nube | Ingrese la dirección o la palabra clave en la página de inicio |
+| Servidores proxy de navegación en la nube | Los nodos de servidor de agente común seleccionados por los usuarios en la página de inicio |
+| Servidor de agente del sitio | El administrador accedió al método designado en [Configuración del sitio](12-sites-inner-sites-config.qmd) |
+| Isolar la red / cambiar al servidor proxy | El primero utiliza entornos de red independientes de la instancia, el segundo para conectar las exportaciones objetivo, véase más [Rastre de red](16-network.qmd) |
+
+## Contenido y tareas
+
+- [Los favoritos](https://www.sa2web.com/docs/es/user/favorites) Guardar enlaces o contenido. [Bibliotecas de documentos y medios](https://www.sa2web.com/docs/es/user/library) Se distingue por fuente y reutilización de archivos. [Base de conocimientos](21-knowledge.qmd) Crear un índice para la información, la recuperación y las preguntas.
+- [Flujo de trabajo](19-workflow.qmd) Registrar y editar los pasos de operación. [Automatización](19-workflow.qmd) Ordenación de ejecución, entrada y horario.
+- [AI es un agente AI](20-agent.qmd) Acepta las tareas del usuario. [WebAgents](22-webagents.qmd) Coordina múltiples agentes AI alrededor de un solo objetivo. [AI usuarios de agentes](https://www.sa2web.com/docs/es/admin/users#agent) es el tipo de cuenta utilizada por agentes externos AI para conectar plataformas.

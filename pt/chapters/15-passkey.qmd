@@ -1,0 +1,116 @@
+# Iniciar sessão com uma chave de acesso e mudar de dispositivo
+
+Primeiro, identifique o domínio que lida com o login. Verifique separadamente a conta da plataforma e a conta do site da empresa.
+
+Passkey (pass key) permite completar a autenticação do site com desbloqueio de dispositivo, impressão digital, cara ou teclas de segurança de hardware. Esta página descreve o processo de **Após entrar no sistema do navegador, entre no site da empresa alvo**. As operações de registo, registo e remoção no texto são todas dirigidas a contas em sites comerciais.
+
+::: {.callout-warning}
+**Descrição da compatibilidade**
+
+A função ainda está na fase alfa. O sistema de navegador suporta a transferência de WebAuthn pedidos de registo e login, e o sucesso depende, em última análise, das regras de autenticação do navegador nativo, do autenticador, do nome de domínio e do site comercial. Primeiro teste, por favor, mantenha disponíveis outros logins disponíveis.
+:::
+
+| Situação actual | Onde começar |
+| --- | --- |
+| Conta vinculada à chave de passagem | [Use um login Passkey existente](https://www.sa2web.com/docs/en/appendix/passkey#login) |
+| Precisa adicionar uma chave de acesso à conta empresarial | [Primeiro registo e substituição de equipamentos](https://www.sa2web.com/docs/en/appendix/passkey#register) |
+| Os administradores precisam verificar os seus próprios sites comerciais | [Site alvo Passkey Testes locais](https://www.sa2web.com/docs/en/appendix/passkey#passkey-local-test) |
+| Sem janelas emergentes, sem chave ou verificação e ainda não iniciada sessão | [Verificado por fase de falha](https://www.sa2web.com/docs/en/appendix/passkey#troubleshooting) |
+
+## Três coisas para confirmar antes de começar
+
+1. **Confirmar contas e dispositivos.** A primeira confirmação da vinculação da chave de acesso nas definições de segurança da conta do site da empresa. Após a alteração do dispositivo, verifique se o dispositivo atual tem acesso ao administrador de certificado que detém a chave. Quando usar uma chave de segurança de hardware, prepare-a no seu próprio dispositivo.
+2. **Confirme quem emitiu o certificado.** A solicitação de autenticação é enviada apenas aos utilizadores que tiverem aberto inicialmente a sessão do navegador. Mesmo que o participante compartilhado obtenha o controle da página web, não será recebido nenhum pedido de autenticação ou substituição da confirmação de utilizador original. Após a desconexão do utilizador original, o sistema não deixará a solicitação para a próxima conexão e, em seguida, a processará.
+3. **Confirme o endereço de acesso.** HTTPS entrada fornecida pelo administrador. Se encontrar um aviso de certificado, um nome de domínio estranho ou um pedido de confirmação não pessoal, por favor cancele a operação e verifique o endereço de acesso.
+
+## Use um login Passkey existente
+
+1. Ligue-se para o utilizador e abra o site-alvo de um [Sites SaaS](03-saas-browser.qmd) [Espaços de trabalho](05-multi-account.qmd) ou [Sites internos](06-inner-sites.qmd) autorizado. Se já tiver uma página inicial de negócios, verifique a conta corrente. A sessão de login não foi capaz de provar o uso do Passkey.
+2. Na página de login do site do negócio, selecione a palavra-passe usando a palavra-passe de login de chave de acesso (Entrar com uma chave de acesso). Alguns sites exigem um nome de utilizador ou uma chave de acesso na outra guia de método de login.
+3. Ver **Browser ou sistema operacional doméstico** na janela de verificação de saída. Verifique os sites e contas mostrados e, em seguida, selecione o dispositivo ou a chave de segurança para armazenar a chave. Mantenha a página atual aberta e evite clicar novamente no login.
+4. Verifique instruindo a máquina. Depois de voltar à página de negócios, verifique se tem acesso à conta esperada e abra uma página de somente leitura que requer entrar para visualizar.
+
+A seguir, uma sugestão da versão em inglês do Chromium solicitando uma chave de segurança de hardware em uma página de teste local. Ao ver o **Use a chave de segurança.**, insira e toque na chave de segurança conforme instruído. Quando se usa um autenticador construído no dispositivo, pode ver-se desbloqueio do sistema ou janelas biométricas.
+
+![Chromum Login Verificação de prompt que exige que você insira e toque na chave de segurança de hardware](/images/v2/passkey-get-en.png)
+
+O gráfico `localhost` é utilizado apenas para apresentações caseiras. O nome de domínio autenticado utilizado pelo site empresarial deve ser verificado ao fazer login. Se o site não for como esperado, clique no **Cancelar** e não tente confirmar novamente com outras contas.
+
+## Primeiro registo e substituição de equipamentos
+
+### Adicionar uma chave de acesso à conta comercial
+
+1. Faça login em métodos existentes que são permitidos no site da empresa, verifique o nome da conta, a organização e o espaço de trabalho atual.
+2. Abra um site de negócios com uma conta segura ou método de login, procure **Chaves de passagem**, **Adicionar uma chave de acesso** ou adicione uma chave de acesso. Os requisitos para a entrada e a verificação secundária podem diferir de sítio web para sítio web.
+3. Selecione o gerenciador de certificados ou a chave de segurança de hardware para guardar a chave, e a confirmação é concluída por solicitar à máquina. Se for permitido, os nomes podem ser preenchidos em nomes facilmente reconhecíveis, como o nome de um computador.
+4. Volte à lista de chaves de chave de acesso no site e confirme que foram publicados novos registos. Mantenha os registos disponíveis e verifique-os numa sessão de teste independente até [Passo de login](https://www.sa2web.com/docs/en/appendix/passkey#login).
+
+![Quando o Chromium registra uma chave de segurança de hardware, o prompt mantém os registos do site na chave.](/images/v2/passkey-create-en.png)
+
+O registo e o registo podem exigir o toque de uma chave de segurança. O gráfico acima mostra o processo de registo, que lhe pedirá para guardar registos do site na chave. Consulte os resultados da vinculação que são finalmente exibidos no site da empresa.
+
+### Substitua o dispositivo ou remova a chave antiga
+
+Antes de alterar a máquina, confirme que o novo dispositivo pode acessar uma chave de acesso existente ou adicionar uma chave separada ao novo dispositivo. Verifique se o novo dispositivo pode fazer login de forma independente e remover a chave antiga não utilizada das definições de segurança do site da empresa. Se o seu antigo dispositivo estiver perdido e não houver outra forma de fazer login, use o processo de recuperação da conta no site da empresa.
+
+**Remover registos de nomes de domínio do SA2WEB não remover Passkey vinculado à conta de negócios.** Não tente desvincular os dados de instância do navegador em branco, que podem simultaneamente limpar o status de login de outros sites.
+
+## Site alvo Passkey Testes locais
+
+Os seguintes passos são usados pelos administradores que gerenciam nomes de domínio e sites de negócios de auto-teste. A única maneira de acessar um site é através de um site configurado. Para os sites de terceiros, confirme que o serviço suporta os métodos de acesso atuais.
+
+### Verificar os nomes de domínio de negócios e as fontes de certificação
+
+Por exemplo, no caso de sites auto-testados `login.example.com`, distinguir os seguintes três valores: Alterar o nome de domínio quando você realmente configurá-lo.
+
+| Item | Exemplo | Verificar a localização |
+| --- | --- | --- |
+| Página de login de negócios | `https://login.example.com/sign-in` | Os sites de negócios finalmente lançam páginas certificadas, especialmente com um único ponto de login |
+| Origem | `https://login.example.com` | Protocolos na barra de endereços, nome do hospedeiro e porto. Portos não padrão também são fonte |
+| RP ID | `login.example.com` ou domínio-mãe que satisfaça os requisitos `example.com` | Designados por sites de empresas, sem protocolos, portas ou vias |
+
+O sistema de navegador transfere o pedido de registo ou de login para a página de negócios para o navegador local. Use o nome de hospedeiro da página de negócios quando o RP ID não for especificado. O navegador da web ainda verificará o contexto e RP IDs de forma segura, e o servidor de negócios também verificará a fonte do retorno. As regras específicas são [RP ID da especificação MDN](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialCreationOptions#rp) e [WebAuthn especificação](https://www.w3.org/TR/webauthn-3/).
+
+Por exemplo, uma página de negócios é `login.example.com` e a barra de endereço nativa está sob outro domínio `browser.example.net` e só vê a caixa de login do site de negócios dentro da página e não pode atender aos requisitos de nome de domínio. A versão atual não suporta o processo de autenticação que depende da autorização de origem entre domínios (Propostas de origem relacionada).
+
+### Verifique o nome de domínio na interface de administrador
+
+Abre o **Configurações → Gerenciamento de nomes de domínio** (Gestão de domínio) com uma conta de administrador com permissões de "Gestão de dominio". Digite o nome completo do host na caixa de busca, digite ou clique no espelho alargado. Se já tiver um registo correspondente, não é necessário adicioná-lo novamente.
+
+![Páginas de gestão de nomes de domínio em língua inglesa, pesquisa login.example.com e verificação dos registos existentes e data de criação](/images/v2/passkey-list-en.png)
+
+Quando você precisa adicionar um novo nome de domínio de auto-teste, clique no canto superior direito **Adicionar** (Adicionar), preencha **Domínio** `login.example.com` e clique em **Guardar** (Save). Voltar à lista, pesquisar novamente, verificar a ortografia e os nomes de subdomínios.
+
+![Adicione uma janela de nome de domínio e o campo de domínio apenas preencherá o nome de hospedeiro login.example.com](/images/v2/passkey-add-en.png)
+
+Esta lista é utilizada para verificar os certificados de nome de domínio da plataforma. A adição de registos não alterará os DNS, certificados de instalação do cliente, ou RP ID ou fonte credível de sites de negócios. A interface do administrador atualiza o cache do nome de domínio a pedido, e se a verificação ainda não foi executada após salvá-lo, você pode tentar novamente por cerca de 15 segundos.
+
+### Verificar HTTPS e acesso ao site
+
+1. A configuração correta de entrada DNS e HTTPS para nomes de domínio de auto-teste. Se o dispositivo de ensaio utilizar um DNS interno independente, verifique os resultados da análise do dispositivo de acesso real. Não aponte nomes de domínio de terceiros para o servidor de teste.
+2. O certificado de autenticação cobre o nome completo do hospedeiro e é confiável no computador ou no telemóvel que realmente realiza a autenticação. Para os certificados internos da Caddy, verifique a fonte do certificado e configure a confiança de acordo com o n.o [Instalação de certificados internos](https://www.sa2web.com/docs/en/appendix/internalcert).
+3. O local de ensaio é aberto através de uma entrada gerada pelo utilizador no endereço de partida do check [Configuração do site](12-sites-inner-sites-config.qmd). Verifique a página de login, a barra de endereços locais e o nome de domínio mostrado na janela de verificação do navegador após o salto. Os parâmetros de consulta não alteram a fonte do navegador.
+
+### Aceitação com contas de ensaio
+
+| Teste | Resultados esperados |
+| --- | --- |
+| Adicionou uma nova chave de teste | Confirmação registrada no site, página de segurança de conta do site de negócios adicionou um novo registo |
+| Faça login em uma sessão sem um status totalmente conectado | O local foi verificado e a conta de ensaio correta foi inserida |
+| Clique em Cancelar na janela de verificação | O processo de verificação terminou e o site da empresa não foi totalmente conectado devido ao cancelamento. Clique novamente para fazer um novo pedido |
+| Verificação pelo utilizador original numa sessão de partilha | Os participantes compartilharam as mesmas informações quando receberam uma solicitação de verificação do utilizador original. |
+
+## Verificado por fase de falha
+
+| Sintoma | Primeiro verifique. |
+| --- | --- |
+| Página de login sem entrada Passkey | Verifique se o site está aberto para a conta e se é necessário um nome de utilizador. Acesso direto a sites de empresas com o mesmo dispositivo |
+| Sem janela pop-up após clicar | Verifique se o utilizador original ainda está online, se o navegador suporta WebAuthn, HTTPS e é confiável. Regressar à página de login clicando novamente pelo utilizador original |
+| Aparecimento `NotSupportedError` | Verifique se o navegador nativo fornece credenciais de chave pública e se a página atual é segura no contexto |
+| Indicação de correspondências de chave de passageiro faltantes | Verificar contas correntes, locais de armazenamento chave e nomes de domínio de login. Confirmar que a chave do dispositivo ou do hardware não foi escolhida incorretamente |
+| Aparecimento `NotAllowedError` | Verifique se o utilizador foi excluído, esperou o prazo ou se o utilizador original foi desconectado. O erro pode ser por várias razões e não pode ser julgado pelo facto de a chave ser inválida |
+| Aparecimento `AbortError` | O pedido pode ser cancelado através da atualização, do deslocamento ou da reconstrução da página durante o processo de autenticação. Uma nova verificação é lançada depois de esperar para a página se estabilizar |
+| Aparecimento `SecurityError` ou retorno à página de login após a verificação automática ser concluída | Verifique a fonte real, RP ID, e os resultados da verificação final do serviço. Se o sistema do navegador não aceder ao acesso direto, compare as duas fontes de entrada |
+| Apenas algumas instâncias falham após as atualizações | Confirme que o sistema de navegador e o motor da Web foram atualizados, o motor foi reiniciado e novas versões foram carregadas |
+
+Ao enviar as informações de busca, registar o tempo de falha, o sistema do dispositivo, a versão do navegador, o nome de domínio de login, o nome de estágio e o nome de erro. O pré-escrime bloqueia o nome de utilizador, o código 2D, os parâmetros da sessão e o endereço interno. Não fornecer o dispositivo PIN, código de recuperação ou relatório completo de autenticação.

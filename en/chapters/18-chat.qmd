@@ -1,0 +1,164 @@
+# Enable chat and device notifications
+
+Give a support agent and a supervisor separate test accounts. Check that they can exchange messages. Then have one leave the current page and test device notifications. Keep both accounts for the human review exercise.
+
+When first opened, two test accounts were used to verify private chats, and then to configure group chats, collaborate reception and notifications as needed. Normal web chats do not require device pushing or AI services.
+
+| The work to be done | Where to Start | How to confirm |
+| --- | --- | --- |
+| Get employees to actively contact colleagues | [List of users → Edit chat](https://www.sa2web.com/docs/en/chat/admin#permissions) | Find test accounts and send messages |
+| Limiting external AI agents to those you can contact | [List of agents → Collaborative communication](https://www.sa2web.com/docs/en/chat/admin#agent-chat) | Allowed targets and default recipients in accordance with the arrangements |
+| Let the collaborative visitor contact the receptionist directly | [Collaborative links → Chat welcome messages](https://www.sa2web.com/docs/en/chat/admin#guests) | Receives a private chat that can be answered when you first enter |
+| Adjust the size of the attachments, withdraw and retain the duration | [Settings → Chat configuration](https://www.sa2web.com/docs/en/chat/admin#policy) | Reopen the page to verify the saved value and then verify the test account |
+| Publish full site announcements or welcome new users | [System messages and welcome messages](https://www.sa2web.com/docs/en/chat/admin#announcements) | The user can see content in the message bar of the read-only messaging system |
+
+## Open chat for accounts
+
+Use an account login management interface with corresponding managing menu permissions. The account can use chat and manage platform chat configurations, licensed and controlled by chat respectively [Permissions for managing roles](07-users-permissions.qmd).
+
+| Objects | Operating the input | Method of setting |
+| --- | --- | --- |
+| Regular users, already collaborative users | User management → List of users | Click on the chat bubble in the operating column to open "Edit Chat". Select "Open Chat", select "Allow Chatbots to search for users", and save. |
+| Administrator | User management → List of administrators | Click on the chat bubble to open the chat. It is true that when necessary, the client can be given a password to show the client's information |
+| Agent | List of agents | Click the Chat status button to switch off and on. Alternate verification of the user and group scope that allows communication |
+| Collaborative users created by linking | Collaborative content management → Collaborative link list or super collaborative link | Configure chat, search and private chat when creating links |
+
+### Example: Have Alice actively contact Sam
+
+1. Prepare two activated ordinary accounts `alice` and `sam`. In **User management → List of users** find `alice`, click the chat bubble in the operating column, and check the username in the bulb window header.
+2. Select **Open up the conversation** (Enable chat) and **Allows chatbots to search for users** (Allow user search in chat), and click **Save the day** (Save).
+3. Open the `sam` "Edit Chat", select "Open Chat" and save it. This allows you to simultaneously verify that Alice actively initiates a private chat and Sam responds in an existing session.
+
+![The chat license for the regular account of Alice is open and search users](/images/v2/admin-chat-users-en.png)
+
+The user list **Chat status** column shows the authorized results. The vacuum says it's not open, the bubble says it'll be open, and the extra magnifying glass says it allows users to search. The current status has not been confirmed when loading or when a bug occurs, and the edit box is opened and modified after reloading.
+
+The chat box allows users to search for the user to control whether the account can be found by others. After closing, you can still search for, open and receive messages that have already been sent. Whether the other party can search for this account also depends on the authorization, status of the account and the range of communications of the other party.
+
+### Verify private chat with two accounts
+
+Log in in two browsers or separate browser configurations, to avoid switching accounts and replacing the same login session.
+
+| Action | Expected result |
+| --- | --- |
+| Alice opens the chat, uses the mouse to search the user's browser search `sam` and sends the mouse to confirm receipt of the test message mouse | Sam receives a private chat, opens it and sees the sender and the full content |
+| Sam responded to the meeting that the mother had received the mother | Alice receives a response. Sam doesn't need to search for Alice first |
+| Sam reopens the chat window after closing it and the search session is already open | Still able to find the newly created private chat. If you need to actively search for other users, then open the user search with Sam |
+
+If the parties have already had a meeting, please find another test account that has not yet been contacted to verify user searches. Specific input see [Chat and calls](https://www.sa2web.com/docs/en/chat/usage#first-contact).
+
+### Client information in private chat
+
+The goal manager's chat bubble at **User management → List of administrators** is clicked. The second item in the administrator pop-up window is **Displays customer information from each other** (Show peer client information). The `support-alex` in the chart has been opened and has not yet been granted permission to view. This option is recommended only by administrators who need to check the connection issues.
+
+![Administrator chat permissions window, open chat and display the other client's account information separately](/images/v2/admin-chat-admins-en.png)
+
+Administrators who have opened the chat and have additional authorization can open the private chat information tab to see the last IP address, User-Agent, language, time zone and update time of each person's chat connection. Multi-device logging is updated to the latest update. Language, time zone and browser information is provided by the client for reference only.
+
+This permission is independent of the group owner. The chat button only shows usernames and nicknames. When the other party is not connected to the record, the information bar indicates that there is no information.
+
+### Set the recipient to Agent
+
+The Agent here is [AI agent users](https://www.sa2web.com/docs/en/admin/users#agent), for external client logins. Employees use the AI agent in their browsers using the current logged-in user identity.
+
+1. In **User management → List of agents** find the target account, verify the status of Chat, and click the status button when not open.
+2. Open the same line **Collaborative communication** (Communication). Select "User" or "Group", search and select the target. Verify the names and numbers in **Permitted targets**, up to 200 for selection. ** The list is empty and the Agent cannot send messages. **
+3. The list includes the recipients of the default notification, default approval and default artificial assistance. Unnecessary use of the default target can be reserved without setting the default target. Save and reopen confirmation.
+
+![Agent collaboration communication setup, notification to the Support team, approval and manual assistance to Alex Chen](/images/v2/admin-chat-agent-en.png)
+
+The daily notification in the chart is sent to `Support team` groups, approval and manual assistance are sent to `Alex Chen`. The default destination only determines who is being sent the message, and does not grant approval or browser access. The agent must be an active member and not prohibited from speaking when sending messages to the group. If the list shows that the target is not available, check the status of the account or group and then select again.
+
+## First message
+
+1. Log in Sa2web user home page, click on chat bubble. In a browser system with a chat entry, you can click on the bubble next to the address.
+2. Verify the login account in the title bar. After selecting a session, the middle of the title column shows the names or group names of the other person and the number of people.
+3. You can choose to have a session with your own chat, send yourself a text or a file, and confirm that the input, upload and download is normal.
+4. Switch to a colleague's session, type text, press **Enter** or click Send icon. By **Shift + Enter** Switch to Line. The maximum length of a single letter is 2,000 characters.
+
+In the diagram below, the upper left corner `sam-Chat` indicates the current login account, and the top center **Alice Chen** is the recipient. The blue line on the left represents the current session, **Support team** The red numbers next to the group indicate that there are two other messages that have not been read.
+
+![The English version of the chat window, left selected Alice Chen, right shows private chat and bottom input tools about A100 returned material](/images/v2/usage-main-en.png)
+
+| Window area | Commonly used |
+| --- | --- |
+| Upper left corner | Start or open the session tab, set [System notification of current equipment](https://www.sa2web.com/docs/en/chat/notifications) |
+| At the top of the meeting list | Create group chats, search for already existing sessions, search for users |
+| Above the dialog area | Start a voice or video call, see the session details, set up translations, search for chat records and attachments |
+| Input box above | Insert emoji, send images or attachments, or record a voice message. When available, voice transcription and translation buttons are also displayed |
+
+The first session is held in the following address: **Send yourself a test message first.** Select a session with **(Me)** and enter the Zinc A100 return material box, then switch to **Shift + Enter** and enter the order number and photo of the goods box. The message should be sent in two lines. The first step is to check the recipient's identity before switching to a colleague's meeting.
+
+If you see a read-only message bar, please check with the administrator [Account chat permissions](https://www.sa2web.com/docs/en/chat/admin#permissions). When a chat is not open and there is no valid system message or welcome message, the homepage will not display a bubble.
+
+To hear alerts for new messages while the page is open, check the chat notification sound. If you want to get a notification after clicking on the admin interface, lock screen or close the tag page, you need to open the system notification on each device. When no notification is opened, you can still open the web page to receive messages and view unread records.
+
+## See the notification center
+
+Click on the user's homepage to open the notification center button. You can view the business notification here. For private or group messages sent by colleagues, please open [Chat sessions](https://www.sa2web.com/docs/en/chat/usage). Even if the current device does not open the system notification, you can view the records on the web page.
+
+1. Select "Show only unread" to view unread notifications in the blue dot. When you need to retrieve the list, click the refresh button on the right.
+2. Click on the title to see details and the system will mark this notification as read. If you want to deal with just a few of them, you can open them one by one. All the tags are for unread notifications from the notification center that have been read and will not delete unread chat sessions.
+
+![Unread tags, filter and refresh buttons in the English Notification Centre](/images/v2/notifications-inbox-en.png)
+
+For example, after opening the Customer Service Manual update notification, the newly added return instructions can be confirmed in writing. When you notify the target page, click on the link to open the relevant page and continue viewing. If the link has expired or your current account is not authorized, please contact the publisher to confirm it.
+
+![Updating the customer service manual to the official notification and the related page entrance](/images/v2/notifications-detail-en.png)
+
+When returning to the list, the notification that you have just read may never read the list. Delete the option "Show Unread Only" and view it again.
+
+## Silent and noisy
+
+The browser may block the prompt before the first operation. Click the page first, and if the chat title button shows a volume icon, click the button to enable the prompt tone.
+
+Right-click or long-click the session, and select the silent message button. In the same menu, select the message recovery button and the sound button can be deleted.
+
+![Message silent in the conversation menu option Mute message sounds](/images/v2/usage-menu-en.png)
+
+If you want to reduce the number of reminders for a project group after work and keep the project manager's private chatter, please click on **Project groups**.
+
+| Silent objects | Scope of impact |
+| --- | --- |
+| Direct messages | The user sends messages, including messages from the other party in the group |
+| Group chat | Messages in the group and other sessions are unaffected |
+
+Silence affects the message's resonance and the chat push. Messages still arrive and the unread count increases. Incoming call sounds are controlled separately. If you want to restrict members' speech, please use [Block words](https://www.sa2web.com/docs/en/chat/groups).
+
+## Open notification on current device
+
+1. Open the user's homepage with the HTTPS address that the device trusts. **iPhone or iPad** Share the main screen with Safari and then open and log in from the main screen icon. Android and PCs use browsers that support Web Push.
+2. Open the Chat Notification Center → Notify the setup of the chat button, or click on the chat title button to find the current device system notification button.
+
+   ![The notification setting above is the account's default display option, and below is the device's boot notification button](/images/v2/notifications-ready-en.png)
+
+3. Click on the button to open the notification button, and select permission in the browser or system pop-up window. Click the check status button to confirm that the current device has been activated.
+4. Click on the button to send test notification to the button. Click on it to confirm that you can return the application. Test notifications are used to verify the device, and actual chat jumps require sending a message to another account to verify.
+
+![The current device has opened the notification, hidden the message content, and the test notification has entered the sending queue](/images/v2/notifications-enabled-en.png)
+
+### Lock screen privacy and device management
+
+For example, the shared computer shown above. The user has opened the system notification and removed the above option of displaying the official text. This allows you to know if there is any new news and open the app again when reading the official language.
+
+The notification center can be turned off in the notification setting **Display the message content in the notification**. This is enabled by default, and is stored on the account and works on all devices in that account. After closing, the new notification only shows general notices and the old notification that has been shown will not be rewritten. It is recommended to close when sharing devices or not wanting a lock screen summary.
+
+If the modified check box is restored to its original state, the setting cannot be saved. Check the login status and network, reset and confirm.
+
+If you want your phone to receive a reminder, click the button on the computer browser to turn off the notification. This operation only deletes current browser subscriptions. Regular log-out also unbundles the current device, which other devices can continue to receive. After changing accounts, please check the current account subscription status.
+
+### How to confirm that chat notifications are valid
+
+Log in with two accounts that have already been opened. The message was sent to Chen on his phone, which he wanted to verify. During the test, the chat window on the small computer is switched to other sessions to avoid the computer from pre-reading the message.
+
+| Testing steps | Expected result |
+| --- | --- |
+| Click on the mouse to send test notification to the mouse | The system has been accepted by the user. Also notify the device to confirm if it has been received |
+| The younger Chen Look screen, sent a new private chat text message | Keep the message unread, wait for a few seconds. The phone should be alerted. After the official display is turned off, only general prompts are shown |
+| Click on the alert | Should open a meeting with the young forest. When the login expires, log in to the original account and the system re-checks access permissions |
+| Chen mutes the direct conversation and locks the screen again. Lin sends another message | Open the chat and still see new and unread messages that don't trigger a buzz or chat push |
+| The news was backed up by a loud voice, and Xin Xin sent a new message | A new message confirms whether the system has been restored. Also, you can cut to the admin interface or repeat the test after closing the tag page |
+
+The usual chat push is for text, documents, images and voice messages. Manual messages sent to themselves, read or withdrawn messages, and group recordings, voice transcripts, update changes to group tasks and call records are not suitable for use in pushing test samples.
+
+The service end may cancel the notification when the device reads the message in a timely manner on the front desk. Unread angles depend on the device and browser support, check the chat window records to see if messages are being sent.

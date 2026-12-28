@@ -1,0 +1,306 @@
+# Benutzer, Rollen und Gruppen verwalten
+
+Alice verlässt die Supportgruppe, aber Bob muss noch Bestellungen abwickeln. Die Entzugnahme des Zugangs für die ganze Gruppe würde sie beide betreffen. In einer speziellen Testgruppe wird überprüft, welche Anwendungen ein Arbeitnehmer zugreifen kann und welche Verwaltungsmaßnahmen ein Aufseher durchführen kann.
+
+## Übung 1: Übergeben Sie die Gast-Einführung von Alice an Bob
+
+Die erste Einrichtung in [Kapitel 3](03-saas-browser.qmd) abgeschlossen. Wenn Sie noch nicht zwei regelmäßige Benutzer haben, lesen Sie die folgenden Abschnitte zur Erstellung von Benutzern und Gruppen.
+
+1. Es ist zu beachten, dass die derzeitigen Mitglieder der Gruppe `Support` sowie die in der Kategorie "SaaS-Websites" ausgewählten Websites und Konten eingestuft wurden.
+2. Gehen Sie zu Gruppenmanagement → Gruppenliste → Support → Benutzer. Wählen Sie `bob` aus und löschen Sie `alice` aus. Speichern und wieder öffnen Sie die Mitgliederliste, um die Änderung zu überprüfen. Lassen Sie die SaaS-Zulassungen der Gruppe unverändert.
+3. Schließen Sie das Prüffenster und loggen Sie sich jeweils erneut ein. Bob sollte in der Lage sein, A100 zu befragen und Alice sollte nicht in der Lage sein den Eingang des Kundendienstes zu sehen. Wenn Alice noch sichtbar ist, klicken Sie auf den Tab, um ihre anderen Gruppen zu überprüfen.
+4. Laut früher aufgezeichneten Wiederherstellungsmitgliedern, kann Alice wieder zugegriffen werden, Bob kann den Eingang nicht sehen. In den nachfolgenden Kapiteln wird Alice immer noch benutzt.
+
+Diese Prüfung überprüft die Genehmigung für die Wiedereingliederung. Wenn der Mitarbeiter ein Fenster in Betrieb hat, muss er auch die bestehende Sitzung separat überprüfen. Verwenden Sie nicht das Verschwindenmenü, um zu schließen, dass die geöffnete Geschäftssitzung abgeschlossen ist.
+
+## Von der Quelle der Zugangsbehörde
+
+| Symptome | Erst überprüfen. | Überprüfungsmethoden |
+| --- | --- | --- |
+| Der Administrator sieht das Menü nicht. | [Funktionen und Berechtigungen von Administratoren](https://www.sa2web.com/docs/en/admin/users) | Neue Anmeldung der Admin-Schnittstelle, Bestätigung des Menüs und Betriebsschaltflächen |
+| Normaler Benutzer können SaaS nicht sehen | Gruppenmitglieder und Webseitenkonto-Klassifizierung | Überprüfen Sie die gleiche Adresse Schritt für Schritt |
+| Arbeitsplatz nicht verfügbar | Arbeitsplatzberechtigungen, spezifische Raumberechtigungen und Instance-Status | Öffnen Sie neue Bereiche und authentifizieren Sie mit Mitgliedskonten |
+| Kein Cloud-Browser gefunden | Funktionalität der Cloud-Browse und Zuordnung von Proxy-Servern oder isolierten Instanzen | Öffnen Sie das Knotenmenü auf der Startseite |
+| Webseiten offen, aber nicht geschrieben | Berechtigungen für die Website-Konto, Websitebearbeitungsschränkungen [DLP](17-dlp.qmd) | Kontrast-Tipps und Zeitplanung |
+| Zugang zu zusätzlichen Ressourcen für Besucher | [Standard-Kooperationsgruppe](https://www.sa2web.com/docs/en/admin/settings#collaboration-group) Und eine Verbindung zu einer bestimmten Gruppe | Überprüfen Sie alle Eingabe mit Prüfverbindungen |
+
+## Wie mehrere Gruppen die Autorität beeinflussen
+
+Wenn ein Benutzer die funktionellen Berechtigungen einer Benutzergruppe abfragt, kann das Kontrollfeld Zugriff auf Berechtigungen haben, solange eine der Gruppen die Berechtigungen zugeordnet hat. So gehören die Nutzer beispielsweise sowohl der Kundendienstgruppe als auch der Schulungsgruppe an, und beide Gruppen öffnen Screenshots und überprüfen die Schulungsgruppe, nachdem sie die Screenshots der Kundendienstgruppen gelöscht haben. Denken Sie nicht an eine Funktion, die nicht in einer Gruppe ausgewählt wird, als Ablehnung der anderen.
+
+Der Umfang der Ressourcen, die gemeinsame Bibliothek-Lese- und Schreibung, die Identität der Geschäftswebsites und die Sicherheitsrichtlinien müssen separat überprüft werden. Selbst wenn eine Funktion verwendet werden darf, kann sie keine spezifischen Ressourcen haben oder durch die angewandte Strategie blockiert werden.
+
+## Zuweisung und Abholung
+
+1. Es gibt eine Konto-Klassifizierung für gewöhnliche Kundendienstoptionen. Die für die Ausführung der Automatisierung zuständigen Mitglieder überprüfen die Betriebsermächtigungen nur separat und erteilen auf Anfrage Aufzeichnungs- und Konstruktionsmöglichkeiten. Die externen Agenten von AI verwenden [Privatkonten](https://www.sa2web.com/docs/en/admin/users#agent) und unabhängige Benutzergruppen.
+2. Nach Einsparung werden die Konten der Gruppe und die Konten außerhalb der Gruppe ohne Genehmigung einmal getestet. Überprüfen Sie den Eingang, die tatsächliche Identität und die zulässigen Operationen.
+3. Beim Übertragen oder Verlassen des Amtes überprüfen Sie alle Teammitglieder, Administratorrollen, persönliche Ausrüstung, Kooperationsverbindungen und Aufgaben, die noch ausgeführt werden. Eine Mitgliedschaft zu entfernen löscht keine Konten.
+4. Wieder einloggen, um neue Sitzungen zu überprüfen, während Sie nach bestehenden Fenstern und Aufgaben überprüfen. Alternativ schließen Sie das entsprechende Fenster, deaktivieren Sie das Konto oder deaktivieren den Link, wenn der Zugriff unterbrochen ist. Zeichnen Sie die Zeit der Änderung auf und überprüfen Sie die Ergebnisse.
+
+## Übung 2: Lassen Sie den Administrator nur den Benutzer aufrechterhalten
+
+Zusätzlich wurde ein Control Panel Test Administrator erstellt, um eine spezielle Rolle unter der Überschrift "Configuration Administrator and Roles" zu erstellen, die nur Benutzerliste und zusätzliche Benutzerberechtigungen erteilte. Das Administratorkonto wird verwendet, um die Benutzerliste anzuzeigen und einen temporären Testbenutzer zu erstellen, um zu überprüfen, ob das Konto auf das nicht autorisierte Browsermanagementmenü zugreifen kann. Wenn es ein Überschussmenü gibt, überprüfen Sie die anderen von dem Administrator individuell gebundenen Rollen. Der ursprüngliche Administrator schaltete das vorübergehende Konto bei Abschluss aus.
+
+Nachfolgend ist eine Liste der spezifischen Schritte nach Betriebsgegenstand. Die erste Ausübung besteht darin, das Gruppeneingehörige zu wechseln und die zweite Ausübung besteht in der Änderung der Administratorrolle.
+
+## Wählen Sie den Kontotyp aus
+
+| Verwendungszwecke | Die Zahlung | Wo soll man es verwalten? |
+| --- | --- | --- |
+| Mitarbeiter loggen sich mit der Website und dem Arbeitsplatz an das Vorderende des Benutzers an | Regelmäßiger Benutzer | Benutzerverwaltung → Benutzerliste |
+| Die Besucher können über einen Link auf das benannte Projekt zugreifen | Mitwirkenden | [Inhalte und Verbindungen zur Zusammenarbeit](04-collaboration.qmd) |
+| Externe AI-AgentInnen wie Codex, OpenCode und Muse betreiben Webseiten über `@sa2web/mcp`. | Das ist das erste Mal, dass ich das sehe. | Benutzermanagement → Liste der Agenten |
+| Konfiguration des Managementsystems, Benutzer und Ressourcen | Administrator | Benutzerverwaltung → Liste der Administratoren |
+
+Wählen Sie nach dem Loggen in `https://<APP_DOMAIN>/admin/login` den entsprechenden Eintrag entsprechend der Aufgabe aus. Wenn Sie kein Menü finden, überprüfen Sie, ob die Administrator-Rolle dazu berechtigt ist.
+
+### Entscheiden Sie, welche Genehmigungen erteilt werden sollen
+
+Zum Beispiel verlangt das Kundendienstteam von den Mitarbeitern Alice, um Bestellungen zu sehen, der Administrator Alex, um neue Mitarbeiter zu eröffnen und ein externer Agent von AI um Bestellungen abzufragen und das Personal bei Bedarf zu kontaktieren.
+
+| Probleme, die gelöst werden müssen | Standortkonfiguration | Wie kann man überprüfen |
+| --- | --- | --- |
+| Welche Websites und Arbeitsplätze können von Alice oder einem AI-Agent eröffnet werden? | [Gruppenführung → Gruppeliste](https://www.sa2web.com/docs/en/admin/groups) | Öffnen Sie den Benutzer-Frontend oder fragen Sie die Zielliste des Agenten auf, um auf die Website zuzugreifen, um die Geschäftsidentität zu überprüfen |
+| Alex kann die Benutzermenüs öffnen und Benutzer hinzufügen | [Rollenliste, Genehmigungsliste und Administratorliste](https://www.sa2web.com/docs/en/admin/users#admins-and-roles) | - Neue Login in die Admin-Schnittstelle, Überprüfung von Menüs und tatsächlichen Operationen mit Alex's Konto |
+| Wer kann mit der Website chatten, wer kann nach Kontakten suchen | [Chat-Einstellungen für Konto-Listen](https://www.sa2web.com/docs/en/admin/users#chat-permissions) | Überprüfen Sie Suche und Chat mit Testkonten |
+| Externe AI Die Agenten können jedem eine Nachricht schicken oder um Hilfe bitten. | [Liste der Agenten → Zusammenarbeit](https://www.sa2web.com/docs/en/admin/users#agent-chat) | Überprüfen Sie die Liste der Genehmigungen und der Ausfallempfänger |
+
+Nachfolgend finden Sie einen Screenshot mit englischer Schnittstelle und Probendaten. Der Name des Kontos, der Rolle und der Benutzergruppe kann je nach Bedarf des Unternehmens festgelegt werden.
+
+## Erstellen Sie regelmäßige Benutzer
+
+### Füllen Sie die Kontoinformationen aus
+
+Der Eingang **Benutzerverwaltung → Benutzerliste** Klicken Sie auf den Button "Benutzer hinzufügen" in der oberen rechten Ecke. Der Benutzername wird vom Kunden erstellt. `alice`.
+
+![Fügen Sie den normalen Benutzer Alice hinzu, füllen Sie den Benutzernamen, E-Mail, den Spitznamen, den aktivierten Status und das Passwort aus](/images/v2/users-users-en.png)
+
+| Feld | Was ist zu betreten |
+| --- | --- |
+| Benutzername | Sie müssen zur Identifizierung von Konten bei der Anmeldung und der Gruppennutzer verwendet werden. Bitte überprüfen Sie die Rechtschreibung des Benutzernamens im gespeicherten Bearbeitungsfenster als nur gelesen |
+| E-Mail | Der Arbeitnehmer muss die gültige Postfachnummer, e.g `alice@example.com` ausfüllen. |
+| Spitznamen, Telefonnummer, Spitznamen, Mobiltelefon | - Das ist optional. ID mit Benutzernamen und Postcode bei Umbenennung |
+| Status | Das liegt an dir. Die Aktive wird sofort aktiviert, wenn Sie sich anmelden. Die erste Option besteht darin, das Plugin (Inactive) zu deaktivieren, wenn die Berechtigung nicht ausgefüllt wurde |
+| Passwort | Erforderlich bei der Schaffung. Das neue Passwort wird leer gelassen, wenn die Daten erst nach Übertragung an den Benutzer über einen kontrollierten Kanal geändert werden |
+
+### Verteilung von Ressourcen und Überprüfung
+
+1. Klicken Sie auf die Schaltfläche Speichern, um zur Benutzerliste Suche `alice` zurückzukehren. Bestätigen Sie den Kontotyp, den Postfach und den Status. Die Liste unterstützt die Suche nach Benutzernamen, Briefkasten oder Spitznamen und kann von regelmäßigen Benutzern und Kooperatoren sortiert werden.
+2. Öffnen Sie **Klassifizierung der Liste → Klassifizierung von Listen** und finden Sie die Kundendienstgruppe. Überprüfen Sie zunächst die vorhandenen Websites, Arbeitsplätze, Funktionalitätsberechtigungen und das Cloud-Browser-Range der Gruppe, klicken Sie dann auf "Benutzer", wählen Sie `alice` und speichern.
+3. Wenn nur Bestellungen angezeigt werden dürfen, überprüft die Registerkarte Arbeitsplatz der Gruppe die zugeteilten Geschäftskonten und ihre tatsächlichen Berechtigungen. Siehe [Gruppenmanagement](https://www.sa2web.com/docs/en/admin/groups) für Konfigurationsdetails.
+4. Öffnen Sie die Sitzung in einem unabhängigen Browser `https://<APP_DOMAIN>/app/login` und loggen Sie sich mit Alice an. Bestätigen Sie, dass Bestellungen in den Arbeitsplatz eingegeben werden können; auf der Seite wird die erwartete Geschäftsidentität angezeigt und nach nicht zugewiesenen Ressourcen geprüft.
+
+### Abfrage, Bearbeitung und Verwaltung von Geräten
+
+Der Benutzer kann das aktuelle Gerät von [Persönliches Menü](https://www.sa2web.com/docs/en/user/profile) überprüfen. Kombinierte Überprüfungstunde [Benutzerprotokolle](https://www.sa2web.com/docs/en/admin/user-logs) bei Abnormen bei Logins. Bei der Umschaltung oder Absetzung überprüfen Sie alle Gruppen- und Aktivitätsfenster unter [Wiederherstellen von Berechtigungen](https://www.sa2web.com/docs/en/admin/permissions).
+
+![Schlüsselwort- und Typ-Screening, Chat-Status und Benutzerbetriebsknoppen in der Benutzerliste](/images/v2/users-userslist-en.png)
+
+Die folgenden Operationen können in der Linie des Zielbenutzers von links nach rechts durchgeführt werden. Überprüfen Sie zunächst den Benutzernamen und betreiben Sie dann das Konto mit demselben Namen.
+
+| Funktions-Ikonen | Zweck |
+| --- | --- |
+| Chat-Blase | Öffnen Sie das Chatfenster, bearbeiten Sie das Chatfenstern und installieren Sie die Chat- und Suchberechtigungen |
+| Augen | Anzeige der Kontoinformationen, Überprüfung der Benutzerinformationen |
+| Bleistift | Bearbeiten Sie den Postfach, den Spitznamen, die Telefonnummer, den Status oder das neue Passwort. Neue Passwörter halten das ursprüngliche Passwort leer |
+| Anzeige | Anzeige des Geräts ID, IP, Sprache, Zeitzonen, Benutzeragent und Zeitinformationen des Logger Geräts. Vor der Entfernung des Geräts ist die Prüfung des Geräts ID zu erfolgen. |
+| Spielen Sie | Siehe die aufzeichnenden Aufzeichnungen des Benutzers [Aufnahme und Wiedergabe](10-record-replay.qmd) je nach Aufnahmegestellung |
+| Müllflasche | Löschen Sie den Benutzer. Eine vorübergehende Aussetzung des Zugriffs ermöglicht es Ihnen, Ihr Konto zu bearbeiten und in ein Plug-in zu ändern |
+
+Bei der Einstellung überprüfen die Mitarbeiter zunächst die Ressourcenunterschiede zwischen der alten Benutzergruppe und der neuen Benutzergruppe, entfernen nicht mehr notwendige Mitgliedschaftsbeziehungen und überprüfen dann ihre eigenen Konten. Nur die Änderung des Spitznamen oder der Postbox ändert die Benutzergruppe-Berechtigung nicht.
+
+## Erstellen Sie eine Benutzergruppe
+
+Im Folgenden wird die Unterstützung der Kundendienstgruppe eingeholt. Leser, die die Kommunikationsübungen abgeschlossen haben, können die bestehende Benutzergruppe direkt überprüfen. Alex, CRM und Arbeitsplatz im Screenshot sind weitere Beispieldaten, die jeweils für ihre eigenen Benutzer und Ressourcen ausgetauscht werden.
+
+1. Zugriff auf das Administratorkonto mit Benutzergruppenverwaltungsberechtigungen **Gruppenführung → Gruppeliste**. Suchen Sie zunächst nach der Benutzergruppe nach Namen und klicken Sie auf die Schaltfläche, um die Schaltflappe wiederherzustellen, um den Filter zu löschen.
+2. Klicken Sie auf die Taste, um den Ordner der Benutzergruppe (Gruppe hinzufügen), geben Sie den Namen der Benutzergruppengruppe `Support` ein und klicken Sie auf die Schaltfläche "Senden" (Senden).
+
+![Erstellen Sie eine Benutzergruppe namens Support](/images/v2/groups-add-en.png)
+
+Geh zurück zur Liste und finde die Zeile `Support`. Haltet die Maus auf dem Symbol auf, um den Betriebsnamen zu sehen. Die folgenden Operationen sind von links nach rechts für die Bearbeitung von Namen, Benutzern, SaaS-Sites, Arbeitsraum, internen Websites, Berechtigungen, Cloud-Browser-Proxy-Server, Cloud-Brawser-Isolation-Netzwerke und Löschungen.
+
+![Betriebsbezug von Kundendienst- und Finanzgruppen aus der Benutzergruppe-Liste](/images/v2/groups-list-en.png)
+
+Wenn eine Benutzergruppe bereits verwendet wird, überprüfen Sie die bereits offenen Ressourcen und Funktionen. Neue Mitglieder erhalten diese Genehmigungen auch nach dem Beitritt.
+
+## Benutzer hinzufügen oder entfernen
+
+1. Klicken Sie auf die Zielgruppe, um den Namen der Gruppe oben auf der Seite zu überprüfen.
+2. Sie können nach Benutzernamen oder Mailbox oder nach Benutzertyp suchen. Wählen Sie die Konten aus, zu denen Sie sich anmelden möchten, überprüfen Sie das Postfach und geben Sie an, und klicken Sie auf Speichern.
+3. Öffnen Sie die Benutzerliste der Gruppe und suchen Sie nach dem neuen Mitglied. Ihr Kontrollkästchen sollte immer noch ausgewählt werden. Um ein Mitglied zu entfernen, löschen Sie das Kontrollkästchen und speichern. Damit bleibt das Benutzerkonto intakt.
+
+![Die Supportgruppe wählte Alex und Jamie aus, nicht Casey.](/images/v2/groups-users-en.png)
+
+In dem Diagramm wurden `alex` und `jamie` ausgewählt. Um [AI Nutzer von Agenten](https://www.sa2web.com/docs/en/admin/users#agent) über einen externen AI-Agent auf das Geschäftssystem zugreifen zu lassen, speichern Sie die aktuelle Seite und wechseln Sie dann den Benutzertyp auf "Agent" und suchen und wählen Sie das entsprechende Konto aus. Wenn ein AI-Agent nur einen Arbeitsplatz besucht, wird empfohlen, eine Gruppe separat zu errichten, um nicht gleichzeitig Zugang zu den anderen Ressourcen der Kundendienstgruppe zu haben.
+
+::: {.callout-tip}
+**Speichern Sie nach Seite beim Wechseln zwischen den Seiten**
+
+Der Benutzer, die SaaS-Website und das Kontrollkästchen für die Inhalte der Webseiten ändern nur die aktuelle Seite. Speichern Sie die aktuelle Seite-Auswahl und die nicht ausgewählten Aufzeichnungen, wenn sie eingereicht werden. Speichern Sie die Änderungen auf dieser Seite, bevor Sie die Seite drehen, die Filterbedingungen ändern oder nach anderen Inhalten suchen.
+:::
+
+## Zuordnung von Geschäftsmitteln
+
+### SaaS-Sites
+
+Öffnen Sie SaaS-Sites und suchen Sie nach Namen oder URL. **Eine URL kann in mehreren Reihen erscheinen. In der letzten Spalte wird die Kategorie des Kontos angegeben.** Wählen Sie nur `Support` für `CRM` aus, lassen Sie `Billing` unkontrolliert und speichern.
+
+![Berechtigte von CRM für die Kategorien Kundendienst bzw. Finanzkonten](/images/v2/groups-sites-en.png)
+
+Hier wird ein Geschäftskonto ausgewählt. Wenn Sie den Eintrag sehen, aber ihn nicht öffnen können, überprüfen Sie, ob für diese Kategorie verfügbare Webbrowser-Konten, Login-Status und Instance-Running-Status unter [SaaS-Sites](https://www.sa2web.com/docs/en/admin/saas#access) vorhanden sind.
+
+### Arbeitsräume
+
+Klicken Sie auf den Arbeitsplatz, um die Zielstelle zu finden. Um dem Kundendienst die Benutzung der benannten Geschäftsidentität zu ermöglichen, wählen Sie `Support Desk` aus und speichern Sie diese. Nur wenn Sie wirklich den gesamten Platz unter der Seite benötigen, wählen Sie "Alle Arbeitsplätze" rechts aus.
+
+![CRM autorisiert nur Support Desk Workspace](/images/v2/groups-workspace-en.png)
+
+Zugriff auf die Arbeitsplatzfunktion des Workflows innerhalb der Kontrollgruppe und [Liste der Arbeitsplätze](05-multi-account.qmd) Bestätigen Sie, dass der Arbeitsplatz aktiviert ist, binden Sie die richtige Browserinstance. Nach Eröffnung eines Mitgliedskontos überprüfen Sie die Login-Identität der Geschäftswebsite.
+
+### Internere Standorte
+
+Klicken Sie auf "Internal site" und suchen Sie nach `Help Desk`. Der Benutzer kann vom Frontend auf das "Internal system" zugreifen. Für konkrete Beispiele siehe WEB [Interne Benutzergruppenberechtigung](https://www.sa2web.com/docs/en/admin/inner-sites#access).
+
+## Konfigurationsberechtigungen
+
+Klicken Sie auf "Behörden", um sie entsprechend den Bedürfnissen des Unternehmens auszuwählen und zu speichern. Die Kundendienstgruppe in der nachfolgenden Tabelle ermöglicht Cloud-Browsing, Arbeitsplatz, Wasserdruck und Browser AI und Zugang zu Leserberechtigungen zur Kundendienst-Wissensbasis.
+
+![Unterstützung von Gruppenfunktionsberechtigungen und Bibliotheksberechtigung für Wissensaustauschdatenbanken](/images/v2/groups-permissions-en.png)
+
+| Verwendungszwecke | Wie man die Konfiguration und die Überprüfung vornimmt |
+| --- | --- |
+| Schutz der Zugriffsinhalte | Wählen Sie nach Bedarf ein Wasserzeichen oder einen Blindprint aus. Überprüfen Sie beispielsweise die Eingabe, Einfügen oder Übertragung von Dateien, einen Link zur Benutzergruppe in [DLP Daten gegen Lecks](17-dlp.qmd). DLP erteilt keine zusätzlichen Website- oder Arbeitsplatzberechtigungen. |
+| Aufzeichnung des Zugriffsvorgangs | Wählen Sie " [Aufzeichnen Sie die Wiedergabe](10-record-replay.qmd) " aus, um eine neue Browser-Systemsitzung mit dem Benutzer innerhalb der Gruppe zu öffnen und überprüfen Sie die Logs. Wenn Sie nur eine interne Website aufnehmen müssen, kann sie in der fortgeschrittenen Konfiguration dieser Website geöffnet werden. |
+| Screening und Automatisierung | Das Browsermenü ist Screenshot, die Ausführung von Automatisierung und die Aufzeichnung von Workflows sind zulasst. Berechtigungen auf Anfrage öffnen, wenn Benutzer nur bereits ausgeführte Aufgaben ausführen müssen |
+| Mit Cloud-Browse | Öffnen Sie zunächst die Cloud-Browse-Bar und kehren Sie dann zur Benutzergruppe-Liste zurück, um den Proxy-Server auszuwählen oder zu isolieren, die verwendet werden dürfen |
+
+### Proxy-Server für Cloud-Browse und isolierte Netzwerke
+
+- **Proxy-Server für Cloud-Browsen**. Klicken Sie auf "Proxy für Cloud Browsing" und wählen Sie den Proxy aus, mit dem [Gemeinsame Proxy-Knoten](https://www.sa2web.com/docs/en/admin/cloud-proxy) verwendet werden kann, und speichern Sie ihn.
+- **Cloud browsing isolation network**. Klicken Sie auf "Edit Cloud Browsing Isolation Network" um die Instanz gemäß Chrome ID, Maschine IP und Netzwerkslot auszuwählen. Nur normale Proxies werden die isolierte Instanz nicht anzeigen. Konfiguration und Überprüfung siehe [Isolierung der autorisierten Benutzergruppen](https://www.sa2web.com/docs/en/admin/isolated-network#access).
+
+Der Benutzer in der Gruppe erfrischt die Homepage, öffnet das Knotenmenü, wählt den Zielenknoten aus und führt die vollständige Webadresse ein und startet eine neue Cloud-Browse-Sitzung. Bitte überprüfen Sie die Ausfuhradresse [Protokoll des Zugangs zur Website](https://www.sa2web.com/docs/en/admin/isolated-network#verify).
+
+## Konfiguration von Administratoren und Rollen
+
+### Schritt 1: Schaffen Sie eine Rolle
+
+Geben Sie **Benutzermanagement → Rollenliste** ein und klicken Sie auf die Schaltfläche, um die Zeichen-Schaltfläche hinzuzufügen. Die Rollennamen müssen mindestens 2 Zeichen enthalten und einzigartig sein. Beispiel: `Support accounts` für die für die Mitarbeiterkonten zuständigen Administratoren. Die Rechte der bestehenden Rolle können direkt genutzt werden, wenn sie den Anforderungen vollständig entsprechen.
+
+![Erstellen von Support-Kontenrollen](/images/v2/users-roles-en.png)
+
+### Schritt 2: Wählen Sie Ihre Rolle
+
+In **Benutzerverwaltung → Liste der Berechtigungen** Option `Support accounts` warten Sie auf die bereits genehmigte Ladung. Das Menü der entsprechenden Admin-Schnittstelle steuert das Projekt mit dem Menü-Tag. Zusatz von Benutzern, Zusatz von Administratoren und andere Operationen haben separate Berechtigungen.
+
+![Wählen Sie Support-Kontenrollen aus der Berechtigungsliste, Benutzerliste und Benutzer hinzufügen](/images/v2/users-perms-en.png)
+
+| Die zu erfüllenden Aufgaben | Überprüfbare Genehmigungen |
+| --- | --- |
+| Erstellen Sie regelmäßige Benutzer | "Nutzerliste" und "Nutzer hinzufügen" sind die einzigen, die im obigen Beispiel ausgewählt wurden. |
+| Erstellen Sie einen Administrator | Liste der Admin-Admin-Verantwortlichen |
+| Die Rolle zu behalten und zu autorisieren | Liste der Genehmigungen für die Verwendung des Begriffs "Kron" und "Kronen" |
+| Wartung von externen Agenten AI | Liste der Code für Agentin. Überprüfen Sie die Berechtigungen zur Verwaltung von Benutzergruppen, wenn Geschäftsressourcen zugewiesen werden sollen |
+
+Um die ausgewählte Nummer am Ende der Seite zu sehen, klicken Sie auf "Erlaubnisse speichern". Nach dem Wechsel zu anderen Rollen klicken Sie zurück und überprüfen Sie das ausgewählte Element. **Vollständige Auswahl und Stornierung von Vollständigen Auswahlwerken für alle zugelassenen Benutzergruppen**. Bitte bestätigen Sie, welche Administratoren sie verwenden, bevor Sie die gemeinsame Rolle anpassen.
+
+### Schritt 3: Erstellen von Administratoren und zuweisen von Rollen
+
+Füllen Sie den Eingang **Benutzerverwaltung → Administratorenliste → Administrator hinzufügen** Ihren Benutzernamen, Ihr Passwort, Ihre E-Mail-Adresse, Ihren Spitznamen und Ihre Telefonnummer ein und wählen Sie "Aktivieren". `Support accounts` Die erste ist die Schaltfläche "Zugeben".
+
+![Erstellen Sie Administrator Alex, wählen Sie einfach Support-Kontenrollen aus](/images/v2/users-admins-en.png)
+
+Administratoren können mehrere Rollen auswählen. **Ausgewählte Ergebnisse, die beim Bearbeiten gespeichert werden, ersetzen die ursprüngliche Zeichenliste**, behalten Sie bitte die übrigen erforderlichen Auswahlpunkte bei der Zugabe von Rollen. Nur wenn die Rollen geändert werden, bleibt das neue Passwort leer.
+
+Loggen Sie die Admin-Schnittstelle mit Alex erneut ein, um zu bestätigen, dass Benutzer Listen sehen können und um die Umgebung zu testen, um die Handlungen des Benutzers zu überprüfen. Wie im obigen Diagramm angezeigt, wurde Alex noch nicht die Erlaubnis erteilt, Benutzergruppen zu verwalten. Wenn der Benutzername und die Zielgruppe der Benutzer angegeben werden, wenn die Ressource nach der Öffnung von einem anderen Administrator zugewiesen wird, kann der Benutzernamen angegeben werden, sobald der Benutzer kontaktiert wird.
+
+## Erstellen eines AI-Agent-Benutzers
+
+Ein AI-Agent-Benutzer ist ein Konto, das von einem externen Client verwendet wird, um sich in ein Browser-System zu melden. So kann beispielsweise ein spezieller Agent erstellt werden, der Codex erlaubt, Bestellungen über `@sa2web/mcp` zu befragen und ihm nur den Arbeitsbereich der Bestellfrage zuzuweisen. Die Mitarbeiter nutzen [Ein eingebauter Agent AI](20-agent.qmd) in ihren Browsern, indem sie die aktuelle Benutzeridentität verwenden, ohne einen Agenten neu zu erstellen.
+
+1. **Erstellen Sie ein Konto.** Geben Sie **Benutzermanagement → Liste der Agenten** ein und klicken Sie auf die Taste, um die Agent-Taste hinzuzufügen. empfohlen für die Verwendung mit dem Etikett "Signal", e.g. zur Abfrage von Kundendienstbestellungen. Bitte füllen Sie die Postfach aus und wählen Sie die Option, um die Box zu aktivieren und zu speichern. Das System erzeugt automatisch Benutzernamen, Client IDs `clientId` und Client-Schlüssel `clientSecret`.
+   ![Der Bestell-Suche, der Postfach und der aktivierte Status im Agentenformular](/images/v2/users-agent-en.png)
+
+2. ** Verteilung der Ressourcen. ** Die Eingabe ** Benutzergruppenverwaltung → Benutzergruppenliste** klickt auf "Benutzer" in der Zielgruppe, filtert den Typ auf "Agent", wählt den generierten Benutzernamen aus und speichert ihn. Schauen Sie sich die bestehende [Ressourcen und Macht](https://www.sa2web.com/docs/en/admin/groups) der Gruppe an. Es wird empfohlen, eine separate Gruppe zu verwenden, nur die Bezeichnung von Arbeitsplätzen zu autorisieren und nur die Business Accounts zu lesen, wenn nur Bestellungen erlaubt sind.
+3. ** Kopieren Sie die Adresse des Logins. ** Gehen Sie zurück zu "Agentliste" und klicken Sie auf das Kopiereikon in der Operationsspalte für die Zeile. Die vollständige Anmeldeadresse ist als `SA2_LOGIN_URL` für den Prozess `sa2-mcp` angegeben. Für die spezifische Installation und die Clientkonfiguration siehe [MCP AI Agenten zugegriffen](11-mcp.qmd).
+4. Genehmigung zur Überprüfung Haben Sie einen externen AI-Agent, rufen Sie `sa2_list_available_targets` an oder laufen Sie [`sa2 targets`](https://www.sa2web.com/docs/en/appendix/cli) auf einem Terminal mit derselben Anmeldeadresse konfiguriert. Bestätigen Sie die Liste mit den erwarteten Zielen und keine zusätzlichen Genehmigungen und öffnen Sie die Zielverfolgungs-Geschäftsidentität.
+
+![Client ID, Schlüssel, Chatstatus und Betriebspalte in der Agenteliste](/images/v2/users-agentlist-en.png)
+
+Achten Sie darauf, zwischen den beiden Kopie-Tasten zu unterscheiden. **Klientenschlüssel** Die Seitenleiste kopiert nur den Schlüssel. **Aktion** Duplizieren Sie die vollständige Login-Adresse des Doppelseiten-Symbols in der Nähe der gelöschten Taste in der Spalte. Letzteres wurde bei der Konfiguration von `SA2_LOGIN_URL` verwendet.
+
+::: {.callout-warning}
+**Adressen mit Schlüssel**
+
+Die vollständigen Adressen sind zur Anmeldung verfügbar. Bitte geben Sie geschützte Umgebungsvariablen durch die Schlüsselspeicher- oder Umgebungsvariable des Clients ein und vermeiden Sie, diese in eine Anforderung, einen Screenshot, ein Code-Repository oder ein Protokoll zu schreiben.
+:::
+
+### Aufrechterhaltung der ID eines Agenten von AI
+
+- **Bei Wechseln oder Leckern von Schlüsseln** Der Benutzer kann auf das Konto zugreifen, indem er auf das Konto des Benutzers klickt, den Schlüssel in das Feld der Agent-Liste umlegt, die Anmeldeadresse repliziert, den Kunden mit dem Konto aktualisiert und den MCP-Dienst neu gestartet. Alte Adressen können nicht mehr für neue Logins verwendet werden.
+- **Wenn Erneuerungsbescheinigungen erforderlich sind** Klicken Sie auf den Knopf, um das Token zu rückgängig machen. Die Operation wird die Refresh-Token stornieren, und der Client kann sich immer noch mit einer gültigen Anmeldeadresse erneut anmelden. Bitte deaktivieren Sie Ihr Konto, um neue Logins zu blockieren.
+
+### Konfiguration der Kommunikation mit der Zusammenarbeit mit Agenten
+
+Wenn der Auftragsvermittlungsassistent die Person noch kontaktieren muss, bestätigen Sie, dass die entsprechende Zeile im Feld "Chat Agent" geöffnet wurde und klicken Sie auf das Symbol "Chat Collaboration Communication Box" nebenan. Sie können das überspringen, wenn Sie nur eine Webseite besuchen müssen.
+
+1. Wählen Sie einen Benutzer oder eine Gruppe aus, suchen und wählen Sie das Ziel aus, für das der Kontakt erlaubt ist. Die Liste ist offen, damit der Agent keine Nachrichten schickt.
+2. Wählen Sie die Standardmeldung der Standardzulassung der Standardmeldung und die Standardmeldung von künstlicher Unterstützung der Standardmeldung aus. Wenn man beispielsweise eine Aufgabenmeldung an die Kundendienstgruppe sendet, werden Anfragen zur manuellen Verarbeitung an das Arbeitsplatzpersonal Alex gesendet.
+3. Klicken Sie auf die Schaltfläche Speichern, um Anrufe an externe Clients `sa2_list_communication_targets` zu tätigen, und überprüfen Sie die Liste der Berechtigungen und Standardziele. Die Standard-Receiver-Einstellung gewährt keine zusätzliche Genehmigung oder keinen Browserzugang.
+
+![Die Kommunikation mit dem Agent ermöglicht es Alex, vom Kundendienstteam kontaktiert zu werden und Vorgaben für die Standardmeldung, Genehmigung und künstliche Unterstützung zu setzen.](/images/v2/admin-chat-agent-en.png)
+
+Die übliche Nachricht unterscheidet sich von der Verarbeitung der künstlichen Assisted Card, siehe [MCP Zusammenarbeit](https://www.sa2web.com/docs/en/appendix/mcp#communication) und [Künstliche Hilfe und Erholung](https://www.sa2web.com/docs/en/appendix/mcp#handoff).
+
+## Chatberechtigungen
+
+In der Spalte Status des Chat der Benutzerliste zeigt die grüne Blase an, dass der Chat geöffnet wurde und die Vergrößerungsglasse an, dass es Benutzern ermöglicht, zu suchen. Um die Einstellungen zu ändern, klicken Sie auf die Blase auf der rechten Seite **Betriebsspalte**.
+
+![Öffnen Sie für Alice-Chat-Sites und lassen Sie die Nutzer im Chat-Box suchen](/images/v2/admin-chat-users-en.png)
+
+- **Regelmäßige oder bereits zusammenarbeitende Nutzer**. Wählen Sie auf Anfrage "Open Chat" und "Allow Chatbots to Search Users". Alice kann nach einem anderen Kollegen suchen, der bereits einen Chat geöffnet hat und sich gegenseitig eine Testnachricht senden kann.
+- **Administrator**. Setzen Sie die Chatberechtigungen separat in der Administratorliste ein. Bei der Ansicht der Kundeninformationen des privaten Chat-Benutzers wird dem Benutzer die Möglichkeit gegeben, die Kundeninformationen anzuzeigen.
+- **AI Nutzer von Agenten**. Schalten Sie den Status im Chat in der Agent-Liste und überprüfen Sie dann die [Zusammenarbeit](https://www.sa2web.com/docs/en/admin/users#agent-chat)-Liste der Berechtigungen.
+
+Siehe weitere Einstellungen [Aktivierung und Konfiguration von Chat](https://www.sa2web.com/docs/en/chat/admin#permissions).
+
+## Der Genehmigungsvorschlag
+
+| Funktionen | Anwendbare Objekte | Empfohlene Genehmigung |
+| --- | --- | --- |
+| Systemadministrator | Betriebs- und Plattformmanager | Alle Benutzerinterface-Menüs, System-Einstellungen, Lizenzen und Logs |
+| Betriebsleiter | Abteilung oder Projektleiter | Nutzer, Websites, Arbeitsplatz, Nutzergruppen, Zusammenarbeit |
+| Rechnungsprüfer | Sicherheits- oder Compliancepersonal | [User logs](https://www.sa2web.com/docs/en/admin/user-logs), [Recording and playing](10-record-replay.qmd), [Instrument panel](https://www.sa2web.com/docs/en/admin/dashboard) |
+
+## AI Funktionslizenz
+
+Wählen Sie den Browser AI, AI Agent oder die persönliche Wissensbasis in der Rubrik "Zulassung" aus. Setzen Sie die Bibliothek nach Bibliothek im Abschnitt "Autorisation der Wissensbasis teilen" unten auf der Seite und klicken Sie auf "Speichern".
+
+| Option | Auswirkungen auf die Gruppenmitglieder |
+| --- | --- |
+| `NONE` | Diese Gruppe erteilt der Bibliothek keine Genehmigung. Halten Sie das in der Beispielfinanzierungsbibliothek |
+| `READ` | Lesen Sie die Daten. Wählen Sie dies bei der Anfrage nach Kundendienst `Support FAQ` |
+| `WRITE` | Schrieben und gelesen. Für die für die Aufbewahrung der Daten zuständigen Mitglieder |
+
+Die maximal zulässigen Berechtigungen sind, wenn Benutzer von mehreren Gruppen auf die gleiche gemeinsame Bibliothek zugreifen. Wenn der Benutzer noch schreiben kann, überprüfen Sie, ob andere Gruppen `WRITE` gewährt wurden. Die Inhalte der persönlichen Wissensbasis werden nicht automatisch durch die Teilnahme einer Benutzergruppe geteilt. Siehe [AI Gateway- und Benutzerberechtigungen](https://www.sa2web.com/docs/en/ai/setup#permissions) und [Gemeinsame Wissensbasis](https://www.sa2web.com/docs/en/ai/knowledge#shared).
+
+## Die Rolle und die Rechnung sind falsch.
+
+| Symptome | Überprüfen Sie die Schritte |
+| --- | --- |
+| Nicht nach neu erstellten Konten suchen | Kläre Schlüsselwörter und Tipp-Screening. Alltägliche Benutzer und Mitarbeiter suchen Benutzerlisten, externe Agenten von AI suchen Agentenlisten, Administrator-Kontrollkonten suchen Administratorlisten. |
+| Eingang ohne Bestellung Arbeitsplatz | Bestätigen Sie, dass die Benutzergruppe der richtige Benutzername ist, überprüfen Sie, ob die Gruppe den Ziel-Workraum und Geschäftskonten zugeordnet hat, und melden Sie sich erneut an, um zu überprüfen |
+| Öffnen Sie Benutzerlisten und benachrichtigen Sie Benutzer über unzureichende Berechtigungen, wenn sie hinzugefügt werden | Überprüfen Sie die von dem aktuellen Administrator ausgewählte Rolle und bestätigen Sie in der Berechtigungsliste, dass die Rolle die Berechtigungen "Benutzer hinzufügen" gespeichert hat |
+| Alte Menüs sind nach Wechseln der Rollen noch zu sehen. | Wieder einloggen und überprüfen Sie, ob der Administrator andere Rollen zugewiesen hat, die diese Berechtigung enthalten |
+| Der Agent kann im Web suchen, kann aber keine Nachrichten senden. | Überprüfen Sie den Status des Chat Open, erlauben Sie Listen und Standardempfänger und Gruppenmitgliedschaft. Bestätigen Sie das verfügbare Ziel mit `sa2_list_communication_targets` |
+| Außenseitige Kunden können sich nach der Neupositionierung des Schlüssels nicht anmelden | Kopie die vollständige Anmeldeadresse, aktualisiere die Umgebungsvariablen, die den Prozess MCP tatsächlich starten, starten Sie den Service neu und überprüfen Sie die Zielliste |
+
+## Die falsche Gruppe
+
+| Symptome | Überprüfung und Verarbeitung |
+| --- | --- |
+| Keine Eingabe ist nach der Benutzergruppe sichtbar | Öffnen Sie die Benutzerseite erneut, um zu bestätigen, dass das Mitglied gespeichert wurde, und überprüfen Sie dann die entsprechenden Ressourcen, Funktionsberechtigungen und den Status der Ressourcen |
+| Zugriff nach Entfernung der Benutzergruppe | Überprüfen Sie, ob anderen Gruppen dieselbe Ressource zugewiesen wurde. Der Arbeitsplatz muss auch die Genehmigung der gesamten Station überprüfen. Neugeloggt und mit einer neuen Sitzung validiert |
+| Nur ein Mitglied will den Zugang verhindern. | Löschen Sie das Mitglied im Benutzerbereich. Das Löschen der Website-Berechtigung wirkt sich direkt auf die ganze Gruppe aus. |
+| Ändern Sie den Namen oder deaktivieren Sie die gesamte Gruppe | Ändern Sie den Namen mit Bleistift-Ikonen. Wenn Sie bereit sind, zu löschen, überprüfen Sie Ihr Mitglied, Ihre Ressource und die damit verbundenen Richtlinien, bestätigen Sie die Wirkung, dann klicken Sie auf Löschen und bestätigen |

@@ -1,0 +1,31 @@
+# Proteger os URL de destino
+
+Quando um fornecedor abre o sistema de pedidos através de um link de colaboração, onde pode ainda ver o URL original? Comparar o mesmo utilizador e encomendar antes e depois da alteração. Use um teste URL sem credenciais temporárias. Grave o nome do host e mantenha os links de login completos fora de capturas de ecrã.
+
+## Recorde de desempenho antes do lançamento
+
+O portal de utilizador ao local de ensaio abre um link para os dados que podem ser acessados repetidamente. Verifique a barra de endereços local, a barra de ferramentas remota e os detalhes na página. Seguindo a página de prática do livro, só está disponível o formulário de consulta, e verificar os detalhes quando você entrar, por favor, alterar o site de teste com um link interno.
+
+## Modificar a configuração do site
+
+1. No "Gestão do site → Lista de sites" pode-se encontrar o site de ensaio.
+2. Abra a "Configuração do site" e encontre o URL criptografado nas definições básicas, lembre-se do valor original. Salve-o depois de ativá-lo e reabra a configuração de confirmação de configuração ainda está lá.
+3. Fechar a janela de ensaio original, voltar ao portal de utilizador e repetir a operação anterior.
+
+![URL Opções de criptografia nas definições básicas do site](/images/encrypt-url-checked.png){#fig-encrypt-url-checked}
+
+## Os resultados de cada verificação
+
+| Verificação de localização | Resultados esperados | Se não for como se esperava |
+|---|---|---|
+| Barras de ferramentas remotas e links para detalhes | O endereço de destino original não é exibido diretamente | Verifique se o site mudou ou ainda está na sessão anterior |
+| Salto e log-in na estação | Ainda na página que esperava. | Gravar os passos de salto falhado e replicar a configuração original |
+| Página de texto e download de ficheiros | Pesquisa de nomes de estações de origem | O conteúdo oficial e a documentação devem ser tratados separadamente, ver [Configuração de controles de página](12-sites-inner-sites-config.qmd). |
+
+![Como exibir o endereço de controlo após a reentrada](/images/encrypted-url.png){#fig-encrypted-url}
+
+Os desenvolvedores também podem selecionar um link detalhado da ferramenta de desenvolvedor nativa para comparar os endereços na propriedade do link.
+
+![Verifique as propriedades do link na página](/images/encryped-url-hrefs.png){#fig-encryped-url-hrefs}
+
+Por último, o re-registo da conta fora do grupo confirma que as entradas de pedidos ainda não são visíveis. A criptografia URL não alterará a autorização de grupo ou as permissões de negócios do próprio site. Se for criado um link colaborativo para este exercício, o link é suspenso após o teste e definido para o local de recuperação padrão.

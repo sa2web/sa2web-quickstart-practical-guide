@@ -1,0 +1,375 @@
+# Redigir respostas com a base de conhecimento e pedir aprovação
+
+Para uma consulta de devolução, encontre primeiro o texto de origem e envie a sua resposta a um supervisor para revisão. Salva apenas um esboço durante o teste. Deixar a ação final de envio para um membro da equipa.
+
+Base de conhecimentos para informações comerciais recuperáveis. Após o upload, o sistema analisa os ficheiros, descompõe o conteúdo e cria um índice. **Os documentos que aparecem na lista podem ainda estar em processo**. Verifique o estado do processamento e verifique o original com uma cópia.
+
+## A resposta validada é verificada
+
+A investigação foi feita após a página A100 do livro, que contava com os comentários do cliente. A Comissão solicitou o tempo de devolução, os materiais necessários e os custos de envio. A documentação de ensaio seguinte lista apenas as duas primeiras. **Tarifas de transporte gratuitas** fez parte dos resultados da verificação.
+
+A prática individual é criar uma biblioteca pessoal, adicionar manualmente `returns.md`, etc. Após o índice ser concluído, a equipa pode pular a biblioteca de construção quando tiver a biblioteca de autorização.
+
+Antes de começar, confirme que os serviços AI foram habilitados e autorizados em [AI Passagens e permissões de utilizador](https://www.sa2web.com/docs/en/ai/setup#permissions). O carregamento de ficheiros também requer o serviço de análise de ficheiros disponível. O índice requer modelos vetoriais e a correspondente autorização de aplicação para armazenamento, recuperação e consulta do índice. O administrador pode verificar em [Configuração básica da base de conhecimentos da plataforma](https://www.sa2web.com/docs/en/ai/platform#configure-knowledge-base).
+
+## Selecionar bibliotecas pessoais ou compartilhadas
+
+| Caso de utilização | Quem a criou | Quem pode usar |
+| --- | --- | --- |
+| Notas pessoais, materiais em processo de compilação | Os utilizadors criam bibliotecas pessoais na pasta base de Meu Conhecimento | Criadores com direitos de base de conhecimento pessoal. Outros utilizadores do mesmo grupo não terão acesso automaticamente |
+| Sistema de equipa, manual de produtos, resposta unificada | Os administradores criam bibliotecas compartilhadas no conjunto de gestão de base de conhecimentos | Permissões de leitura e escrita para cada biblioteca por grupo de utilizadors |
+
+### Criar uma biblioteca pessoal
+
+1. Após o utilizador fazer login, clique na imagem de cabeçalho na página inicial → **Base de conhecimentos**.
+2. Clique no botão para criar uma caixa de base de conhecimento pessoal, nomear a caixa após a venda e devolver regras para o A100. Crie o add-on clicando no canto inferior direito.
+3. Se apenas as informações da equipa estiverem visíveis, verifique se o grupo está aberto e permite que o banco de dados de informações pessoais seja aberto. Após a revogação da autorização, as bibliotecas pessoais serão mantidas e continuarão a ser utilizadas após a renovação da autorização.
+
+No fragmento inglês, **Retorna demo** a demonstração pós-venda correspondente mostra a concha. Após a criação, volte à lista e confirme o intervalo como `PRIVATE`. Observe a biblioteca ID abaixo do nome, e use-a para distinguir entre a mesma biblioteca.
+
+![Criar uma base de conhecimentos pessoais, preencher o nome e o uso da biblioteca pós-venda](/images/v2/knowledge-personal-en.png)
+
+## Importar dados
+
+Abre a biblioteca do alvo **Documentação**. A página inicial do utilizador fornece botões de upload e adição no topo da lista de documentos, e a interface do administrador pode ser operada em raízes ou diretórios especificados. O mouse está suspendido no ícone para ver o nome do botão.
+
+### Adicionar um aviso de devolução manualmente
+
+1. Clique na fila onde a caixa está localizada após venda, **Documentação** e verifique o nome da biblioteca da área que foi aberta. A caixa de seleção na linha superior da linha de escopo de pesquisa controla apenas a pesquisa e a consulta, e a localização de upload é determinada pela biblioteca atualmente aberta.
+2. Clique em **Adição de ficheiros** (Adicionar ficheiro), digite `returns.md` e clique na coluna direita. Neste momento, só é criado um esboço em branco.
+
+   ![Adicionar o ficheiro à caixa de diálogo e preencher returns.md](/images/v2/knowledge-file-en.png)
+
+3. Clique na linha onde o novo ficheiro está localizado **Visualizar conteúdo** e coje as duas linhas seguintes de texto de exemplo no texto original.
+
+   ```text
+   O pedido de devolução para a mercadoria A100 que demonstra a sua existência deve ser apresentado no prazo de 7 dias a contar da receção do visto.
+   Indique o número de pedido e a foto dos produtos ao fazer o pedido.
+   ```
+
+4. Clique no **Mantenha o índice correto e sincronizado**. Depois de voltar à lista, clique no botão de atualização no canto superior direito, para que o estado de processamento do ficheiro mude para `COMPLETED`. O quadro seguinte mostra o estado da primeira edição após a conclusão do índice.
+
+![Lista de documentos na biblioteca pós-venda, returns.md 1a edição foi indexada, recuperação de teste à direita](/images/v2/knowledge-docs-en.png)
+
+### Verificar o estado do processamento
+
+1. Clique no botão Status de processo Refresque. O projecto deve estar na forma original, `PENDING` indicando que a linha ainda está em vigor, `COMPLETED` indicando que a indexação está completa.
+2. No ensaio de filtro do documento preenchido, insira uma palavra específica do documento no filtro, como o número de produto `A100`. Só estão disponíveis extrações mistas neste documento.
+3. Controlar o fragmento de impacto confirma o conteúdo correto. O componente de digitalização ou o formulário complexo deve ser extraído dos números e parágrafos-chave, mesmo quando o processamento estiver concluído.
+4. Se o tratamento falhar, consulte as razões para a falha do processo abaixo. Depois de corrigir o problema do serviço de paragem, modelo ou ficheiro, clique na guia Paragem novamente.
+
+O teste de consulta na linha de documento só consulta o documento atual, usando uma consulta misturada e solicitando uma reorganização. Os seguintes padrões e interruptores de rearranjo afectam apenas as consultas entre os livros. Se um único documento de teste relatar erros, você pode selecionar esta biblioteca abaixo, fechar a reordem e usar a consulta de texto completo `A100` para ajudar a distinguir entre os problemas de serviço corretos, recebidos por vetores e reordemados.
+
+## Pesquisa e respostas
+
+Abra a base de conhecimentos na página inicial do utilizador e selecione **1 a 20 bibliotecas** na lista "Range de resgate". Quando iniciamos a sessão, o sistema vai ser configurado para as primeiras 20 bibliotecas acessíveis. Por favor, excligue a versão antiga do ficheiro apenas ao ver o sistema atual. Para consultar a biblioteca após a 20a linha, primeiro excluir a opção desnecessária e, em seguida, selecionar a biblioteca alvo.
+
+### Primeiro limite o intervalo, depois verifique o original
+
+Neste exemplo, apenas **Retorna demo** é selecionado e **Manual de apoio** é excluído. No diagrama seguinte, `PRIVATE` representa a biblioteca pessoal e `GROUP` representa a biblioteca compartilhada. Verifique também o nome, a biblioteca ID e o status selecionado.
+
+![O valor da utilização de um produto de qualidade de qualidade deve ser calculado em conformidade com o artigo 10.o, n.o 1, do Regulamento (UE) n.o 1095/2011.](/images/v2/knowledge-scope-en.png)
+
+| Modelos | Perguntas a aplicar | Exemplo |
+| --- | --- | --- |
+| Recuperação de texto completo | As palavras, o tipo e o número exatos na fonte conhecida | `A100` |
+| Retorno de vetores | Lembra-te do significado, mas não conhece a expressão original. | Quanto tempo posso devolver o carregamento? |
+| Recuperação mista | Ambos apresentam palavras e problemas de linguagem natural | A100 Que materiais devem ser devolvidos? |
+
+Digite `A100` em **Palavra-chave ou problema** e clique na lupa **Buscar**. Quando verificado pela primeira vez, cancelar a opção **Usar o Rerencker** se não estiver configurado nenhum serviço de reencaminhamento. Após encontrar os resultados, foi lançado o `returns.md` para verificar que o original continha tanto "7 dias", "número de ordem" e "foto das mercadorias".
+
+![Recuperação mista A100 live returns.md, mostrando a identificação da fonte e as regras de devolução](/images/v2/knowledge-search-en.png)
+
+As seguintes pontuações são utilizadas para classificar os hits. Os documentos originais e os documentos conexos devem ser consultados na verificação das regras de negócios. Se você está procurando a antiga regra, verifique o nome da biblioteca mostrado acima deste resultado e, em seguida, verifique o caminho e versão do ficheiro com o mesmo nome. Clique novamente em Buscar após alterar o intervalo.
+
+### Pesquisar e verificar referências
+
+Que materiais são necessários para devolver o pedido de A100 em troca do conteúdo da caixa de entrada? Clique na bolha de diálogo **As perguntas da Biblioteca do Conhecimento**. A resposta é gerada e o fragmento correspondente do número de referência é aberto. Versão em inglês dos mesmos dados de exemplo utilizados no diagrama seguinte.
+
+![Base de conhecimento Q&amp;A lista números de pedido e fotos de mercadorias, com referência a 1 abertura mostrando returns.md fonte](/images/v2/knowledge-ask-en.png)
+
+| Problemas de ensaio | Conclusões apoiadas pelo texto original | Detalhes a verificar |
+| --- | --- | --- |
+| Quanto tempo posso solicitar um reembolso? | No prazo de 7 dias a contar da receção do visto | O ponto de partida é o recebimento do visto, sem uma única data ou dia útil |
+| Que materiais são necessários para aplicar? | Número de pedido e foto das mercadorias | Dois devem aparecer ao mesmo tempo |
+| Quem paga o transporte de volta? | Esta informação não é fornecida | deve ser marcada como válida e não pode ser prometida gratuitamente |
+
+Quando o ficheiro resultante não for recuperado no fragmento de conhecimento referenciado, retorne ao teste de documento único para confirmar que a versão-alvo pode ser recuperada. Se quiser responder à interrupção da transmissão, por favor, pergunte novamente e verifique a resposta completa e a referência.
+
+### Projetos de respostas na página web
+
+Também permite que AI agentes usem informações em uma página web. Especifique o nome da base de dados ou ID na atribuição, especialmente se existirem várias bases de dados com o mesmo nome.
+
+```text
+Leia as perguntas de pedidos de trabalho em curso e presente apenas um projecto de resposta baseado na base de conhecimentos após as vendas.
+Separe os factos documentados dos pontos que exigem verificação manual. Não envie nada.
+```
+
+Pode também ser usado diretamente quando uma resposta é redigida com base em um texto em uma página web. [O texto selecionado gera respostas](https://www.sa2web.com/docs/en/ai/browser#assist). Observe o escopo da pesquisa que a função é definida para separar.
+
+## Verifique a resposta com a página de pedido
+
+Volte ao A100 ao lado de "Resposta de esboço", e confirme que o agente do AI apenas gerou sugestões e não enviou nenhum conteúdo.
+
+| Perguntas dos clientes | O conteúdo do projecto é permitido |
+|---|---|
+| Quando aplicar | Reservado por 7 dias após a receção do visto |
+| O que é necessário | Número de pedido e foto do produto, falta um, por favor redesenha |
+| Quem paga a taxa de envio | O relatório não indica que seja necessária uma verificação adicional. |
+
+Para fazer isso, prepare um colega ou grupo de teste que já tenha aberto o [Fala na estação.](18-chat.qmd). Se não tiver uma segunda conta, pode passar para Atualizar e Limpar.
+
+## Escolhendo o método de execução certo
+
+| Objetivo | Introdução | Casos de utilização |
+| --- | --- | --- |
+| Processamento imediato das páginas web atuais | [O AI é um agente do AI.](20-agent.qmd) | Leia um artigo, redigia uma resposta, preencha um formulário |
+| Reabrir a página designada para executar após o tempo | AI Painel de Agentes → Missão Timed | Organize regularmente anúncios e informe-se |
+| Trabalho interfacial por objectivo, verificação dos resultados e decisão sobre as medidas de acompanhamento | Página inicial do utilizador → [WebAgents](22-webagents.qmd) | Trabalho único ou cíclico, conforme necessário |
+| Parte das etapas fixas requer um julgamento modelo | Fluxo de trabalho → missões de agentes AI | Extrair o campo, resumir e passar para o próximo passo |
+| Sincronização de múltiplos fluxos de trabalho salvos | Interface de administrador → gestão automática | O esboço é retirado de um local e preenchido em outro |
+
+### Verifique as permissões antes de começar
+
+1. O administrador activa o serviço AI no [AI Portão e Autorização do Utilizador](https://www.sa2web.com/docs/en/ai/setup#permissions), abre o **O AI é um agente do AI.** para o grupo executivo e autoriza o acesso ao site ou espaço de trabalho.
+2. Ao enviar uma mensagem, solicitar assistência ou receber notificação no momento da nomeação, é necessária a confirmação da localização e da capacidade de falar do destinatário na reunião-alvo [Chats no aplicação](18-chat.qmd).
+3. Alternativamente, verifique o fluxo de trabalho de gravação e as permissões de operação automatizada ao colocar tarefas no fluxo de trabalho. Quando uma tarefa utiliza uma base de conhecimentos, o executor também precisa ter a permissão de leitura da biblioteca-alvo.
+
+## Enviar mensagens, pedir às pessoas para assumir ou verificar
+
+Especifique na tarefa **Utilizadores ou grupos** usando o único nome de utilizador ou nome de grupo. O apelido e o nome de exibição podem diferir do nome único. Os exemplos a seguir usam objetos fictícios e, antes da operação real, por favor, substituí-los por contas de teste ou grupos autorizados a receber conteúdo.
+
+| Requisitos | Ferramenta | O que o destinatário vê | Seguimento |
+| --- | --- | --- | --- |
+| Os resultados da notificação | `send_chat_message` | Mensagens comuns | Não Esperando Uma Auditoria |
+| Pedir que uma página seja processada manualmente | `request_handoff` | Cartão de acesso assistido e assistência remota para a entrada | Esperar o processo para ser concluído |
+| Peça às pessoas que decidam se permitem o projecto | `request_approval` | Cartão de auditoria, documentos legais pendentes e instruções de auditoria | Continue a escrever e pare de recusar. |
+
+### Selecione o destinatário do painel
+
+No campo de entrada de tarefa, digite `[[`, selecione **Envio de notificação**, **Solicitação de revisão** ou **Solicitação de assistência** e procure utilizadors ou bate-papo em grupo. Também é possível procurar objetos primeiro e depois selecionar operações. Selecione e verifique as etiquetas de objeto no campo de entrada, e depois anote o que a outra parte precisa processar e o que o agente AI pode fazer a seguir.
+
+![AI agente envia notificações, pedidos de revisão e pedidos de menus de assistência no campo de entrada](/images/v2/agent-chat-en.png)
+
+### Enviar apenas mensagens normais
+
+```text
+Os três primeiros títulos da página atual são combinados numa mensagem de bate-papo comum, com a mensagem de notificação abaixo.
+O único utilizador chamado demo-reader. Não iniciar assistência ou auditorias.
+```
+
+### Por favor, entre.
+
+```text
+Abre a página do relatório. Se precisar fazer login com um navegador, peça ajuda manual do único utilizador chamado demo-operador.
+Após o processamento, a confirmação da encomenda foi inserida na página do relatório e foi lido o número total da encomenda para hoje.
+```
+
+O destinatário abre o cartão de chat **Solicitação de assistência artificial** e o processou na seguinte ordem:
+
+1. Clique em **Sistema de navegador aberto** para acessar a página compartilhada para confirmar o site e a conta corrente. Basta fazer a digitalização ou fazer login na página de negócios, e não introduzir palavra-passes ou códigos de verificação em tarefas ou conversas.
+2. Confirmar que o relatório foi carregado e transferido para controlo. O estado atual do relatório é apresentado atualmente nas instruções de processo.
+3. Clique no **Manutenção, continua** (processado, contínuo). Após a restauração do agente AI, a página deve ser verificada primeiro e o número total de pedido lido. Esta confirmação só significa que a página foi processada e não pode ser substituída por uma auditoria de conteúdo.
+
+![Acesso à página compartilhada no cartão de assistência AI, instruções de processo e botões de continuação](/images/v2/tasks-handoff-en.png)
+
+### Primeiro verifique e depois preencha.
+
+A primeira rodada da revisão é a primeira a selecionar o objeto de auditoria real do painel e o destinatário é re-submetido para verificação. A primeira rodada é a primeira a pedir ao colega que rejeite o pedido, confirmando que a caixa de projeto permanece em branco.
+
+```text
+Leia a folha de trabalho atual e gerar uma resposta com base na base de conhecimentos após as vendas.
+Pedi ao sujeito a testar que revisasse o conteúdo do teste.
+A resposta, a pergunta original e o material de referência a enviar devem ser incluídos na declaração de auditoria.
+Se for recusado, pare. Se for aprovado, copie o texto aprovado sem alterações para o campo de resposta. Não clique em Enviar.
+```
+
+As seguintes regras de devolução A100 são utilizadas no [Demonstração pós-venda](https://www.sa2web.com/docs/en/ai/knowledge#first-document) : O auditor verifica o número de mercadoria, o prazo de 7 dias após a receção do visto, o número de encomenda e a foto das mercadorias. As informações não indicam a parte responsável pelos custos de transporte e o projecto não deve comprometer-se.
+
+![O cartão de revisão de conteúdo mostra o A100 retorna a resposta original e o status clicando no botão Rejeitar, Refresh](/images/v2/tasks-approval-en.png)
+
+| Operações do auditor | Como continuar a missão |
+| --- | --- |
+| Aplicar | Permitindo que o original seja usado no cartão. Neste caso, preencha apenas a caixa de resposta e o envio é ainda por decisão artificial |
+| Rejeitar | Missão concluída. Explicar quais são as evidências que faltam nas notas de revisão, rejeitar o projeto e solicitar uma revisão |
+| Status de atualização | Veja se o pedido ainda está a ser processado. A decisão do primeiro membro autorizado do chat de grupo é efetiva e os outros membros não precisam ser re-processados |
+
+Apenas os cartões que ainda estejam em processo e que tenham uma autorização de resposta à conta corrente apresentarão o botão de processamento. Se puder ver o cartão, mas não tiver um botão, atualize primeiro o status e verifique se é o destinatário autorizado.
+
+As perguntas e notas originais do cartão de verificação não devem ser misturadas com o conteúdo a preencher. Se necessário, reiniciar a revisão do novo projecto após a aprovação da auditoria. Verifique o estado do cartão e execute registos quando for verificada a ausência de tempo, cancelamento ou inconsistência. Os links de acesso de partilha remota podem exibir páginas comerciais atuais, mas apenas para aqueles com direitos de acesso.
+
+Se o prompt não encontrar um receptor ou proibir o envio, verifique o tipo de receptor, nome único, status de abertura de bate-papo, associação de grupo e permissões de fala. Verifique a lista branca de comunicações colaborativas quando usar uma conta dedicada ao Agente.
+
+## Atualizado e limpo
+
+- **Corrected text**. Abra a pasta para ver a pasta de conteúdo, salve-a após a edição. O sistema atualiza os documentos originais utilizados para recuperar e reindexar, mantendo os ficheiros originais carregados. O conteúdo original do conteúdo baixado pode diferir do texto original após a visualização da versão revisada.
+- **Modificados em paralelo**. Se for solicitado a alterar a versão quando guardada, mantenha as alterações manuais primeiro e, em seguida, abra a fusão da versão mais recente para evitar cobrir o conteúdo dos colegas.
+- **Renomeado**. Use a pasta de nome de ficheiro para editar o ficheiro e manter o nome da extensão, esperando o título de referência e a atualização do índice.
+- **Delete**. A interface de administração pode ser baixada ou excluída através de embalagens de diretórios. Verifique o caminho completo e o subcatálogo antes de excluir o diretório. Antes de excluir toda a biblioteca, é preciso completar a limpeza dos documentos. As informações devem ser baixadas se precisar de ficheiros.
+
+### Como confirmar a entrada em vigor das novas regras após as alterações
+
+Na biblioteca de apresentação, "convertido" para "convertido para" dentro de 10 dias após a receção, guardar o índice correto e sincronizado. Após a atualização do número de versão verificado e do estado de processamento. Por exemplo, a nova versão mostra `COMPLETED`, procurando primeiro `A100` na linha de documentos, selecionando simplesmente a biblioteca demo e depois perguntando novamente "Quanto tempo posso solicitar um reembolso após receber o visto?" Após o exercício, a amostra pode ser restaurada durante 7 dias.
+
+## Perguntas frequentes
+
+| Sintoma | Verificação e tratamento |
+| --- | --- |
+| Posso ver a biblioteca compartilhada, mas não consigo encontrar a entrada para criar uma biblioteca pessoal. | Acesso à base de conhecimentos pessoais dos grupos de utilizadores. Bibliotecas compartilhadas `WRITE` só estão disponíveis para bibliotecas licenciadas |
+| Facultativo de upload completado, mas o número de ficheiros não é correto | Verifique os registos de saltos e falhas nos resultados de upload. Primeiro verifique o nome da extensão, depois verifique o tamanho do ficheiro e o caminho relativo |
+| Botão de recuperação de teste não disponível | Após confirmar que o projecto foi preservado na sua forma original e atualizado para `COMPLETED`, inserir palavras-chave não vazias na linha do documento |
+| Recuperação de texto completo com resultados, recuperação mista falha | Desligue o redirecionamento após o novo teste. Se ainda falhar, consulte com o administrador para a autorização do modelo vetorial, tarefas de indexação e serviços vetoriais |
+| Procuravam o sucesso original, mas não respondem às perguntas. | Por favor, peça aos administradores que verifiquem o modelo de autorização e consulta `ASK` da aplicação, que verifica os registos de falhas na plataforma baseada no AI no momento do pedido |
+| O texto ainda está no ficheiro antigo após a revisão | Abra o filtro para verificar o conteúdo e verificar o texto atual. Ao guardar um texto revisto, salve o texto revisto como alternativa |
+
+::: {.callout-tip}
+**Como selecionar bibliotecas, coleções, bases de conhecimento**
+
+[A biblioteca](https://www.sa2web.com/docs/en/user/library) A documentação é utilizada para armazenamento e utilização. [A coleção](https://www.sa2web.com/docs/en/user/favorites) É fácil voltar à página web ou ver o texto. Para obter informações para participar na pesquisa e responder às perguntas, insira o conteúdo na base de conhecimentos e confirme que o índice está concluído. [Armazenamento sustentável](https://www.sa2web.com/docs/en/ai/extensions#storage) É utilizado para preservar o status da tarefa.
+:::
+
+## Expansão da equipa: Utilização de bibliotecas compartilhadas e documentos existentes
+
+### Criar e licenciar bibliotecas compartilhadas
+
+1. O administrador acessou o **AI gestão → Gerenciamento da base de conhecimentos** e clicou na guia Criar um banco de dados de compartilhamento de conhecimentos. Recomenda-se a utilização de nomes facilmente distinguíveis, tais como as cometas de política de pós-venda e as cometas de formação pós-vendo.
+2. Acesse **Gerenciamento de grupos de utilizadors → Lista de grupos de utilizador → Autenticação** e encontre esta biblioteca na caixa de permissões da Base de Dados de Conhecimento Compartilhado.
+3. Os dados são armazenados no grupo de manutenção de dados `WRITE` e no grupo de consulta de dados `READ` e guardados. Registe-se com dois conjuntos de contas de ensaio, confirmando que o grupo de revisão pode fazer perguntas; o grupo de manutenção pode carregar e modificar as informações.
+
+Veja abaixo um exemplo do **Manual de apoio** (Manual de Serviço ao Cliente). A descrição pode ser escrita na equipa, no âmbito de dados e no administrador adequados, o que facilita aos utilizadores a distinção entre os manuais atuais e os ficheiros históricos.
+
+![Gerenciar a interface para criar um banco de dados de compartilhamento de conhecimentos Manual de suporte](/images/v2/knowledge-shared-en.png)
+
+| Autorizado | Operações executáveis |
+| --- | --- |
+| `NONE` | O grupo não concede acesso |
+| `READ` | Visualização, download, pesquisa e resposta |
+| `WRITE` | Inclui permissões de leitura e pode ser adicionado, modificado, re-parsado e excluído |
+
+O utilizador está em vários grupos e tem direitos máximos sobre a mesma base de dados. Para alterar um grupo para `NONE`, é necessário verificar a autorização dos outros grupos. As permissões de escrita para bibliotecas compartilhadas não incluem permissões de modificação de grupos de utilizadors. Lista de bases de conhecimento para gerenciar interfaces que gerenciam bibliotecas compartilhadas apenas.
+
+No diagrama seguinte, o grupo de apoio pode ver o manual de atendimento ao cliente `READ` e manter o projeto de biblioteca `WRITE` ). A biblioteca financeira está definida para `NONE`. **Permite o conhecimento pessoal** Os únicos controles para as funções de biblioteca pessoal são as bibliotecas compartilhadas licenciadas pela biblioteca abaixo.
+
+![Grupo de apoio base de conhecimentos compartilhada licenciada, leitura do manual de atendimento ao cliente, projeto de biblioteca WRITE, biblioteca financeira NONE](/images/v2/setup-group-en.png)
+
+**Use uma conta regular para verificar as permissões.** Abre o manual de atendimento ao cliente com uma conta pertencente apenas ao grupo de revisão, confirme que pode ver os documentos oficiais e procurar, mas não carregar entrada. O utilizador pode acessar a mesma biblioteca usando a conta do grupo de manutenção para confirmar que os ficheiros podem ser adicionados. Se as contas de ensaio estiverem em dois grupos ao mesmo tempo, não é possível verificar as autorizações de somente leitura separadamente.
+
+### Faça upload de ficheiros ou adicione páginas web
+
+| Ação | Como utilizar |
+| --- | --- |
+| Adição de ficheiros | Crie ficheiros `.md` ou `.txt`. Visualizar a guia de desenhos do modelo recém-criado, clicar no modelo para ver a guia de conteúdo, digitar o original e selecionar o modelo para guardar o original e sincronizar a guia de índice |
+| Factos de upload | Várias opções. A interface suporta TXT, MD, HTML, PDF, DOCX, XLSX, CSV, PNG, JPG, JPEG e WebP. As capacidades reais de análise dependem do serviço de análise de ficheiros |
+| Carregar a pasta | Selecione o diretório que contém as informações. O sistema retorna os ficheiros suportados para processamento, mantendo o caminho relativo. Ficheiros idênticos em diferentes diretórios podem ser distinguidos por caminho |
+| Guardar a seleção de página | Na página web remota, selecione texto e clique em "Acessar base de conhecimentos" no menu flutuante, selecione uma biblioteca alvo com permissões de escrita e salve-a. |
+
+Após o upload da pasta, verifique os ficheiros skip e fail, modifique e complete-os separadamente com base em um pedido. Se o upload falhar, verifique o limite superior de ficheiros individuais fornecidos na página. Tanto a interface de gestão **AI gestão → Gerenciamento da base de conhecimentos** como o serviço AI têm limitações, com o máximo efetivo a tomar valores menores das definições disponíveis.
+
+Por exemplo, os diretórios carregados têm `2025/returns.md` e `2026/returns.md` ao mesmo tempo, e ambos os ficheiros mantêm seus respectivos caminhos. Se as perguntas diárias forem respondidas apenas com referência às regras existentes, recomenda-se que a versão antiga seja colocada numa biblioteca de ficheiro separada. O diretório pode distinguir entre ficheiros e a gama de perguntas cruzadas é selecionada de acordo com a base de conhecimentos.
+
+## Criar tarefas cronometradas
+
+### Notificação de verificação de missão única de primeira utilização
+
+Por exemplo, o anúncio de manutenção horário. O seguinte aviso é inserido no painel de agentes AI e executado manualmente. Confirme o título, o tempo e o âmbito da página em curso e defina a mesma tarefa em **Uma vez** e envie a notificação para si mesmo. Isto permite separar a verificação das leituras da página web, o controle do painel de controle e as notificações de chat.
+
+```text
+Leia a página actual e os três últimos anúncios no diretório de avisos de manutenção, listando o título, o tempo e o âmbito de impacto.
+Apenas o número real de itens é listado quando menos de 3 itens são exibidos, e o marcador de campo que não é exibido não é exibida como uma cadeia.
+Se a página pedir para entrar novamente, explique por que não leu e pare. Não envie mensagens de chat adicionais durante a tarefa.
+```
+
+1. A página remota abriu **Todas as execuções devem começar aqui.**. Execute uma tarefa de somente leitura, verifique o intervalo e o formato de saída corretos. Se a tentativa de corrida foi omitida, volte à página inicial.
+2. Digite tarefas no painel de controle do agente AI, selecione Modo de pensar e clique no ícone " TIME Task " no cabeçalho.
+3. O cheque só lê **Teste URL**. O sistema registra o endereço completo da janela principal do sistema de navegador atual, mantendo padrões de acesso e parâmetros do site. Para alterar o endereço, passe para a página correta.
+4. Especificar o tempo da primeira execução, que deve ser posterior ao tempo atual e no prazo de um ano. Selecione "tempo único" ou "tempo de ciclo". Preencha o intervalo de minutos durante o ciclo e preencha o valor mínimo conforme instruído pela interface.
+5. Selecione o assunto notificado, a pessoa que abriu o bate-papo, outros utilizadors disponíveis ou grupos de bate-papo a que se juntam. A primeira verificação sugere a selecção de um objeto com um rótulo de níquel ou de coke.
+6. Clique no **Configurar a tarefa atual para uma tarefa de tempo fixo**. Veja o seguinte tempo de execução na lista de tarefas. Quando os mesmos parâmetros são salvos novamente, o sistema informará que foram salvos.
+
+### Mudança para um cheque por hora
+
+Após receber a primeira notificação, pode ser alterada para um loop na configuração de execução da tarefa salvada e, depois de salvá-la, verificar se é necessário clicar no botão restaurar. Você também pode clicar diretamente na tarefa de loop recém-criada. Em primeiro lugar, confirme que a lista não contém uma única finalidade de tarefas de loop para evitar notificações repetidas.
+
+![Selecione uma execução de loop de 60 minutos da folha de tarefas cronometrada para notificar o objeto de que é um leitor de demonstração](/images/v2/tasks-form-en.png)
+
+| Campo de formulários | Como preencher este exemplo |
+| --- | --- |
+| Teste URL | Leia o endereço da janela principal ao abrir o painel de cronometragem. Os endereços do diagrama são apenas para demonstração e devem ser verificados quando utilizados no espaço de trabalho e nos parâmetros da página de destino |
+| Primeira corrida | O fuso horário local do navegador ao criar a tarefa seleciona a hora futura. A primeira vez que abrir o formulário, preencha-o cerca de 5 minutos depois, permaneça mais tempo e verifique novamente quando o guardar. |
+| Programação | Selecione **Repitação** e preencha o número inteiro `60` em **Intervalo (minutos)**. Se executar apenas uma vez, selecione **Corra uma vez.** e não preencha o intervalo |
+| Recipiente da notificação | Conta pessoal das bandas selecionadas **- Eu.**. Depois de confirmar que o conteúdo da notificação é compartilhado, considere usar o chat em grupo |
+
+Após expiração, o sistema inicia a janela de execução independente no navegador com a autorização atual do criador. Os criadores não têm de manter a página de tag original aberta. O status de login dos sites de terceiros pode ainda ser desatualizado. Guardar os resultados do sistema após o final da execução, notificar o objeto especificado e fechar a janela de execução. **O objeto a notificar é o resultado da tarefa** Se a missão for escrita, pode receber duas mensagens.
+
+### Verifique os resultados de execução no painel de utilizador
+
+Abra o painel de tarefas cronometradas, clique em **Refresco as minhas tarefas agendadas** para atualizar a lista e abra o número correspondente. Quando o painel é visível, a lista também é atualizada a cada 5 segundos ou mais.
+
+![Atividade do utilizador 23: Visualizar o processo de execução, manter os resultados dos anúncios, agendar a cada 60 minutos e botões de pausa](/images/v2/tasks-list-en.png)
+
+No diagrama `#23`, por exemplo, **Completado** uma execução é concluída e o seguinte ainda mostra repetição a cada 60 minutos, que pode ser clicado em **Pausa**. Se não precisar de mais verificações, por favor, suspenda o plano. Para localizar as etapas que não são leídas, proceda ao **Progresso na execução**, verifique o status do registo da página e os requisitos da tarefa.
+
+### Gestão e solução de problemas
+
+O criador executa as suas próprias tarefas cronometradas no painel. Os administradores inserem o **AI gestão → AI gestão de tarefas de agente** para verificar a tarefa pelo criador, navegador, tarefa URL, status e próxima hora de execução, e para executar o processo e os resultados.
+
+![Gerencie a interface por número de tarefa para ver quem a criou, navegador, resultados de execução, notificações de objeto e próxima hora de execução](/images/v2/tasks-admin-en.png)
+
+O criador é solicitado a fornecer o número da tarefa e o tempo de execução aproximado ao verificar. Depois que o administrador encontrar a linha correspondente, abra o check-save prompt **Composição**, veja **Progresso na execução** e **Resultado da execução**, e verifique o lado direito do objeto e a notificação do estado do programa. Se os seguintes resultados revelarem uma falha na notificação, verifique a entrega do chat.
+
+#### Intervalos fixos e aleatórios
+
+Clique na linha de tarefas **Edição de cronograma**. Os intervalos mínimos e máximos são preenchidos uma vez por hora. `60`. O objectivo é preencher os números `30` e `45` a 30 a 45 minutos de intervalo. O sistema irá organizar a próxima execução aleatória dentro do intervalo. O valor máximo não pode ser inferior ao valor mínimo.
+
+![Edite o cronograma do ciclo da tarefa 23, com um intervalo mínimo de 30 minutos e um intervalo máximo de 45 minutos, e um padrão de pensamento automático](/images/v2/tasks-edit-en.png)
+
+No topo da página de administração, o **Intervalos mínimos entre as tarefas dos agentes AI** é válido para toda a vida de uma tarefa de loop, e a operação subsequente de uma tarefa existente também é limitada. O `3` abaixo mostra o intervalo mais curto permitido de 3 minutos.
+
+![Panel de controlo configuração unificada de AI tarefa de operação de agência de looping intervalo mínimo de 3 minutos](/images/v2/tasks-policy-en.png)
+
+#### Planejamento de suspensão ou suspensão da operação
+
+| Ação | Efeitos |
+| --- | --- |
+| Modificar as definições de execução | É possível alterar a forma de execução, os intervalos e o pensamento. A plataforma de gestão pode definir os intervalos mínimos e máximos, ambos os quais representam os mesmos intervalos fixos, e em tempos diferentes organizar aleatoriamente a próxima execução dentro do intervalo |
+| Suspensão | A programação de acompanhamento suspensa. A tarefa já iniciada pode ser interrompida separadamente, e as definições ajustadas não irão restaurar automaticamente a tarefa suspensa |
+| Fechar a janela de execução | O pedido de encerramento da corrida é geralmente efetivo dentro de 15 segundos. Se não quiser continuar a próxima vez, pode suspender a missão. |
+| Excluir | Cancelar o cronograma de acompanhamento e solicitar a interrupção da execução da tarefa. O utilizador médio só pode excluir tarefas que criam |
+
+#### Verificação por fenômeno
+
+| Sintoma | Próximos passos |
+| --- | --- |
+| Tempo ou intervalos não são válidos quando guardados | Re-selecionar a hora da futura primeira execução. O intervalo do loop usa um número inteiro de minutos, de modo que o painel é carregado para fora para o intervalo permitido e, em seguida, salvo |
+| Não há registos de execução na altura | Verifique se há suspensões, próximos tempos de execução, se o navegador está online e se o criador pode acessar o site |
+| O resultado da tarefa mostra uma página de login ou página em branco | O mesmo site é reaberto com a conta do criador, logado e verificado manualmente. Se o endereço de partida for errado, suspenda a tarefa antiga e crie-a a partir da página correta |
+| Veja resultados mas não notificação | Verifique se há notificações de objetos e erros de entrega, confirmação de permissões de chat, associação de grupo e permissões de fala. Não repita a operação de escrita só porque a notificação falhou |
+| Duas notificações ao mesmo tempo | Verifique se há dois programas ativados e verifique se há um pedido que exige enviar uma mensagem normal ao mesmo tempo |
+
+## Ligando para um agente AI num fluxo de trabalho
+
+Se quiser estabelecer um fluxo de trabalho, consulte o [Registos e depurações](19-workflow.qmd). Os valores de entrada e retorno de cada ação são dados em [Referência de ação do fluxo de trabalho](https://www.sa2web.com/docs/en/appendix/workflow-actions#agentTask) e a transmissão transversal é dada em [Projeto automatizado](https://www.sa2web.com/docs/en/automation/management#bindings):
+
+Apto para combinar ações fixas com etapas que exigem compreensão do conteúdo de uma página, como abrir uma folha de cálculo especificada e atribuir os pontos de processamento a um agente AI.
+
+1. Abra o fluxo de trabalho no sistema do navegador e adicione uma variável local ao texto `summary`:
+2. Adicionado **AI missões de agentes** (`agentTask`) após as etapas de abertura da folha de cálculo. Preencha a caixa de limiar para ler apenas a folha de trabalho atual, resuma as questões de pergunta e confirmação em duas frases, e não modifique a caixa de página.
+3. Selecione modelos e padrões de pensamento para este passo. São necessárias variáveis no ficheiro ou na lista de ficheiros quando anexados. Padrões de pensamento do fluxo de trabalho definidos separadamente.
+4. Os resultados são anotados em `summary` e a modelagem e verificação do conteúdo em um único passo. A variável de texto recebe uma resposta, seleciona a variável local em JSON e verifica `status`, `answer` se for necessário julgar o estado de execução simultaneamente.
+5. Referências aos resultados nas etapas seguintes. Quando for exigida a auditoria, o formulário final é apresentado à entidade requerente e a página é preenchida com o mesmo conteúdo. Guardar o fluxo de trabalho após a verificação.
+
+![Os passos de tarefa do agente AI no fluxo de trabalho utilizam descrições de tarefas fixas, modelos padrão e padrões de pensamento automático para escrever resultados em resumo](/images/v2/tasks-workflow-en.png)
+
+### Dê o resumo para o próximo passo
+
+Na propriedade passo, **Fonte de valor** é definido como **Literalmente** e preenche a descrição da tarefa. Salva **Variavel de destino** Set para `summary`. Se precisar automatizar os resultados, adicione uma variável de saída de texto `ticketSummary` e clique no Link.
+
+| Passo | Configuração | Verificação em um passo |
+| --- | --- | --- |
+| Elementos de espera | Selector real para a região de letra única selecionada | A página mostra a folha de cálculo de destino, que já está carregada |
+| AI missões de agentes | Só leia as perguntas gerais e escreva os resultados do texto `summary` | Resumo compatível com a lista de trabalhos atual, nenhuma página modificada |
+| Variavel de saída | Selecionar as variáveis locais para as fontes de valor `summary` e as seleções-alvo `ticketSummary` | Após a redefinição completa, a saída mostra o resumo |
+
+Se você alterar a variável local com JSON `agentResult`, verifique `status` e use o modelo `${local.agentResult.answer}` para extrair a resposta. Quando for necessária a desativação manual, o esboço final é dado ao [Solicitação de auditoria](https://www.sa2web.com/docs/en/appendix/workflow-actions#requestApproval) e o texto aceito é salvo para outra variável de texto, seguida da etapa de preenchimento que se refere diretamente a essa variável.
+
+Se você só precisa identificar ou traduzir, você pode vincular diretamente o snippet de cadeia → identificação de texto → cadeia de tradução, e usar o resultado do passo anterior como a próxima entrada. Quando necessário em todo o site, em **Gestão automatizada → Lista de projetos automatizados** nova automação de construção, selecione versões de fluxo de trabalho salvas, liga metas e entradas, conecte nós, salve e publique. Antes de executar, verifique o fluxo de trabalho do executivo, sites-alvo e permissões AI.

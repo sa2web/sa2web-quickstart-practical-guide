@@ -1,0 +1,31 @@
+# Protéger les URL de destination
+
+Lorsqu'un fournisseur ouvre le système de commande via un lien de collaboration, où peut-il encore voir l'original URL ? Comparer le même utilisateur et la commande avant et après le changement. Utilisez un test URL sans certificats temporaires. Enregistrez le nom de l'hôte et gardez les liens de connexion complets hors captures d'écran.
+
+## Des performances record avant le lancement
+
+De l'utilisateur au site de test, ouvrez un lien vers les détails qui peuvent être consultés à plusieurs reprises. Vérifiez la barre d'adresse locale, la barre d'outils à distance et les détails de la page. Suivant la page de pratique du livre, seul le formulaire de requête est disponible, et vérifiez les détails lorsque vous entrez, veuillez changer le site de test avec un lien interne.
+
+## Modifier la configuration du site
+
+1. Dans "Gestion du site → Listes de sites", vous trouverez le site de test.
+2. Ouvrez la "Configuration du site" et trouvez le URL crypté dans les paramètres de base, rappelez-vous la valeur originale. Enregistrez-le après l'avoir activé et rouvrez le paramètre de confirmation de configuration est toujours là.
+3. Fermez la fenêtre d'essai originale, entrez à nouveau dans le portail utilisateur et répétez l'opération précédente.
+
+![URL Options de chiffrement dans les paramètres de base du site](/images/encrypt-url-checked.png){#fig-encrypt-url-checked}
+
+## Les résultats de chaque vérification
+
+| Vérifiez l'emplacement | Résultat attendu | Si ce n'est pas comme prévu |
+|---|---|---|
+| Barres d'outils à distance et liens vers les détails | L'adresse cible originale n'est pas directement affichée | Vérifiez si le site a changé ou est toujours dans l'ancienne session |
+| Sauts et connexions en station | Je suis toujours à la page que je m'attendais à voir. | Enregistrer les étapes de saut manquées et répliquer la configuration d'origine |
+| Textes de page et téléchargement de fichiers | Recherche des noms de stations sources | Le contenu officiel et la documentation doivent être traités séparément, voir [Configuration des commandes de page](12-sites-inner-sites-config.qmd). |
+
+![Comment afficher l'adresse de contrôle après la réentrée](/images/encrypted-url.png){#fig-encrypted-url}
+
+Les développeurs peuvent également sélectionner un lien détaillé à partir de l'outil de développement natif pour comparer les adresses dans la propriété de lien.
+
+![Vérifiez les propriétés du lien sur la page](/images/encryped-url-hrefs.png){#fig-encryped-url-hrefs}
+
+Enfin, le réenregistrement du compte hors groupe confirme que les entrées de commande ne sont toujours pas visibles. Le chiffrement URL ne changera pas l'autorisation de groupe ou les autorisations d'entreprise du site lui-même. Si un lien collaboratif est créé pour cet exercice, le lien est suspendu après test et réglé sur le site de récupération par défaut.

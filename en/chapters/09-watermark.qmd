@@ -1,98 +1,23 @@
-# Enable Watermarks
+# Configure and verify watermarks
 
-## Goal
+Watermark settings differ between the order system and cloud browsing. Test one access method first, then repeat the check with the other.
 
-Add traceable watermark policies to remote access.
+## Set up verifiable text
 
-## Suitable Scenarios
+Enter the basic configuration of the system settings, fill in `$UID · $DATETIME` in the watermark text and save it. The former indicates the user number, the latter indicates the date time. Avoid adding a mobile phone number or business password in the watermark.
 
-- Contractors.
-- Customer support access to customer data.
-- Remote work.
-- BYOD.
-- Sensitive internal backends.
-- High-risk business pages.
+![Watermark text and save buttons in basic configuration](/images/system-settings-watermark.png)
 
-## Watermark Content Recommendations
+## Check the two entrances separately
 
-Use content that can identify the visitor and access time, for example:
+1. Open the target configuration in the site list or the internal site list, and enable the clear watermark, dark watermark and save as required in the basic settings.
+2. Let the two authorized users reopen the order page respectively. Check that the watermark number matches the current visitor, even if they share a business account.
+3. Check the cloud browsing and watermark options in "Distributed Management → Distributed List → Authentication". Use the same user to enter the test URL from the homepage to verify the display in the cloud browsers.
 
-```text
-Username / employee ID
-Access time
-Company name
-Access environment identifier
-```
+![The website's watermark](/images/site-with-watermark.png)
 
-Do not put new sensitive information into the watermark itself.
+![Cloud browsing input checks to show results](/images/cloud-browser-watermark.png)
 
-## Recommended Combination
+## Verification results and restrictions
 
-```text
-User / group permissions
-      +
-Page sensitive content controls
-      +
-Watermarks
-      +
-Recording and replay
-```
-
-The value of watermarks is to increase the cost of distributing screenshots and improve traceability after the fact. They should not be described as absolute screenshot prevention.
-
-## Enable Site Watermarks
-
-Go to:
-
-```text
-Site Management > Site List
-Site Management > Inner Site List
-```
-
-Find the target site or inner site and click the "![](/images/site-config.png){width=22px}" button to enter the site or inner site configuration page:
-
-1. Enable **Visible Watermark** and **Invisible Watermark**.
-2. Save.
-3. Access again with a test account.
-4. Verify that the user frontend displays the watermark after accessing the site.
-
-When users open the site from the frontend, they can see the watermarked page, as shown in @fig-watermark.
-
-![Sa2web watermark](/images/site-with-watermark.png){#fig-watermark}
-
-The free edition does not support watermarking.
-
-## Cloud Browser Watermarks
-
-To add watermarks to sites accessed through Cloud Browser, enable the **Cloud Browser Watermark** switch in group management.
-
-Go to:
-
-```text
-Group Management > Group List
-```
-
-Click **Privileges** to open the group privilege settings page, as shown in @fig-group-privileges-3. Select **Visible Watermark** and **Invisible Watermark**, then save.
-
-![Sa2web group privilege settings](/images/group-privileges-2.png){#fig-group-privileges-3}
-
-When a user opens the Sa2web frontend and accesses the site, the site displays watermark content, as shown in @fig-cloud-browser-watermark.
-
-![Sa2web Cloud Browser watermark](/images/cloud-browser-watermark.png){#fig-cloud-browser-watermark}
-
-## Control Watermark Content
-
-Go to:
-
-```text
-Settings > System Settings
-```
-
-Open the system settings page and modify the watermark text, as shown in @fig-system-settings-watermark.
-
-![Sa2web system watermark settings](/images/system-settings-watermark.png){#fig-system-settings-watermark}
-
-## Acceptance Checklist
-
-- [ ] A watermark is displayed after the user frontend accesses the site.
-- [ ] A watermark is displayed after Cloud Browser accesses the site.
+The eye inspection can only verify the visible watermark. If the option is missing, first check the license and administrator permissions. The watermark helps to trace the source of the image, and cannot stop the photo. If you need to check the copy, paste or file outputs, continue reading [DLP practice](17-dlp.qmd).

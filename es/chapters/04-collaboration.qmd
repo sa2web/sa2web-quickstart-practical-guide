@@ -1,0 +1,140 @@
+# Compartir enlaces con invitados
+
+Crea un enlace de corta duración al sitio de prueba del Capítulo 3 y abrílo tú mismo como invitado. Añadir sólo un elemento con datos ficticios y saltar la clasificación. Compruebe la entrada y los permisos, pausa el enlace, y luego prueba en una nueva sesión para confirmar que ya no otorga acceso. Nunca envíes el enlace de práctica a los clientes.
+
+Después de un segundo proyecto de prueba, se modifican el orden del proyecto y los elementos de la primera visita. Supongo que cambiar los dos elementos de la lista cambiará la página de inicio designada?
+
+Poner el sitio web y el espacio de trabajo que desean los visitantes en un contenido colaborativo y distribuirlo a través de enlaces. **Lista de proyectos** decide qué página ve el visitante en el orden de cada entrada en la página de inicio, **Primera visita al proyecto** decide cuál entra primero al abrir un enlace.
+
+Cuando el contenido colaborativo ya está disponible, puede ser directamente [Ajuste del orden del proyecto](https://www.sa2web.com/docs/es/admin/collaboration#item-order), [Enlace](https://www.sa2web.com/docs/es/admin/collaboration#first-item) o [Acceso suspendido](https://www.sa2web.com/docs/es/admin/collaboration#link-access).
+
+## Pré-requisitos
+
+- Los proyectos gestionados requieren el uso de listas de contenido colaborativas. La creación y gestión de enlaces también requieren el uso de permisos de lista de enlaces colaborativos.
+- Listo según sea necesario [Sitio web y cuentas de navegador](03-saas-browser.qmd) [Espacios de trabajo](05-multi-account.qmd), o [Sitios internos](06-inner-sites.qmd). El mismo contenido puede utilizarse en combinación con los tres tipos de proyectos.
+
+## Crear contenido colaborativo y añadir proyectos
+
+1. Ingrese el **Gestión de contenidos colaborativos → Lista de contenidos colaboradores** y haga clic en el botón para agregar el botón.
+2. Entra el título, ingresa el número o haz clic en el botón para generar el botón número. El número de días se completa con un valor superior a 0 (por defecto 30 días), indique la opción de rellenar el enlace, rellenar la descripción del contenido y hacer clic en el enlace enviar. El número se fija después de la creación y se puede editar haciendo clic en el botón para editar el título, fecha, estado y contenido.
+3. Haga clic en la columna de la correspondiente operación de cadena **+(Proyectos añadidos)**. Seleccione el tipo y el sitio, luego haga clic en la tabla para seleccionar el último y enviar. Repita este paso y agrega más proyectos.
+
+| Tipo de producto | ¿Qué elegir? | Qué entorno de inicio de sesión utilizar |
+| --- | --- | --- |
+| Servicios de servicios de seguridad | Clasificación de sitios web y cuentas, como el servicio al cliente | Se utilizan las cuentas de sitios web y los navegadores asignados a los visitantes de esta categoría. |
+| Espacios de trabajo | Sitios web y espacio de trabajo, como el Kit de diseño colaborativo | Usando un navegador vinculado a Workspace. El espacio de trabajo debe estar habilitado y el navegador vinculado. |
+| Sistemas internos | Sitio web interno y acceso de inicio de sesión a las etiquetas ID, como informar sólo para leer cuentas | El usuario puede iniciar sesión en el sitio web interno utilizando la sesión seleccionada. |
+
+Ilustra con una interfaz en inglés. Al agregar un sistema interno al contenido colaborativo **Portal de socios**, seleccione el sitio de información **Los informes** en **Seleccione el sitio** y `reportviewer` en **Acceso como**. La identidad del usuario se selecciona al visitar el sistema de información.
+
+![Añadir la ventana del proyecto a la versión en inglés, seleccionar informes del sistema interno y acceder al visor de informes de identidad](/images/v2/collaboration-access-en.png)
+
+::: {.callout-warning}
+**Seleccione la identidad del sitio web interno**
+
+Sólo los usuarios o administradores que tengan acceso al sitio web y que estén habilitados y tengan acceso a él a través del grupo de usuarios son elegibles. Los coautores comparten la sesión de inicio de sesión de sus usuarios elegidos, y la salida del sitio afectará a los que compartan la sesión. Recomendado para cuentas privadas adecuadas para el ámbito de los permisos preparados para la colaboración.
+:::
+
+## Ajuste del orden del proyecto
+
+En **Gestión de contenidos colaborativos → Lista de contenidos colaboradores** se encuentra la línea de destino mediante la numeración o la dirección. Directamente en esta fila **Artículos** columna operación, sin abrir la ventana emergente de edición.
+
+![SaaS, espacio de trabajo y sistemas internos en la lista de proyectos. Cada proyecto tiene un mango de arrastre a la izquierda, y flechas al revés y botones de eliminación a la derecha.](/images/v2/collaboration-items.png)
+
+- **Arrastrar** Presione el mango puntiagudo en el lado izquierdo del proyecto, arrastralo a la posición de destino y vea la línea azul del proyecto.
+- **Movimiento por artículo** Haga clic en el lado izquierdo del enlace para mover el enlace o ↓ Mueve el enlace, cada vez que uno se mueve. Sólo un proyecto no muestra los controles de pedidos.
+- **Confirmar los resultados** Cada movimiento se guarda automáticamente. Espera a que se restablezca el botón y continúa funcionando. El nuevo proyecto está defectuoso al final de la fila, y la lista todavía se puede ver en el orden en que se guardó.
+
+Por ejemplo, si se mueve la tercera columna del gráfico a la pestaña Informes dos veces, los visitantes verán la entrada de informe del contenido en la pestaña Sistema de colaboración después de actualizar la página de inicio. El enlace que especificó originalmente la primera visita al espacio de trabajo seguirá abierto.
+
+Si otros administradores han modificado este contenido, la página solicitará cambios en las entradas o secuencias. La lista de espera se recarga, y el contenido se actualiza y se mueve.
+
+::: {.callout-warning}
+**La eliminación de proyectos afectará ya a los enlaces**
+
+Cuando haga clic en rojo × y confirme la eliminación, el sistema eliminará los registros de enlaces normales y supercolaboraciones del primer acceso al proyecto. Ajuste el orden usando un mango o flecha.
+:::
+
+## Crear vínculos y crear proyectos de visitantes por primera vez
+
+Acceso **Gestión de contenidos colaborativos → Lista de enlaces colaborativos** y entrada seleccionada según el número de visitantes.
+
+| Tipo de producto | Crear una entrada | Modo de acceso |
+| --- | --- | --- |
+| Enlaces comunes de colaboración | Haga clic en el URL para agregar el URLs colaborativo | `/url/<uid>` El usuario también puede acceder a la cuenta del usuario enviando un mensaje separado a un visitante. |
+| Enlaces de Super Colaboración | Haga clic en el URL para el enlace del enlace para añadir enlace | `/urls/<collSn>` Distribuible a varias personas. Llena el número entero positivo y el sistema crea una cuenta de colaboración por nombre. |
+
+1. **Seleccione el contenido de la colaboración.** Busque el contenido objetivo por número y título. Al crear enlaces, el sistema fija la duración del servicio de una cuenta colaborativa por el número de días de contenido. El número de contenido no ajustará automáticamente la duración de una cuenta existente.
+2. **Verifique el navegador.** Al crear un enlace común, si aparece una opción de filtro del navegador, es posible mantener el filtro sin especificar o instantes especificados. La lista solo proporciona navegadores que tengan cuentas en todas las categorías de cuentas de proyectos SaaS. El espacio de trabajo y los sistemas internos se utilizan a lo largo de sus respectivos entornos de acceso.
+3. **Seleccione el grupo de usuarios.** Al mantener la opción predeterminada, el sistema utiliza el [Grupo de colaboración por defecto](https://www.sa2web.com/docs/es/admin/settings#collaboration-group) configurado. Especifique otros grupos que requieren permisos de gestión de grupos de usuarios. Las cuentas colaborativas también reciben los permisos de recursos seleccionados, que se verifican antes de la distribución [Permisos de grupo](07-users-permissions.qmd) para evitar que se abran recursos adicionales no relacionados.
+4. **Establecer proyectos y caminos de acceso para la primera vez.** Después de seleccionar el proyecto, puede rellenar los caminos en la aplicación que comienzan con un solo paso `/`, como seleccionar la pestaña de archivos Informes y rellenar `/reports/monthly`. No rellene la dirección completa o la dirección que comience con el `//`. Utilice las entradas del proyecto cuando deje un camino vacío. La primera visita al proyecto debe ser el contenido de la colaboración actual.
+5. **Envíe y copie los enlaces.** Seleccione "Habilitar la contraseña de acceso" y "Abrir chat" a petición. Después de habilitar la contraseña, el sistema mostrará la contraseña generada al enviarla.
+
+Se pueden crear múltiples enlaces con el mismo contenido, cada uno especificando diferentes proyectos y caminos de visitantes por primera vez. El ajuste del orden del proyecto no cambiará el proyecto seleccionado en primera visita.
+
+Después de iniciar sesión, si hay un menú personal disponible, el cooperador puede hacer clic en mi enlace y copiar su propia dirección de acceso. Cuando necesite volver a iniciar sesión en la misma cuenta, utilice un enlace personal para evitar distribuir su entrada personal como un superenlace multiusuario.
+
+## Gestionar los enlaces distribuidos
+
+| Requisitos | Funcionamiento y impacto |
+| --- | --- |
+| Suspende un enlace común | Haga clic en el enlace en la lista de enlaces para acceder al enlace y confirmar. El sistema desactiva el enlace mientras intenta cerrar la ventana de navegación para la cuenta de colaboración correspondiente. |
+| Suspendió todo el acceso al lote | El enlace está desactivado en el URLs de la Super Colaboración URL. Todos los enlaces subestran simultáneamente y la lista normal de enlaces muestra que el hiperenlace ha sido desactivado. Se restablece el acceso, se habilita el superenlace primero y se verifica el interruptor y la validez de cada subenlace. |
+| Aumente el número | Edita el superenlace y cambia el "número" a un nuevo total. Por ejemplo, de 10 a 15 se añaden 5 nombres nuevos. El número no puede reducirse. |
+| Cambia o elimina la contraseña | Haga clic en la línea de enlace apropiada para restablecer la contraseña y guardar la nueva contraseña, o haga clic en el filtro de contraseña para eliminar el filtro de la contraseña e confirmar que la verificación de contraseña se puede eliminar. |
+
+Si la solicitud del sistema todavía tiene una ventana que no se confirma que está cerrada, el enlace está desactivado. Visite la lista de ventanas para comprobar la ventana correspondiente para confirmar que la sesión en uso ha sido cerrada.
+
+## Permisos de chat para compañeros de trabajo
+
+Al crear enlaces ordinarios o supercolaborativos, puede seleccionar "Abrir chat" y decidir si permite a los usuarios buscar. Cuando un visitante necesita ser recibido por una persona designada, se puede establecer un mensaje de bienvenida en el chat privado en el formulario de enlace. Para los pasos específicos, véase el [Configuración de chat de enlace colaborativo](https://www.sa2web.com/docs/es/chat/admin#guests). Antes de invitar a los visitantes a unirse al grupo existente, consulte el número [Artículos adjuntos históricos e imágenes para visualizar a los nuevos miembros](https://www.sa2web.com/docs/es/chat/groups#history).
+
+## Verificación previa a la distribución
+
+Puede ser proporcionado solo por invitación [Instrucciones de uso del visitante](https://www.sa2web.com/docs/es/user/collaboration).
+
+- El nombre de dominio y el certificado utilizados por los enlaces pueden ser abiertos por visitantes externos.
+- Verifique la clasificación de la cuenta SaaS, el espacio de trabajo y la identidad de acceso interno al sitio web para confirmar que los visitantes solo verán lo que se espera.
+- El número de enlaces, las reservas y el rango de uso están en línea con los requisitos de la empresa.
+- Utilice el dispositivo de prueba para abrir el enlace para confirmar que el salto, el inicio de sesión y la carga del navegador son normales.
+
+## Verifique el resultado
+
+- Abre enlaces ordinarios o de supercolaboraciones, verifique el acceso por primera vez a proyectos y caminos.
+- Actualizar la página de inicio del usuario para comprobar si los elementos disponibles en el mismo contenido están clasificados como se espera. Ingrese el proyecto y verifique el entorno de inicio de sesión.
+- La función de replicación de enlaces genera direcciones de acceso bajo el nombre de dominio actual.
+- Los enlaces desactivados o vencidos deben ser denegados de acceso. Después de que se usen los nombres de los super enlaces, los nuevos visitantes ya no pueden recibir cuentas.
+
+## Preguntas frecuentes
+
+**¿Por qué la página de inicio de un usuario no tiene un proyecto?**
+
+En primer lugar, confirme que el enlace de colaboración está activado, que el servicio ha comenzado y que no ha expirado. El espacio de trabajo debe estar habilitado y el navegador está atado. El sitio web interno también verifica si la cuenta de identidad del visitante está activada y [Grupo de usuarios](07-users-permissions.qmd) si el acceso al sitio está todavía disponible.
+
+**¿Por qué no hay ningún navegador disponible en el enlace regular?**
+
+Si todos los proyectos son espacios de trabajo o sistemas internos, no se requiere ningún navegador en el enlace. Si hay varios proyectos SaaS, compruebe si las cuentas de la categoría de cuentas correspondiente se vinculan a una instancia común de navegador. En ausencia de un ejemplo común, el formulario no mostrará opciones de navegador.
+
+**¿Por qué se abre Workspace y no SaaS?**
+
+Ambos pueden usar diferentes instancias de navegador. Ve a la página de Webmaster del sitio web SaaS y encuentra las cuentas en la categoría de cuentas correspondiente y compruebe si las instancias vinculadas están disponibles. Haga clic en el botón de edición cuando necesite cambiar, seleccione el navegador y envíe. El interruptor no migrará la sesión de inicio de sesión a la instancia original y, si es necesario, volverá a registrarse en la nueva instancia.
+
+Después de recibir la invitación, verifique el remitente y el nombre de dominio. El enlace puede representar su identidad de acceso directamente, por favor manténgalo separado.
+
+## Primera visita
+
+1. Abre el enlace completo en el navegador de inicio. `/url/` El camino comienza correspondiente a una cuenta de colaboración, `/urls/` y el camino comienza para que varias personas accedan al nombre.
+2. Si la página solicita acceso a una contraseña, utilice la contraseña proporcionada por el invitante como alternativa. El código para el sitio web de la empresa objetivo no se requiere aquí.
+3. Compruebe la primera vez que abre un proyecto y el camino haciendo clic en la página de solicitud. Si vuelve a la página de inicio, encuentra el proyecto en la carpeta del Sistema de Colaboración y haz clic en él. Cuando hay varios proyectos disponibles, seleccione otros proyectos asignados de la lista de devoluciones.
+4. Por ejemplo, en el menú, haga clic en el enlace para copiar y guardar correctamente. La próxima vez que uses un enlace personal a tu cuenta. No envíe enlaces personales a otros visitantes.
+
+## Cuando no sea accesible
+
+| Síndrome | Por favor, invita a la gente a comprobar |
+| --- | --- |
+| Superenlace sin nombres disponibles | Número asignado y si se necesitan números adicionales |
+| Anteriormente disponible, ahora se ha solicitado que falle | Duración del servicio, enlaces personales y interruptores de acceso a superenlaces superiores |
+| Mostrar la página incorrecta después de iniciar sesión | Primera visita al proyecto, al camino en la aplicación y a la cuenta de negocio objetivo |
+| Abre un proyecto y falle otro | De acuerdo con el estado del espacio de trabajo, la autorización interna del sitio web o el estado de inicio de sesión de SaaS |
+
+Cuando solicite ayuda, proporcione el nombre del proyecto, las indicaciones y el momento equivocados, y oculte la identidad personal en el enlace. El administrador podrá inspeccionar el sitio caso por caso de conformidad con el artículo [Instrucciones de mantenimiento del enlace colaborativo](https://www.sa2web.com/docs/es/admin/collaboration#link-access).

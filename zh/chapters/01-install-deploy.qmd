@@ -1,360 +1,392 @@
-# 安装与部署
+# 部署 Sa2web 与注册许可证
 
-## 目标
+第一次安装的终点是用 `system` 登录管理后台，并在「操作 → 关于」看到已注册的许可证。做到这里就能去第 2 章创建浏览器。请先选一条路线。
 
-在 Linux x86_64 服务器准备 Docker / Docker Compose，下载 Sa2web 安装包，完成首次安装，并做完最小可用配置：注册许可证、添加机器、添加浏览器、授权分组，最后用普通用户前端打开云浏览器。
-
-Sa2web 官方基础要求：CPU 1 核及以上、内存建议 4 GB 及以上（最低 2 GB）、Linux x86_64，并能执行 Docker 命令。
-
-本文使用 **Ubuntu 24.04 LTS x86_64** 作为示例。
-
-## 准备 Ubuntu 服务器
-
-建议至少准备：
-
-| 项目 | 建议 |
+| 当前情况 | 本章怎么读 |
 |---|---|
-| 操作系统 | Ubuntu 24.04 LTS x86_64 |
-| CPU | 2 核以上更适合测试和实际使用 |
-| 内存 | 4 GB 或以上 |
-| 权限 | root 或 sudo |
-| 网络 | 服务器能访问 Docker 镜像源，客户端能访问服务器 |
-| 域名 | 公网部署建议准备已解析到服务器公网 IP 的域名 |
+| 第一次在内网试用 | 检查本机条件，选内网方式安装主程序，验证服务并注册 |
+| 有公网域名 | 先确认 DNS 和入口端口，再选自动证书方式 |
+| 已经可以登录后台 | 先核对许可证。需要升级时，先做[备份与恢复演练](23-operations.qmd)，再看本章末尾 |
+| 只拿到了员工账号 | 直接登录管理员给出的用户门户。参阅[第 3 章的用户验收](03-saas-browser.qmd)，无需安装服务 |
 
-安装前先确认服务器地址：
+## 选定主机和组件
 
-| 地址 | 用途 | 示例 |
-|---|---|---|
-| 内网 IP | Sa2web 服务和 keeper / browser 之间通信 | `192.168.1.111` |
-| 公网 IP | 外部用户访问入口 | `203.0.113.10` |
-| 域名 | 生产环境 HTTPS 证书和访问地址 | `browser.example.com` |
+下面的三项可以分开部署。先按第一行完成浏览器访问，等需要模型时再回来看后两行。
+
+| 组件 | 作用 | 什么时候安装 |
+| --- | --- | --- |
+| SA2WEB | 浏览器系统、用户门户和管理后台 | 部署产品时安装 |
+| AI Infra | AI 网关、文件解析和向量数据库 | 使用 AI 智能体、翻译、OCR、知识库等功能时安装 |
+| Model Runner | 在自己的机器上运行模型 | 需要本地推理时安装。使用云端模型或已有推理服务时可跳过 |
+
+先确定哪些组件放在服务器，哪些放在本地。如果要让公网用户访问本地部署，或让服务器调用本地 AI 网关，请看[三种部署拓扑](https://www.sa2web.com/docs/zh/install/topologies)。
+
+### 硬件与网络
+
+- **SA2WEB**。CPU 至少 1 核，内存最低 2 GB，建议 4 GB 及以上。这是主程序的起步配置。与 AI Infra 或模型同机运行时，按浏览器并发、知识库规模和模型需求另外预留资源。上线前按[容量评估](https://www.sa2web.com/docs/zh/operations/capacity)测量实际高峰负载。
+- **Model Runner**。准备足够的磁盘空间存放引擎和模型权重，按模型大小预留内存或显存。如果使用 GPU，先检查目标系统和对应推理引擎能否访问该 GPU。
+- **联网和域名**。安装机需要访问官网和镜像仓库。使用公网 HTTPS 时，准备域名并指向公网入口。走 frp 时，域名指向运行 `frps` 的服务器。
+
+## 检查自己的操作系统
+
+以下三个小节任选其一。Windows 用户先进入 WSL2 的 Ubuntu 终端。后文的 Shell 命令均在部署主机上执行。
+
+### Linux
+
+支持 amd64（x86_64）和 arm64（aarch64）。准备 Docker Engine、Docker Compose v2、`curl` 和 `openssl`。SA2WEB 的一键脚本可在 Ubuntu/Debian 上补齐缺失的依赖，此时需要 root 或 sudo 权限。部署 AI Infra 前请先确认 Docker 已启动，且当前用户可以访问 Docker。
+
+```bash
+uname -m
+docker info
+docker compose version
+```
+
+手动安装、权限检查和容器验证见[Docker 安装附录](https://www.sa2web.com/docs/zh/appendix/docker)。也可按系统发行版查阅[Docker Engine 安装文档](https://docs.docker.com/engine/install/)。
+
+### macOS
+
+支持 Intel Mac 和 Apple 芯片。先安装并启动 Docker Desktop，确认 `docker compose version` 为 **2.24.4 或以上**，然后在 macOS 终端以普通用户执行安装命令。SA2WEB 会安装 macOS 专用的 Compose 配置。
+
+Model Runner 在 macOS 宿主机运行。Apple 芯片如需使用 MLX，按 Model Runner 的安装输出确认引擎和模型兼容性。[Docker Desktop for Mac 安装文档](https://docs.docker.com/desktop/setup/install/mac-install/)
+
+### Windows WSL2
+
+在 Windows PowerShell 中安装 Ubuntu，按提示重启后检查发行版版本。已有 Ubuntu 时可直接执行检查命令。
+
+```powershell
+wsl --install -d Ubuntu
+wsl --list --verbose
+```
+
+确认 Ubuntu 的 `VERSION` 为 `2`，然后打开 Ubuntu 终端。按 [Linux 步骤](https://www.sa2web.com/docs/zh/install/prerequisites#linux)在 Ubuntu 内启动 Docker Engine，随后在同一个 Ubuntu 终端执行安装命令。安装目录和绑定挂载优先放在 WSL 的 Linux 文件系统，例如 `/opt/sa` 或 `~/sa2web-ai`。[微软 WSL 安装说明](https://learn.microsoft.com/zh-cn/windows/wsl/install)
+
+如果方案用到了 frp，可以把 `frpc` 也运行在 Ubuntu 内，让它直接连接 Ubuntu 中的服务。Windows 本机、局域网设备、容器的访问路径各不相同。访问不通时请确认使用的是 WSL 的 NAT 或 mirrored 模式，并检查 Windows 和 Hyper-V 防火墙。[微软 WSL 网络说明](https://learn.microsoft.com/zh-cn/windows/wsl/networking)
+
+如需在 Windows 原生运行 Model Runner，可从[官网下载页](https://www.sa2web.com/download)下载架构匹配的 Windows ZIP，解压后运行 `Setup-Runner.cmd`。在 WSL2 中运行时，使用 Linux 一键安装命令或 Linux 安装包。
+
+## 安装主程序
+
+执行前记下准备给用户的访问地址和安装目录。以下命令中出现的域名和 IP 都是示例。多机部署时，`127.0.0.1` 只指当前网络环境，容器和宿主机未必共用网络。
+
+### 选择访问地址和证书
+
+下面三种安装方式任选其一。第一次试用且没有公网域名时，可直接使用内网方式。已有部署请先看[升级与备份](https://www.sa2web.com/docs/zh/install/deploy#升级与备份)。
+
+**公网域名**。先设置 DNS，使 `app.example.com` 指向公网入口，并让 TCP 80 和 443 到达运行 SA2WEB Caddy 的机器。若入口是 frp 服务器，先按[方案二](https://www.sa2web.com/docs/zh/install/topologies#local-stack)建立端口转发。
+
+```bash
+curl -fsSL https://www.sa2web.com/setup.sh | sh -s -- --domain app.example.com --tls auto --lang zh_CN
+```
+
+**内网或本机试用**。省略域名会自动识别主机 IP。也可以指定内网域名，并通过内网 DNS 或客户端 hosts 指向部署主机。
+
+```bash
+curl -fsSL https://www.sa2web.com/setup.sh | sh -s -- --tls internal --lang zh_CN
+```
+
+**固定内网域名**。例如内网 DNS 已将 `sa.intra.example` 解析到部署主机，希望所有设备都使用同一个地址访问，可执行以下命令。
+
+```bash
+curl -fsSL https://www.sa2web.com/setup.sh | sh -s -- --domain sa.intra.example --tls internal --lang zh_CN
+```
+
+内部证书需要客户端信任 Caddy 的根证书。参考[内网证书安装](https://www.sa2web.com/docs/zh/appendix/internalcert)。
+
+需要自定义端口或证书时，从[官网下载页](https://www.sa2web.com/download)获取发行包，解压后运行 `bash install.sh --advanced`。使用自备证书时，按安装提示将证书和私钥分别命名为 `cert.crt` 和 `cert.key`，放入安装目录的 `volumes/ssl/`，再重启 Caddy 服务。
+
+### 安装时网络超时，怎样配置代理
+
+如果安装顺利，请直接跳到“确认安装结果”。如果安装中断，先找日志中**最早失败的下载地址**。例如，安装界面已经显示正在拉取镜像，随后出现 `TLS handshake timeout`，说明脚本已经下载成功。此时要检查 Docker 访问镜像仓库的线路。
+
+| 日志中的线索 | 先检查什么 |
+|---|---|
+| 下载 `setup.sh` 时提示 `Could not resolve host` | 核对域名和安装主机的 DNS 配置 |
+| 连接官网超时，尚未出现安装提示 | 确认主机能否直接访问官网。需要代理时按下面的“下载安装脚本”操作 |
+| 拉取镜像时提示 `i/o timeout` 或 `TLS handshake timeout` | 检查 Docker 服务所在主机的 DNS 和网络出口。需要代理时按 Docker 的运行方式选一项配置 |
+| 镜像仓库返回 `unauthorized` | 核对仓库地址、登录凭据和镜像拉取权限 |
+
+下面用 `http://127.0.0.1:7890` 演示。请换成实际的代理地址。只有当发起请求的程序能在自己的本机地址访问代理时，才可照用 `127.0.0.1`。例如，代理运行在 Windows 上，而 Docker Engine 运行在 WSL2 中，两边的本机地址未必相通。
+
+#### 下载安装脚本时使用代理
+
+如果必须通过代理访问官网，先在空目录中下载脚本，再查看帮助。这样可以在开始安装前确认脚本是否已成功下载。
+
+```bash
+curl --proxy http://127.0.0.1:7890 -fsSL https://www.sa2web.com/setup.sh -o setup.sh &&
+  sh setup.sh --help
+```
+
+看到安装参数后，按前面选定的访问方式执行脚本。例如，内网试用可执行以下命令。公网部署请换成前面选定的域名和 TLS 参数。
+
+```bash
+sh setup.sh --tls internal --lang zh_CN
+```
+
+这里的 `--proxy` 只对这一次 `curl` 下载生效。后续拉取容器镜像由 Docker 服务负责。若失败地址指向镜像仓库，请根据实际运行 Docker 的位置选择下面一种方法。
+
+#### Linux 或 WSL2 中独立运行的 Docker Engine
+
+以下步骤适用于由 systemd 管理的系统级 Docker Engine。若在 WSL2 终端使用 Windows 上的 Docker Desktop，请直接看下一小节。
+
+编辑 `/etc/docker/daemon.json`。文件不存在时可按下例创建。已有配置时请先备份，把 `proxies` 合并到最外层，保留其他设置。如果已有同名字段，只修改其中需要变更的值。
+
+```json
+{
+  "proxies": {
+    "http-proxy": "http://127.0.0.1:7890",
+    "https-proxy": "http://127.0.0.1:7890",
+    "no-proxy": "localhost,127.0.0.1,::1"
+  }
+}
+```
+
+示例使用 HTTP 代理转发 HTTPS 请求，因此两个代理地址都以 `http://` 开头。若内网镜像仓库需要直连，将其域名追加到 `no-proxy`，用逗号分隔。
 
 ::: {.callout-warning}
-Sa2web 官方当前服务器部署要求为 Linux x86_64。Windows、macOS、ARM64 不属于当前正式部署环境。
+重启 Docker 可能中断这台主机上的其他容器。请先安排维护时间，再执行以下命令。只有配置校验通过才会重启服务。
 :::
+
+```bash
+sudo dockerd --validate --config-file=/etc/docker/daemon.json &&
+  sudo systemctl restart docker
+```
+
+如果校验提示不支持代理字段，请恢复原配置，改用 [Docker 官方文档中的 systemd 环境变量方式](https://docs.docker.com/engine/daemon/proxy/)。若仅为临时安装启用代理，取消时也要校验配置并在合适的时间重启 Docker。
+
+#### macOS 或 Windows 上的 Docker Desktop
+
+打开 **Settings**，搜索 **Proxies**。在 **Docker Desktop proxy** 中选择系统代理，或选择手动配置并填写 HTTP 和 HTTPS 代理地址，然后应用设置。Docker Desktop 会忽略 `daemon.json` 中的代理设置。界面说明见 [Docker Desktop 代理设置](https://docs.docker.com/desktop/settings-and-maintenance/settings/#proxies)。
+
+#### 验证镜像下载并继续安装
+
+从报错日志中复制拉取失败的完整镜像名，包括仓库地址和版本标签。将下面的示例镜像名整体替换后，在原安装环境中重试。
+
+```bash
+docker pull registry.example.com/project/image:tag
+```
+
+看到镜像下载成功或已是最新版本后，用原安装用户、安装目录、域名及 TLS 参数重新执行安装命令。若仍然超时，先确认 Docker 服务所在主机能访问代理的地址和端口。安装完成后按下一节检查容器和登录页。
+
+参考 [Sa2web 官方安装文档中的 Docker 代理配置](https://www.sa2web.com/docs/zh/install/deploy#镜像拉取失败时配置-docker-daemon-代理)。
+
+### 确认安装结果
+
+首次安装会显示软件使用协议，按提示确认。当前安装脚本可用 `y` 同意、`n` 取消，直接按 Enter 会重新询问。无人值守时，在阅读协议后可显式传入 `--accept-license`。
+
+| 项目 | 安装后的默认位置 |
+| --- | --- |
+| 部署目录 | Linux 和 WSL2 为 `/opt/sa`，macOS 为 `~/sa` |
+| 管理后台 | `https://你的域名/admin/login` |
+| 初始管理员 | `system`，密码由一键安装脚本生成 |
+| 地址、账号和密码 | 用安装时的用户查看 `~/.sa/credentials.txt` |
+
+在部署主机上进入实际安装目录。以下示例使用 Linux 或 WSL2 默认路径，macOS 请将第一行改为 `cd ~/sa`。
+
+```bash
+cd /opt/sa
+docker compose config --quiet && echo "Compose OK"
+docker compose config --services
+docker compose ps -a
+```
+
+![校验 SA2WEB Compose 配置并列出当前部署定义的服务](/images/v2/deploy-compose-en.png)
+
+图中的 `Compose OK` 表示配置可以解析。`config --services` 列出配置中定义的服务。请继续查看 `ps -a` 的实际运行状态，重点检查以下几项。
+
+| 服务 | 检查方法 |
+| --- | --- |
+| `sa-caddy` | 从用户所在网络访问管理后台。若连接超时，检查域名解析、端口映射和入口防火墙。 |
+| `sa-app`、`sa-db` | 确认能打开登录页并登录。若入口返回 502，先检查应用是否启动完成及数据库连接日志。 |
+| `sa-keeper` | 注册许可证后，在机器列表添加机器，确认能读取内置浏览器版本。 |
+
+若容器反复重启或已退出，可以先查看对应服务的日志。向他人提供日志前请移除密码、令牌和激活凭据。
+
+```bash
+docker compose logs --tail 100 sa-caddy sa-app
+docker compose logs --tail 100 sa-keeper
+```
+
+### 获取并注册许可证
+
+安装时确认软件使用协议后，还需要在后台注册产品许可证。用原安装用户在自己的终端执行 `cat ~/.sa/credentials.txt` 查看一键安装生成的登录信息。请勿将包含密码的终端截图发给其他人。
+
+1. 登录 [SA2WEB 官网](https://www.sa2web.com/)，进入「我的订单」。使用免费版可点击「获取免费版」，已购买的用户找到对应订单即可。
+2. 复制该订单的许可证 code，点击「查看激活凭据」并复制以 `v3.` 开头的完整内容。
+3. 用 `system` 登录管理后台，打开「操作」→「注册许可证」。将许可证 code 填入「注册码」，将激活凭据填入「注册证书」。这里无需上传域名的 HTTPS 证书。提交后在「操作」→「关于」核对授权信息。
+
+在英文后台打开 **Actions → Register License**。下图中，上方填写注册码，下方粘贴同一订单的激活凭据。
+
+![英文注册许可证窗口中的注册码和注册证书输入框](/images/v2/license-register-en.png)
+
+获取凭据和处理注册失败的方法见[许可证获取与添加](https://www.sa2web.com/docs/zh/appendix/license)。
 
 ::: {.callout-tip}
-如果只在局域网测试，公网 IP 和域名都可以暂时填写内网 IP。此时访问地址类似 `https://192.168.1.105/`，浏览器地址栏会提示证书不安全，可以参考 @sec-safe-cert 来解决这个问题。
+**首轮练习到这里就可以停下。**
+
+关闭管理页，用刚才记录的地址重新登录。核对「关于」中的授权信息，记下实际 Keeper 地址和端口（新部署默认 `6061`）。带上这些信息进入[第 2 章](02-cloud-browser.qmd)。如果能打开页面但浏览器仍提示证书错误，先核验并安装[内网根证书](https://www.sa2web.com/docs/zh/appendix/internalcert)。
 :::
 
-## 安装 Docker 与 Docker Compose
+## 选读：检查参数与自定义目录
 
-Docker 官方当前推荐通过 apt repository 安装 Docker Engine。
+以下命令供安装前选用。已完成安装的读者无需再运行一遍。
 
-```bash
-sudo apt update
-sudo apt install -y ca-certificates curl
-sudo install -m 0755 -d /etc/apt/keyrings
-
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
-  -o /etc/apt/keyrings/docker.asc
-sudo chmod a+r /etc/apt/keyrings/docker.asc
-```
-
-添加仓库：
+如果希望先查看参数，可将官网脚本保存到一个空目录，在该目录运行以下命令。第二条命令只显示帮助。
 
 ```bash
-sudo tee /etc/apt/sources.list.d/docker.sources >/dev/null <<EOF2
-Types: deb
-URIs: https://download.docker.com/linux/ubuntu
-Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
-Components: stable
-Architectures: $(dpkg --print-architecture)
-Signed-By: /etc/apt/keyrings/docker.asc
-EOF2
-
-sudo apt update
+curl -fsSL https://www.sa2web.com/setup.sh -o setup.sh
+sh setup.sh --help
 ```
 
-安装：
+![英文安装脚本帮助，显示域名、语言、TLS 和版本等可选参数](/images/v2/deploy-help-en.png)
+
+| 参数 | 使用说明 |
+| --- | --- |
+| `--domain` | 只填域名或 IP，不带 `https://`、端口或路径。多网卡主机建议明确指定客户端能访问的地址。 |
+| `--tls` | 公网域名申请自动证书用 `auto`，内网 IP 或内部域名用 `internal`。 |
+| `--lang` | 中文提示使用 `zh_CN`，英文使用 `en_US`。 |
+| `--version` | 指定发行包版本。已有部署还需检查安装目录中 `.env` 的 `APP_VERSION`。 |
+| `--no-bootstrap` | 已备好系统依赖时可跳过依赖安装。安装包和容器镜像仍可能需要联网下载。 |
+
+如需自定义目录，在管道右侧为安装脚本指定 `SA_INSTALL_PATH`。例如将内网试用环境安装到 `/srv/sa`，后续升级也应使用该路径。
 
 ```bash
-sudo apt install -y \
-  docker-ce docker-ce-cli containerd.io \
-  docker-buildx-plugin docker-compose-plugin
+curl -fsSL https://www.sa2web.com/setup.sh | SA_INSTALL_PATH=/srv/sa sh -s -- --tls internal --lang zh_CN
 ```
 
-验证：
+## 按需安装 AI Infra
+
+运行 AI 智能体、翻译、OCR 或知识库等功能时，在指定主机部署 AI Infra。它独立运行 AI 网关、文件解析器和 Qdrant。
 
 ```bash
-docker --version
-docker compose version
-sudo docker ps
+curl -fsSL https://www.sa2web.com/ai-infra/setup.sh | sh -s -- --lang zh_CN
 ```
 
-非 root 用户可使用以下命令添加当前用户到 `docker` 组：
+1. 首次安装按提示阅读、同意 AI Infra 软件使用协议。默认目录为 `~/sa2web-ai`。可用 `--install-dir /absolute/path` 指定目录。
+2. 安装后在该目录执行 `docker compose ps`，并在部署主机执行 `curl -fsS http://127.0.0.1:6062/ready` 检查默认端口的就绪状态。在部署主机或受信任的管理网络打开 `http://<AI 主机>:6062/admin/`，用安装目录 `.env` 中的 `AI_ADMIN_PASSWORD` 登录。
+3. 在 AI 控制台添加已有的模型服务，或继续安装下方的 Model Runner。按[AI 基础平台部署与管理](https://www.sa2web.com/docs/zh/ai/platform)配置模型，并在 **应用授权** 中创建应用，保存应用 API 密钥。
+4. 在 SA2WEB 的 **AI管理 → AI网关配置** 填写后端实际可达的地址（以 `/v1` 结尾）和应用 API 密钥，启用 AI 服务并点击 **测试已保存连接**。三种方案的地址示例见[部署拓扑](https://www.sa2web.com/docs/zh/install/topologies)。按[AI 网关与用户授权](20-agent.qmd)为用户组开通需要的能力。
+
+### 检查网关和应用连接
+
+在 AI Infra 所在主机上执行以下命令。自定义目录、监听地址或端口时请相应替换。
 
 ```bash
-sudo usermod -aG docker $USER
+cd ~/sa2web-ai
+docker compose config --services
+docker compose ps -a
+curl -fsS http://127.0.0.1:6062/ready
 ```
 
-执行后重新登录终端，再运行：
+![AI Infra 的三个服务及网关就绪检查返回的 ready 状态](/images/v2/deploy-ai-en.png)
+
+返回 `"status":"ready"` 表示网关已就绪。接下来要从 SA2WEB 后台测试实际连接。以下三处使用的地址和凭据各不相同。
+
+| 使用位置 | 地址或入口 | 使用的凭据 |
+| --- | --- | --- |
+| 管理员登录 AI 控制台 | `http://<AI 主机>:6062/admin/` | AI Infra 的 `AI_ADMIN_PASSWORD` |
+| SA2WEB 后端调用网关 | 例如 `https://ai.example.com/v1` | AI 控制台「应用授权」中生成的应用 API 密钥 |
+| AI 网关管理本地模型主机 | 安装时显示的 Runner URL | Runner 的 `config/runner.json` 中的 `token` |
+
+![SA2WEB 后台填写 AI 网关地址和应用密钥后测试已保存连接](/images/v2/setup-connect-en.png)
+
+修改网关地址或应用密钥后先保存，再点击「测试已保存连接」。若本机就绪检查通过，但后台连接失败，请从 SA2WEB 后端所在的网络核对网关地址、端口和 `/v1` 路径。连接通过后，再用已授权用户发起一次实际请求，确认模型服务也能正常响应。
+
+若网关只需要同一台 Linux 或 WSL2 主机上的 SA2WEB 或 frpc 访问，可在 AI Infra 的 `.env` 中设置 `AI_BIND_ADDRESS=127.0.0.1`，再运行 `bash deploy.sh --lang zh_CN` 应用配置。macOS 下要从 Docker 容器访问宿主机服务，按[同机连接地址](https://www.sa2web.com/docs/zh/install/topologies#addresses)检查实际可达性和防火墙。
+
+## 可选安装 Model Runner
+
+需要在自己的主机上运行模型时，在该主机的 Linux、macOS 或 WSL2 终端中执行：
 
 ```bash
-docker ps
+curl -fsSL https://www.sa2web.com/model-runner/setup.sh | sh -s --
 ```
 
-如果你的部署环境在中国境内，可以使用中国地区的镜像源加速 Docker 镜像下载和安装。
+默认安装到执行命令所在目录下的 `sa2web-model-runner/`。首次安装按提示确认。安装器会准备适用的引擎，模型权重需要另外下载或导入。安装结束后记录输出中的 `Runner URL`，端口以实际配置为准。
+
+在 AI Infra 的 **模型运行管理 → 添加主机** 填入从网关容器可访问的 Runner URL，以及 Runner 的 `config/runner.json` 里的 `token`。随后下载或导入模型、启动运行实例并测试能力。若 Runner 与网关之间有防火墙，还需允许网关访问模型实例实际监听的端口。操作界面见[用 Runner 运行本地模型](https://www.sa2web.com/docs/zh/ai/platform#用-runner-运行本地模型)。
+
+![AI 控制台添加 Runner 主机时填写主机 ID、名称、地址和令牌](/images/v2/platform-runner-en.png)
+
+新建配置时，安装器默认从 `8092` 到 `8123` 选择可用端口。图中的 `8092` 仅为示例。若主机显示在线，但模型无法调用，请先确认模型实例已启动，再检查网关能否访问模型实例公布的推理地址。
+
+### 可选配置代理（Proxy）
+
+**下载安装脚本**时，如果主机需要通过代理访问官网，可给 `curl` 加上 `--proxy`。将示例地址换成安装主机能访问的代理地址。该参数只对这次脚本下载生效。
 
 ```bash
-# 1. 更新系统并安装依赖
-sudo apt update
-sudo apt install -y ca-certificates curl gnupg
-
-# 2. 创建 keyrings 目录
-sudo install -m 0755 -d /etc/apt/keyrings
-
-# 3. 下载 Docker GPG 公钥（使用阿里云镜像）
-curl -fsSL https://mirrors.aliyun.com/docker-ce/linux/ubuntu/gpg \
-  | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-
-sudo chmod a+r /etc/apt/keyrings/docker.gpg
-
-# 4. 添加 Docker CE 国内软件源
-echo \
-  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
-https://mirrors.aliyun.com/docker-ce/linux/ubuntu \
-$(. /etc/os-release && echo "$VERSION_CODENAME") stable" \
-  | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-
-# 5. 更新软件源
-sudo apt update
-
-# 6. 安装 Docker 和 Docker Compose
-sudo apt install -y \
-  docker-ce \
-  docker-ce-cli \
-  containerd.io \
-  docker-buildx-plugin \
-  docker-compose-plugin
-
-sudo usermod -aG docker $USER
-
-# 7. 验证安装
-docker --version
-docker compose version
+curl --proxy http://127.0.0.1:7890 -fsSL https://www.sa2web.com/model-runner/setup.sh | sh -s --
 ```
 
-## 下载 Sa2web 安装包
+**下载安装包和引擎**时，若也需要代理，请在管道右侧给安装脚本传入 `--proxy`。例如，两阶段都通过同一台 HTTP 代理下载时，用以下命令替代上面的安装命令。
 
-打开 Sa2web 官网：
-
-```text
-https://www.sa2web.com
+```bash
+curl --proxy http://127.0.0.1:7890 -fsSL https://www.sa2web.com/model-runner/setup.sh |   sh -s -- --proxy http://127.0.0.1:7890
 ```
 
-点击顶部 **Download** 菜单进入下载页，选择需要的版本，例如 团队版 或 企业版。
+安装器会将指定的代理写入 `config/download-sources.conf`。再次安装时如需明确关闭该代理，可以在管道右侧传入 `--proxy ""`。
 
-如果当前没有登录，下载前会进入账号创建或登录流程。如果还没有账号，则可以注册新账号：
+**下载模型**时，在 AI Infra 中单独为 Runner 设置代理。建议在首次下载模型前完成以下操作。
 
-1. 输入邮箱；
-2. 输入要使用的密码；
-3. 再次输入确认密码；
-4. 点击获取验证码；
-5. 到邮箱查看验证码并填入；
-6. 勾选同意协议；
-7. 点击创建账户。
+1. 进入 **模型运行管理**，选中已添加的 Runner 主机，打开 **下载设置 → 下载代理**。
+2. 填写 HTTP、HTTPS 或 SOCKS5 代理地址。以 Runner 本机的 HTTP 代理为例，可填 `http://127.0.0.1:7890`。请按实际协议、主机和端口填写。需要认证时，分别填写代理用户名和密码，避免把凭据写入地址。
+3. 点击 **保存代理**，确认页面显示「已启用下载代理」，再到模型目录测试下载源。要恢复直连，清空代理地址并保存。
 
-账号创建完成后，回到下载页再次点击对应版本，浏览器会下载安装包。
+如果页面提示当前版本只能通过配置文件设置代理，在 Runner 主机上编辑安装目录下的 `config/runner.json`。将下面的 `downloadProxy` 字段合并到 JSON 顶层，保留原有的 `token` 等字段，保存后重启 Runner。
 
-::: {.callout-note}
-安装包名称会随版本变化。后文使用 `browser_team_x.y.z.tar.gz` 或 `browser_full_x.y.z.tar.gz` 表示实际下载到的文件名。
+```json
+{
+  "downloadProxy": {
+    "url": "http://127.0.0.1:7890"
+  }
+}
+```
+
+需要认证时，在 `downloadProxy` 内添加 `username` 和 `password` 字段。如果页面提示 Runner 尚未上报下载代理能力，请先升级并重启 Runner。
+
+::: {.callout-tip}
+**代理生效范围**
+
+Runner 的模型文件下载和下载源测速共用该代理，代理连接失败时不会自动改为直连。下载器不会自动读取 `HTTP_PROXY`、`HTTPS_PROXY` 或 `ALL_PROXY`。AI 网关获取模型目录、模型服务的推理请求和 Ollama 拉取模型各自使用独立的网络配置。
 :::
 
-## 上传并解压安装包
+## 升级与备份
 
-把下载到本地电脑的安装包上传到服务器。可以用 `scp`，也可以使用服务器面板、堡垒机、SFTP 工具或云厂商控制台。
+操作前核对[数据目录与卷](https://www.sa2web.com/docs/zh/operations/storage)，完成[一致备份与恢复演练](23-operations.qmd)，提前确定[迁移和回滚步骤](23-operations.qmd)。
 
-示例：
+### 确认原安装目录和数据位置
 
-```bash
-scp browser_team_x.y.z.tar.gz root@192.168.1.105:/opt/
-```
-
-登录服务器后进入上传目录并解压：
+先记录当前版本、安装用户和部署目录。备份数据库时使用一致性快照或停止写入。以下命令用于核对备份范围，不会复制数据。未部署 AI Infra 时跳过第二行。
 
 ```bash
-ssh root@192.168.1.105
-
-cd /opt
-tar -xzf browser_team_x.y.z.tar.gz
-cd browser_team_x.y.z
+cd /opt/sa && ls -d .env docker-compose.yml volumes data apply.sh
+cd ~/sa2web-ai && docker compose config --volumes
 ```
 
-如果下载的是 Full 版本，把文件名和目录名替换为实际名称即可：
+![查看 SA2WEB 安装目录中的配置和数据目录以及 AI Infra 命名卷](/images/v2/deploy-backup-en.png)
 
-```bash
-tar -xzf browser_full_x.y.z.tar.gz
-cd browser_full_x.y.z
-```
+若自定义了 `DATA_PATH`，请备份它实际指向的目录。图中的 AI 卷名来自 Compose 配置，备份时还要核对当前项目对应的实际 Docker 卷。备份包含密码和密钥，请限制访问并确认可以恢复。
 
-## 运行安装脚本
+### 分组件升级
 
-进入解压目录后运行安装文件：
-
-```bash
-# 运行安装脚本
-chmod +x install.sh
-sh install.sh
-```
-
-安装脚本会逐项询问部署参数，见图1。建议提前把下面这张表填好，安装时照着输入。
-
-| 提示项 | 填写建议 |
-|---|---|
-| 安装目录 | 建议使用默认值；如需自定义，填写一个专门目录，注：当前用户在安装目录需要有足够权限。或者该用户要有sudo权限 |
-| 服务器内网 IP | 填写服务器内网地址，例如 `192.168.1.105` |
-| 服务器公网 IP | 公网部署填写公网 IP；局域网部署填写同一个内网 IP |
-| 域名 | 有域名填域名；没有域名可填公网 IP 或内网 IP |
-| 系统名称 | 浏览器页面显示的系统名称，例如 `Sa2web Demo` |
-| `system` 用户密码 | 建议设置强密码；直接按 Enter 会使用默认密码 `abc123456` |
-| 证书生成选项 | 公网域名自动申请证书选 `1`；自签名证书选 `2`；使用自有证书选 `3` |
-
-
-证书选项可以按实际场景选择：
-
-| 选项 | 适用场景 |
-|---|---|
-| `1` | 服务器部署在公网，并且域名已经解析到当前服务器，需要自动获取免费 HTTPS 证书 |
-| `2` | 局域网测试、没有域名，或暂时使用 IP 地址访问 |
-| `3` | 企业已有证书，需要使用自己的证书文件 |
-
-::: {.callout-note}
-当选择`2` 局域网部署时，如果不想浏览器地址栏提示不安全，请参考 @sec-free-cert 和 @sec-safe-cert 。
-:::
-
-后续如果脚本继续提示不确定的高级项，首次测试可以直接按 Enter 使用默认值。脚本会加载离线镜像、生成 `docker-compose.yml`、写入配置并启动容器。
+| 组件 | 升级前备份 | 升级方法 |
+| --- | --- | --- |
+| SA2WEB | 安装目录的 `.env`、`volumes/`、`data/`、需要保留的日志、原用户的 `~/.sa/` 和数据库。macOS 还要备份 Docker 命名卷 | 用原安装用户重新执行安装命令。用过 `SA_INSTALL_PATH` 的部署继续指定同一目录。按发布说明检查 `.env` 中的 `APP_VERSION`，需要更换应用镜像版本时修改该值并运行 `bash apply.sh` |
+| AI Infra | `.env` 和原 `AI_MASTER_KEY`、网关数据卷、Qdrant 数据卷 | 对原目录再次执行一键命令。可用 `--version <版本>` 指定要部署的发行包和镜像标签 |
+| Model Runner | 安装目录下的 `config/`、`data/`、`models/`、`engines/` | 在原安装目录运行 `sh stop.sh`，再从原父目录执行一键命令，或用 `--install-dir` 明确指定原目录 |
 
 ::: {.callout-warning}
-不要在生产环境长期使用默认密码 `abc123456`。即使安装时为了快速验证按了 Enter，首次登录后也应立即修改 `system` 密码，并创建备用管理员。
+**从旧版本升级前检查文件挂载**
+
+部分旧版本的智能体文件、聊天附件、收藏媒体和 DLP 文件可能仍在 `sa-app` 容器内。重建容器前，核对 `/var/sa/agent-files`、`/var/sa/chat/attachments`、`/var/sa/media/favorites` 和 `/var/sa/dlp/files` 是否已有持久化挂载。如有未挂载的历史文件，先停止写入并将文件复制到备份位置，再迁移到新版本对应的数据目录。
 :::
 
+### 应用配置并复查
 
-
-如果是公网部署时，还应该在网络设置里开放以下端口号:
-
-| 端口 | 使用场景 |
-|---|---|
-|443(tcp),80(tcp)|http(s)访问默认端口|
-|3478(tcp,udp)|webrtc通信需要用的端口,根据需要，还可以开通其它UDP端口49160-49200|
-
-## 第一次访问 Sa2web
-
-安装完成后，用浏览器打开部署地址：
-
-```text
-https://<APP_DOMAIN>/
-```
-
-示例：
-
-```text
-https://192.168.1.105/
-https://browser.example.com/
-```
-
-管理平台登录地址通常为：
-
-```text
-https://<APP_DOMAIN>/admin/login
-```
-
-使用安装时配置的 `system` 用户和密码登录。验证码按页面提示输入, 如 @fig-admin-login 所示。
-
-![Sa2web 管理平台登录](/images/admin-login.png){#fig-admin-login}
-
-## 注册许可证
-
-登录管理平台后，先打开注册许可证对话框，如 @fig-register-license 所示。
-
-![Sa2web 注册许可证](/images/register-license.png){#fig-register-license}
-
-然后回到 Sa2web 官网：
-
-```text
-https://www.sa2web.com
-```
-
-点击 **My** 页面，在账号中心获取免费许可证。复制页面中的 `license` 和 `key`，填入管理平台的注册许可证对话框并保存,如 @fig-get-license 所示。
-
-![Sa2web 官网获取许可证](/images/get-license.png){#fig-get-license}
-
-::: {.callout-note}
-免费许可证通常适合学习、验证和小规模试用。部分高级能力即使在界面中可以勾选，也可能因为许可证类型不同而不生效。
-:::
-
-
-## 服务状态与日志
-
-查看容器状态：
+修改 SA2WEB 安装目录中的 `.env` 后，在该目录运行以下命令。请勿将 `.env` 作为 Shell 脚本执行。`apply.sh` 会同步配置、拉取镜像并启动服务，建议在维护时间执行。
 
 ```bash
-docker compose -f <安装目录>/docker-compose.yml ps
+bash apply.sh
+docker compose ps -a
 ```
 
-查看应用日志：
-
-```bash
-tail -n 200 <安装目录>/logs/app/app.log
-```
-
-或查看 Docker Compose 日志：
-
-```bash
-docker compose -f <安装目录>/docker-compose.yml logs --tail 200 --follow
-```
-
-## 用户端本地浏览器与SSL证书
-
-
-
-### Sa2web部署在公网，且有自己的域名  {#sec-free-cert}
-
-1、在域名服务商那里（如cloudflare）将域名dns记录指向部署Sa2web服务的IP地址;
-
-2、Sa2web所在服务器网络设置开放80和443端口;
-
-3、用户第一次访问`https://<域名>/`，Sa2web的caddy服务会自动向	Let's Encrypt 申请可信证书。用户端浏览器此时将不再提示证书不安全。
-
-### Sa2web部署在局域网，使用Caddy自签名证书 {#sec-safe-cert}
-
-1、首先获取证书，可以从`$INSTALL_PATH/data/caddy/pki/authorities/local/root.crt`，获取root.crt发送给用户安装证书，或者也可以让用户点击左下角弹出菜单，点击`我的设备`,然后点击`下载证书`，如  @fig-down-cert 所示。
-
-![Sa2web 下载根证书](/images/down-cert.png){#fig-down-cert}
-
-2、下载之后将证书安装在可信根证书里，如 @fig-install-root-cert 所示。
-
-![Sa2web 下载根证书](/images/install-root-cert.png){#fig-install-root-cert}
-
-3、安装证书之后，退出浏览器，然后重新打开浏览器访问，浏览器此时将不再提示证书不安全，如 @fig-safe-cert 所示。
-
-![Sa2web 安全证书](/images/safe-cert.png){#fig-safe-cert}
-
-
-
-常见检查点：
-
-| 问题 | 检查方向 |
-|---|---|
-| 页面打不开 | 确认服务器安全组、防火墙、域名解析、证书方式 |
-| 登录失败 | 确认 `system` 密码和验证码 |
-| 机器不在线 | 确认机器 IP、`7000` 端口和容器状态 |
-| 浏览器无法启动 | 查看 Docker Compose 日志和机器状态 |
-| 隔离网络不可用 | 确认浏览器代理配置，以及分组是否授权该隔离网络 |
-
-## 验收
-
-- [ ] Docker 正常；
-- [ ] `docker compose` 正常；
-- [ ] Sa2web 安装脚本执行完成；
-- [ ] 部署地址 `https://<APP_DOMAIN>/` 可访问；
-- [ ] `/admin/login` 可访问；
-- [ ] `system` 可登录管理平台；
-- [ ] 许可证已注册；
-- [ ] 默认密码已修改。
-
-参考文档：
-
-- https://www.sa2web.com/docs/zh/install/prerequisites
-- https://www.sa2web.com/docs/zh/install/deploy
-- https://docs.docker.com/engine/install/ubuntu/
+升级后重新检查管理后台、浏览器系统、AI 连接和实际模型调用。网站不能访问时，可进入对应安装目录用 `docker compose logs --tail 100` 查看日志，再按[部署验收](https://www.sa2web.com/docs/zh/install/topologies#verify)逐段核对。

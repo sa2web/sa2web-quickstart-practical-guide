@@ -1,35 +1,127 @@
-# Câu hỏi Thường gặp và Khắc phục Sự cố
+# Khắc phục sự cố
 
-## Admin Console Không Mở
+Lưu trữ thời gian truy cập, nhập cảnh, người dùng, trường hợp và hoạt động thành công cuối cùng. Khi thu thập nhật ký, xóa các liên kết đăng nhập, mã thông báo và dữ liệu kinh doanh trước khi làm việc.
+
+## Mục tiêu
+
+Cung cấp các lệnh bảo trì thường xuyên sau khi triển khai, phương pháp kiểm tra sức khỏe và đường kiểm tra vấn đề điển hình.
+
+## Lệnh thường xuyên
+
+Vào danh mục thực tế triển khai. Ví dụ sau đây là cho cài đặt mặc định của Linux và WSL2, và macOS sẽ thay đổi dòng đầu tiên thành `cd ~/sa || exit 1`:
 
 ```bash
-docker compose ps
-docker compose logs --tail 200
+cd /opt/sa || exit 1
+docker compose ps -a
+docker compose logs --tail 200 sa-app
 ```
 
-Kiểm tra domain, cổng 80/443, chứng chỉ và log ứng dụng.
+[Xem nhật ký liên tục, cập nhật cơ sở dữ liệu thành phố và duy trì ngừng hoạt động](https://www.sa2web.com/docs/vi/operations/maintenance) · [Danh mục dữ liệu](https://www.sa2web.com/docs/vi/operations/storage) · [Khôi phục bản sao](23-operations.qmd)
 
-## User Không Thấy Trang SaaS
+## Kiểm tra sức khỏe
 
-Kiểm tra theo thứ tự: trạng thái trang -> nhóm user -> cấp quyền trang SaaS -> loại tài khoản.
+| Kiểm tra đối tượng | Lệnh hoặc nhập | Kết quả bình thường |
+| --- | --- | --- |
+| Trạng thái container | `docker compose ps` | Các dịch vụ quan trọng là run/up |
+| Ứng dụng sức khỏe | `https://<APP_DOMAIN>/status/health` | Quay lại `{"status":1,"msg":"ok"}` và làm [Kiểm tra thành phần người dùng](23-operations.qmd) |
+| Control Interface | `/admin/login` | Mở trang đăng nhập |
+| User front | `/app/login` | Mở trang đăng nhập |
+| HTTPS | URL của trình duyệt | Thẻ được đăng ký hoặc phù hợp với chính sách tự đăng ký trực tuyến |
+| Thuế nguồn | `/__replay__/...` | Các tài nguyên có thể tải về |
 
-## User Không Thấy Workspace
+## Các vấn đề điển hình
 
-Kiểm tra cấp quyền workspace trong nhóm.
+| Hiện tượng | Nguyên nhân có thể | Xử lý các đề xuất |
+| --- | --- | --- |
+| Không tìm thấy bộ sưu tập truyền thông hoặc phụ kiện cũ | Thay đổi cách lưu trữ hoặc gắn | Kiểm tra [Vị trí của file](https://www.sa2web.com/docs/vi/operations/storage) và [Migration cũ](https://www.sa2web.com/docs/vi/operations/upgrade#legacy) |
+| Thiếu chức năng khi đăng nhập | Phiên bản, vai trò hoặc nhóm người dùng không phù hợp | Đối kháng [Chức năng và phiên bản](https://www.sa2web.com/docs/vi/features) Và [Nguồn cấp phép](07-users-permissions.qmd) |
+| Không mở trang | Tên miền không được phân tích, cổng không mở, Caddy không khởi động | kiểm tra DNS, 80/443, tường lửa và hồ sơ container |
+| Truy cập địa phương, màn hình đầu trang web chậm hoặc nhiều cửa sổ cùng lúc | Các kênh frp bị bỏ túi, đường ra khỏi mạng lưới công cộng bị tắc nghẽn hoặc không có băng thông trên mặt đất | [Phân tích frp và mạng công cộng TCP](https://www.sa2web.com/docs/vi/operations/troubleshooting#tcp-tuning) |
+| Người quản lý không thể đăng nhập | lỗi mật khẩu, khởi động chưa hoàn thành, bộ nhớ bộ nhớ trình duyệt | Kiểm tra chứng chỉ quản lý hiện tại, xem thông tin cài đặt khi đăng nhập lần đầu, kiểm tra nhật ký ứng dụng |
+| Người dùng không thể xem trang web | Nhóm người dùng không được phép, website bị ngừng sử dụng, không có website | Kiểm tra quyền phép và trạng thái của các trang web SaaS của nhóm người dùng |
+| Người dùng không thể nhìn thấy Workspace | Usergroup không được phép Workspace | Thêm quyền trong quản lý Workspace của user group |
+| Không tìm thấy các ví dụ cách ly trong việc duyệt trên đám mây | Không có quyền duyệt đám mây hoặc quyền ví dụ | Kiểm tra [Nhóm người dùng cho phép truy cập và người dùng](https://www.sa2web.com/docs/vi/admin/isolated-network#access) |
+| WebAgents không có cửa hàng, các bước xếp hàng hoặc mục tiêu bị tạm dừng | AI trương bị ngừng sử dụng, thiếu quyền, trình duyệt chưa sẵn sàng, số lượng hoặc ngân sách không đủ | Theo [WebAgents Đánh giá các bước](https://www.sa2web.com/docs/vi/ai/webagents#troubleshooting) Kiểm tra |
+| Các trường hợp cách ly đã khởi động thất bại, tên miền không thể phân tích hoặc xuất | TUN không sẵn sàng, DNS không thể tiếp cận, các quy tắc liên kết trực tiếp của máy chủ đại diện thất bại hoặc bị tấn công | Theo [Các bước giải quyết các lỗi mạng cách ly](https://www.sa2web.com/docs/vi/admin/isolated-network#troubleshooting) kiểm tra thẻ mạng, đường dẫn và nhật ký máy chủ đại diện hai cấp |
+| Nhập vào trang web bất thường | Phân loại tài khoản, Script, thay đổi chính sách trang web mục tiêu | Kiểm tra cấu hình trang web, cấu hình phân loại tài khoản và URL phù hợp với Script |
+| Thất bại chứng chỉ tự động | Tên miền không chỉ đến IP hoặc cảng của mạng công cộng | xác nhận phân tích tên miền và quy tắc nhập cảnh 80/443 |
+| Không có khả năng tái phát | Không mở các tài nguyên ghi âm, chỉ mục họp hoặc lưu trữ không có | Đánh giá trước [Phạm vi ghi âm và ngày truy cập](10-record-replay.qmd) và kiểm tra xem `packet_info`, lưu trữ đối tượng Garage của ClickHouse và `/__replay__/` yêu cầu đã thành công hay không |
 
-## Trang Nội bộ Không Mở
+## WebSocket Cardboard hoặc WebSocket
 
-1. Trước tiên xác nhận URL mục tiêu có thể truy cập từ mạng nơi nút trình duyệt Sa2web đặt, sau đó kiểm tra DNS, định tuyến, tường lửa và ACL.
-2. Kiểm tra cấp quyền trang nội bộ trong nhóm.
+Khi chạy theo [Định hướng triển khai địa phương](https://www.sa2web.com/docs/vi/install/topologies#local-stack) dữ liệu của trang trước tiên được chuyển từ frpc địa phương đến frps của công ty, sau đó được gửi đến trình duyệt bởi cửa hàng công ty. Kiểm tra xem băng thông truyền tải trên đất đã được sử dụng đầy đủ hay không. Hai điều kiện này không thể nâng cao giới hạn băng thông trên đường dây.
 
-## MCP Không Kết Nối
+Trong mạng lưới này, mở hai cửa sổ, một là một trang tải lớn và một là liên tục click, cuộn. Lưu trữ thời gian màn hình đầu tiên xuất hiện, chậm phản hồi của cửa sổ khác và số lần kết nối WebSocket. Chỉ điều chỉnh một lần, lặp lại ba lần trong cùng điều kiện lưu trữ, so sánh trung bình thời gian và số lần liên kết lại.
 
-Kiểm tra Node.js, `@sa2web/mcp`, Playwright, `SA2_LOGIN_URL`, clientId/clientSecret, quyền Agent và HTTPS.
+### Các cửa sổ nhiều lần được cotton, thử tắt frp của TCP đa phương tiện
 
-## Passkey Thất Bại
+frpc khi kết nối qua TCP với frps, mặc định cho phép nhiều máy chủ đại diện kết nối chia sẻ một kết nối TCP. Việc bỏ qua các gói tin có thể khiến các kết nối khác phải chờ đợi. Việc tắt các liên kết có thể làm giảm tác động này, nhưng sẽ làm tăng chi phí xây dựng liên kết và sử dụng mô tả file, trong khi một WebSocket duy nhất vẫn chỉ sử dụng một kết nối.
 
-Kiểm tra domain mục tiêu, tin cậy HTTPS, origin trình duyệt, trạng thái gắn Passkey và tương thích trang mục tiêu trước.
+Các máy chủ công cộng Internet được dự phòng trước `frps.toml` và tất cả các máy chủ kết nối với nó `frpc.toml`: [Server End](https://gofrp.org/zh-cn/docs/reference/server-configures/) và [Client](https://gofrp.org/zh-cn/docs/reference/client-configures/) phải được giữ nguyên. Thêm hoặc sửa đổi dòng này trước đầu bảng đầu tiên của các tài liệu như `[[proxies]]`.
 
-Tài liệu chính thức:
+```toml
+transport.tcpMux = false
+```
 
-- https://www.sa2web.com/docs/en/operations/troubleshooting
+Khi có `[transport]` bảng, đặt trực tiếp trong bảng `tcpMux = false` để tránh định nghĩa lặp lại. Configuration of Installation Catalogue on both ends.
+
+```bash
+# Máy chủ công cộng
+./frps verify -c frps.toml
+
+# Mỗi khách hàng
+./frpc verify -c frpc.toml
+```
+
+Khởi động lại sẽ cắt các kênh hiện có. Khởi động frps trước khi bảo trì, khởi động tất cả frpc, xác nhận các máy chủ đại diện được khởi động lại sau khi kiểm tra. Nếu kết nối không thành công hoặc chậm trễ lên, khôi phục các bản sao lưu ở cả hai bên và khởi động lại theo cùng một thứ tự.
+
+### Bác sĩ Thúy Nhất, kiểm tra BBR + fq khi máy chủ công cộng gửi dữ liệu chậm đến trình duyệt
+
+Các hoạt động trên **Linux chủ sở hữu công cộng** được thực hiện khi gửi dữ liệu TCP trực tiếp đến trình duyệt. Khi nhập từ máy chủ Caddy ngược lại trên máy chủ đại diện, chọn chạy máy chủ của Caddy. [BBR](https://github.com/google/bbr/blob/master/Documentation/bbr-quick-start.md) Dường độ chuyển tiếp theo bandwidth và thời gian trở lại được điều chỉnh theo tốc độ chuyển tiếp, [fq](https://man7.org/linux/man-pages/man8/tc-fq.8.html) và chuyển tiếp theo dòng chảy. Các hệ thống này cũng có thể ảnh hưởng đến các dịch vụ khác của máy tính. Không cần phải chạy trên Mac địa phương.
+
+Trước tiên ghi lại giá trị hiện tại và hàng xuất. Trong ví dụ `eth0` xin thay đổi thẻ xuất khẩu mạng công cộng thực tế.
+
+```bash
+sysctl net.ipv4.tcp_congestion_control net.core.default_qdisc
+sysctl net.ipv4.tcp_available_congestion_control
+tc qdisc show dev eth0
+```
+
+Nếu không có `bbr` trong danh sách có sẵn, bạn có thể chạy `sudo modprobe tcp_bbr` và kiểm tra sau đó. Trượt mục này khi vẫn không sử dụng. Đổi lại mặc định tạm thời sau khi xác nhận hỗ trợ.
+
+```bash
+sudo sysctl -w net.core.default_qdisc=fq
+sudo sysctl -w net.ipv4.tcp_congestion_control=bbr
+```
+
+Tới mở lại trang, kiểm tra các liên kết và hàng rào thực tế trong quá trình chuyển tiếp. Các cổng HTTPS của mạng công cộng có thể thay thế nếu có thay đổi `443`:
+
+```bash
+ss -tin '( sport = :443 )'
+tc qdisc show dev eth0
+```
+
+- [TCP kiểm soát clog](https://docs.kernel.org/networking/ip-sysctl.html) Các giá trị mặc định cho kết nối mới. Kiểm tra xem kết nối tương ứng có xuất hiện hay không `bbr`. Các suffix nghe của các thuật toán khác đã được kết nối hoặc đã được chỉ định có thể vẫn sử dụng thuật toán gốc.
+- [Dữ liệu hàng đầu](https://docs.kernel.org/admin-guide/sysctl/net.html#default-qdisc) Các thay đổi sẽ không thay thế hàng đang được sử dụng. Để kiểm tra xem có hiển thị `qdisc fq` hay không, thẻ mạng đa hàng hãy xem các phụ hàng dưới đây `mq`. `fq_codel` Và `fq` Khác nhau. Nếu các hàng không thay đổi, chỉ có thể tạm thời đánh giá hiệu quả của BBR. Khi cần chuyển hàng, có thể khởi động lại máy chủ trong thời gian bảo trì sau khi được kéo dài, giữ nguyên các quy tắc giới hạn tốc độ tùy chỉnh đã có.
+
+**Cung cấp**. Các thiết lập cần được lưu lại sẽ được viết `/etc/sysctl.d/99-sa2web-network.conf` và có các tài liệu đã được sao lưu trước. Thực hiện `sudo sysctl -p /etc/sysctl.d/99-sa2web-network.conf` kiểm tra kết quả tải.
+
+```ini
+net.core.default_qdisc = fq
+net.ipv4.tcp_congestion_control = bbr
+```
+
+**Trở về**. Tháo lại cấu hình được viết lần này, thực hiện sau khi thay đổi giá trị trong hai lệnh trên `sysctl -w` với giá trị gốc của bản ghi. Tái thiết lập kết nối và kiểm tra hàng xuất khẩu. Nếu hàng thẻ mạng đã được chuyển đổi, hãy khôi phục hàng hàng gốc và kiểm tra lại trong thời gian bảo trì.
+
+## Vấn đề trong trò chuyện trên máy
+
+- [Không có bong bóng trò chuyện hoặc tìm kiếm lối vào của người dùng](https://www.sa2web.com/docs/vi/chat/admin#permissions)
+- [Các cuộc trò chuyện liên tục, các kết nối không được tải lên, các cuộc gọi không thể kết nối](https://www.sa2web.com/docs/vi/chat/notifications#troubleshooting)
+- [Khóa màn hình không nhận được thông báo hoặc không thể mở Web Push](https://www.sa2web.com/docs/vi/chat/notifications#deploy)
+
+## Đề xuất thay đổi
+
+- Trước khi thay đổi các trang web, Script, Plugin, Server Proxy hoặc Workspace, hãy ghi lại cấu hình cũ.
+- Các bản nâng cấp lớn trước khi dự phòng `$INSTALL_PATH/volumes`  `$INSTALL_PATH/logs`, và dữ liệu cơ sở dữ liệu.
+- Trước khi kết nối cộng tác phân phối bên ngoài, người dùng thử nghiệm không có quyền được mở một lần đầy đủ.
+- Sau khi trang web sản xuất kích hoạt Script, nhân viên kinh doanh nên được sắp xếp để đăng nhập và chấp nhận các trang quan trọng.

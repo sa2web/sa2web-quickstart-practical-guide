@@ -1,98 +1,23 @@
-# Bật Watermark (Dấu vết nước)
+# Thiết lập và kiểm tra hình mờ
 
-## Mục tiêu
+Khi khách hàng mở hệ thống đặt hàng và sử dụng duyệt web đám mây, vị trí định vị của dấu nước khác nhau.
 
-Thêm chính sách watermark có thể truy vết vào truy cập từ xa.
+## Đặt văn bản có thể xác minh
 
-## Tình huống Phù hợp
+Nhập vào cấu hình cơ bản của thiết lập hệ thống, điền `$UID · $DATETIME` trong văn bản chữ nước chét và lưu lại.
 
-- Nhà thầu.
-- Hỗ trợ khách hàng truy cập dữ liệu khách hàng.
-- Làm việc từ xa.
-- BYOD (Mang thiết bị cá nhân).
-- Backend nội bộ nhạy cảm.
-- Trang kinh doanh rủi ro cao.
+![Các bản văn bản in-water trong cấu hình cơ bản và giữ nút](/images/system-settings-watermark.png)
 
-## Khuyến nghị Nội dung Watermark
+## Chuẩn bị 2 lối vào riêng biệt
 
-Dùng nội dung có thể xác định người truy cập và thời gian truy cập, ví dụ:
+1. Khởi động cấu hình mục tiêu trong danh sách các trang hoặc danh sách các trang nội bộ, và bật dấu ấn sáng, dấu ấn tối và lưu lại theo yêu cầu trong cài đặt cơ bản.
+2. Cho phép hai người dùng đã được ủy quyền mở lại trang đặt hàng riêng lẻ. Kiểm tra xem số trong dấu nước có phù hợp với người truy cập hiện tại hay không, thậm chí cả hai người cùng chia sẻ một tài khoản kinh doanh cũng phải kiểm tra riêng biệt.
+3. Trong "Chủ quản lý phân nhóm → Dữ liệu phân nhóm → Quyền hạn", kiểm tra các tùy chọn liên quan đến duyệt đám mây và dấu nước. Sử dụng cùng một người dùng nhập từ trang đầu để kiểm tra địa chỉ để xác minh hiển thị trong duyệt đám mây.
 
-```text
-Tên user / ID nhân viên
-Thời gian truy cập
-Tên công ty
-Định danh môi trường truy cập
-```
+![Các trang web có dấu ấn rõ ràng](/images/site-with-watermark.png)
 
-Đừng đưa thông tin nhạy cảm mới vào chính watermark.
+![Tạo kết quả kiểm tra nhập từ đám mây](/images/cloud-browser-watermark.png)
 
-## Kết hợp Khuyến nghị
+## Kết quả xác minh và hạn chế
 
-```text
-Quyền user / nhóm
-      +
-Kiểm soát nội dung nhạy cảm trang
-      +
-Watermark
-      +
-Ghi âm và phát lại
-```
-
-Giá trị của watermark là tăng chi phí phân phối ảnh chụp màn hình và cải thiện truy vết sau sự việc. Không nên mô tả chúng là ngăn chặn ảnh chụp màn hình tuyệt đối.
-
-## Bật Watermark Trang
-
-Đi đến:
-
-```text
-Quản lý trang > Danh sách trang
-Quản lý trang > Danh sách trang nội bộ
-```
-
-Tìm trang hoặc trang nội bộ mục tiêu và nhấn nút "![](/images/site-config.png){width=22px}" để vào trang cấu hình trang hoặc trang nội bộ:
-
-1. Bật **Watermark Hiển thị (Visible Watermark)** và **Watermark Ẩn (Invisible Watermark)**.
-2. Lưu.
-3. Truy cập lại với tài khoản test.
-4. Xác minh frontend user hiển thị watermark sau khi truy cập trang.
-
-Khi user mở trang từ frontend, họ có thể thấy trang có watermark, như hình @fig-watermark.
-
-![Sa2web watermark](/images/site-with-watermark.png){#fig-watermark}
-
-Phiên bản miễn phí không hỗ trợ watermark.
-
-## Watermark Cloud Browser
-
-Để thêm watermark cho trang được truy cập qua Cloud Browser, bật công tắc **Cloud Browser Watermark** trong quản lý nhóm.
-
-Đi đến:
-
-```text
-Quản lý nhóm > Danh sách nhóm
-```
-
-Nhấn **Quyền hạn** để mở trang cài đặt quyền nhóm, như hình @fig-group-privileges-3. Chọn **Watermark Hiển thị** và **Watermark Ẩn**, sau đó lưu.
-
-![Sa2web group privilege settings](/images/group-privileges-2.png){#fig-group-privileges-3}
-
-Khi user mở frontend Sa2web và truy cập trang, trang hiển thị nội dung watermark, như hình @fig-cloud-browser-watermark.
-
-![Sa2web Cloud Browser watermark](/images/cloud-browser-watermark.png){#fig-cloud-browser-watermark}
-
-## Kiểm soát Nội dung Watermark
-
-Đi đến:
-
-```text
-Cài đặt > Cài đặt hệ thống
-```
-
-Mở trang cài đặt hệ thống và sửa văn bản watermark, như hình @fig-system-settings-watermark.
-
-![Sa2web system watermark settings](/images/system-settings-watermark.png){#fig-system-settings-watermark}
-
-## Danh sách Kiểm tra Chấp nhận
-
-- [ ] Watermark hiển thị sau khi frontend user truy cập trang.
-- [ ] Watermark hiển thị sau khi Cloud Browser truy cập trang.
+Việc kiểm tra bằng mắt chỉ xác minh được dấu ấn có thể nhìn thấy. Nếu tùy chọn không có, hãy kiểm tra trước giấy phép và quyền quản lý. dấu ấn giúp truy xuất nguồn gốc hình ảnh, không thể ngăn chặn chụp ảnh. Nếu cần kiểm tra sao chép, dán hoặc phát hành tài liệu, hãy tiếp tục đọc [DLP thực hành](17-dlp.qmd).

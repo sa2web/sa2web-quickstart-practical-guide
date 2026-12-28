@@ -1,74 +1,69 @@
-# Use the Script API {#sec-script-api}
+# Scripting API reference {#sec-script-api}
 
-## Goal
+This chapter is organized by API. If you are new to page scripts, try the exercise below in the test environment from [Chapter 13](13-site-customization.qmd). For reference, use the table to jump to the interface you need.
 
-Describe the `window.api` capabilities available to Sa2web page scripts and standard interface interception scripts, so scripts in site configuration, inner site configuration, account configuration, and plugin scripts can be written more reliably.
-
-The Script API has five main categories:
-
-| API | Purpose |
+| Operations to be completed | Find out in this chapter |
 |---|---|
-| `api.config` | Reads custom configuration; currently valid only under collaboration links |
-| `api.http` | Sends HTTP requests while bypassing page CORS restrictions |
-| `api.user` | Reads and writes data scoped by user, site, account, or device |
-| `api.dom` | Queries DOM, checks visibility, listens for element changes, and creates overlays |
-| `api.utils` | Waits for conditions and runs JavaScript in the page |
-| `api.header()` | Reads recorded request or response headers |
+| Search for query boxes, wait for results, add suggestions to the page | `api.dom`, `api.utils` |
+| Read configuration or save data for current users | `api.config`, `api.user` |
+| Request business interface, verify the head of request that has been recorded | `api.http`, `api.header` |
+| Searching for knowledge base, translating or identifying images | Knowledge base, Q&A and web content, browser AI |
+| Notify the specified account or send messages to the group | In-site notifications, page scripts chat API |
 
-Page scripts and standard interface interception scripts can use `window.api`. SSE scripts only guarantee that `data` is passed in and usually do not depend on `window.api`.
+## Practice: Read only the order headings you just saw
 
-## Overall Structure
+The first is to practice the manual query with the book. A100 The following code is run from the page script environment. It only reads the page, and does not make queries. `window.api` .
 
-In scripts, you can use `api` directly or access it through `window.api`:
+```js
+const heading = window.api.dom.querySelector(document, '.result-title')
+console.log(heading ? heading.textContent.trim() : 'No readable order title')
+```
+
+In the modulation output, the A100 Return request is seen. Instead of re-implementing Z999, see the order title without readable columns. When the elements are not viewed, first confirm that the page has actually shown the results, then check the selector and the page where the script is running. If you don't have a default `api`, check the execution environment first.
+
+## The environment at the interface
+
+PageScript can be used to read configurations, send HTTP requests, call custom API, manage user data, operate DOM, call general tools and read recorded request heads and response heads via `window.api` using AI, knowledge bases, in-site notifications and chats.
+
+PageScript and Common Interface InterceptionScript can be used `window.api`. SSE Script only guarantees input `data` and is usually not dependent on `window.api`.
 
 ```ts
 interface Window {
   api: {
+    ai: AiApi;
+    notifications: NotificationApi;
     user: UserApi;
-    config: Record<string, unknown>;
+    chat: ChatApi;
     http: HttpApi;
+    config: Record<string, unknown> | undefined;
     dom: DomApi;
     utils: UtilsApi;
-    header(headerName: string, isRequestHeader: boolean): Promise<string | string[] | undefined>;
+    header(headerName: string, isRequestHeader: boolean): Promise<string | string[] | null>;
   };
 }
 ```
 
-Example:
-
-```js
-const apiBase = api.config.apiBase;
-const userToken = await api.user.get('token');
-const submit = api.dom.querySelector(document, 'button[type="submit"]');
-const profile = await api.http.ajax({ url: `http://192.168.1.111:8080/profile` });
-```
-
-::: {.callout-tip}
-Prefer Sa2web's `api.dom` query tools in scripts. They support both CSS selectors and XPath selectors, making them more suitable for complex business pages than `document.querySelector()` alone.
-:::
-
 ## `api.config`
 
-`api.config` reads custom configuration from the site script environment.
+Read the custom configuration in the Script environment of the website.
 
 ```ts
-config: Record<string, unknown>
+config: Record<string, unknown> | undefined
 ```
 
 Example:
 
 ```js
-const apiBase = api.config.apiBase;
-const featureEnabled = api.config.featureEnabled === true;
+const apiBase = api.config?.apiBase;
 ```
 
 ## `api.http`
 
-`api.http` provides HTTP request tools for user scripts. `api.http.ajax` executes the actual request in the browser main process, so it is not restricted by the page's CORS policy.
+`api.http` Providing HTTP request tools for user script. `api.http.ajax` The actual request will be executed in the browser's main process, and is therefore not restricted by the CORS strategy of the page.
 
 ### `api.http.ajax(options)`
 
-Sends an HTTP request.
+Send HTTP requests.
 
 ```ts
 ajax(options: {
@@ -90,31 +85,29 @@ ajax(options: {
 }>
 ```
 
-Parameters:
-
 | Option | Type | Default | Description |
-|---|---|---|---|
-| `url` | `string` | - | Request URL. |
-| `method` | `string` | `GET` | HTTP method. |
-| `data` | `any` | - | Request data. `GET` and `HEAD` requests are serialized into the query string; other methods write it into the request body. |
-| `headers` | `Record<string, string>` | `{}` | Request headers. |
-| `timeout` | `number` | - | Timeout in milliseconds. Only takes effect when greater than `0`. |
-| `dataType` | `'json' \| 'text' \| 'html' \| 'arrayBuffer'` | `json` | Response parsing mode. |
-| `contentType` | `string` | `application/x-www-form-urlencoded; charset=UTF-8` | Request body Content-Type. |
-| `processData` | `boolean` | `true` | Whether to serialize `data` automatically. When set to `false`, `data` is passed directly as the request body. |
+| --- | --- | --- | --- |
+| `url` | string | - | Requested URL. |
+| `method` | string | `GET` | HTTP method. |
+| `data` | any | - | Request data. `GET` and `HEAD` The request will be sequentially ordered to the query string; other methods will be written into the request body. |
+| `headers` | `Record<string, string>` | `{}` | Request head. |
+| `timeout` | number | - | timeout time, unit milliseconds. It is only greater than `0`. |
+| `dataType` | `'json' \| 'text' \| 'html' \| 'arrayBuffer'` | `json` | How to respond to analysis. |
+| `contentType` | string | `application/x-www-form-urlencoded; charset=UTF-8` | The content type of the requested body. |
+| `processData` | boolean | `true` | Whether or not it is automatically sequentiated `data`. When set to `false`, input `data` directly as a request. |
 
 Return value:
 
 | Field | Type | Description |
-|---|---|---|
-| `ok` | `boolean` | `true` for HTTP 2xx responses; `false` for parse errors, HTTP errors, timeouts, aborts, or network errors. |
-| `status` | `number` | HTTP status code. `0` means timeout, abort, or network-layer failure. |
-| `statusText` | `string` | HTTP status text. For non-HTTP failures, it is `timeout`, `abort`, or `error`. |
-| `data` | `any` | Parsed response data. |
-| `error` | `string` | Error message for parse failures or non-HTTP failures. |
-| `timeout` | `boolean` | `true` when the request was aborted because of the configured timeout. |
+| --- | --- | --- |
+| `ok` | boolean | HTTP 2xx responds to `true`; analytical error, HTTP error, timeout, suspension or network error is `false`. |
+| `status` | number | HTTP status code: `0` indicates timeout, suspension or failure of the network layer. |
+| `statusText` | string | HTTP status text; when non-HTTP fails, it is marked as `timeout`, `abort` or `error`. |
+| `data` | any | Response data after successful analysis. |
+| `error` | string | Error messages when resolving a failure or non-HTTP failure. |
+| `timeout` | boolean | The timeout request was `true` when the timeout was suspended due to configuration. |
 
-GET request example:
+Example:
 
 ```js
 const ret = await api.http.ajax({
@@ -129,8 +122,6 @@ if (ret.ok) {
 }
 ```
 
-POST request example:
-
 ```js
 const ret = await api.http.ajax({
   url: 'https://example.com/api/items',
@@ -138,36 +129,160 @@ const ret = await api.http.ajax({
   contentType: 'application/json',
   data: { name: 'demo' }
 });
+```
 
-if (!ret.ok) {
-  console.warn(ret.status, ret.error || ret.statusText);
+### `api.http.invokeApi(apiName, postData)`
+
+By name, call administrator in the custom API configuration of the admin interface (known as the custom API API in the interface). It is suitable for opening a specified page during an already logged-in session, waiting for the page to render, and then returning the required data to the call script. The HTTP address known, which can be used to send a request directly, `api.http.ajax`.
+
+```ts
+invokeApi(apiName: string, postData?: unknown): Promise<unknown>
+```
+
+| Parameters | Description |
+| --- | --- |
+| `apiName` | The only universal name that the admin interface saves, distinguishing between large and small typefaces, e.g `help_ticket_count` |
+| `postData` | Optional. The object, array, string, number, bul value or `null`. Input when omitting `null`. Direct object forwarding, pre-calling `JSON.stringify` will allow the target script to receive strings |
+
+When calling, the system opens a temporary window in an instance of a browser that is already running, loads the configured page, and then executes the administrator-written `execute(params)`. In this case, the receiver `params`  `postData` does not automatically submit these parameters as forms to the target site. The system closes the temporary window after execution and retains the original permanent session. Calling Script directly to return the value through `await` without having to read it again `.data`.
+
+#### Select the account or website to run the API
+
+The administrator enters **Site management** and clicks `</>` on the icon on the target line, administering custom API). If you have multiple accounts on the same website, confirm the login status of which business account you want to use.
+
+| Where to manage it | Browser environment used by API |
+| --- | --- |
+| [List of SaaS sites](03-saas-browser.qmd) | Selected web browser accounts and related browser instances |
+| [List of workspaces](05-multi-account.qmd) | Select the browser instance tied to Workspace and the session in that space |
+| [List of internal sites](06-inner-sites.qmd) | Use the internal website session of that user to call a normal network instance in which users are repeatedly or distributed |
+
+Confirm the instance before calling [List of browsers](02-cloud-browser.qmd) as `running` and the verification business page can be opened in the corresponding session. Calling API does not automatically start instances or complete business logins for users.
+
+::: {.callout-warning}
+**Enable pre-verification data range**
+
+Current version allows authenticated users to call any enabled custom API through trusted Script. The menu permissions for managing the input and the user group permissions for the site cannot be used to restrict who can call the API. The caller identity is from the call-in window, which is entered `userId` and cannot be changed. Check the parameters, operations and return fields allowed by Script, especially when using a shared business account, to avoid returning credentials, full page content or unrelated customer information.
+:::
+
+The following example shows how to create an API for reading only on an internal website `Help Desk` to statistically measure the number of works that are currently specified on a page. English screenshot using example data. To find the site, click on the blue `</>` icon on the right.
+
+![Manage custom API icons in the Help Desk row in the list of internal websites](/images/v2/invoke-api-entry-en.png)
+
+Confirm the pop-up window is titled **Manage Custom APIs · Help Desk** and click on the button to add custom API. Here is a list of current website APIs, names that are checked repeatedly throughout the system.
+
+![Open the list of Custom API for the first time by clicking Add Custom API](/images/v2/invoke-api-empty-en.png)
+
+#### Fill in the name, page path and timeout
+
+| Field | Fill in this example | Configuration |
+| --- | --- | --- |
+| Customise the API name | `help_ticket_count` | Starting with alphabet, it can only contain letters, numbers and lower case, up to 128 characters long |
+| Page path | `/tickets` | The length of the page is 2048 characters. A single `/` opening cannot fill in the full address, `//` an opening address or a reversal of the slope |
+| timeout time | `30000` | Enter a value from 1 to 600000 milliseconds. The default is 30000. Including creating windows, page loading, script execution and results transmission |
+| Activated | Selected | After saving, you can call it by name. In the preparation phase, you can cancel the selection and enable the script after checking. |
+| JavaScript | Full function in the following section | Must be, up to 1 million characters. Reserve function name `execute`, support asynchronous waiting |
+
+For example, when the website entry is `https://help.intra.example/portal/home`, filling in `/tickets` will open `https://help.intra.example/tickets`. If the worksheet is actually located at `/portal/tickets`, please fill in the full path containing `/portal`.
+
+![Add help_ticket_count, fill in page paths, timeout, enabled status and JavaScript](/images/v2/invoke-api-form-en.png)
+
+#### Execute the script to write the destination page
+
+The HTML structure of the worksheet and logs is first identified on the target site. Examples of regular list loads are `data-ready="true"` when complete, with each row having a single ID and status. When in actual use, please change the selector and status values according to the business page.
+
+```html
+<section id="tickets" data-ready="true">
+  <div data-ticket-id="1" data-state="open"></div>
+  <div data-ticket-id="2" data-state="closed"></div>
+  <div data-ticket-id="3" data-state="open"></div>
+</section>
+```
+
+The following function is pasted into the admin interface **JavaScript** input box, replacing the default `return params` example. Here `document` it refers to the worksheet in the temporary window. The code is executed in a segregated environment, read-to-page DOM, and cannot rely on Node.js, the global variable or call end of the page's main environment. `window.api`.
+
+```js
+async function execute(params) {
+  const state = params?.state ?? 'open'
+  if (!['open', 'closed'].includes(state)) return { error: 'INVALID_STATE' }
+  for (let i = 0; i < 50; i++) {
+    const list = document.querySelector('#tickets[data-ready="true"]')
+    if (list) {
+      return { state, count: list.querySelectorAll(`[data-ticket-id][data-state="${state}"]`).length }
+    }
+    await new Promise(resolve => setTimeout(resolve, 100))
+  }
+  return { error: 'LIST_NOT_READY' }
 }
 ```
 
+The maximum query of the script is about 5 seconds. The list is returned when the work order has been loaded but not qualified. `count: 0`. If you can't always find a ready tag, return `LIST_NOT_READY` to distinguish between empty lists, jump logs and slow page loads. A split-page or virtual rolling list only statistics the records in the current DOM.
+
+Click "Save" and go back to the list to verify the name, path, timeout and **Enabled**. If you need to pause the call, directly cancel the enabling box for the tab. Click "Edit" to change the script and update all calls in sync after the name change.
+
+![Save the help_ticket_count line to show the path, 30,000 millisecond timeout, enable the box and edit the delete button](/images/v2/invoke-api-saved-en.png)
+
+#### Call and verify in the page script
+
+Run the following code in the Script environment on page [Scripts and plugins](https://www.sa2web.com/docs/en/admin/scripts-plugins#debug). The main environment of the normal web page is not entered in SA2WEB `window.api`. The call code is filled in with the management interface function above.
+
+```js
+async function showTicketCount() {
+  try {
+    const result = await window.api.http.invokeApi('help_ticket_count', {
+      state: 'closed'
+    })
+    if (result.error) {
+      console.warn('Unfinished work statistics', result.error)
+      return
+    }
+    console.log(result.state, result.count)
+  } catch (error) {
+    console.error('Customized API Calling for failure', error.code, error.message)
+  }
+}
+
+showTicketCount()
+```
+
+Using the three example worksheets above, one can verify the parameters and return values individually.
+
+| Calling mode | Expected return value |
+| --- | --- |
+| `await api.http.invokeApi('help_ticket_count')` | `{"state":"open","count":2}` |
+| `await api.http.invokeApi('help_ticket_count', { state: 'closed' })` | `{"state":"closed","count":1}` |
+| `await api.http.invokeApi('help_ticket_count', { state: 'bad' })` | `{"error":"INVALID_STATE"}` |
+
+`INVALID_STATE` and `LIST_NOT_READY` are the operational results of the actively returning example functions, which are checked by the call end `result.error`. If the function throws an exception, the page cannot open or call timeout, Promise will be rejected and entered `catch`.
+
+#### Check for error codes
+
+| `error.code` | Method of checking |
+| --- | --- |
+| `API_NOT_FOUND` | Copy names from the list, verify size, character format, and whether to rename or delete them |
+| `API_DISABLED` | Check the enabling box in the custom API list for the account or website |
+| `UNAUTHORIZED` | Confirm that the current user is logged in and run calls from a valid browser system window |
+| `API_UNAVAILABLE` | Verify the status of running instances, account binding and service connectivity. Internal websites also need common network instances available |
+| `API_WINDOW_FAILED` | Check if the target instance can create a window and view the browser engine log for the corresponding time |
+| `API_NAVIGATION_FAILED` | Open the target address in the same business environment, verify website addresses, paths, networks and proxy servers |
+| `API_TIMEOUT` | Check page load times and waiting conditions. Set a limited number of waits for Script and reserve time for navigation and return results |
+| `API_EXECUTION_FAILED` | Exceptions to the function name, syntax and operation. The first step is to validate the input with `async function execute(params) { return params }` and then gradually restore the page operation |
+| `API_RESULT_INVALID` | The value of the JSON sequence is clearly returned. Convert the DOM node to the required text or property to avoid returning `undefined`, `BigInt` or looping references |
+
 ## `api.user`
 
-`api.user` reads and writes user-related data during script execution. It can isolate storage scope across different dimensions.
+`api.user` Used to read and write user-related data during script running.
 
-Common parameters:
+General parameters:
 
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `site` | `boolean` | `false` | Whether to isolate by site |
-| `account` | `boolean` | `false` | Whether to isolate by site account or workspace name |
-| `did` | `boolean` | `false` | Whether to isolate by device |
+| Parameters | Type | Default | Description |
+| --- | --- | --- | --- |
+| `site` | boolean | `false` | Whether the site is stored separately. |
+| `account` | boolean | `false` | Whether the account is split. |
+| `did` | boolean | `false` | Whether the device is stored separately. |
 
-Dimension recommendations:
+### `api.user.put(name, value, site, account, did)`
 
-| Scenario | Recommendation |
-|---|---|
-| Share data for the same user across sites | `site=false` |
-| Store data independently for each site | `site=true` |
-| Isolate different accounts under the same site | `account=true` |
-| Isolate the same user across different devices | `did=true` |
-
-### `api.user.put()`
-
-Saves a key-value pair.
+Save the specified key value.
 
 ```ts
 put(
@@ -183,12 +298,11 @@ Example:
 
 ```js
 await api.user.put('token', 'abc123');
-await api.user.put('draft:lastOrderId', 'A-1001', true, true);
 ```
 
-### `api.user.get()`
+### `api.user.get(name, site, account, did)`
 
-Reads a specified key.
+Read the specified key values.
 
 ```ts
 get(
@@ -203,14 +317,12 @@ Example:
 
 ```js
 const ret = await api.user.get('token');
-if (ret.status && ret.value) {
-  console.log(ret.value);
-}
+console.log(ret.value);
 ```
 
-### `api.user.remove()`
+### `api.user.remove(name, site, account, did)`
 
-Deletes a specified key.
+Delete the specified key value.
 
 ```ts
 remove(
@@ -225,12 +337,11 @@ Example:
 
 ```js
 await api.user.remove('token');
-await api.user.remove('draft:lastOrderId', true, true);
 ```
 
-### `api.user.incr()`
+### `api.user.incr(name, step, site, account, did)`
 
-Increments the numeric value of a specified key by a step. If the key does not exist, it is created.
+Add the numeric value of the specified key by step length. The key is created when the key is not present, and is given as `step`.
 
 ```ts
 incr(
@@ -245,13 +356,13 @@ incr(
 Example:
 
 ```js
-const ret = await api.user.incr('submitCount', 1, true);
+const ret = await api.user.incr('count', 1);
 console.log(ret.value);
 ```
 
-### `api.user.decr()`
+### `api.user.decr(name, step, site, account, did)`
 
-Decrements the numeric value of a specified key by a step. If the key does not exist, it is created with a negative initial value.
+Step by step decreases the number of keys specified. The key is created when the key is not present, and is given as `step * -1`.
 
 ```ts
 decr(
@@ -266,13 +377,13 @@ decr(
 Example:
 
 ```js
-const ret = await api.user.decr('remainingQuota', 1, true, true);
+const ret = await api.user.decr('count', 1);
 console.log(ret.value);
 ```
 
-### `api.user.startsWith()`
+### `api.user.startsWith(prefix, site, account, did)`
 
-Finds data by key-name prefix.
+Find all key names to specify the data that starts the forward.
 
 ```ts
 startsWith(
@@ -286,15 +397,12 @@ startsWith(
 Example:
 
 ```js
-const items = await api.user.startsWith('cache:', true);
-for (const item of items) {
-  console.log(item.name, item.value);
-}
+const items = await api.user.startsWith('cache:');
 ```
 
-### `api.user.countAll()`
+### `api.user.countAll(name, site, account)`
 
-Counts records for a specified key name.
+Statistical number of records for specifying key names.
 
 ```ts
 countAll(
@@ -307,13 +415,13 @@ countAll(
 Example:
 
 ```js
-const ret = await api.user.countAll('token', true);
+const ret = await api.user.countAll('token');
 console.log(ret.value);
 ```
 
-### `api.user.sumAll()`
+### `api.user.sumAll(name, site, account)`
 
-Calculates the numeric sum of values for a specified key name.
+The statistical sum of the numerical values of the corresponding key name.
 
 ```ts
 sumAll(
@@ -326,30 +434,28 @@ sumAll(
 Example:
 
 ```js
-const ret = await api.user.sumAll('score', true);
+const ret = await api.user.sumAll('score');
 console.log(ret.value);
 ```
 
 ## `api.dom`
 
-`api.dom` provides DOM query, visibility checking, connection listeners, resize listeners, and overlay creation.
+`api.dom` It provides DOM queries, visibility judgments, connectivity listening, size listening and coverage layer creation capabilities.
 
-Selector support:
+Selector supported:
 
-| Syntax | Description |
-|---|---|
-| `.button.primary` | CSS selector |
-| `xpath://div[@id="app"]` | XPath selector |
-| `.dialog:p` | Returns the parent element of the matched element |
-| `.dialog:p2` | Returns the ancestor two levels above the matched element |
-| `.header:bottom` | Uses the lower boundary of an element in overlay boundary methods |
-| `.sidebar:right` | Uses the right boundary of an element in overlay boundary methods |
+| Writing code | Description |
+| --- | --- |
+| `.button.primary` | CSS selector. |
+| `xpath://div[@id="app"]` | XPath selector. |
+| `.dialog:p` | Returns parent elements to match elements. |
+| `.dialog:p2` | Return matching element parent element to the upper two levels. |
+| `.header:bottom` | In the layer boundary method, remove the target element below the boundary. |
+| `.sidebar:right` | In the layer boundary method, take the right boundary of the target element. |
 
-See also @sec-matchSelector.
+### `api.dom.createMutationObserver`
 
-### `api.dom.createMutationObserver()`
-
-Creates and caches a `MutationObserver`. If an observer with the same binding name already exists on the target element, the existing observer is returned directly.
+Creating and caching `MutationObserver`. If `ele[bindStr]` already exists, it will return directly to an already existing observer.
 
 ```ts
 createMutationObserver(
@@ -377,9 +483,9 @@ api.dom.createMutationObserver(
 );
 ```
 
-### `api.dom.querySelector()`
+### `api.dom.querySelector`
 
-Queries the first matching element.
+Query the first matching element.
 
 ```ts
 querySelector(doc: Document, cssOrXPathSelector: string): HTMLElement | null
@@ -388,15 +494,12 @@ querySelector(doc: Document, cssOrXPathSelector: string): HTMLElement | null
 Example:
 
 ```js
-const el = api.dom.querySelector(
-  document,
-  'xpath://button[contains(.,"Submit")]'
-);
+const el = api.dom.querySelector(document, 'xpath://button[contains(.,"Submitted")]');
 ```
 
-### `api.dom.querySelectorAll()`
+### `api.dom.querySelectorAll`
 
-Queries all matching elements.
+Query all matching elements.
 
 ```ts
 querySelectorAll(doc: Document, cssOrXPathSelector: string): HTMLElement[]
@@ -406,12 +509,11 @@ Example:
 
 ```js
 const buttons = api.dom.querySelectorAll(document, 'button.primary');
-buttons.forEach((button) => console.log(button.textContent));
 ```
 
-### `api.dom.isVisible()`
+### `api.dom.isVisible`
 
-Checks whether an element is in a visible intersection area.
+Judging whether elements are in the visible cross-sectional area.
 
 ```ts
 isVisible(ele: HTMLElement): Promise<boolean>
@@ -420,15 +522,14 @@ isVisible(ele: HTMLElement): Promise<boolean>
 Example:
 
 ```js
-const el = api.dom.querySelector(document, '.submit');
-if (el && await api.dom.isVisible(el)) {
+if (await api.dom.isVisible(el)) {
   console.log('visible');
 }
 ```
 
-### `api.dom.getVisibleRect()`
+### `api.dom.getVisibleRect`
 
-Gets the element's current visible rectangle.
+Get the current region rectangle of the element visible.
 
 ```ts
 getVisibleRect(ele: HTMLElement): Promise<DOMRectReadOnly>
@@ -437,23 +538,20 @@ getVisibleRect(ele: HTMLElement): Promise<DOMRectReadOnly>
 Example:
 
 ```js
-const el = api.dom.querySelector(document, '.panel');
-if (el) {
-  const rect = await api.dom.getVisibleRect(el);
-  console.log(rect.left, rect.top, rect.width, rect.height);
-}
+const rect = await api.dom.getVisibleRect(el);
+console.log(rect.left, rect.top, rect.width, rect.height);
 ```
 
-### `api.dom.getConnectListeners()`
+### `api.dom.getConnectListeners`
 
-Gets the current connection listener list.
+Access the list of current connected monitors.
 
 ```ts
 getConnectListeners(): Array<{
   querySelector: string;
   callback: (isConnected: boolean) => void;
   isConnected?: boolean;
-}>
+}> | undefined
 ```
 
 Example:
@@ -463,9 +561,9 @@ api.dom.addConnectListener('.modal', () => {});
 console.log(api.dom.getConnectListeners());
 ```
 
-### `api.dom.addConnectListener()`
+### `api.dom.addConnectListener`
 
-Listens for an element appearing in or disappearing from the document.
+Monitoring whether the target element appears in the document or disappears from the document.
 
 ```ts
 addConnectListener(
@@ -482,9 +580,9 @@ api.dom.addConnectListener('.dialog', (isConnected) => {
 });
 ```
 
-### `api.dom.removeConnectListener()`
+### `api.dom.removeConnectListener`
 
-Removes connection listeners for specified selectors.
+Remove the connected monitor that corresponds to the selected selector.
 
 ```ts
 removeConnectListener(cssOrXPathSelectors: string[]): void
@@ -496,9 +594,11 @@ Example:
 api.dom.removeConnectListener(['.dialog', '.toast']);
 ```
 
-### `api.dom.addResizeListener()`
+### `api.dom.addResizeListener`
 
-Listens for size and position changes of the target element. If the element does not exist, the callback receives an empty rectangle.
+This method and the two coverage layer methods below `createObserver` are defaulted `true` and `delayTime` are defaulted 500 milliseconds. Different methods are used for each individual binding. `bindWindowStr`.
+
+Listen to changes in the size and position of the target elements. When the element is not present, feedback is received. `new DOMRect(0, 0, 0, 0)`.
 
 ```ts
 addResizeListener(
@@ -518,9 +618,9 @@ api.dom.addResizeListener('.target', '__targetResize__', (rect) => {
 });
 ```
 
-### `api.dom.createOverlayBy()`
+### `api.dom.createOverlayBy`
 
-Creates a fixed-position overlay that follows the visible area of a target element.
+Create a fixed positioning cover layer that follows the target element in a visible area.
 
 ```ts
 createOverlayBy(
@@ -541,9 +641,9 @@ overlay.style.pointerEvents = 'none';
 overlay.style.zIndex = '999999';
 ```
 
-### `api.dom.createOverlayByBorder()`
+### `api.dom.createOverlayByBorder`
 
-Creates a fixed-position overlay from top, right, bottom, and left boundaries. Boundary values can be pixel numbers or selectors.
+Create a fixed positioning cover layer through four edges. Each side can be a digital pixel value or a selector. The selector boundary can be paired with `:top`, `:right`, `:bottom`, `:left` specifying which side to use.
 
 ```ts
 createOverlayByBorder(
@@ -572,11 +672,9 @@ panel.style.background = 'rgba(0,0,0,.08)';
 
 ## `api.utils`
 
-`api.utils` provides common helper capabilities for waiting on page conditions and executing code in the page context.
+### `api.utils.wait(fn, timeoutMs, intervalMs)`
 
-### `api.utils.wait()`
-
-Polls until the condition function returns a truthy value. Throws an error on timeout.
+The synchronized condition function is executed immediately, and then checked by default every 100 milliseconds until the true value is returned. When the condition function throws an anomaly, Promise will reject it.
 
 ```ts
 wait(
@@ -585,6 +683,8 @@ wait(
   intervalMs?: number
 ): Promise<void>
 ```
+
+Thrown after a super-time `Error("Timeout: function did not return true in time.")`.
 
 Example:
 
@@ -596,53 +696,44 @@ await api.utils.wait(
 );
 ```
 
-### `api.utils.runScript()`
+### `api.utils.runScript(code, callback)`
 
-Runs JavaScript code in the current page and returns the result.
+The current page synchronizes the authenticated JavaScript code as a functional object. Please write explicitly when devalorizing `return`: When successful, call `callback(result, null)` and return the execution result. When a synchronous anomaly occurs, the call `callback(null, error)` is made and the anomaly returns to the object.
 
 ```ts
 runScript(
   code: string,
-  callback?: (result: any, error: Error) => void
-): Promise<any>
+  callback?: (result: any, error: Error | null) => void
+): any
 ```
 
-Example:
-
 ```js
-const title = await api.utils.runScript('document.title');
+const title = api.utils.runScript('return document.title');
 console.log(title);
 ```
 
-Callback form:
+## `api.header(headerName, isRequestHeader)`
 
-```js
-await api.utils.runScript('document.body.innerText.slice(0, 100)', (result, error) => {
-  if (error) {
-    console.error(error);
-    return;
-  }
-  console.log(result);
-});
-```
-
-## `api.header()`
-
-`api.header(headerName, isRequestHeader)` reads request or response headers recorded by the remote browser.
+Read the request head or response head of the browser system record.
 
 ```ts
 header(
   headerName: string,
   isRequestHeader: boolean
-): Promise<string | string[] | undefined>
+): Promise<string | string[] | null>
 ```
 
-Parameters:
+| Parameters | Type | Description |
+| --- | --- | --- |
+| `headerName` | string | Use a request header or response header name that is identical in size to the recording. |
+| `isRequestHeader` | boolean | `true` Read the request head, `false` Read the response head. |
 
-| Parameter | Type | Description |
-|---|---|---|
-| `headerName` | `string` | Request or response header name. It is converted to lowercase when read |
-| `isRequestHeader` | `boolean` | `true` reads request headers; `false` reads response headers |
+Note:
+
+- Only request heads or response heads added to the website configuration are recorded.
+- The header of the request comes from the browser system when the request is sent.
+- The header of the response is the header that the browser system receives when it responds.
+- The response head may return the string array.
 
 Example:
 
@@ -651,79 +742,159 @@ const cookie = await api.header('cookie', true);
 const setCookie = await api.header('set-cookie', false);
 ```
 
-Notes:
+## Knowledge base of queries and web pages
 
-- Only request or response headers that have been added in site configuration are recorded.
-- Request headers come from requests sent by the remote browser.
-- Response headers come from responses received by the remote browser.
-- Response headers may return a string array.
+PageScript uses `window.api` to call the following methods, abbreviated in the example as `api`: Please confirm that the current account has been received [Browser AI permissions](20-agent.qmd) and has corresponding read-write permissions for the target [Knowledge base](21-knowledge.qmd) before using it. `knowledgeBase` Fill in the knowledge base ID.
 
-## Common Script Combinations
+| Method | Purpose |
+| --- | --- |
+| `api.ai.ask({ knowledgeBase, question, context })` | Ask the specified library. `question` is the problem, `context` is the option of additional context. Also written `api.ai.ask(knowledgeBase, question, context)` |
+| `api.ai.askStream({ knowledgeBase, question, context }, options)` | Receive responses and references from source. Omitted `context` and `options` |
+| `api.ai.reply({ text, knowledgeBase })` | The draft response was produced according to the received `text`. Bypass `knowledgeBase` or pass a blank string to retrieve the current account's readable knowledge base |
+| `api.ai.writableKnowledgeBases()` | Returns `bases` arrays, each containing `id` and `name`, for which the user chooses to collect targets |
+| `api.ai.capturePage({ knowledgeBase, text, title, url })` | Access the official text, title and HTTP (S) source addresses provided by Script to the writeable library. Read the returned `text` confirmation results. The same library is returned when the same original is available `duplicate: true` |
 
-### Wait for an Element and Click It
-
-```js
-await api.utils.wait(
-  () => !!api.dom.querySelector(document, '.login-button'),
-  10000,
-  200
-);
-
-const button = api.dom.querySelector(document, '.login-button');
-button?.click();
-```
-
-### Find an English Button with XPath
+The following function shows the answer in paragraphs, returning the full text and references after completion. The first thing to do is create `const controller = new AbortController()` and input `controller.signal` and call `controller.abort()` when the user stops asking questions.
 
 ```js
-const submit = api.dom.querySelector(
-  document,
-  'xpath://button[contains(.,"Submit")]'
-);
-
-if (submit && await api.dom.isVisible(submit)) {
-  submit.click();
+async function askWithSources(knowledgeBase, question, output, signal) {
+  output.textContent = ''
+  const result = await api.ai.askStream(
+    { knowledgeBase, question },
+    {
+      signal,
+      onDelta(text) { output.append(text) },
+      onSources(sources) {
+        console.log(sources.map(s => [s.citation, s.filename]))
+      }
+    }
+  )
+  return result
 }
 ```
 
-### Save Page State
+Each of the reference sources `sources` contains a reference number `citation`, document ID `documentId`, snippet ID `chunkId`, file name `filename` and original snippet `text`. If `degraded` to `true` the retrieval is degraded, please verify the source before answering.
+
+Before the collection, users can confirm the target library and the correct text. `capturePage` Writing to a knowledge base requires Script to extract the text to be saved.
 
 ```js
-const count = await api.user.incr('visitCount', 1, true, true);
-await api.user.put('lastTitle', document.title, true, true);
-
-console.log(count.value);
+async function saveSelection(knowledgeBase) {
+  const text = window.getSelection()?.toString().trim()
+  if (!text) return
+  const { bases } = await api.ai.writableKnowledgeBases()
+  if (!bases.some(base => base.id === knowledgeBase)) return
+  return api.ai.capturePage({
+    knowledgeBase, text, title: document.title, url: location.href
+  })
+}
 ```
 
-### Add an Overlay to an Area of Interest
+## Browser AI
+
+The generation, translation, recognition and question-answering methods return a Promise. After successfully reading the official language from `result.text`, `model` and `provider` it may be omitted. The failure call is used to capture anomalies `try/catch` and can be distinguished according to `error.code` the under-authorized, limited flow, etc.
+
+### Text and flow output
+
+| Method | Purpose |
+| --- | --- |
+| `api.ai.generate({ prompt, context })` | Generate text by `prompt`. Available `context` Provides original to be processed |
+| `api.ai.translate(text, target)` | Translate text into the target language. Also transmittable `{ text, target }` such as `{ text: 'Ready', target: 'zh' }` |
+| `api.ai.generateStream`, `api.ai.translateStream`, `api.ai.replyStream` | The first object of the request for the transmitted countermeasures, the second the transmitted flow options |
+
+`api.ai.askStream` The above text stream and the image recognition stream in context share three options. `onDelta(text)` Only text is received in this new addition, `onSources(sources)` a reference list is received, `signal` and a request is used to cancel the request. When Promise is completed, `result.text` the full text is included, and is added directly to the preview.
+
+Each page frame can handle up to 4 concurrent streaming requests. The above limit is received `AI_RATE_LIMITED`, the over 140 seconds is received `AI_MODEL_TIMEOUT`, and the actively cancelled is received `AI_CANCELLED`. When the page is triggered `pagehide`, unfinished streams are deleted.
+
+### Image recognition and generation
+
+`api.ai.ocr({ image, prompt })` extract text, `api.ai.analyze({ image, prompt })` describe or analyze images. `prompt` Omitted. `image` Support HTTP (S) addresses, image data URLs or `Blob` and use PNG, JPEG or WebP formats, not larger than 8 MiB. The use of streamlined calls `api.ai.ocrStream(request, options)` or `api.ai.analyzeStream(request, options)`. Input `ocrLayout: true` can request layout information, but still read model output from `result.text`.
+
+To display the selected text on the original, call `api.ai.showOcr(element)` for page clicking. The current document contains `img` or `canvas` elements that are loaded and still connected, with a total of 16 million pixels. The first is that the phone is always re-identified. The returned `text` is in alphabetical order, with `blocks` containing `text` and `box` items each. The coordinates are arranged in `[left, top, right, bottom]`, with the top left corner of the original as the starting point, and the longitudinal axis is unified into 0×1000.
 
 ```js
-const overlay = api.dom.createOverlayBy('.customer-phone', '__phoneMask__');
-overlay.style.background = '#fff';
-overlay.style.pointerEvents = 'none';
-overlay.style.zIndex = '999999';
+const image = document.querySelector('img.receipt')
+if (image?.naturalWidth) {
+  const { text, blocks } = await api.ai.showOcr(image)
+  console.log(text, blocks.length)
+}
 ```
 
-## Usage Principles
+`api.ai.generateImage({ prompt, context, size, n, quality, outputFormat })` It requires the ability to generate images. Only `prompt` Required. The model is available in a variety of sizes and materials, including: `n` 1×4, `outputFormat`  `png`  `jpeg` or `webp` depending on the model. The resulting `images` array contains `base64`, `contentType` and optional `revisedPrompt`. The first available image `'data:' + image.contentType + ';base64,' + image.base64` shows `image` of which `result.images[0]` is taken from.
 
-Manage scripts like business code:
+### Speech recognition and audio writing
 
-- Limit matching URLs so scripts do not run on unrelated pages.
-- Give scripts clear names for rollback and troubleshooting.
-- Verify first on a test site or test account.
-- Regression-test scripts that depend on DOM selectors.
-- Use clear prefixes for stored data, such as `cache:`, `draft:`, and `state:`.
-- Do not hard-code secrets, long-lived tokens, or account passwords into scripts.
-- Record the reason for script changes and perform code review when necessary.
+| Method | Input and output |
+| --- | --- |
+| `api.ai.recognize({ audio, language })` | `audio` The video is available for download at 20 MiB. Return to text recognition `text` |
+| `api.ai.recognizeRecorded(audio, language)` | `audio` The original Base64 string is a recording of the data, and the URL prefix is removed. Both methods of identification can either bypass `language` automatic detection, or input 2×3 bit small-scale language code, such as `zh` |
+| `api.ai.dictation(request)` | Manage the sessions in real time by following the order |
 
-## Troubleshooting Checklist
+1. Calls `api.ai.dictation({ type: 'start', language: 'zh' })` and session IDs from the result `dictation.sessionId`.
+2. Sending by block `{ type: 'audio', sessionId, audio }` ,  `audio` It is a 24 kHz single-channel PCM16LE audio Base64 string. The current temporary text is replaced with `dictation.partial?.text`.
+3. Send `{ type: 'commit', sessionId }` and read the final `text` and `dictation.itemId` of the paragraph. The end of the session is used `finish` and the end of the meeting is used `cancel` and both are transmitted `sessionId`.
 
-| Problem | What to check |
-|---|---|
-| `api` does not exist | Confirm whether the script type supports `window.api`; SSE scripts should not depend on it |
-| Element cannot be found | Check whether the URL matches, the page has finished loading, and the selector has changed |
-| XPath does not work | Confirm that the `xpath://` prefix is used |
-| Header cannot be read | Add the corresponding request or response header name in site configuration first |
-| User data mixes across scopes | Check the `site`, `account`, and `did` dimension parameters |
-| Overlay position is abnormal | Check whether the target element is visible and whether boundary selectors are correct |
-| Script affects other pages | Narrow the matching URL or add page-condition checks at the start of the script |
+## In-app notifications
+
+`api.notifications.send(request)` The user can send a notification to the specified account and the recipient does not need to open the chat. Returns `{ ok: true, id, recipientCount }` on success. Promise is rejected and can be checked if the shipment fails. `error.code`.
+
+| Parameters | Description |
+| --- | --- |
+| `usernames` | The user must enter 1 ton100 valid usernames. Repeat accounts only delivered once. If an account does not exist, is disabled or matches only, the entire sending fails |
+| `title`, `content` | The title must be completed in 160 characters. The official text is not more than 10,000 characters |
+| `type`, `targetPath` | Type by default `BUSINESS`. Allowed in-app paths can be specified, such as `/app/index`. Show notification details only when you skip paths |
+| `expiresAtMs`, `requestId` | Selected Unix milliseconds of expiration time and request identification. Re-test the same notification using the same identifier and the requested content, and new events using a new identifier |
+
+```js
+async function notifyOwner(username, eventId) {
+  return api.notifications.send({
+    usernames: [username],
+    title: 'Report generated',
+    content: 'Please visit the workspace to see it.',
+    targetPath: '/app/index',
+    requestId: eventId
+  })
+}
+```
+
+## PageScript Chat API
+
+PageScript is used `window.api.chat` and WinConfig pageScript is used `api.chat`. The sender is determined by the account belonging to the browser system window, and Script cannot specify other senders. Before using the app, please confirm that the engine and management backend support the chat interface and have been used as a window account. [Open the chat](https://www.sa2web.com/docs/en/chat/admin#permissions).
+
+| Method | How to use |
+| --- | --- |
+| `isEnabled()` | Ask if the current account is open for chat. The request for failure is unusual and cannot be judged unopened accordingly |
+| `listConversations({ before, limit })` | Read your own session, not marked read. Each page has 50 default items, with 1 to 100 items, and the next page `before` passes the last item on this page `id` |
+| `send({ username, content, clientMessageId })` | Private chat with the unique user name and set up a meeting when necessary |
+| `send({ groupName, content, clientMessageId })` | Send to the group that has been added according to [Six unique group names](https://www.sa2web.com/docs/en/chat/groups#identity) |
+
+The topic of the conversation `type` is `PRIVATE` or `GROUP`. Displays name `name` may be nickname. Only one of `username` and `groupName` is selected when sent, and `id` or `groupId` cannot be called as the sending address. `memberCount`  `unreadCount` and `muted` indicate the number of members, unread and whether they are banned from speaking, respectively.
+
+The following example defines a sending function. The only number of the verified group name and business event is entered when the call is made. The first session confirms the target, and the group or person has been banned from sending.
+
+```js
+async function notifyGroup(groupName, eventId) {
+  const chat = window.api.chat
+  if (!(await chat.isEnabled())) throw new Error('Current account not open for chat')
+
+  const limit = 50
+  let before
+  while (true) {
+    const page = await chat.listConversations({ before, limit })
+    const group = page.find(item => item.type === 'GROUP' && item.groupName === groupName)
+    if (group) {
+      if (group.muted) throw new Error('Current accounts in the group have been banned')
+      return chat.send({
+        groupName: group.groupName,
+        content: 'The inspection is complete.',
+        clientMessageId: eventId
+      })
+    }
+    if (page.length < limit) throw new Error('The group chat that is not accessible')
+    before = page[page.length - 1].id
+  }
+}
+```
+
+The official text is non-empty, with a maximum of 2,000 characters. The first of these was the successful return of `id`, `conversationId` and `clientMessageId`. The caller shall capture the abnormalities, verify account permissions, membership, prohibited speech and the range of Agent communications.
+
+`clientMessageId` Omitted, automatically generated by default. If the business needs to retest, generate and retain an 8×64-bit letter, digit, downline or stringed character identifier before first submitting. The same identifier, target and correct spelling are used after the super-time to avoid repeat sending. Different events use different identifiers.

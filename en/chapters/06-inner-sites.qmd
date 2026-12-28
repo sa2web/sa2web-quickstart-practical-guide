@@ -1,77 +1,94 @@
-# Enable Inner Site Access
+# Connect an internal site
 
-## Goal
+Use an internal ticketing system for this exercise. Test DNS resolution and connectivity from the browser instance’s network. Then sign in as two different employees and compare the tickets each can see.
 
-Let employees access ERP, CRM, order systems, or internal admin consoles through Sa2web.
+Internal websites are used to open the internal business system of an enterprise to specified users. For example, after the customer service personnel log in to SA2WEB, they open it in the system box inside the box `Help Desk` and enter the worksheet list. The administrator controls the input through the user group, and the work order system still decides which work orders the user can view or process based on the actual logged-in business account.
 
-Each frontend user has an independent remote browser profile for inner sites. If user A accesses and logs in to an inner site, user B will not inherit user A's login state when accessing the same inner site. Their browser data remains isolated.
+## Prerequisites
 
-## Confirm Network Reachability
+- Administrators have the right to manage user group listings and corresponding user group permissions on the site.
+- In [Machines and browsers](02-cloud-browser.qmd) confirm that at least one ordinary network instance is in the state of `running`.
+- Confirm that the browser node can parse and access the workflow system, the Unified Login Service and the bounce address after logging in. The administrator computer can open a web page and only prove that the network is available on the server.
 
-The inner site URL must be reachable from the deployment environment or browser node.
+**How are browser instances related?** When a regular user accesses an internal website from the front end, the system will assign or reuse the normal web browser instance in operation. You don't need to specify a Chrome ID when adding a website. If you have multiple candidate machines, check the internal DNS, routing and access policies separately to avoid only a few users being able to access the page.
 
-Sa2web does not replace underlying network connectivity. The browser node still needs the required routing, intranet tunneling, DNS, firewall, and ACL conditions to access the internal system.
+## Adding internal sites
 
-## Add an Inner Site
+Go to **Site management → List of internal sites** and click on Add Site. The following English screenshot uses sample data, please change the address to the actual business address.
 
-Go to:
+![Add the name, full address, profile and logo of the Help Desk workflow system](/images/v2/inner-sites-add-en.png)
 
-```text
-Site Management > Inner Site List
-```
+| Field | How to fill in |
+| --- | --- |
+| Name | Compulsory, for example `Help Desk`. Use user-recognizable names and do not rename existing internal sites |
+| URL | Compulsory, for example `https://help.intra.example/tickets`. Complete the address containing the protocol, necessary ports and access paths, and cannot repeat the URL that has been registered |
+| This is the first time I've seen this. | Selectable, indicating the purpose of the access link, such as "Submit a work order, see the progress of processing" |
+| Logo | Selectable, click on the button to upload the image. Interface recommended size of 200 x 100 pixels |
 
-Open the Sa2web inner site list, as shown in @fig-inner-site-list.
+Click Submit and return to the list by name or URL search. The system extracts the source address from the URL (Origin). Origin is `https://help.intra.example` and paths `/tickets` are only found in the URL. If you use a non-default port, for example `:8443`, please verify that the source address also contains the port.
 
-![Sa2web inner site list](/images/inner-site-list.png){#fig-inner-site-list}
+![Help Desk's input address, source address and operation button in the list of internal sites](/images/v2/inner-sites-list-en.png)
 
-Click **Add Site** to open the add inner site dialog, as shown in @fig-add-inner-site-dialog.
+Click on the pen to modify the basic information, click on the turbocharger to access the website configuration. The graph above `Help Desk` has been opened, so the green play button is displayed. The newly created website does not display the button when it is not yet recorded.
 
-![Sa2web add inner site](/images/add-inner-site-dialog.png){#fig-add-inner-site-dialog}
+## Configuring page behavior
 
-Fill in:
+### Basic settings
 
-- Name.
-- URL.
-- Description.
-- Logo.
+Verify the website name and URL at the top of the configuration page and adjust it according to business requirements. First access is recommended to verify logins, inquiries, edits and submissions, and then to open access restrictions one by one. Click on the saved link and reopen the website verification.
 
-## Group Authorization
+![Simulation, watermark, copy printing restrictions and translation caches in the basic settings of the internal website](/images/v2/inner-sites-basic-en.png)
 
-Authorize the inner site to business users in a group.
+| Requirement | Operation and verification |
+| --- | --- |
+| Mobile access to desktop business systems | The model can be used only on the desktop version or simulated and selected using the device. Check the log boxes, task lists and submit buttons to see if they work properly |
+| Identifying visitors | Open watermark or blind watermark as needed. Re-entry to the page with regular users to check for display effects |
+| Restrict copying, printing or editing | Select as needed. When customer service needs to fill out a work form, enable pre-prohibited editing to verify whether input and submission are affected. |
+| Share webpage translation cache | Users of the same website can use the same translations of text. Keep closed if the page contains content that should not be shared |
 
-Go to:
+### Unified login and third party websites
 
-```text
-Group Management > Inner Sites
-```
+If the workbook system jumps to `https://login.intra.example` to complete the certification and then returns to the workbook page, please check the conversion settings in the third-party web browser. The following diagram shows how to maintain the manual.
 
-Open the inner site authorization page, as shown in @fig-inner-site-group.
+1. Delete the option to "Automatically convert third-party sites".
+2. Enter the full address of the login service, click on the button Add button, confirm that the address appears in the list below, and save the configuration.
+3. From the user's front end, re-enter the workstation system, complete the login and confirm returning to the workstation list. If the login page opens a new window, check the number of windows and timeout settings in the advanced configuration.
 
-![Sa2web inner site authorization](/images/inner-site-group.png){#fig-inner-site-group}
+![Manually add the address of the Unified Login Service and verify the list of third-party websites](/images/v2/inner-sites-third-en.png)
 
-Select the inner sites that need authorization, then click **Save**.
+Only when browser nodes need to access the business system via the proxy server, do the proxy servers in the proxy setup box. If the logging service and the workspace system are running on different networks, check the proxy server one by one to bypass the list and the results of the two domain names. When you need to adjust the request header, block the URL or add a page script, refer to the corresponding settings in [Site configuration](12-sites-inner-sites-config.qmd).
 
-After authorization, users can click **Enter** in the **Internal Systems** area of the frontend, as shown in @fig-inner-site-access.
+### Open recording and playback
 
-![Sa2web inner site access](/images/inner-site-access.png){#fig-inner-site-access}
+Open Advanced Configuration, select Record and Replay, and save the window. Let the test user open a new session, execute queries, and so on. Return to the internal website list, click the green play button, and search for records by visitor and time of visit.
 
-## Typical Remote Work Path
+![Record replay in high-level configuration, switching, new window timeout and maximum number of windows](/images/v2/inner-sites-replay-en.png)
 
-```text
-Employee normal browser
-   ->
-Sa2web
-   ->
-Enterprise-side browser runtime
-   ->
-ERP / CRM / internal backend
-```
+If you only want to record a specific group's access, you can set the recording in [User group permissions](https://www.sa2web.com/docs/en/admin/groups#feature-permissions). Check why there are still recordings while verifying the website's settings and user group strategies. See [Recording and replay](10-record-replay.qmd).
 
-With this path, employee devices do not need to connect directly to inner sites, and internal system addresses do not need to be exposed.
+## User group authorization and user access
 
-## Acceptance Checklist
+1. Enter **Group management → Group list** and find the customer service group `Support` and click on the user button to confirm that the user is in the group.
+2. Return to the user group list and click on the group's internal website. Search by name or address, verify Origin and complete access paths.
+3. Select only `Help Desk` and save it. Employee portal `Employee Portal` in the diagram is not selected and this group will not be granted permission to access the employee portal through this provision.
 
-- [ ] The browser node can access the internal URL.
-- [ ] Authorized users can see the inner site.
-- [ ] Unauthorized users cannot see it.
-- [ ] External devices do not need direct connectivity to the inner site.
+![Support groups only select the Help Desk's internal website](/images/v2/inner-sites-group-en.png)
+
+4. For authorized users to refresh the front end or log in again, find the system's default area within the plugin `Help Desk`, and click on the plugin to enter the plugin. If the business system requires registration, the certification must be completed using the corresponding business account.
+
+## Verify the result
+
+- The user in the group opens a work form that is allowed to view, checks the log-in and jump-in, details page and attachments are normal.
+- Please confirm that you have not seen the entry using an account that has not been authorized by any group.
+- When you need to revoke the entire group access, delete the selection and save it in the group's "internal website". If only individual users are tuned, verify [User group membership relationships](07-users-permissions.qmd) to avoid affecting other members.
+
+## Frequently asked questions
+
+| Symptom | Troubleshooting steps |
+| --- | --- |
+| Name or URL already in existence when saved | Search for names and full URLs in the internal website listings. Direct editing records if only the original input is updated |
+| Users cannot see the entrance | Verify the user group and the internal websites that are saved for the group. Check if the authorization is incorrect on the SaaS website page |
+| Tip `No running browser instance` | Check for normal network instances running in the browser list. The regular user may still encounter this prompt when isolated network instances are running |
+| Some users can open and others can timeout. | Check the actual use of the instance in the window list and compare the corresponding network paths of the machine to the business website and login services |
+| Page blank or bounce back after successful login | Check source addresses, third party websites, proxy servers bypassing list and new window restrictions to confirm that the login service returns to the actual business address |
+| When deleting, prompt collaboration content is being used | First verify the reference in [Managing collaboration](04-collaboration.qmd). Deleting the group authorization only when a group is stopped |

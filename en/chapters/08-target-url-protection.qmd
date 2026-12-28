@@ -1,59 +1,31 @@
-# Protect Target URLs
+# Protect destination URLs
 
-## Goal
+When a supplier opens the order system through a collaboration link, where can they still see the original URL? Compare the same user and order before and after the change. Use a test URL without temporary credentials. Record the hostname and keep full sign-in links out of screenshots.
 
-Enable **Encrypted URL** to prevent the user frontend from directly showing the real origin address.
+## Record performance before launch
 
-## Suitable Scenarios
+From the user portal to the test site, open a link to the details that can be accessed repeatedly. Check the local address bar, remote toolbar and the details in the page. Following the book practice page, only the query form is available, and check the details when you jump in, please change the test site with an internal link.
 
-- Supplier portals.
-- Special procurement channels.
-- Customer backends.
-- Internal systems.
-- Private SaaS.
-- Origin addresses that collaboration users should not know directly.
+## Modify the site configuration
 
-## Enable Encrypted URL
+1. In "Site management → Site lists" you can find the test site.
+2. Open the "Site configuration" and find the URL encrypted in the basic settings, remember the original value. Save it after enabling it and reopen the configuration confirmation setting is still there.
+3. Close the original test window, re-enter the user portal, and repeat the previous operation.
 
-Go to:
+![URL encryption options in the basic settings of the site](/images/encrypt-url-checked.png){#fig-encrypt-url-checked}
 
-```text
-Site Management > Site List
-Site Management > Inner Site List
-```
+## The results of each verification
 
-Find the target site or inner site and click the "![](/images/site-config.png){width=22px}" button to enter the site or inner site configuration page, as shown in @fig-encrypt-url-checked:
+| Check location | Expected result | If not as expected |
+|---|---|---|
+| Remote toolbars and links to details | The original target address is not directly displayed | Check whether the site has changed or is still in the old session |
+| In-station jumps and log-ins | Still back to the page I expected | Record the failed jump steps and replicate the original configuration |
+| Page text and download files | Search for source station names | The official content and the documentation must be handled separately, see [Page controls set](12-sites-inner-sites-config.qmd). |
 
-1. Enable **Encrypted URL**.
-2. Save.
-3. Access again with a test account.
-4. Verify that the user frontend no longer directly displays the origin address.
+![How to display the control address after re-entry](/images/encrypted-url.png){#fig-encrypted-url}
 
-![Sa2web enable Encrypted URL](/images/encrypt-url-checked.png){#fig-encrypt-url-checked}
+Developers can also select a detailed link from the native developer tool to compare the addresses in the link property.
 
-When users access the site with encrypted URL enabled from the frontend, the result is shown in @fig-encrypted-url.
+![Check the link properties on the page](/images/encryped-url-hrefs.png){#fig-encryped-url-hrefs}
 
-![Sa2web encrypted URL](/images/encrypted-url.png){#fig-encrypted-url}
-
-Open the browser developer tools and inspect the source. The link address is also encrypted, as shown in @fig-encryped-url-hrefs.
-
-![Sa2web encrypted link](/images/encryped-url-hrefs.png){#fig-encryped-url-hrefs}
-
-## Combine with Collaboration Links
-
-Recommended flow:
-
-```text
-Collaboration content
-  ->
-SaaS site
-  ->
-Encrypted URL
-  ->
-Collaboration link
-```
-
-## Acceptance Checklist
-
-- [ ] The user frontend does not directly show the real URL.
-- [ ] The remote browser opens the site normally.
+Finally, re-logging the out-of-group account confirms that order entries are still not visible. URL encryption will not change the group authorization or the business permissions of the site itself. If a collaborative link is created for this exercise, the link is suspended after testing and set to the default recovery site.

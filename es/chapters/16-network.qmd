@@ -1,0 +1,165 @@
+# Verificar redes aisladas y rutas de proxy
+
+Seleccione una página que muestre la dirección de salida IP de la instancia de prueba. Registrar el resultado en la red estándar antes de permitir el aislamiento de la red. Compruebe páginas externas, dominios internos y lo que sucede cuando el proxy no está disponible.
+
+Si un equipo necesita una salida de red fija, puede crear una instancia de navegador para ella que es una red separada. La interfaz de gestión llama a este modelo **Red aislada**. Los administradores configuran los servidores DNS y proxy en casos en que los usuarios pueden acceder a la nube seleccionando un navegador autorizado ID sin conocer la contraseña del servidor proxy.
+
+## Selección del modo de red
+
+| Casos de uso | Configuración recomendada | Camino hacia el sitio objetivo |
+| --- | --- | --- |
+| Los usuarios pueden elegir conectarse directamente o en la nube sólo cuando navegan [Los nodos del servidor de actores comunes](https://www.sa2web.com/docs/es/admin/cloud-proxy) | Red normal, servidor proxy de navegador a petición con permiso de la nube | Instancias comunes de navegador → servidor proxy directo o seleccionado → sitio web |
+| DNS, servidores proxy y excepciones de enlace directo que desean administrar una instancia en particular por separado | Isolar la red, rellenar el servidor del agente de exportación | Instancias aisladas → Exportación de servidores proxy → Sitios web |
+| La red del navegador no puede conectarse directamente al servidor proxy saliente, pero puede acceder a un servidor de enrutador | Aislar la red, y luego seleccionar "Habilitar el cambio de proxy (opcional) " | Instancias aisladas → Servidores de agentes cambiados → Servidores del agente de exportación ← Sitios web |
+
+**La red aislada debe llenar el servidor de agente de exportación y el apagado predeterminado del servidor de agente intermedio.** Ambos soportan SOCKS5 y HTTP, y se pueden mezclar para sumar hasta una capa de redirección. El transformador central es el responsable de conectar las exportaciones, y el sitio web suele ver la dirección pública de Internet de las exportaciones. Si el interruptor no está disponible después de la configuración, la solicitud del servidor proxy fallará y no se omitirá automáticamente el interruptor.
+
+### Antes de la configuración, confirme las rutas de red
+
+En primer lugar, el administrador de red confirma la fuente pública de Internet IP permitida por el sitio web de la empresa y luego determina qué servidor proxy saliente se utiliza. Si el servidor de agente de exportación tiene varias direcciones públicas de Internet, confirme si está fijado para la dirección utilizada por el equipo. En el caso de una ranura de red, solo se determinará la dirección interna y no se podrá especificar la salida de la red pública.
+
+| Dónde empezar a conectarse | Objetivos que deben ser accesibles |
+| --- | --- |
+| En caso de que se trate de casos aislados | Accede al servidor proxy saliente cuando el servidor proxy no está habilitado, accede a los servidores proxy cuando el prox está habilitado. Los servidores DNS también son accesibles cuando elijas conectarte directamente |
+| Eliminar el servidor proxy (si lo hay) | Host y puerto del servidor del agente de exportación. Por ejemplo, el cambio HTTP requiere que CONNECT pueda exportarse a SOCKS5 `1080` puertos. |
+| Servidor de agentes de exportación | Sitio de negocios. DNS para acceder a los servidores y puertos DNS designados al elegir ejecutar en el servidor proxy |
+
+La primera configuración se puede realizar con una prueba de verificación de grupo de usuarios. El siguiente fragmento en inglés se utiliza para la visualización sólo en `team_a_01`, ranura `7`, por ejemplo, el servidor proxy y las direcciones DNS.
+
+## Creación o modificación de instancias
+
+Agregue una máquina para confirmar que el servicio de mantenimiento está disponible en [Máquinas y navegadores](02-cloud-browser.qmd). Cuando necesite cambiar, confirme que la máquina que ejecuta la instancia ha sido actualizada a la versión de mantenimiento del servidor proxy del switch.
+
+### Selección de instancias y ranuras de red
+
+Busca por el navegador ID en la lista de navegadores. Los dos ejemplos siguientes funcionan en la misma máquina utilizando las ranuras `7` y `2` respectivamente. Antes de modificar una instancia existente, haga clic en la fila correspondiente **Detalles de la red** (detalles web) para registrar la configuración actual y luego haga clic en Editar el icono de lápiz.
+
+![Dos instancias aisladas en la misma máquina y sus espacios de red, estado de funcionamiento y detalles de la red](/images/v2/isolated-list-en.png)
+
+1. Ir al menú de lista de los navegadores de gestión y de la lista de navegadores. Cuando se crea de nuevo, haga clic en el botón para agregar el botón del navegador, seleccione la máquina, la versión del navegador y complete el navegador único ID, como `team_a_01`. Hay ejemplos de hacer clic en el botón de edición para modificar la red.
+2. Establezca el modo de la cuadrícula como una cuadrícula de aislamiento de la cuadrilla y rellene el **Las ranuras de red**. El número entero que no se ocupa por otras instancias aisladas del sistema operativo oscila entre `1` y `16383`. Lo mismo puede decirse de las diferentes máquinas, donde la ranura no se comparte.
+### Configurar DNS y servidores proxy
+
+La siguiente tabla muestra la lista completa de las instancias que se han editado. Después de seleccionar **Red aislada**, rellene **Redes de la entrada** y configure el DNS y el proxy hacia abajo. Mantenga el **Habilitar el proxy de relé** sin seleccionar cuando use sólo un proxy de primer nivel, y rellene el **Configuración de proxy** directamente debajo.
+
+![Editar team_a_01 a las ranuras de red, DNS, HTTP y SOCKS5 de salida](/images/v2/isolated-edit-en.png)
+
+1. En la carpeta de configuración DNS, seleccione `tcp` o `udp`, y complete el DNS IP y puerto, generalmente como `53`. Si la instancia tiene acceso directo DNS, seleccione No ejecutar en el servidor proxy. Si necesita acceder al DNS desde el servidor proxy saliente, seleccione el botón del servidor proxy. Véase el [Cómo manejar DNS y UDP](https://www.sa2web.com/docs/es/admin/isolated-network#dns).
+2. Encuentra la caja de configuración del servidor para el servidor **Servidor de agentes de exportación**. Seleccione `socks5` o `http`, complete el nombre de host o IP sólo en el servidor de nombre de host, y puerte individualmente, desde `1` hasta `65535`. Entablar el nombre de usuario y contraseña cuando se requiera la autenticación.
+3. Si necesita conectarse a una exportación a través de otro servidor, seleccione "Habilitar el proxy para la exportación (opcional) " y complete el tipo, host, puerto e información de autenticación del proxy de exportación. Confirmar que el proxy de exportación permite la conexión del puerto.
+4. Si un nombre de dominio debe estar vinculado de manera directa, haga clic en el enlace para añadir un nombre de dominio de fondo, llenando un fondo de fondo en cada fila, por ejemplo `intranet.example`. No rellenar protocolos, caminos o puertos. Las solicitudes para combinar el backend pasarán por alto el medio y exportarán servidores proxy de dos niveles.
+5. Haga clic en Crear un botón cuando cree uno nuevo, y luego haga clic en Iniciar. Haga clic en el botón guardar al editar. Si la instancia está ejecutada, arregle que el usuario termine la sesión primero, luego haga clic en el botón para detener la sesión y el botón para iniciar la sesión, para que la nueva configuración sea efectiva.
+
+### Excepciones directas añadidas
+
+Se recomienda verificar primero la salida predeterminada y luego añadir excepciones a la regla. Por ejemplo, el sistema empresarial debe abrir una página de ayuda `https://help.intranet.example/manual` en la red que se puede rellenar haciendo clic en **Los sufijos de dominio de bypass de proxy** **Añadir sufijo de dominio** debajo de `intranet.example`. Si sólo quieres ayudar a que el sitio y sus subdominios se conecten directamente, el rango se puede reducir a `help.intranet.example`. No incluya nombres de dominio de empresas que requieran exportaciones fijas de redes públicas.
+
+![Añadir intranet.example directamente a la parte posterior del servidor proxy saliente y guardar la contraseña guardada](/images/v2/isolated-exit-en.png)
+
+Guarde y reinicie la página de ayuda y el sitio web de la empresa original, respectivamente. Si la página de ayuda sigue siendo inaccesible, compruebe primero si el DNS puede analizar el nombre de dominio en línea y luego compruebe la ruta de la instancia al servidor en línea. La excepción directa es que los servidores DNS no se reemplazan automáticamente.
+
+::: {.callout-tip}
+**Editar las contraseñas y eliminar los interruptores**
+
+El número de estrella en el "Details de la red" indica que la contraseña ha sido guardada. La contraseña permanecerá vacía si el tipo de proxy, el host, el puerto y el nombre de usuario permanecen iguales. Después de modificar cualquiera de estos, por favor, vuelva a introducir la contraseña si necesita autenticarse. Para eliminar la contraseña, seleccione "Excluir la contraseña guardada".
+
+Elimine la opción "Habilitar un proxy de enrutamiento (opcional) " y guarde, sólo eliminando un enrutamiento. Reducir a "Red ordinaria" y guardar las ranuras de red, DNS, y configuraciones de proxy de dos niveles que eliminarán la instancia.
+:::
+
+## Ejemplo de exportaciones de SOCKS5 conectadas a través de HTTP
+
+Supongamos que la máquina del navegador puede conectarse al servidor proxy HTTP de la compañía, y sólo el servidor proxy puede acceder a la salida SOCKS5 designada. Los sitios web de empresas solo permiten al público IP de las exportaciones. Por ejemplo, cambie la dirección a la actual disponible.
+
+| Localización de la página | Configuración de ejemplos |
+| --- | --- |
+| Browser ID / ranuras de red | `team_a_01` / `7` |
+| DNS configuración | `tcp`, `192.0.2.53`, puerto `53`, y seleccione el servidor proxy para arrancar |
+| Habilitar el servidor proxy como sustituto (opcional) | Seleccionado, `http`, `192.0.2.20`, puerto `8080` |
+| La Agencia | `socks5`, `198.51.100.10` puerto `1080` |
+| Desviando el fondo de los nombres de dominio proxy | Se dejó en blanco durante la verificación inicial |
+
+En este caso, los servidores de agentes de exportación requieren una certificación, con el nombre de usuario como ejemplo `team_a`. Enserir el certificado de exportación cuando se configura por primera vez. El servidor del agente de transferencia utiliza información de autenticación independiente, y en este caso, la transferencia no requiere autenticación, por lo que el nombre de usuario y la contraseña en la zona de transferencia permanecen vacíos.
+
+En este ejemplo, el navegador conecta primero `192.0.2.20:8080` y se conecta por un interruptor `198.51.100.10:1080`. Las salidas requieren acceso a sitios web de empresas y servicios TCP `192.0.2.53:53`. Si el navegador puede conectarse directamente a la misma exportación, la configuración de salida permanece sin cambios.
+
+## Autorizar grupos de usuarios y acceso de usuarios
+
+1. Encuentra el grupo objetivo en la pestaña Gestión de grupo de usuarios y lista de grupos de usuarios, confirma que el usuario de prueba se ha unido al grupo y habilita la pestaña de navegador en la pestaña Autorizar el panel de usuarios.
+2. Seleccione `team_a_01` y guarde la instancia haciendo clic en "Editar redes de aislamiento de navegación en la nube" en el grupo, y verificando la instancia de acuerdo con Chrome ID, IP y ranura de red.
+En la tabla siguiente, el grupo `Support` fue elegido entre sólo `team_a_01`. Las dos líneas de IP son las mismas porque la máquina IP se muestra aquí. En este caso, la diferencia entre **Chrome ID** y **Redes de la entrada** se da por: La casilla de verificación de título seleccionará o eliminará todas las filas de una vez, y por favor compruebe el estado de otros casos antes de guardar.
+
+![El grupo de apoyo sólo autoriza la ranura 7 para team_a_01](/images/v2/isolated-group-en.png)
+
+3. El usuario se inicia sesión o actualiza la parte frontal del usuario, abre el botón a la derecha del cuadro de búsqueda de la página de inicio, tira del menú, selecciona el navegador web de aislamiento en el navegador en la nube bajo el botón `team_a_01`, ingresa la dirección completa y regresa al automóvil, abriendo una nueva sesión de navegación en la nube.
+
+Para revocar el acceso del grupo a la instancia, borra la selección y guárdala en la misma página. Si el usuario pertenece a más de un [Grupos de usuarios](07-users-permissions.qmd), compruebe si el otro grupo ha concedido la misma instancia.
+
+La opción de nodo se utiliza para la navegación en la nube a partir de la casilla de búsqueda. Cuando hace clic en un sitio web SaaS, sitio web interno o espacio de trabajo, se mantiene abierto de acuerdo con la configuración de recursos respectivos. La instancia aislada no aparecerá en la lista de instâncias comunes de cambio de ventana del navegador.
+
+## Cómo manejar DNS y UDP
+
+**Tipo de protocolo** decide qué camino se utiliza para acceder a DNS, y **Utilice el proxy** decide qué camino se usa para consultar el protocolo de transmisión. Por ejemplo, las siguientes opciones `tcp` y `Proxy` El lado de exportación confirmará `192.0.2.53` El puerto TCP `53` voy a conseguirlo. Si el DNS de una empresa solo sirve a la red local donde se encuentra el navegador, cambie el enlace directo y rellene la dirección DNS para esa red local.
+
+![Configuración DNS, TCP, puerto 53 y servidores proxy de ejecución](/images/v2/isolated-dns-en.png)
+
+| Configuración o condiciones | Un comportamiento real |
+| --- | --- |
+| DNS selecciona el servidor predeterminado para ejecutar | Las instancias de aislamiento acceden al DNS especificado directamente a través de su propia tarjeta de red de exportación. Un parser que sólo es accesible por las redes locales |
+| DNS selecciona para ejecutar el servidor proxy | Acceso al DNS especificado por el servidor proxy saliente La conexión también se cambia cuando se habilita el interruptor |
+| Cualquier servidor proxy de nivel utiliza HTTP | UDP DNS consultas que requieren servidores proxy se cambian a TCP, y el puerto permanece sin cambios. UDP el tráfico para otros servidores que requieren servidores proxy se rechazará, y el tráfico explicitamente dirigido no está restringido |
+| Solo utilizar SOCKS5 | El tráfico UDP que requiere servidores proxy requiere soporte para UDP ASSOCIATE en todos los niveles del servicio SOCKS5. El UDP no está disponible para el público |
+
+**El nombre de dominio del servidor proxy en sí mismo debe ser analizado primero.** Si el primer salto se completa como un nombre de dominio, incluso si el DNS elige ejecutar el bucle del servidor proxy, el titular todavía tendrá que consultar directamente al DNS para establecer la primera conexión. Si el nombre de dominio del servidor proxy no puede ser analizado localmente, se puede utilizar el IP de los servidores proxy, o el DNS se proporciona localmente. Si la dirección DNS en sí es un nombre de dominio, entonces la implementación actual es utilizar `1.1.1.1:53` parsing guiado.
+
+Al pasar por alto los vínculos de retroceso del nombre de dominio del servidor proxy, los controles identifican las conexiones de negocio después del nombre de dominio, y no seleccionan DNS para estos dominios por separado. Cuando visite un sitio web interno, confirme que el DNS seleccionado puede analizar el nombre de la red interna y que las direcciones a las que se analizan pueden vincularse directamente en el caso.
+
+## Verificar que es eficaz
+
+1. Confirme el estado en la lista de navegadores como `running` haciendo clic en el navegador IP, DNS y información del servidor proxy. Cuando se activa, el nodo en la caja de información de los servidores de servidor `relay` es el nodo de conmutación, y la capa exterior `host` y `port` son los nodos de salida.
+En el siguiente gráfico, `method` para `proxy`, `relay` en `192.0.2.20:8080` para HTTP y la capa exterior `198.51.100.10:1080` para SOCKS5 de salida. La contraseña es un número de estrella, que indica que las credenciales se han guardado y que la autenticación ha sido exitosa.
+
+![Direcciones internas de las instancias en los detalles de la red, métodos de análisis DNS y configuración de servidor proxy de dos niveles](/images/v2/isolated-details-en.png)
+
+| Direcciones que deben verificarse | Valor en este caso | ¿Dónde buscar ? |
+| --- | --- | --- |
+| Instancia de ejecución de la máquina IP | `192.168.10.20` | Lista de navegadores, tabla de autorización de grupo de usuarios |
+| En el caso interno IP | `10.200.0.30` | Dirección del navegador IP en los detalles de la web |
+| Dirección de escucha del servidor del agente de exportación | `198.51.100.10:1080` | Información de proxy hosts y puertos externos |
+| El público IP visto en los sitios web de las empresas | La red de exportación podrá decidir que la dirección de escucha es diferente | Registros de acceso a sitios web de empresas o sitios de pruebas |
+
+2. Abre un sitio de prueba que no esté conectado directamente desde la entrada del navegador en la nube de un usuario autorizado. El registro del sitio web verifica si la fuente es la exportación pública de Internet prevista. **Las direcciones IP son las direcciones internas de los casos y no pueden utilizarse para juzgar las salidas públicas de Internet.**
+3. Cuando esté habilitado el cambio, compruebe el host de destino y el puerto del servidor proxy saliente en el registro de conexión del servicio de cambio. La única manera de saber si la fuente IP del sitio web está bloqueada es mirando la fuente IP.
+4. Si establece un enlace directo a un nombre de dominio, visite un sitio correspondiente por separado y verifique su registro de acceso. Si una empresa se basa en UDP o WebRTC, debe iniciarse una conexión comercial.
+
+## Cómo evitar el retroceso TUN
+
+Keeper crea un espacio de nombres de red Linux separado, por ejemplo, en el que se lanzan el navegador y la caja de canto. El tráfico normal fuera de línea del navegador entra en la tarjeta de red virtual `tun0` y se determina por canto-box si el servidor proxy está conectado o no. Las reglas para el tráfico de las direcciones privadas de Internet, el administrador configurado y el IP del servicio WebRTC, y la identificación de los enlaces de seguimiento que coinciden con el enlace de seguimiento están en línea. Las redes aisladas no obligarán a todas las conexiones a utilizar las mismas salidas de la red pública.
+
+En la ranura `team_a_01` `7` por ejemplo, nombra el espacio como `rbi-team_a_01`. El prefijo de dirección predeterminado es `10.200`, con cada ranura asignada una subred `/30`. El espacio de ranura `7` corresponde a `10.200.0.28/30` y la tarjeta de cuadrícula lateral de la máquina `rh7` es `10.200.0.29` y la tarjeta lateral de la instancia `rn7` es `10.200.0.30`. La frente real está en la máquina `SUBNET_PREFIX` como objetivo.
+
+Cuando se habilita el cambio, la caja de canto cambia de la conexión de instancia al servidor proxy y luego cambia a la salida. Cuando no está habilitado, el primer salto es exportar el servidor proxy. Primero, la solicitud de conexión directa y el arranque DNS unen la tarjeta de red de lado de instancia `rn7` para evitar que la conexión se tome de nuevo `tun0`. Cuando el primer salto utiliza el IP, se añade la dirección a la lista de exclusión del TUN. La vinculación de tarjetas de red sigue siendo válida cuando se utilizan nombres de dominio.
+
+## Preguntas frecuentes
+
+| Síndrome | Primero comprobar. |
+| --- | --- |
+| Ningún nodo puede ver el menú desplegable, o ninguna instancia especificada en el menú | Primero, compruebe los permisos de navegación en la nube y luego compruebe [Autorización de instancia de grupo de usuario](https://www.sa2web.com/docs/es/admin/isolated-network#access). Verifique el navegador ID, evite cambiar de nombre con el nombre del servidor proxy común o mantenga el valor `direct` |
+| Cuando se guarda, se le pide que exista ranuras o se le pide que salga de la piscina de direcciones al iniciar | Busque ranuras que se han llenado en la lista del navegador y cambie los umbrales vacíos dentro del rango |
+| El estado es `running` pero el sitio no está abierto después de activarse | Con el fin de comprobar la instancia al medio, medio a la salida, la conectividad de la exportación al sitio web. Verificar el puerto objetivo permitido por la autenticación de dos niveles y HTTP CONNECT respectivamente |
+| Un servidor proxy y un mantenedor en la misma máquina, rellenar el `127.0.0.1` después de fallar la conexión | Las instancias aisladas tienen direcciones separadas. `127.0.0.1` Indique la instancia en sí, rellene la dirección de la máquina a la que se puede acceder a la instancia y confirme que el servidor proxy está escuchando en esa dirección |
+| IP accesible pero resolución de nombre de dominio no logrado | Compruebe si el primer nombre de dominio de salto puede ser localizado. Si DNS se ejecuta en un servidor proxy y el enlace contiene HTTP, compruebe el puerto TCP de las salidas DNS |
+| Las páginas web abiertas, llamadas en tiempo real u otras fallas de negocio UDP | Compruebe si el enlace contiene HTTP. El enlace SOCKS5 en su totalidad también deberá confirmarse en etapas de apoyo a UDP ASSOCIATE. |
+| Fuentes de acceso no esperadas | Confirmar que las instancias se han reiniciado y que se ha abierto una nueva sesión de navegación en la nube, luego comprobar el ID seleccionado, dirección de Internet privada, backlink directo y registros de servidor proxy de dos niveles |
+| Inicio del boletín de noticias `TUN not ready` | Compruebe el mantenedor en el entorno operativo `/dev/net/tun`, caja de canto, permisos de nombre de espacio de red y registros de mantenedor. Si se le pide que el servicio interno no pueda ser analizado, compruebe primero al titular para el análisis del nombre del servicio de gestión y almacenamiento |
+
+El operador podrá realizar las siguientes comprobaciones de lectura única en el entorno de mantenimiento de la instancia. Remplazar el ejemplo ID, ranura y dirección con valores reales. La primera consulta de ruta debe utilizar un objetivo fuera de la red sin regla lineal de impacto, y la segunda debe usar el primer salto IP.
+
+```bash
+sudo ip netns list
+sudo ip -n rbi-team_a_01 link show tun0
+sudo ip -n rbi-team_a_01 addr show rn7
+sudo ip -n rbi-team_a_01 route get 203.0.113.80
+sudo ip -n rbi-team_a_01 route get 192.0.2.20 oif rn7
+```
+
+El objetivo normal de salida debe ser a través de `tun0` y la primera consulta de salto especificada en `rn7` debe ser capaz de encontrar la ruta a través de la tarjeta de red. Las consultas de enrutamiento solo pueden verificar las rutas de red, y la autenticación del servidor proxy y el reenvío real aún son necesarios para combinar la confirmación [Registro de acceso](https://www.sa2web.com/docs/es/admin/isolated-network#verify).

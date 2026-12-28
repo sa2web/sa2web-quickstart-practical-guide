@@ -1,0 +1,21 @@
+\usepackage{fontspec}
+\setmainfont{Noto Sans}
+\setsansfont{Noto Sans}
+\setmonofont{Noto Sans Mono}[Scale=MatchLowercase]
+\usepackage{fvextra}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\small}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\newfontfamily\devfont[Script=Devanagari]{Noto Sans Devanagari}
+\newXeTeXintercharclass\devchars
+\newcount\devcode
+\devcode="0900
+\loop
+  \XeTeXcharclass\devcode=\devchars
+  \advance\devcode by 1
+\ifnum\devcode<"0980 \repeat
+\XeTeXinterchartokenstate=1
+\XeTeXinterchartoks 0 \devchars={\begingroup\devfont}
+\XeTeXinterchartoks \devchars 0={\endgroup}
+\XeTeXinterchartoks 4095 \devchars={\begingroup\devfont}
+\XeTeXinterchartoks \devchars 4095={\endgroup}

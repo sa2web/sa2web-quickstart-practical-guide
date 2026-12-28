@@ -1,74 +1,69 @@
-# Sử dụng Script API {#sec-script-api}
+# Tra cứu API tập lệnh {#sec-script-api}
 
-## Mục tiêu
+Chương này được tổ chức theo giao diện. Lần đầu tiên tiếp xúc với bản thảo trang, trước khi hoàn thành bài tập nhỏ sau đây trong môi trường liên kết [Chương 13](13-site-customization.qmd).
 
-Mô tả khả năng `window.api` có sẵn cho script trang Sa2web và script chặn giao diện tiêu chuẩn, để script trong cấu hình trang, cấu hình trang nội bộ, cấu hình tài khoản và script plugin có thể được viết tin cậy hơn.
-
-Script API có năm danh mục chính:
-
-| API | Mục đích |
+| Các hoạt động cần được hoàn thành | Tìm kiếm trong chương này |
 |---|---|
-| `api.config` | Đọc cấu hình tùy chỉnh; hiện chỉ hợp lệ dưới liên kết cộng tác |
-| `api.http` | Gửi yêu cầu HTTP bỏ qua hạn chế CORS trang |
-| `api.user` | Đọc và ghi dữ liệu theo phạm vi user, trang, tài khoản hoặc thiết bị |
-| `api.dom` | Truy vấn DOM, kiểm tra hiển thị, lắng nghe thay đổi phần tử và tạo overlay |
-| `api.utils` | Chờ điều kiện và chạy JavaScript trong trang |
-| `api.header()` | Đọc header yêu cầu hoặc phản hồi đã ghi |
+| Tìm hộp truy vấn, chờ kết quả xuất hiện, thêm gợi ý cho trang | `api.dom`, `api.utils` |
+| Đọc dữ liệu của người dùng hiện tại hoặc lưu trữ | `api.config`, `api.user` |
+| yêu cầu giao diện kinh doanh, xác minh tiêu đề yêu cầu đã được ghi lại | `api.http`, `api.header` |
+| Tìm hiểu cơ sở kiến thức, dịch hoặc xác định hình ảnh | Knowledge Base, Q&A, trang web, trình duyệt AI |
+| Thông báo cho tài khoản được xác định hoặc gửi tin nhắn cho nhóm | Thông báo nội bộ, trang thảo luận API |
 
-Script trang và script chặn giao diện tiêu chuẩn có thể dùng `window.api`. Script SSE chỉ đảm bảo `data` được truyền vào và thường không phụ thuộc `window.api`.
+## Bài tập: Chỉ đọc tiêu đề đơn đặt hàng vừa được xem
 
-## Cấu trúc Tổng thể
+Bài tập về các bài viết được thực hiện bằng tay A100 Sau đó, bạn chạy mã dưới đây từ môi trường kịch bản trang. Nó chỉ đọc trang, không tạo ra các truy vấn. `window.api` .
 
-Trong script, bạn có thể dùng `api` trực tiếp hoặc truy cập qua `window.api`:
+```js
+const heading = window.api.dom.querySelector(document, '.result-title')
+console.log(heading ? heading.textContent.trim() : 'Không có tiêu đề đặt hàng được đọc')
+```
+
+Trong các đầu ra điều chỉnh, bạn nên thấy A100 Yêu cầu trả hàng . Thay vì Z999, hãy thực hiện lại, nên thấy các lệnh không có tiêu đề có thể đọc được. Khi không tìm thấy các yếu tố, hãy xác nhận rằng trang đã hiển thị kết quả, sau đó kiểm tra các chọn lọc và các trang đang chạy. Nếu bạn không xác định `api`, hãy kiểm tra môi trường thực hiện trước.
+
+## Môi trường của giao diện
+
+TrangScript có thể sử dụng `window.api` AI, cơ sở dữ liệu kiến thức, thông báo và trò chuyện trực tuyến, đọc cấu hình, gửi yêu cầu HTTP, gọi API tùy chỉnh, quản lý dữ liệu người dùng, điều hành DOM, gọi công cụ chung và đọc đầu yêu cầu và đầu phản ứng đã được ghi lại.
+
+Các trangScript và Interface InterceptScript thông thường có thể được sử dụng `window.api`: SSE Script chỉ đảm bảo nhập `data` và thường không phụ thuộc vào `window.api`.
 
 ```ts
 interface Window {
   api: {
+    ai: AiApi;
+    notifications: NotificationApi;
     user: UserApi;
-    config: Record<string, unknown>;
+    chat: ChatApi;
     http: HttpApi;
+    config: Record<string, unknown> | undefined;
     dom: DomApi;
     utils: UtilsApi;
-    header(headerName: string, isRequestHeader: boolean): Promise<string | string[] | undefined>;
+    header(headerName: string, isRequestHeader: boolean): Promise<string | string[] | null>;
   };
 }
 ```
 
-Ví dụ:
-
-```js
-const apiBase = api.config.apiBase;
-const userToken = await api.user.get('token');
-const submit = api.dom.querySelector(document, 'button[type="submit"]');
-const profile = await api.http.ajax({ url: `http://192.168.1.111:8080/profile` });
-```
-
-::: {.callout-tip}
-Ưu tiên dùng công cụ truy vấn `api.dom` của Sa2web trong script. Chúng hỗ trợ cả CSS selector và XPath selector, làm cho chúng phù hợp hơn cho trang kinh doanh phức tạp so với `document.querySelector()` đơn lẻ.
-:::
-
 ## `api.config`
 
-`api.config` đọc cấu hình tùy chỉnh từ môi trường script trang.
+Đọc cấu hình tùy chỉnh trong môi trường Script của trang web.
 
 ```ts
-config: Record<string, unknown>
+config: Record<string, unknown> | undefined
 ```
 
 Ví dụ:
 
 ```js
-const apiBase = api.config.apiBase;
-const featureEnabled = api.config.featureEnabled === true;
+const apiBase = api.config?.apiBase;
 ```
 
 ## `api.http`
 
-`api.http` cung cấp công cụ yêu cầu HTTP cho script user. `api.http.ajax` thực thi yêu cầu thực tế trong tiến trình chính trình duyệt, nên nó không bị hạn chế bởi chính sách CORS của trang.
+`api.http` Cung cấp công cụ yêu cầu HTTP cho người dùng Script. `api.http.ajax` Các yêu cầu thực tế sẽ được thực hiện trong trình duyệt chính, do đó không bị hạn chế bởi chiến lược CORS của trang.
 
 ### `api.http.ajax(options)`
 
-Gửi yêu cầu HTTP.
+Sending HTTP Request.
 
 ```ts
 ajax(options: {
@@ -90,31 +85,29 @@ ajax(options: {
 }>
 ```
 
-Tham số:
+| Tùy chọn | Loại | Giá trị mặc định | Mô tả |
+| --- | --- | --- | --- |
+| `url` | string | - | Yêu cầu URL. |
+| `method` | string | `GET` | HTTP phương pháp. |
+| `data` | any | - | Yêu cầu dữ liệu. `GET` và `HEAD` Các yêu cầu sẽ được sắp xếp theo chuỗi truy vấn; các phương pháp khác sẽ được viết vào các hình thức yêu cầu. |
+| `headers` | `Record<string, string>` | `{}` | Request head. |
+| `timeout` | number | - | Siêu thời gian, đơn vị millisecond. Chỉ có hiệu lực khi lớn hơn `0`. |
+| `dataType` | `'json' \| 'text' \| 'html' \| 'arrayBuffer'` | `json` | Phản ứng phân tích. |
+| `contentType` | string | `application/x-www-form-urlencoded; charset=UTF-8` | Các người dùng có thể yêu cầu Content-Type. |
+| `processData` | boolean | `true` | Có tự động được sắp xếp không `data`: Khi đặt `false` sẽ đưa `data` trực tiếp vào như một request. |
 
-| Tùy chọn | Kiểu | Mặc định | Mô tả |
-|---|---|---|---|
-| `url` | `string` | - | URL yêu cầu. |
-| `method` | `string` | `GET` | Phương thức HTTP. |
-| `data` | `any` | - | Dữ liệu yêu cầu. Yêu cầu `GET` và `HEAD` được serialize vào query string; phương thức khác ghi vào body yêu cầu. |
-| `headers` | `Record<string, string>` | `{}` | Header yêu cầu. |
-| `timeout` | `number` | - | Timeout tính bằng mili-giây. Chỉ có hiệu lực khi lớn hơn `0`. |
-| `dataType` | `'json' \| 'text' \| 'html' \| 'arrayBuffer'` | `json` | Chế độ parse phản hồi. |
-| `contentType` | `string` | `application/x-www-form-urlencoded; charset=UTF-8` | Content-Type body yêu cầu. |
-| `processData` | `boolean` | `true` | Có tự động serialize `data` không. Khi đặt `false`, `data` truyền trực tiếp làm body yêu cầu. |
+Thả lại giá trị:
 
-Giá trị trả về:
+| Trường | Loại | Mô tả |
+| --- | --- | --- |
+| `ok` | boolean | HTTP 2xx đáp ứng với `true`; Các lỗi phân tích, lỗi HTTP, lỗi quá thời, lỗi ngừng hoặc lỗi mạng là `false`. |
+| `status` | number | mã trạng thái HTTP. `0` Cho thấy quá thời gian, ngừng hoặc mạng không thành công. |
+| `statusText` | string | Văn bản trạng thái HTTP; khi không thành công HTTP, nó sẽ được đánh giá là `timeout`, `abort` hoặc `error`. |
+| `data` | any | Response data sau khi phân tích thành công. |
+| `error` | string | Thông báo sai khi phân tích thất bại hoặc không HTTP thất bại. |
+| `timeout` | boolean | Khi yêu cầu bị đình chỉ vì thời gian vượt quá được định nghĩa là `true`. |
 
-| Trường | Kiểu | Mô tả |
-|---|---|---|
-| `ok` | `boolean` | `true` cho phản hồi HTTP 2xx; `false` cho lỗi parse, lỗi HTTP, timeout, abort hoặc lỗi mạng. |
-| `status` | `number` | Mã trạng thái HTTP. `0` nghĩa là timeout, abort hoặc thất bại lớp mạng. |
-| `statusText` | `string` | Văn bản trạng thái HTTP. Cho thất bại không phải HTTP, là `timeout`, `abort` hoặc `error`. |
-| `data` | `any` | Dữ liệu phản hồi đã parse. |
-| `error` | `string` | Thông báo lỗi cho thất bại parse hoặc thất bại không phải HTTP. |
-| `timeout` | `boolean` | `true` khi yêu cầu bị abort do timeout cấu hình. |
-
-Ví dụ GET:
+Ví dụ:
 
 ```js
 const ret = await api.http.ajax({
@@ -129,8 +122,6 @@ if (ret.ok) {
 }
 ```
 
-Ví dụ POST:
-
 ```js
 const ret = await api.http.ajax({
   url: 'https://example.com/api/items',
@@ -138,36 +129,160 @@ const ret = await api.http.ajax({
   contentType: 'application/json',
   data: { name: 'demo' }
 });
+```
 
-if (!ret.ok) {
-  console.warn(ret.status, ret.error || ret.statusText);
+### `api.http.invokeApi(apiName, postData)`
+
+Người quản lý gọi theo tên trong giao diện quản lý được cấu hình theo API tùy chỉnh (được gọi là API tùy chỉnh trong giao diện). Phù hợp để mở trang được chỉ định trong phiên đăng nhập, chờ trang chiếu, sau đó trả lại dữ liệu cần thiết cho cuộc gọi Script. Các địa chỉ giao diện HTTP được biết đến, chỉ cần gửi yêu cầu trực tiếp, có thể sử dụng trên `api.http.ajax`:
+
+```ts
+invokeApi(apiName: string, postData?: unknown): Promise<unknown>
+```
+
+| Tham số | Mô tả |
+| --- | --- |
+| `apiName` | Tên toàn cầu duy nhất mà giao diện quản lý lưu giữ, phân biệt chữ kích thước, ví dụ `help_ticket_count` |
+| `postData` | Tùy chọn. Các đối tượng, bộ sưu tập, chuỗi, số, giá trị bull hoặc `null`. Thêm khi bỏ qua `null`: Chuyển trực tiếp đối tượng, gọi trước `JSON.stringify` sẽ cho phép mục tiêu Script nhận được chuỗi |
+
+Khi gọi, hệ thống mở cửa sổ tạm thời trong các ví dụ của trình duyệt đã chạy, tải trang được cấu hình, và sau đó thực hiện các quản trị viên đã viết `execute(params)`. Trong đó `params` nhận `postData` không tự động gửi các tham số này như một biểu mẫu đến trang web mục tiêu. Sau khi kết thúc thực hiện, hệ thống đóng cửa sổ tạm thời để giữ lại phiên họp lâu dài ban đầu. Gọi Script trực tiếp lấy giá trị trở lại thông qua `await` mà không cần đọc `.data`.
+
+#### Chọn tài khoản hoặc trang web để thực hiện API
+
+Người quản lý vào **Quản lý trang web** và nhấp vào `</>` biểu tượng trong dòng lệnh mục tiêu (Admin Custom API). Nếu có nhiều tài khoản trên cùng một trang web, hãy xác định trạng thái đăng nhập của tài khoản kinh doanh mà bạn muốn sử dụng.
+
+| Quản lý lối vào | API sử dụng môi trường trình duyệt |
+| --- | --- |
+| [Danh sách các trang web SaaS](03-saas-browser.qmd) | Tài khoản trình duyệt trang web được chọn và các ví dụ về trình duyệt bị ràng buộc |
+| [Danh sách Workspace](05-multi-account.qmd) | Chọn ví dụ về trình duyệt được gắn với Workspace và các cuộc họp trong không gian |
+| [Danh sách trang web nội bộ](06-inner-sites.qmd) | Sử dụng phiên bản trang web nội bộ của người dùng theo các trường hợp mạng thông thường trong việc gọi người dùng sử dụng lại hoặc phân phối hoạt động |
+
+Ví dụ xác nhận trước khi gọi là [Danh sách trình duyệt](02-cloud-browser.qmd)  `running` và trang xác minh kinh doanh có thể được mở trong cuộc họp tương ứng. API không tự động khởi động các trường hợp hoặc hoàn thành đăng nhập kinh doanh cho người dùng.
+
+::: {.callout-warning}
+**Đăng kích phạm vi dữ liệu kiểm tra trước**
+
+Phiên bản hiện tại cho phép người dùng đã được chứng nhận gọi bất kỳ API tùy chỉnh đã được bật nào qua Script đáng tin cậy. Các quyền menu quản lý nhập khẩu và quyền nhóm người dùng trang web không được sử dụng để hạn chế ai có thể gọi API. Tên gọi của người gọi xuất phát từ cửa sổ khởi động cuộc gọi, nhập `userId` không thể chuyển đổi danh tính. Đặc biệt khi sử dụng tài khoản kinh doanh chia sẻ, hãy kiểm tra các tham số, hoạt động và trường trả về được Script cho phép để tránh trả lại chứng chỉ, nội dung toàn trang hoặc thông tin khách hàng không liên quan.
+:::
+
+Ví dụ sau đây là tạo ra một API đọc-chỉ trên trang web nội bộ `Help Desk` để thống kê số lượng workpiece của trạng thái trang hiện tại. Tiếp thị bằng tiếng Anh sử dụng dữ liệu ví dụ. Tìm trang web này bằng cách nhấp vào biểu tượng màu xanh lá cây `</>` bên phải.
+
+![Các biểu tượng API được tùy chỉnh để quản lý hàng Help Desk trong danh sách trang web nội bộ](/images/v2/invoke-api-entry-en.png)
+
+Đảm nhận cửa sổ nổ có tiêu đề **Manage Custom APIs · Help Desk**, click vào "Add Custom API" (tạm dịch: "Đưa thêm API tùy chỉnh"). Đây là danh sách API của trang web hiện tại, tên gọi được kiểm tra nhiều lần trên toàn hệ thống.
+
+![Lần đầu tiên mở Help Desk để xem danh sách API tùy chỉnh, click Add Custom API](/images/v2/invoke-api-empty-en.png)
+
+#### Đơn tên, đường trang và thời gian qua
+
+| Trường | Bài viết này được viết | Configuration |
+| --- | --- | --- |
+| Cần đặt tên API | `help_ticket_count` | Bắt đầu bằng chữ cái tiếng Anh, chỉ có chữ cái, số và đường dọc, dài nhất là 128 ký tự |
+| Path page | `/tickets` | Từ danh mục gốc của trang web, dài nhất là 2048 ký tự. Đánh một `/` không thể điền vào địa chỉ web đầy đủ, `//` địa chỉ mở hoặc ngược trượt |
+| Timeout | `30000` | Các đơn vị là millisecond, và có phạm vi từ 1 đến 600000, mặc định là 30000. Bao gồm tạo cửa sổ, tải trang, thực hiện kịch bản và chuyển kết quả |
+| Tích hoạt | Chọn | Sau khi được lưu, bạn có thể gọi theo tên. |
+| JavaScript | Full function của phần dưới đây | Đang phải có tối đa 1 triệu ký tự. `execute` Đợi đợi |
+
+Ví dụ, khi nhập vào trang web là `https://help.intra.example/portal/home`, việc điền `/tickets` sẽ mở `https://help.intra.example/tickets`. Nếu một trang công trình thực sự nằm ở `/portal/tickets`, xin hãy điền vào toàn bộ đường dẫn chứa `/portal`.
+
+![Thêm help_ticket_count, điền đường trang, thời gian vượt quá, trạng thái bật và JavaScript](/images/v2/invoke-api-form-en.png)
+
+#### Sửa sổ thực hiện trang mục tiêu
+
+Các trang web mục tiêu xác định các danh sách đơn và các dòng ghi HTML. Ví dụ: Đơn vị xếp danh sách khi tải xong có `data-ready="true"`, mỗi dòng có ID và trạng thái đơn vị. Khi thực sự sử dụng, hãy thay đổi các chọn và giá trị trạng thái theo trang kinh doanh.
+
+```html
+<section id="tickets" data-ready="true">
+  <div data-ticket-id="1" data-state="open"></div>
+  <div data-ticket-id="2" data-state="closed"></div>
+  <div data-ticket-id="3" data-state="open"></div>
+</section>
+```
+
+Nhập vào hộp nhập của admin interface **JavaScript** để thay thế các mẫu `return params` mặc định. Ở đây `document` chỉ ra các trang đơn trong cửa sổ tạm thời. Mã code được thực hiện trong môi trường cách ly, có thể đọc DOM trang, không phụ thuộc vào các biến toàn cầu hoặc kết thúc cuộc gọi của Node.js, môi trường chủ trang `window.api`.
+
+```js
+async function execute(params) {
+  const state = params?.state ?? 'open'
+  if (!['open', 'closed'].includes(state)) return { error: 'INVALID_STATE' }
+  for (let i = 0; i < 50; i++) {
+    const list = document.querySelector('#tickets[data-ready="true"]')
+    if (list) {
+      return { state, count: list.querySelectorAll(`[data-ticket-id][data-state="${state}"]`).length }
+    }
+    await new Promise(resolve => setTimeout(resolve, 100))
+  }
+  return { error: 'LIST_NOT_READY' }
 }
 ```
 
+Script tối đa hỏi khoảng 5 giây. Danh sách tải hoàn thành nhưng không có yêu cầu làm việc đủ điều kiện để trả lại `count: 0`. Nếu không tìm thấy dấu sẵn sàng, hãy quay lại `LIST_NOT_READY` để phân biệt giữa danh sách trống, nhảy đăng nhập và tải trang chậm. Các danh sách phân đoạn hoặc ảo xoay chỉ thống kê các ghi chép trong DOM hiện tại.
+
+Nhấp vào "Save", quay lại danh sách để xác minh tên, đường, timeout và **Enabled**. Nếu cần tạm dừng cuộc gọi, hãy trực tiếp xóa hộp bật để chọn bảng. Nhấp vào "Edit" để thay đổi script, đổi tên và đồng thời cập nhật tất cả các cuộc gọi.
+
+![Sau khi lưu help_ticket_count, đường hiển thị đường, 30000 ms overdue, bật hộp và chỉnh sửa xóa nút](/images/v2/invoke-api-saved-en.png)
+
+#### gọi và xác minh trong trang Script
+
+Chạy mã sau trong môi trường Script của trang [Script và Plugin](https://www.sa2web.com/docs/vi/admin/scripts-plugins#debug): Các trang web thường không có môi trường chủ yếu của SA2WEB được nhập vào `window.api`. Cụm mã gọi và các chức năng giao diện quản lý trên.
+
+```js
+async function showTicketCount() {
+  try {
+    const result = await window.api.http.invokeApi('help_ticket_count', {
+      state: 'closed'
+    })
+    if (result.error) {
+      console.warn('Số liệu đơn vị công việc chưa hoàn thành', result.error)
+      return
+    }
+    console.log(result.state, result.count)
+  } catch (error) {
+    console.error('Cải tạo API Lời kêu gọi thất bại', error.code, error.message)
+  }
+}
+
+showTicketCount()
+```
+
+Sử dụng ba mẫu biểu mẫu trên, bạn có thể xác minh từng tham số và giá trị trả lại.
+
+| Cách gọi | Dự kiến trả lại |
+| --- | --- |
+| `await api.http.invokeApi('help_ticket_count')` | `{"state":"open","count":2}` |
+| `await api.http.invokeApi('help_ticket_count', { state: 'closed' })` | `{"state":"closed","count":1}` |
+| `await api.http.invokeApi('help_ticket_count', { state: 'bad' })` | `{"error":"INVALID_STATE"}` |
+
+`INVALID_STATE` và `LIST_NOT_READY` là kết quả hoạt động mà các hàm ví dụ trả lại chủ động, được kiểm tra bởi cuộc gọi cuối `result.error`. Nếu hàm bỏ ra bất thường, trang không thể mở hoặc gọi quá thời gian, Promise sẽ bị từ chối và vào `catch`.
+
+#### Quý vị bằng mã sai
+
+| `error.code` | Cách kiểm tra |
+| --- | --- |
+| `API_NOT_FOUND` | Từ danh sách sao chép tên, xác minh kích thước, định dạng chữ, và liệu có đổi tên hay xóa |
+| `API_DISABLED` | Check enabled box in custom API list of the account or website |
+| `UNAUTHORIZED` | Xác nhận người dùng hiện tại đã đăng nhập và chạy các cuộc gọi Script từ cửa sổ hệ thống trình duyệt hợp lệ |
+| `API_UNAVAILABLE` | Kiểm tra trạng thái hoạt động của các trường hợp, kết nối các dịch vụ liên kết và quản lý tài khoản. Các trang web nội bộ cũng cần có các ví dụ mạng thông thường có sẵn |
+| `API_WINDOW_FAILED` | Kiểm tra xem các ví dụ mục tiêu có thể tạo ra cửa sổ và xem nhật ký công cụ trình duyệt thời gian tương ứng không |
+| `API_NAVIGATION_FAILED` | Mở địa chỉ mục tiêu trong cùng một môi trường kinh doanh, xác minh địa chỉ, đường dẫn, mạng và máy chủ đại diện của trang web |
+| `API_TIMEOUT` | Kiểm tra thời gian tải trang và điều kiện chờ. Đặt số lần chờ đợi hạn chế cho Script và dành thời gian để điều hướng và trả lại kết quả |
+| `API_EXECUTION_FAILED` | Phân tích tên, ngữ pháp và hoạt động của hàm. Có thể sử dụng `async function execute(params) { return params }` để xác minh thông tin chuyển tiếp và bắt đầu hoạt động trang dần |
+| `API_RESULT_INVALID` | Đưa lại một giá trị có thể được trình tự như JSON. Chuyển các node DOM thành văn bản hoặc thuộc tính cần thiết để tránh trả lại `undefined`, `BigInt` hoặc tham khảo vòng |
+
 ## `api.user`
 
-`api.user` đọc và ghi dữ liệu liên quan user khi chạy script. Nó có thể cô lập phạm vi lưu trữ qua các chiều khác nhau.
+`api.user` Dùng để đọc và viết dữ liệu liên quan đến người dùng trong quá trình chạy Script.
 
-Tham số phổ biến:
+Các tham số chung:
 
-| Tham số | Kiểu | Mặc định | Mô tả |
-|---|---|---|---|
-| `site` | `boolean` | `false` | Có cô lập theo trang không |
-| `account` | `boolean` | `false` | Có cô lập theo tài khoản trang hoặc tên workspace không |
-| `did` | `boolean` | `false` | Có cô lập theo thiết bị không |
+| Tham số | Loại | Giá trị mặc định | Mô tả |
+| --- | --- | --- | --- |
+| `site` | boolean | `false` | Có phải lưu trữ trang web phân chia không? |
+| `account` | boolean | `false` | Có phải lưu trữ tài khoản phân chia không? |
+| `did` | boolean | `false` | Có phải lưu trữ thiết bị phân chia không? |
 
-Khuyến nghị chiều:
+### `api.user.put(name, value, site, account, did)`
 
-| Tình huống | Khuyến nghị |
-|---|---|
-| Chia sẻ dữ liệu cho cùng user trên các trang | `site=false` |
-| Lưu dữ liệu độc lập cho mỗi trang | `site=true` |
-| Cô lập tài khoản khác nhau dưới cùng trang | `account=true` |
-| Cô lập cùng user trên thiết bị khác nhau | `did=true` |
-
-### `api.user.put()`
-
-Lưu cặp key-value.
+Lưu các giá trị phím được xác định.
 
 ```ts
 put(
@@ -183,12 +298,11 @@ Ví dụ:
 
 ```js
 await api.user.put('token', 'abc123');
-await api.user.put('draft:lastOrderId', 'A-1001', true, true);
 ```
 
-### `api.user.get()`
+### `api.user.get(name, site, account, did)`
 
-Đọc key được chỉ định.
+Đọc các giá trị phím được xác định.
 
 ```ts
 get(
@@ -203,14 +317,12 @@ Ví dụ:
 
 ```js
 const ret = await api.user.get('token');
-if (ret.status && ret.value) {
-  console.log(ret.value);
-}
+console.log(ret.value);
 ```
 
-### `api.user.remove()`
+### `api.user.remove(name, site, account, did)`
 
-Xóa key được chỉ định.
+Xóa các giá trị phím được xác định.
 
 ```ts
 remove(
@@ -225,12 +337,11 @@ Ví dụ:
 
 ```js
 await api.user.remove('token');
-await api.user.remove('draft:lastOrderId', true, true);
 ```
 
-### `api.user.incr()`
+### `api.user.incr(name, step, site, account, did)`
 
-Tăng giá trị số của key được chỉ định theo bước. Nếu key không tồn tại, nó được tạo.
+Tăng số cho các khóa được chỉ định theo bước. Khi không có chìa khóa, nó sẽ được tạo ra với giá trị là `step`.
 
 ```ts
 incr(
@@ -245,13 +356,13 @@ incr(
 Ví dụ:
 
 ```js
-const ret = await api.user.incr('submitCount', 1, true);
+const ret = await api.user.incr('count', 1);
 console.log(ret.value);
 ```
 
-### `api.user.decr()`
+### `api.user.decr(name, step, site, account, did)`
 
-Giảm giá trị số của key được chỉ định theo bước. Nếu key không tồn tại, nó được tạo với giá trị ban đầu âm.
+Giảm số lượng của các khóa được chỉ định theo bước. Khi không có chìa khóa, nó sẽ được tạo ra với giá trị là `step * -1`.
 
 ```ts
 decr(
@@ -266,13 +377,13 @@ decr(
 Ví dụ:
 
 ```js
-const ret = await api.user.decr('remainingQuota', 1, true, true);
+const ret = await api.user.decr('count', 1);
 console.log(ret.value);
 ```
 
-### `api.user.startsWith()`
+### `api.user.startsWith(prefix, site, account, did)`
 
-Tìm dữ liệu theo tiền tố tên key.
+Tìm tất cả các tên khóa để xác định dữ liệu mở đầu của các đầu tiên.
 
 ```ts
 startsWith(
@@ -286,15 +397,12 @@ startsWith(
 Ví dụ:
 
 ```js
-const items = await api.user.startsWith('cache:', true);
-for (const item of items) {
-  console.log(item.name, item.value);
-}
+const items = await api.user.startsWith('cache:');
 ```
 
-### `api.user.countAll()`
+### `api.user.countAll(name, site, account)`
 
-Đếm bản ghi cho tên key được chỉ định.
+Số lượng ghi chép cho tên khóa được xác định theo thống kê.
 
 ```ts
 countAll(
@@ -307,13 +415,13 @@ countAll(
 Ví dụ:
 
 ```js
-const ret = await api.user.countAll('token', true);
+const ret = await api.user.countAll('token');
 console.log(ret.value);
 ```
 
-### `api.user.sumAll()`
+### `api.user.sumAll(name, site, account)`
 
-Tính tổng số của giá trị cho tên key được chỉ định.
+Tổng số giá trị của các giá trị tương ứng tên khóa được xác định thống kê.
 
 ```ts
 sumAll(
@@ -326,30 +434,28 @@ sumAll(
 Ví dụ:
 
 ```js
-const ret = await api.user.sumAll('score', true);
+const ret = await api.user.sumAll('score');
 console.log(ret.value);
 ```
 
 ## `api.dom`
 
-`api.dom` cung cấp truy vấn DOM, kiểm tra hiển thị, listener kết nối, listener resize và tạo overlay.
+`api.dom` cung cấp khả năng truy vấn DOM, phán đoán khả năng nhìn thấy, kết nối nghe, kích thước nghe và tạo lớp phủ.
 
-Hỗ trợ Selector:
+Cấp chọn hỗ trợ:
 
-| Cú pháp | Mô tả |
-|---|---|
-| `.button.primary` | CSS selector |
-| `xpath://div[@id="app"]` | XPath selector |
-| `.dialog:p` | Trả về phần tử cha của phần tử khớp |
-| `.dialog:p2` | Trả về tổ tiên hai cấp trên phần tử khớp |
-| `.header:bottom` | Dùng ranh giới dưới của phần tử trong phương pháp ranh giới overlay |
-| `.sidebar:right` | Dùng ranh giới phải của phần tử trong phương pháp ranh giới overlay |
+| Viết | Mô tả |
+| --- | --- |
+| `.button.primary` | CSS Selector. |
+| `xpath://div[@id="app"]` | XPath Selector. |
+| `.dialog:p` | Trả lại các nguyên tố cha của các yếu tố phù hợp. |
+| `.dialog:p2` | Trở lại các nguyên tố bậc cha ở cấp hai trên các nguyên tố phù hợp. |
+| `.header:bottom` | Các phương pháp bao gồm các lớp giới hạn là lấy các mục tiêu dưới giới hạn. |
+| `.sidebar:right` | Trong phương pháp phủ sóng đường biên giới, lấy đường biên bên phải của các yếu tố mục tiêu. |
 
-Xem thêm @sec-matchSelector.
+### `api.dom.createMutationObserver`
 
-### `api.dom.createMutationObserver()`
-
-Tạo và cache `MutationObserver`. Nếu observer với cùng tên binding đã tồn tại trên phần tử mục tiêu, observer hiện có được trả về trực tiếp.
+Tạo và lưu trữ `MutationObserver`. Nếu `ele[bindStr]` đã tồn tại, sẽ trực tiếp quay lại với một người quan sát đã có.
 
 ```ts
 createMutationObserver(
@@ -377,9 +483,9 @@ api.dom.createMutationObserver(
 );
 ```
 
-### `api.dom.querySelector()`
+### `api.dom.querySelector`
 
-Truy vấn phần tử khớp đầu tiên.
+Query các yếu tố phù hợp đầu tiên.
 
 ```ts
 querySelector(doc: Document, cssOrXPathSelector: string): HTMLElement | null
@@ -388,15 +494,12 @@ querySelector(doc: Document, cssOrXPathSelector: string): HTMLElement | null
 Ví dụ:
 
 ```js
-const el = api.dom.querySelector(
-  document,
-  'xpath://button[contains(.,"Submit")]'
-);
+const el = api.dom.querySelector(document, 'xpath://button[contains(.,"Đưa ra")]');
 ```
 
-### `api.dom.querySelectorAll()`
+### `api.dom.querySelectorAll`
 
-Truy vấn tất cả phần tử khớp.
+Query tất cả các yếu tố phù hợp.
 
 ```ts
 querySelectorAll(doc: Document, cssOrXPathSelector: string): HTMLElement[]
@@ -406,12 +509,11 @@ Ví dụ:
 
 ```js
 const buttons = api.dom.querySelectorAll(document, 'button.primary');
-buttons.forEach((button) => console.log(button.textContent));
 ```
 
-### `api.dom.isVisible()`
+### `api.dom.isVisible`
 
-Kiểm tra phần tử có ở khu vực giao điểm hiển thị không.
+Thử xác định liệu các yếu tố có nằm trong khu vực giao lộn có thể nhìn thấy không.
 
 ```ts
 isVisible(ele: HTMLElement): Promise<boolean>
@@ -420,15 +522,14 @@ isVisible(ele: HTMLElement): Promise<boolean>
 Ví dụ:
 
 ```js
-const el = api.dom.querySelector(document, '.submit');
-if (el && await api.dom.isVisible(el)) {
+if (await api.dom.isVisible(el)) {
   console.log('visible');
 }
 ```
 
-### `api.dom.getVisibleRect()`
+### `api.dom.getVisibleRect`
 
-Lấy hình chữ nhật hiển thị hiện tại của phần tử.
+Lấy hình chữ nhật vùng hiện có của các yếu tố.
 
 ```ts
 getVisibleRect(ele: HTMLElement): Promise<DOMRectReadOnly>
@@ -437,23 +538,20 @@ getVisibleRect(ele: HTMLElement): Promise<DOMRectReadOnly>
 Ví dụ:
 
 ```js
-const el = api.dom.querySelector(document, '.panel');
-if (el) {
-  const rect = await api.dom.getVisibleRect(el);
-  console.log(rect.left, rect.top, rect.width, rect.height);
-}
+const rect = await api.dom.getVisibleRect(el);
+console.log(rect.left, rect.top, rect.width, rect.height);
 ```
 
-### `api.dom.getConnectListeners()`
+### `api.dom.getConnectListeners`
 
-Lấy danh sách listener kết nối hiện tại.
+Nhận danh sách các máy nghe đang kết nối.
 
 ```ts
 getConnectListeners(): Array<{
   querySelector: string;
   callback: (isConnected: boolean) => void;
   isConnected?: boolean;
-}>
+}> | undefined
 ```
 
 Ví dụ:
@@ -463,9 +561,9 @@ api.dom.addConnectListener('.modal', () => {});
 console.log(api.dom.getConnectListeners());
 ```
 
-### `api.dom.addConnectListener()`
+### `api.dom.addConnectListener`
 
-Lắng nghe phần tử xuất hiện trong hoặc biến mất khỏi document.
+Đọc các mục tiêu của bạn trong tài liệu hoặc không.
 
 ```ts
 addConnectListener(
@@ -482,9 +580,9 @@ api.dom.addConnectListener('.dialog', (isConnected) => {
 });
 ```
 
-### `api.dom.removeConnectListener()`
+### `api.dom.removeConnectListener`
 
-Xóa listener kết nối cho selector được chỉ định.
+Dỡ bỏ các bộ nghe kết nối cho ứng dụng chọn được xác định.
 
 ```ts
 removeConnectListener(cssOrXPathSelectors: string[]): void
@@ -496,9 +594,11 @@ Ví dụ:
 api.dom.removeConnectListener(['.dialog', '.toast']);
 ```
 
-### `api.dom.addResizeListener()`
+### `api.dom.addResizeListener`
 
-Lắng nghe thay đổi kích thước và vị trí phần tử mục tiêu. Nếu phần tử không tồn tại, callback nhận hình chữ nhật rỗng.
+Phương pháp này và hai phương pháp phủ sóng sau đây `createObserver` được mặc định `true` và `delayTime` được mặc định là 500 millisecond. Sử dụng các thiết bị liên kết riêng biệt khác nhau cho mỗi thiết bị `bindWindowStr`:
+
+Nghe thay đổi kích thước và vị trí của các yếu tố mục tiêu. Khi các yếu tố không có, các phản hồi sẽ được nhận `new DOMRect(0, 0, 0, 0)`.
 
 ```ts
 addResizeListener(
@@ -518,9 +618,9 @@ api.dom.addResizeListener('.target', '__targetResize__', (rect) => {
 });
 ```
 
-### `api.dom.createOverlayBy()`
+### `api.dom.createOverlayBy`
 
-Tạo overlay vị trí cố định theo dõi khu vực hiển thị của phần tử mục tiêu.
+Tạo một lớp phủ định vị cố định có thể nhìn thấy các khu vực theo các yếu tố mục tiêu.
 
 ```ts
 createOverlayBy(
@@ -541,9 +641,9 @@ overlay.style.pointerEvents = 'none';
 overlay.style.zIndex = '999999';
 ```
 
-### `api.dom.createOverlayByBorder()`
+### `api.dom.createOverlayByBorder`
 
-Tạo overlay vị trí cố định từ ranh giới trên, phải, dưới, trái. Giá trị ranh giới có thể là số pixel hoặc selector.
+Tạo một lớp phủ định vị cố định bằng bốn cạnh. Mỗi bên có thể là giá trị của một pixel số hoặc là một bộ chọn. Các biên giới của bộ chọn có thể được kết hợp với `:top`, `:right`, `:bottom`, `:left` chỉ định bên nào được sử dụng.
 
 ```ts
 createOverlayByBorder(
@@ -572,11 +672,9 @@ panel.style.background = 'rgba(0,0,0,.08)';
 
 ## `api.utils`
 
-`api.utils` cung cấp khả năng hỗ trợ phổ biến cho chờ điều kiện trang và thực thi mã trong ngữ cảnh trang.
+### `api.utils.wait(fn, timeoutMs, intervalMs)`
 
-### `api.utils.wait()`
-
-Poll cho đến khi hàm điều kiện trả về giá trị truthy. Ném lỗi khi timeout.
+Cần thực hiện một hàm điều kiện đồng bộ ngay lập tức, và kiểm tra mỗi 100 millisecond một lần mặc định cho đến khi trả lại giá trị thực. Khi hàm điều kiện ném một bất thường, Promise sẽ từ chối nó.
 
 ```ts
 wait(
@@ -585,6 +683,8 @@ wait(
   intervalMs?: number
 ): Promise<void>
 ```
+
+Thả sau thời gian quá cao `Error("Timeout: function did not return true in time.")`.
 
 Ví dụ:
 
@@ -596,53 +696,44 @@ await api.utils.wait(
 );
 ```
 
-### `api.utils.runScript()`
+### `api.utils.runScript(code, callback)`
 
-Chạy mã JavaScript trong trang hiện tại và trả về kết quả.
+Các trang hiện tại thực hiện mã JavaScript đáng tin cậy như là một bộ chức năng đồng thời. Khi cần phải đánh giá, hãy viết rõ ràng `return`: Khi thành công, gọi `callback(result, null)` và trả lại kết quả thực hiện. Khi có sự bất thường đồng thời, gọi `callback(null, error)` và quay lại đối tượng bất thường.
 
 ```ts
 runScript(
   code: string,
-  callback?: (result: any, error: Error) => void
-): Promise<any>
+  callback?: (result: any, error: Error | null) => void
+): any
 ```
 
-Ví dụ:
-
 ```js
-const title = await api.utils.runScript('document.title');
+const title = api.utils.runScript('return document.title');
 console.log(title);
 ```
 
-Dạng callback:
+## `api.header(headerName, isRequestHeader)`
 
-```js
-await api.utils.runScript('document.body.innerText.slice(0, 100)', (result, error) => {
-  if (error) {
-    console.error(error);
-    return;
-  }
-  console.log(result);
-});
-```
-
-## `api.header()`
-
-`api.header(headerName, isRequestHeader)` đọc header yêu cầu hoặc phản hồi được ghi bởi trình duyệt từ xa.
+Đọc các mục yêu cầu hoặc đầu phản hồi của hệ thống trình duyệt.
 
 ```ts
 header(
   headerName: string,
   isRequestHeader: boolean
-): Promise<string | string[] | undefined>
+): Promise<string | string[] | null>
 ```
 
-Tham số:
+| Tham số | Loại | Mô tả |
+| --- | --- | --- |
+| `headerName` | string | Sử dụng tên đầu yêu cầu hoặc đầu trả lời phù hợp với kích thước khi ghi lại. |
+| `isRequestHeader` | boolean | `true` Đọc đầu yêu cầu, `false` đọc đầu phản ứng. |
 
-| Tham số | Kiểu | Mô tả |
-|---|---|---|
-| `headerName` | `string` | Tên header yêu cầu hoặc phản hồi. Được chuyển thành chữ thường khi đọc |
-| `isRequestHeader` | `boolean` | `true` đọc header yêu cầu; `false` đọc header phản hồi |
+Chú ý:
+
+- Chỉ có các request header hoặc response header được thêm vào cấu hình trang web mới được ghi lại.
+- Các tiêu đề yêu cầu được gửi từ hệ thống trình duyệt khi các yêu cầu được đưa ra.
+- Các tiêu đề của câu trả lời được nhận từ hệ thống trình duyệt khi câu trả lời.
+- Đầu phản ứng có thể quay lại một chuỗi.
 
 Ví dụ:
 
@@ -651,79 +742,159 @@ const cookie = await api.header('cookie', true);
 const setCookie = await api.header('set-cookie', false);
 ```
 
-Lưu ý:
+## Knowledge database câu hỏi và trang web
 
-- Chỉ header yêu cầu hoặc phản hồi đã được thêm trong cấu hình trang mới được ghi.
-- Header yêu cầu đến từ yêu cầu do trình duyệt từ xa gửi.
-- Header phản hồi đến từ phản hồi do trình duyệt từ xa nhận.
-- Header phản hồi có thể trả về mảng chuỗi.
+TrangScript gọi các phương pháp sau đây thông qua `window.api` và viết tắt trong ví dụ như `api`: Trước khi sử dụng, hãy xác nhận tài khoản hiện tại đã được nhận [Quyền của trình duyệt AI](20-agent.qmd) và có quyền đọc và viết tương ứng đối với mục tiêu [Cơ sở tri thức](21-knowledge.qmd). `knowledgeBase` Đơn đầy ID cơ sở dữ liệu kiến thức.
 
-## Kết hợp Script Phổ biến
+| Phương thức | Mục đích |
+| --- | --- |
+| `api.ai.ask({ knowledgeBase, question, context })` | Thắc mắc cho thư viện được xác định. `question` là vấn đề, `context` là một bối cảnh bổ sung có thể chọn. Cũng có thể viết `api.ai.ask(knowledgeBase, question, context)` |
+| `api.ai.askStream({ knowledgeBase, question, context }, options)` | Nhận câu trả lời từng đoạn và nguồn tham khảo. Được bỏ qua `context` và `options` |
+| `api.ai.reply({ text, knowledgeBase })` | Các nhà nghiên cứu đã đưa ra một bản thảo phản hồi dựa trên những gì họ đã nhận được `text`. Bỏ qua `knowledgeBase` hoặc truyền các chuỗi trống, lấy lại toàn bộ cơ sở dữ liệu kiến thức có thể đọc được tài khoản hiện tại |
+| `api.ai.writableKnowledgeBases()` | Trở lại `bases` các tập thể, mỗi tập thể có `id` và `name` cho người dùng chọn mục tiêu thu thập |
+| `api.ai.capturePage({ knowledgeBase, text, title, url })` | Đưa văn bản chính thức, tiêu đề và địa chỉ nguồn HTTP (S) của Script vào thư viện có thể viết. Đọc kết quả xác nhận được trả lại `text`. Tới lại khi cùng thư viện đã có chính thức `duplicate: true` |
 
-### Chờ Phần tử và Click Nó
-
-```js
-await api.utils.wait(
-  () => !!api.dom.querySelector(document, '.login-button'),
-  10000,
-  200
-);
-
-const button = api.dom.querySelector(document, '.login-button');
-button?.click();
-```
-
-### Tìm Nút Tiếng Anh Với XPath
+Các hàm sau đây cho thấy câu trả lời từng đoạn, hoàn thành và trả lại toàn văn bản và trích dẫn. Được tạo `const controller = new AbortController()` và truyền `controller.signal` trước, người dùng có thể gọi `controller.abort()` khi ngừng hỏi.
 
 ```js
-const submit = api.dom.querySelector(
-  document,
-  'xpath://button[contains(.,"Submit")]'
-);
-
-if (submit && await api.dom.isVisible(submit)) {
-  submit.click();
+async function askWithSources(knowledgeBase, question, output, signal) {
+  output.textContent = ''
+  const result = await api.ai.askStream(
+    { knowledgeBase, question },
+    {
+      signal,
+      onDelta(text) { output.append(text) },
+      onSources(sources) {
+        console.log(sources.map(s => [s.citation, s.filename]))
+      }
+    }
+  )
+  return result
 }
 ```
 
-### Lưu Trạng thái Trang
+Mỗi tài liệu trong nguồn tham khảo `sources` chứa số tham khảo `citation`, ID tài liệu `documentId`, ID đoạn `chunkId`, tên tập tin `filename` và đoạn gốc `text`. Nếu `degraded` là `true` thì thu hồi đã bị hạ thấp, hãy kiểm tra nguồn trước khi trả lời.
+
+Trước khi thu thập, người dùng xác nhận thư mục mục tiêu và văn bản chính xác được chọn. `capturePage` Sẽ viết vào cơ sở dữ liệu kiến thức, Script cần tự rút ra văn bản để lưu.
 
 ```js
-const count = await api.user.incr('visitCount', 1, true, true);
-await api.user.put('lastTitle', document.title, true, true);
-
-console.log(count.value);
+async function saveSelection(knowledgeBase) {
+  const text = window.getSelection()?.toString().trim()
+  if (!text) return
+  const { bases } = await api.ai.writableKnowledgeBases()
+  if (!bases.some(base => base.id === knowledgeBase)) return
+  return api.ai.capturePage({
+    knowledgeBase, text, title: document.title, url: location.href
+  })
+}
 ```
 
-### Thêm Overlay Vào Khu vực Quan Tâm
+## Trình duyệt AI
+
+Tạo, dịch, nhận dạng và trả lời cách thức trả lời Promise. Sau khi thành công, đọc văn bản chính thức từ `result.text`  `model` và `provider` có thể bị bỏ qua. Phạm vi được sử dụng `try/catch` để bắt khi gọi thất bại, có thể phân biệt theo `error.code` tình huống hạn chế quyền hạn, giới hạn dòng chảy, v.v.
+
+### Text and Stream Output
+
+| Phương thức | Mục đích |
+| --- | --- |
+| `api.ai.generate({ prompt, context })` | Tạo văn bản theo `prompt`. Available `context` cung cấp bản gốc để xử lý |
+| `api.ai.translate(text, target)` | Dịch văn bản thành ngôn ngữ mục tiêu. Cũng có thể truyền `{ text, target }`, ví dụ `{ text: 'Ready', target: 'zh' }` |
+| `api.ai.generateStream`, `api.ai.translateStream`, `api.ai.replyStream` | Các đối tượng yêu cầu của phương pháp truyền tương ứng thứ nhất, và các tùy chọn truyền thông có thể được chuyển tiếp thứ hai |
+
+`api.ai.askStream`: Các dòng văn bản và dòng hình ảnh nhận dạng dưới đây có chung ba tham số có thể chọn. `onDelta(text)` chỉ nhận được các văn bản mới được thêm vào, `onSources(sources)` nhận được danh sách tham khảo, `signal` dùng để hủy yêu cầu. Khi Promise hoàn thành, `result.text` đã chứa toàn văn bản, được thêm vào trực tiếp vào buổi xem để tạo ra sự lặp lại.
+
+Mỗi trang web sẽ xử lý tối đa 4 yêu cầu dòng chảy cùng một lúc. Khi vượt quá giới hạn trên sẽ nhận được `AI_RATE_LIMITED`, khi vượt quá 140 giây sẽ nhận được `AI_MODEL_TIMEOUT`, và khi xóa chủ động sẽ nhận được `AI_CANCELLED`. Khi trang được kích hoạt `pagehide` sẽ hủy các dòng chưa hoàn thành.
+
+### Nhận dạng hình ảnh và tạo
+
+`api.ai.ocr({ image, prompt })` Quá trình trích xuất văn bản, `api.ai.analyze({ image, prompt })` mô tả hoặc phân tích hình ảnh. `prompt` Được bỏ qua. `image` Hỗ trợ địa chỉ HTTP(S), URL dữ liệu hình ảnh hoặc `Blob`, sử dụng định dạng PNG, JPEG hoặc WebP không lớn hơn 8 MiB. Các cuộc gọi được sử dụng theo dòng chảy `api.ai.ocrStream(request, options)` hoặc `api.ai.analyzeStream(request, options)`: Đưa vào `ocrLayout: true` có thể yêu cầu thông tin bố trí, nhưng vẫn đọc mô hình ra khỏi `result.text`.
+
+Để hiển thị các văn bản được chọn trên bản gốc, hãy gọi `api.ai.showOcr(element)` dành riêng cho trang web. Các nguyên tố `img` hoặc `canvas` đã được tải vào tài liệu hiện tại và vẫn được kết nối, với tổng số piksel tối đa là 16 triệu. Mỗi lần gọi, họ sẽ nhận dạng lại. `text` được trả lại được đánh dấu theo dòng, trong đó `blocks` có `text` và `box` trong mỗi mục. Các đường điều phối được xếp theo `[left, top, right, bottom]`, với góc trên trái của bản đồ là điểm khởi đầu, và các trục song đều được thống nhất thành 0x1000.
 
 ```js
-const overlay = api.dom.createOverlayBy('.customer-phone', '__phoneMask__');
-overlay.style.background = '#fff';
-overlay.style.pointerEvents = 'none';
-overlay.style.zIndex = '999999';
+const image = document.querySelector('img.receipt')
+if (image?.naturalWidth) {
+  const { text, blocks } = await api.ai.showOcr(image)
+  console.log(text, blocks.length)
+}
 ```
 
-## Nguyên tắc Sử dụng
+`api.ai.generateImage({ prompt, context, size, n, quality, outputFormat })` Cần mở khả năng tạo hình ảnh. Chỉ là `prompt` Cần thiết. `n` Đối với 1×4, `outputFormat` có thể chọn `png`, `jpeg` hoặc `webp`, kích thước và chất lượng tùy thuộc vào mô hình. Các bảng kết quả `images` bao gồm `base64`, `contentType` và có thể chọn `revisedPrompt`. Hình ảnh đầu tiên có sẵn `'data:' + image.contentType + ';base64,' + image.base64` cho thấy, trong đó `image` được lấy từ `result.images[0]`.
 
-Quản lý script như mã kinh doanh:
+### Nhận dạng và nghe nói
 
-- Giới hạn URL khớp để script không chạy trên trang không liên quan.
-- Đặt tên script rõ ràng để rollback và khắc phục sự cố.
-- Xác minh trước trên trang test hoặc tài khoản test.
-- Test hồi quy script phụ thuộc selector DOM.
-- Dùng tiền tố rõ ràng cho dữ liệu lưu trữ, như `cache:`, `draft:`, `state:`.
-- Đừng hard-code bí mật, token dài hạn hoặc mật khẩu tài khoản vào script.
-- Ghi lý do thay đổi script và code review khi cần.
+| Phương thức | Input và kết quả |
+| --- | --- |
+| `api.ai.recognize({ audio, language })` | `audio` Địa chỉ âm thanh là HTTP (S) và tối đa tải về là 20 MiB. Thôi lại nhận dạng văn bản `text` |
+| `api.ai.recognizeRecorded(audio, language)` | `audio` là chuỗi Base64 thu âm, loại bỏ tiền đề URL dữ liệu. Cả hai phương pháp nhận dạng đều có thể bỏ qua `language` tự phát hiện, hoặc nhập mã ngôn ngữ viết nhỏ 2 và 3 bit, chẳng hạn như `zh` |
+| `api.ai.dictation(request)` | Quản lý phiên nghe và viết trong thời gian thực theo thứ tự sau |
 
-## Danh sách Kiểm tra Khắc phục Sự cố
+1. Đánh giá của cuộc gọi `api.ai.dictation({ type: 'start', language: 'zh' })` và nhận ID cuộc họp từ kết quả `dictation.sessionId`.
+2. `{ type: 'audio', sessionId, audio }` được phát sóng theo khối, `audio` là một chuỗi Base64 của 24 kHz đồng thanh PCM16LE. + `dictation.partial?.text` thay thế cho văn bản tạm thời hiện tại.
+3. Đăng `{ type: 'commit', sessionId }` và đọc đoạn cuối `text` và `dictation.itemId` của đoạn. Kết thúc cuộc họp bằng cách sử dụng `finish` và từ bỏ `cancel` và cả hai đều được truyền vào `sessionId`.
 
-| Vấn đề | Kiểm tra gì |
-|---|---|
-| `api` không tồn tại | Xác nhận loại script có hỗ trợ `window.api` không; script SSE không nên phụ thuộc nó |
-| Phần tử không tìm thấy | Kiểm tra URL khớp, trang đã load xong, selector có thay đổi không |
-| XPath không hoạt động | Xác nhận tiền tố `xpath://` được dùng |
-| Header không đọc được | Thêm tên header yêu cầu hoặc phản hồi tương ứng trong cấu hình trang trước |
-| Dữ liệu user trộn lẫn giữa phạm vi | Kiểm tra tham số chiều `site`, `account`, `did` |
-| Vị trí overlay bất thường | Kiểm tra phần tử mục tiêu có hiển thị không và selector ranh giới có đúng không |
-| Script ảnh hưởng trang khác | Thu hẹp URL khớp hoặc thêm kiểm tra điều kiện trang ở đầu script |
+## Thông báo nội bộ
+
+`api.notifications.send(request)` Đưa thông báo trong nhà cho tài khoản được xác định, người nhận không cần mở trò chuyện. Thả lại thành công `{ ok: true, id, recipientCount }`. Promise sẽ bị từ chối và có thể kiểm tra khi gửi không thành công. `error.code`.
+
+| Tham số | Mô tả |
+| --- | --- |
+| `usernames` | Đơn vị này được áp dụng cho các ứng dụng có thể sử dụng được từ 1 triệu 100 tên người dùng. Tái lặp tài khoản chỉ được chuyển giao một lần. Nếu không có tài khoản, đã bị ngừng sử dụng hoặc không phù hợp, toàn bộ việc gửi đã thất bại |
+| `title`, `content` | Các tiêu đề phải được viết bằng tối đa 160 ký tự. Các chữ cái chính thức có thể được bỏ qua, tối đa là 10.000 ký tự |
+| `type`, `targetPath` | Type mặc định `BUSINESS`: Các đường trong nhà máy được cho phép, ví dụ như `/app/index`: Chỉ hiển thị thông báo chi tiết khi bỏ đường |
+| `expiresAtMs`, `requestId` | Các tùy chọn là thời gian hết hạn và ID yêu cầu của Unix. Thử lại các thông báo cùng với việc sử dụng các thẻ và nội dung yêu cầu khi các sự kiện mới sử dụng các mã mới |
+
+```js
+async function notifyOwner(username, eventId) {
+  return api.notifications.send({
+    usernames: [username],
+    title: 'Báo cáo đã được tạo ra',
+    content: 'Bạn có thể truy cập workspace để xem.',
+    targetPath: '/app/index',
+    requestId: eventId
+  })
+}
+```
+
+## PageScript Chat API
+
+Trang sử dụng Script `window.api.chat` và WinConfig sử dụng Script `api.chat`. Người gửi được xác định bởi tài khoản của cửa sổ hệ thống trình duyệt, và Script không thể chỉ định người gửi khác. Trước khi sử dụng, xin xác nhận rằng các engine và quản lý hậu kết đều hỗ trợ giao diện trò chuyện và đã được sử dụng cho tài khoản cửa sổ [Mở cuộc trò chuyện](https://www.sa2web.com/docs/vi/chat/admin#permissions).
+
+| Phương thức | Sử dụng |
+| --- | --- |
+| `isEnabled()` | Tìm hiểu xem tài khoản hiện tại đã mở trò chuyện hay không. Các yêu cầu thất bại sẽ làm cho một sự khác biệt, và không thể được đánh giá là không mở |
+| `listConversations({ before, limit })` | Đọc phiên bản của mình, không đánh dấu đã đọc. Mỗi trang được mặc định là 50 mục, có thể đặt 1 x 100 mục, và trang tiếp theo `before` chuyển tiếp phần cuối cùng của trang này `id` |
+| `send({ username, content, clientMessageId })` | Đăng một cuộc trò chuyện riêng tư dưới tên người dùng duy nhất, và lập một cuộc họp khi cần thiết |
+| `send({ groupName, content, clientMessageId })` | Đăng số [6 tên duy nhất](https://www.sa2web.com/docs/vi/chat/groups#identity) cho các nhóm đã gia nhập |
+
+Các chủ đề của cuộc trò chuyện `type` là `PRIVATE` hoặc `GROUP`. Hiển thị tên `name` có thể là nickname. Khi gửi, chỉ chọn một trong `username` và `groupName` và không thể gọi `id`, `groupId` hoặc nhóm là địa chỉ gửi. `memberCount`  `unreadCount` và `muted` cho biết số lượng thành viên, số người không đọc và liệu người ta có bị cấm nói hay không.
+
+Ví dụ sau đây định nghĩa một hàm gửi: Khi gọi, nhập tên nhóm đã được xác minh và số duy nhất của sự kiện kinh doanh này. Trước khi đi qua cuộc họp xác nhận mục tiêu, không tìm thấy nhóm hoặc người đã bị cấm phát biểu, dừng gửi.
+
+```js
+async function notifyGroup(groupName, eventId) {
+  const chat = window.api.chat
+  if (!(await chat.isEnabled())) throw new Error('Tài khoản hiện tại không mở để trò chuyện')
+
+  const limit = 50
+  let before
+  while (true) {
+    const page = await chat.listConversations({ before, limit })
+    const group = page.find(item => item.type === 'GROUP' && item.groupName === groupName)
+    if (group) {
+      if (group.muted) throw new Error('Tài khoản hiện tại trong nhóm này đã bị cấm')
+      return chat.send({
+        groupName: group.groupName,
+        content: 'Cuộc thăm dò đã được hoàn thành.',
+        clientMessageId: eventId
+      })
+    }
+    if (page.length < limit) throw new Error('Những trò chuyện không thể truy cập được')
+    before = page[page.length - 1].id
+  }
+}
+```
+
+Văn bản chính thức là văn bản không trống, tối đa là 2.000 ký tự. Tham gia đã trở lại `id`, `conversationId` và `clientMessageId`. Người gọi phải bắt giữ các ngoại lệ, kiểm tra quyền tài khoản, danh tính thành viên, lệnh cấm và phạm vi giao tiếp của Agent.
+
+`clientMessageId` Được bỏ qua, tự động tự động được tạo ra bằng mặc định. Nếu doanh nghiệp cần thử lại, hãy tạo và giữ cho các thẻ có thành phần chữ cái, số, đường dọc hoặc chữ cái 8×64 trước khi gửi lần đầu tiên. Tự động sử dụng cùng một thẻ, mục tiêu và chữ chính xác sau quá khứ để tránh việc gửi lại. Các sự kiện khác nhau sử dụng các biểu tượng khác nhau.

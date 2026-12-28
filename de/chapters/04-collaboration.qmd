@@ -1,0 +1,140 @@
+# Links für Gäste freigeben
+
+Erstellen Sie einen kurzen Link zur Teststelle aus Kapitel 3 und öffnen Sie ihn selbst als Gast. Fügen Sie nur ein Element mit fiktiven Daten hinzu und überspringen Sie die Sortierung. Überprüfen Sie die Eingabe und Berechtigungen, pausieren Sie den Link und versuchen Sie ihn dann in einer neuen Sitzung, um zu bestätigen, dass er keinen Zugriff mehr gewährt. Schicken Sie den Praxis-Link nie an die Kunden.
+
+Nach einem zweiten Testprojekt werden die Reihenfolge des Projekts und die Elemente des ersten Besuchs geändert. Vermutet ihr, wenn die beiden Elemente in der Liste geändert werden, ändert sich die angegebene Homepage?
+
+Die Webseite und den Arbeitsplatz, den die Besucher wollen, in eine kollaborative Inhalte zu platzieren und über Links zu verteilen. **Liste der Projekte** entscheidet, welche Seite die Besucher in der Reihenfolge jeder Einmeldung auf der Startseite sehen, **Erster Besuch des Projekts** entscheidet, welcher sie beim Öffnen eines Links zuerst eingeben.
+
+Wenn bereits eine Kooperationsinhalte verfügbar ist, kann sie direkt [Anpassung der Projektordnung](https://www.sa2web.com/docs/en/admin/collaboration#item-order), [Verknüpfung](https://www.sa2web.com/docs/en/admin/collaboration#first-item) oder [Aufgeschlossener Zugang](https://www.sa2web.com/docs/en/admin/collaboration#link-access) sein.
+
+## Voraussetzungen
+
+- Für verwaltete Projekte ist die Verwendung von zusammenarbeitenden Inhaltslisten erforderlich. Die Erstellung und Verwaltung von Links erfordern auch die Verwendung von Berechtigungen zur Liste von Linken in Zusammenarbeit.
+- Bereit, wenn nötig. [Websites und Browserkonten](03-saas-browser.qmd) [Arbeitsräume](05-multi-account.qmd) oder [Internere Standorte](06-inner-sites.qmd). Die gleichen Inhalte können in Kombination mit den drei Arten von Projekten verwendet werden.
+
+## Erstellen von kollaborativen Inhalten und Projekte hinzufügen
+
+1. Geben Sie **Zusammenarbeit im Bereich der Inhalte → Liste der Inhalte im Rahmen der Zusammenarbeit** ein und klicken Sie auf die Taste hinzufügen.
+2. Füllen Sie den Titel aus, geben Sie die Nummer ein oder klicken Sie auf die Taste, um die Nummer zu erstellen. Die Anzahl der Tage wird mit einem Wert von mehr als 0 (vorgeblich 30 Tage) ausgefüllt, geben Sie die Möglichkeit an, den Link auszufüllen, die Beschreibung des Inhalts auszufüllen und klicken Sie auf den Link "Senden". Die Nummer wird nach der Erstellung festgesetzt und kann durch Klicken auf die Schaltfläche bearbeitet werden, um den Titel, Datum, Status und Inhalt zu bearbeiten.
+3. Klicken Sie auf die Spalte der entsprechenden Stringoperation **+(Einige Projekte)**. Wählen Sie den Typ und die Seite aus, dann klicken Sie auf die Tabelle, um die letzte zu wählen und zu senden. Wiederholen Sie diesen Schritt und fügen Sie weitere Projekte hinzu.
+
+| Typ | Was zu wählen | Welche Login-Umgebung zu verwenden |
+| --- | --- | --- |
+| SaaS | Klassifizierung von Websites und Konten, wie z. B. Kundenservice | Die unter dieser Kategorie zugeteilten Webseitenkonten und Browser werden verwendet. |
+| Arbeitsräume | Websites und Arbeitsplätze wie das Collaborative Design Kit | Mit einem Browser verbunden mit Workspace. Der Arbeitsplatz muss aktiviert und der Browser verbunden sein. |
+| Innensysteme | Internere Websites und Zugriff auf Login-Tags von ID, wie z.B. nur zur Lesung von Konten berichten | Der Benutzer kann sich mit der ausgewählten Sitzung auf die interne Website anmelden. |
+
+Illustration mit englischer Schnittstelle. Wenn Sie einem internen System zu den Inhalten von **Partnerportal** zusammengefügt werden, wählen Sie die Berichtsstelle **Berichte** unter **Wählen Sie die Website** und `reportviewer` unter **Zugang als** aus. Die Identität des Benutzers wird bei einem Besuch des Berichtssystems ausgewählt.
+
+![Fügen Sie das Projektfenster zur englischen Version hinzu, wählen Sie das interne System Berichte und Zugang zu IdentitätsberichtenViewer](/images/v2/collaboration-access-en.png)
+
+::: {.callout-warning}
+**Wählen Sie die Identität der internen Website aus**
+
+Nur Benutzer oder Administratoren, die über die Benutzergruppe Zugang zur Website haben und diese aktiviert und haben, sind berechtigt. Die Co-Autoren teilen die Login-Sitzung ihrer gewählten Benutzer und das Abmelden der Website wird diejenigen beeinflussen, die die Sitzung teilen. empfohlen für private Konten, die für den Umfang von kollaborationsbereiten Berechtigungen geeignet sind.
+:::
+
+## Anpassung der Projektordnung
+
+In **Zusammenarbeit im Bereich der Inhalte → Liste der Inhalte im Rahmen der Zusammenarbeit** wird die Ziellinie durch Nummerierung oder Überschrift gefunden. Unmittelbar in dieser Zeile **Artikel** Spalte-Operation, ohne das Bearbeiten Pop-up-Fenster zu öffnen.
+
+![SaaS, Workspace und interne Systeme in der Projektliste. Jedes Projekt hat einen Drag-Handle auf der linken Seite, und Pfeile nach unten und Lösch-Taste auf der rechten Seite.](/images/v2/collaboration-items.png)
+
+- **Ziehen Sie** Drücken Sie den spitzen Griff auf der linken Seite des Projekts, ziehen Sie ihn in die Zielposition und sehen Sie die blaue Linie des Projekts.
+- **Bewegung nach Artikel** Klicken Sie auf die linke Seite des Links, um den Link zu bewegen, oder ↓ Bewegen Sie den Link, jedes Mal, wenn Sie sich bewegen. Nur ein Projekt zeigt die Auftragskontrollen nicht an.
+- **Bestätigen Sie die Ergebnisse** Jeder Zug wird automatisch gespeichert. Warten Sie, bis die Schaltfläche wiederhergestellt wird und setzen Sie den Betrieb fort. Das neue Projekt ist am Ende der Zeile standardisiert, und die Liste kann immer noch in der Reihenfolge angezeigt werden, in der sie gespeichert wurde.
+
+Wenn Sie beispielsweise die dritte Spalte des Tabels zweimal in das Register "Berichte" verschieben, sehen die Besucher nach der Aktualisierung der Homepage die Berichtsinlage des Inhalts im Register "System für Zusammenarbeit". Der Link, der ursprünglich den ersten Besuch des Workspace angegeben hat, bleibt offen.
+
+Wenn andere Administratoren diesen Inhalt geändert haben, wird die Seite Änderungen an den Einträgen oder Sequenzen anfordern. Die Warteliste wird neu geladen, der Inhalt wird aktualisiert und verlegt.
+
+::: {.callout-warning}
+**Die Löschung von Projekten wird bereits Links beeinflussen**
+
+Wenn Sie auf rot × klicken und die Löschung bestätigen, löscht das System die normalen und superkollaborativen Link-Aufzeichnungen des ersten Zugriffs auf das Projekt. Richten Sie die Reihenfolge mit einem Griff oder einem Pfeil an.
+:::
+
+## Linken erstellen und Projekte für Besucher erster Mal einrichten
+
+Zugriff auf **Zusammenarbeit im Bereich der Inhaltsverwaltung → Zusammenarbeit in der Liste der Verbindungen** und ausgewählte Eingabe nach Anzahl der Besucher.
+
+| Typ | Erstellen Sie einen Eintrag | Zugriffsmodi |
+| --- | --- | --- |
+| Gemeinsame Kooperationsverbindungen | Klicken Sie auf die URL um die kollaborative URLs hinzuzufügen | `/url/<uid>` Der Benutzer kann auch auf das Benutzerkonto zugreifen, indem er einem Besucher eine separate Nachricht sendet. |
+| Superkollaborative Verbindungen | Klicken Sie auf den URL für den Link zum Hinzufügen von Link | `/urls/<collSn>` Verteilbar für mehrere Personen. Füllen Sie die positive ganze Zahl aus und das System erstellt ein Kollaborationskonto mit Namen. |
+
+1. **Wählen Sie den Inhalt der Zusammenarbeit aus.** Finden Sie den Zielbestand nach Nummer und Titel. Bei der Erstellung von Links wird die Dauer des Dienstes für ein Kollaborationskonto durch die Anzahl der Inhaltstage festgelegt. Die Inhaltsnummer wird die Länge eines bestehenden Kontos nicht automatisch anpassen.
+2. **Überprüfen Sie den Browser.** Bei der Erstellung eines gemeinsamen Links kann der Filter nicht oder in bestimmten Fällen nicht angegeben werden, wenn eine Browserfilteroption angezeigt wird. Die Liste enthält nur Browser, die Konten in allen Kontenkategorien für SaaS-Projekte haben. Arbeitsräume und interne Systeme werden entlang ihrer jeweiligen Zugangsmöglichkeiten verwendet.
+3. **Wählen Sie Benutzergruppe aus.** Bei der Aufrechterhaltung der Standardoption verwendet das System die konfigurierte [Standard-Kooperationsgruppe](https://www.sa2web.com/docs/en/admin/settings#collaboration-group). Geben Sie andere Gruppen an, die Berechtigungen zum Benutzergruppenmanagement benötigen. Die Kollaborationskonten erhalten auch die ausgewählten Ressourcenberechtigungen, die vor der Verteilung [Gruppenberechtigungen](07-users-permissions.qmd) überprüft werden, um zu vermeiden, dass zusätzliche nicht verwandte Ressourcen eröffnet werden.
+4. **Erstellen Sie erste Zugangsprojekte und -wege.** Nach der Auswahl des Projekts können Sie die In-App-Wege ausfüllen, die mit einem einzigen Schritt `/` beginnen, z. B. die Auswahl der Registerkarte Berichte und die Ausfüllung von `/reports/monthly`. Füllen Sie die vollständige Adresse nicht aus, die mit `//` beginnt. Verwenden Sie Projektinput, wenn Sie einen Weg leer lassen. Der erste Besuch des Projekts muss der aktuelle Inhalt der Zusammenarbeit sein.
+5. **Übermitteln und kopieren Sie Links.** Wählen Sie auf Anfrage "Access Password aktivieren" und "Open Chat". Nachdem das Passwort aktiviert wurde, wird das System das generierte Passwort bei der Übermittlung anzeigen.
+
+Es können mehrere Links mit demselben Inhalt erstellt werden, wobei jeder unterschiedliche Projekte und Wege für Erstbesucher angibt. Die Anpassung der Projektordnung ändert das ausgewählte erste Besuchsprojekt nicht.
+
+Nach der Anmeldung, wenn ein persönliches Menü verfügbar ist, kann der Kooperator auf meinen Link klicken und seine eigene Zugangsadresse kopieren. Wenn Sie sich erneut auf das gleiche Konto anmelden müssen, verwenden Sie einen persönlichen Link, um zu vermeiden, dass Ihre persönliche Eingabe als Multi-User-Superlink verteilt wird.
+
+## Verwalten von verteilten Links
+
+| Anforderung | Betrieb und Wirkung |
+| --- | --- |
+| Schalten Sie eine gemeinsame Verbindung aus | Klicken Sie auf den Link in der Linkliste, um auf den Link zuzugreifen und zu bestätigen. Das System deaktiviert den Link, während es versucht, das Browserfenster für das entsprechende Kollaborationskonto zu schließen. |
+| Alle Zugriffe auf die Charge wurden ausgesetzt | Die Verbindung ist in der URLs der Super-Kollaboration URL deaktiviert. Alle Unterverbindungen sind gleichzeitig eingeschränkt, und die normale Linkliste zeigt, dass der Hyperlink deaktiviert wurde. Der Zugriff wird wiederhergestellt, der Superlink ist zuerst aktiviert und der Schalter und die Gültigkeit jeder Unterverbindung werden überprüft. |
+| Erhöhen Sie die Zahl | Bearbeiten Sie den Superlink und ändern Sie die "Zahl" auf eine neue Gesamtzahl. Zum Beispiel, von 10 bis 15 addieren Sie 5 neue Namen. Die Zahl kann nicht reduziert werden. |
+| Das Passwort ändern oder löschen | Klicken Sie auf die entsprechende Linkszeile, um das Passwort zurückzusetzen und das neue Passwort zu speichern, oder klicken Sie auf den Passwortfilter, um den Passwortfiltern zu entfernen und zu bestätigen, dass die Passwortüberprüfung entfernt werden kann. |
+
+Wenn die Systemanforderung immer noch ein Fenster enthält, das nicht bestätigt wurde, geschlossen zu sein, wird der Link deaktiviert. Bitte besuchen Sie die Fensterliste, um das entsprechende Fenster zu überprüfen, um zu bestätigen, dass die verwendete Sitzung geschlossen wurde.
+
+## Chatberechtigungen für Mitarbeiter
+
+Bei der Erstellung von gewöhnlichen oder superkollaborativen Links können Sie "Open Chat" auswählen und entscheiden, ob Benutzer die Suche erlauben sollen. Wenn ein Besucher von einer benannten Person empfangen werden muss, kann in der Verknüpfungsschreibung eine private Chat-Wirtschaftsbotschaft eingestellt werden. Für spezifische Schritte siehe [Kollaborative Link-Chat-Einstellungen](https://www.sa2web.com/docs/en/chat/admin#guests). Bevor Sie Besucher einladen, sich der bestehenden Gruppe anzuschließen, rufen Sie bitte unter [Historische Anhänge und Bilder für neue Mitglieder](https://www.sa2web.com/docs/en/chat/groups#history) teil.
+
+## Vorverteilungskontrollen
+
+Sie können nur auf Einladung [Anweisungen für den Besucher](https://www.sa2web.com/docs/en/user/collaboration) bereitgestellt werden.
+
+- Der von den Links verwendete Domainnamen und das Zertifikat können von externen Besuchern geöffnet werden.
+- Überprüfen Sie die SaaS-Konto-Klassifizierung, den Workspace und die interne Website-Zugangsidentität, um zu bestätigen, dass Besucher nur das sehen, was erwartet wird.
+- Die Anzahl der Links, die Reservierungen und die Nutzungsspanne entsprechen den geschäftlichen Anforderungen.
+- Verwenden Sie das Testgerät, um den Link zu öffnen, um zu bestätigen, dass der Sprung, der Anmeldung und die Browserlast normal sind.
+
+## Überprüfen Sie das Ergebnis
+
+- Öffnen Sie gewöhnliche oder superkollaborative Verbindungen, überprüfen Sie den ersten Zugriff auf Projekte und Wege.
+- Aktualisieren Sie die Homepage des Benutzers, um zu überprüfen, ob die verfügbaren Elemente im gleichen Inhalt wie erwartet eingestuft sind. Geben Sie das Projekt ein und überprüfen Sie die Login-Umgebung.
+- Die Funktion der Link-Replikation erzeugt Zugangsadressen unter dem aktuellen Domainnamen.
+- Verblendete oder verfallene Links sollten den Zugang verweigert werden. Nachdem die Superlink-Namen verwendet wurden, können neue Besucher keine Konten mehr erhalten.
+
+## Häufig gestellte Fragen
+
+**Warum fehlt eine Website auf der Homepage eines Benutzers?**
+
+Zuerst bestätigen Sie, dass der Kooperationslink aktiviert ist, der Dienst gestartet und nicht abgelaufen ist. Der Arbeitsplatz muss aktiviert und der Browser verbunden sein. Die interne Website prüft auch, ob das Konto der Identität des Besuchers noch aktiviert ist und [Benutzergruppe](07-users-permissions.qmd) ob der Zugang zur Website noch verfügbar ist.
+
+**Warum ist kein Browser im regulären Link verfügbar?**
+
+Wenn alle Projekte Arbeitsräume oder interne Systeme sind, ist kein Browser in dem Link erforderlich. Wenn mehrere SaaS-Projekte vorhanden sind, prüfen Sie, ob die Konten in der jeweiligen Konto-Kategorie an eine gemeinsame Browser-Instanz gebunden sind. Wenn kein gemeinsames Beispiel vorliegen, wird das Formular keine Browseroptionen anzeigen.
+
+**Warum öffnet sich Workspace und SaaS nicht?**
+
+Beide können verschiedene Browser-Instanzen verwenden. Gehen Sie auf die Webmaster-Seite der SaaS-Website und finden Sie die Konten in der entsprechenden Konto-Kategorie und überprüfen Sie, ob die verknüpften Instanzen verfügbar sind. Klicken Sie auf den Bearbeitungs-Button, wenn Sie wechseln müssen, wählen Sie den Browser aus und senden Sie ihn ein. Der Schalter wird die Login-Sitzung nicht in die ursprüngliche Instanz migrieren und bei Bedarf in die neue Instanz neu loggen.
+
+Nach Erhalt der Einladung überprüfen Sie den Absender und den Domainnamen. Der Link kann Ihre Zugangsidentität direkt darstellen, bitte behalten Sie ihn separat.
+
+## Erster Besuch
+
+1. Öffnen Sie den vollständigen Link im Home-Browser. `/url/` Der Weg beginnt, der einem Kollaborationskonto entspricht, `/urls/` und der Weg beginnt, damit mehrere Personen auf den Namen zugreifen können.
+2. Wenn die Seite einen Zugang zu einem Passwort verlangt, verwenden Sie als Alternative das vom Einladenden angebotene Passwort. Der Code für die Zielgeschäftswebsite ist hier nicht erforderlich.
+3. Überprüfen Sie beim ersten Mal, wenn Sie ein Projekt und einen Weg öffnen, indem Sie auf die Seite-Anforderung klicken. Wenn Sie auf die Homepage zurückkehren, finden Sie das Projekt im Ordner "Collaboration System" und klicken Sie darauf. Wenn mehrere Projekte verfügbar sind, wählen Sie aus der Rücklaufliste andere zugewiesene Projekte aus.
+4. Zum Beispiel klicken Sie im Menü auf den Link, um richtig zu kopieren und zu speichern. Das nächste Mal benutzen Sie einen persönlichen Link zu Ihrem Konto. Weiterleiten Sie keine persönlichen Links an andere Besucher.
+
+## Wenn sie nicht zugänglich sind
+
+| Symptome | Bitte laden Sie die Leute ein, um zu überprüfen. |
+| --- | --- |
+| Superlink ohne verfügbare Namen | Zuweisung und Angabe der zusätzlichen Zahlen |
+| Früher verfügbar, jetzt zum Ausfall gefordert | Dauer des Dienstes, persönliche Verbindungen und Zugriffsschalter auf höhere Superlinks |
+| Die falsche Seite nach dem Login angezeigt | Erster Besuch des Projekts, des In-App-Pfadens und des Zielgeschäftskontos |
+| Öffnen Sie ein Projekt und versagen Sie ein anderes | Nach dem Status des Arbeitsplatzes, der internen Website-Autorisation oder dem SaaS-Login-Status |
+
+Wenn Sie Hilfe anfordern, geben Sie den Projektnamen, falsche Hinweise und Zeitplan und verbergen Sie die persönliche Identität im Link. Der Administrator kann die Website von Fall zu Fall gemäß [Instruktionen zur Wartung der Kollaborationsverbindung](https://www.sa2web.com/docs/en/admin/collaboration#link-access) überprüfen.

@@ -1,89 +1,249 @@
-# Bật SaaS Browser (Trình duyệt SaaS)
+# Cấp quyền truy cập hệ thống đơn hàng cho nhân viên hỗ trợ
 
-## Mục tiêu
+Chương này chỉ mở một liên kết truy cập. Cho phép `alice` truy cập vào "Customer Service → Order System" từ trang đầu của người dùng, xem một đơn đặt hàng được chỉ định. Đồng thời, cho phép `bob` đăng nhập không được phép, kiểm tra xem anh ta có thể nhìn thấy cùng một liên kết truy nhập.
 
-Cấu hình trang web kinh doanh cố định làm trang SaaS để nhân viên có thể truy cập trực tiếp từ frontend người dùng Sa2web và tái sử dụng tài khoản trình duyệt từ xa mà quản trị viên đã đăng nhập trước.
+## Hãy tìm ra ai đã đăng nhập ở đâu
 
-SaaS Browser phù hợp khi nhiều người chia sẻ cùng tài khoản kinh doanh. Quản trị viên đăng nhập trang ở backend trước. User frontend được cấp quyền sau đó truy cập trang ở trạng thái đã đăng nhập.
+Người quản lý phân bổ tài nguyên trên các console quản lý. Nhân viên đăng ký với số `alice` là Sa2web. Trang web đặt hàng xác định tài khoản kinh doanh dựa trên các cuộc đăng nhập được lưu trữ trong hệ thống trình duyệt. Để dễ dàng kiểm soát, chương này cho các tài khoản kinh doanh và các hồ sơ của hệ thống điều khiển quản lý của nó được đặt tên là `support01`, không có mật khẩu liên quan.
 
-## Tạo Danh mục Trang (Site Category)
+| Đối tượng | Ví dụ | Mục đích |
+| --- | --- | --- |
+| Định dạng trang web | Customer Service | Giúp người dùng tìm ra hệ thống đặt hàng ở đầu |
+| Trang web | Orders | Bảo tồn địa chỉ kinh doanh `https://orders.example.com/`, cùng một trang web chỉ cần [Đăng ký một lần](https://www.sa2web.com/docs/vi/admin/sites) |
+| Cân loại tài khoản | Name `support`, Tag: hỗ trợ dịch vụ khách hàng | Quyết định tài khoản nhóm này được cung cấp cho người dùng qua liên kết truy cập nào và là đối tượng được chọn khi ủy quyền nhóm người dùng |
+| Tài khoản trình duyệt trang web | `support01` | Các trang web liên quan, phân loại tài khoản và ví dụ về trình duyệt. Người quản lý đăng nhập từ tài liệu này vào trang web kinh doanh |
+| Ví dụ về trình duyệt | `orders01` | Cứu bộ đặt hàng và giữ trạng thái đăng nhập trong môi trường |
+| Nhóm người dùng | Đội ngũ khách hàng: | Quyết định người dùng nền tảng nào có thể sử dụng các cửa hàng của dịch vụ khách hàng |
 
-Đi đến:
+## Đặt 2 nhân viên và 1 trình duyệt
 
-```text
-Quản lý trang > Quản lý danh mục trang
-```
+1. Trong "Browser Management → Browser List" xác nhận `orders01` đang hoạt động. Không có ví dụ nào có sẵn, hãy hoàn thành bài tập khởi động [Chương 2](02-cloud-browser.qmd) trước.
+2. Trong "User Management → User List" hãy thêm `alice` và `bob` lần lượt. Đơn vị này được chọn là "Enable" và lưu lại.
+3. Nhập vào "Chủ quản lý nhóm → Danh sách nhóm", click "T thêm nhóm", và tạo `Support` (Nhóm dịch vụ khách hàng) Nhấp vào "người dùng" trong nhóm, chỉ được chọn `alice` Và lưu lại. `bob` Không tham gia.
 
-Tạo danh mục theo lĩnh vực kinh doanh, ví dụ nền tảng thương mại ngoại hối, hệ thống dịch vụ khách hàng, phân tích dữ liệu và hệ thống chung, như hình @fig-site-category.
+![Tên nhóm được sử dụng khi tạo nhóm khách hàng](/images/v2/groups-add-en.png)
 
-![Sa2web site category management](/images/site-category.png){#fig-site-category}
+Đăng ký trang web thử nghiệm có thể truy cập nhiều lần. Nếu bạn sử dụng trang thực hành theo sách, hãy xác nhận trước khi hệ thống trình duyệt có thể truy cập vào trang web đó theo hướng dẫn.
 
-## Thêm Trang SaaS
+## Tạo danh sách và trang web
 
-Đi đến:
+Người quản lý cần quyền phân loại các trang web quản lý các trang web và danh sách menu của các trang web. Nếu không tìm thấy lối vào, hãy kiểm tra [Vai trò và quyền hạn của người quản trị](https://www.sa2web.com/docs/vi/admin/users#admins-and-roles). Không cần phải gắn ví dụ trình duyệt khi đăng ký trang web, cũng không cần phải điền mật khẩu tài khoản kinh doanh.
 
-```text
-Quản lý trang > Danh sách trang
-```
+Ví dụ: Trong ảnh chụp giao diện tiếng Anh, `Customer Service` Định dạng ứng dụng khách hàng, `Orders` Trang web của hệ thống đặt hàng tương ứng. Ví dụ: xin đổi tên miền thành địa chỉ thực tế của doanh nghiệp.
 
-Khi thêm trang, như hình @fig-add-site, điền:
+### Bước 1: Tạo hoặc tái sử dụng phân loại
 
-- Tên trang.
-- URL đầy đủ `https://`.
-- Danh mục.
-- Logo.
-- Mô tả.
-- Trạng thái.
-- Danh mục tài khoản.
+Nhập **Quản lý trang web → quản lý phân loại trang web**. Nếu đã có một loại hình phân loại các dịch vụ khách hàng, bạn có thể trực tiếp [Thêm trang web](https://www.sa2web.com/docs/vi/admin/sites#add-site). Một phân loại có thể chứa nhiều trang web, chẳng hạn như hệ thống đặt hàng, hệ thống đơn hàng và truy vấn về hàng.
 
-![Sa2web add SaaS site](/images/add-site.png){#fig-add-site}
+![Các danh sách quản lý phân loại trang web, dịch vụ khách hàng xếp hàng trước tài chính, bên phải cung cấp các hoạt động chỉnh sửa và xóa](/images/v2/sites-catesite-en.png)
 
-Sau khi thêm trang, trang xuất hiện trong danh sách trang, như hình @fig-site-list.
+Nhấp vào góc trên bên phải để thêm vào mục Add Category, và điền vào hai mục sau đây và gửi.
 
-![Sa2web site list](/images/site-list.png){#fig-site-list}
+| Trường | Ví dụ | Đơn ghi |
+| --- | --- | --- |
+| Category Name | `Customer Service` | Bắt buộc, không thể đổi tên với các loại đã có. Tự khuyên sử dụng tên doanh nghiệp dễ nhận dạng cho người dùng |
+| Sort | `10` | Số lượng nhỏ nằm ở phía trước, lưu lại thời gian trống theo `0`. Đặt chỗ đặt 10, 20, 30 |
 
-## Tạo Loại tài khoản và Tài khoản trình duyệt trang
+![Thêm phân loại dịch vụ khách hàng, xếp hạng giá trị là 10](/images/v2/sites-addcatesite-en.png)
 
-Đi đến:
+Đưa lại danh sách sau khi nộp, xác nhận tên và thứ tự phân loại. Ví dụ, việc xếp các dịch vụ sau khi bán hàng vào giữa dịch vụ khách hàng thứ hạng 10 và tài chính thứ hạng 20, có thể được xếp hạng là 15. Khi thay đổi thứ tự, bạn có thể nhấp vào bút chì ở bên phải của phân loại.
 
-```text
-Quản lý trang > Tài khoản trình duyệt trang
-```
+**Các mục đích phân loại website khác với các mục đích phân nhóm tài khoản SaaS.** Các dịch vụ khách hàng được sử dụng cho các trang web phân loại. Các máy chủ dịch vụ khách hàng chỉ đọc các máy tính để phân biệt các tài khoản kinh doanh trong hệ thống đặt hàng, được cấu hình ở [Trang SaaS](https://www.sa2web.com/docs/vi/admin/saas). Chỉ tạo ra một danh mục trang web sẽ không cho phép truy cập.
 
-Tạo tài khoản trình duyệt cho trang mục tiêu. Sau khi lưu, nhấn nút "![](/images/login.png){width=20px}" trong danh sách để trình duyệt từ xa mở trang mục tiêu và hoàn tất đăng nhập, như hình @fig-site-browser-account.
+### Bước 2: Đăng ký truy cập trang web
 
-![Sa2web site browser account login](/images/site-browser-account.png){#fig-site-browser-account}
+1. Nhập vào **Quản lý trang web → Danh sách trang web** và tìm kiếm tên trang web hoặc tên miền để xác định xem có cùng một trang web không. Các phương pháp truy cập có thể được chỉnh sửa trực tiếp hoặc cấu hình khi đã ghi lại.
+2. Nhấp vào Add Site, điền tên trang web và địa chỉ web đầy đủ, chọn loại hình bạn sẽ tạo vào bước tiếp theo.
+3. Lần đầu tiên, bạn có thể giữ trống hai lĩnh vực tẩy mới, giữ cho "tài khoản bàn điện thoại di động tách" không được chọn. Nhấp vào "Send" để trở lại danh sách xác minh kết quả của trang web.
 
-## Cấp quyền Nhóm
+![Thêm trang web hệ thống đặt hàng, điền vào địa chỉ nhập khẩu và chọn phân loại dịch vụ khách hàng, nâng cấp cài đặt trống](/images/v2/sites-addsites-en.png)
 
-Cấp quyền các tài nguyên sau trong nhóm:
+| Trường | Ví dụ hoặc đề xuất | Những điều cần lưu ý |
+| --- | --- | --- |
+| Name | `Orders` | Cần thiết. Không thể sử dụng cùng một tên lần nữa, không thể đổi tên cho một loại khác |
+| URL | `https://orders.example.com/` | Cần thiết, không thể lặp lại địa chỉ với các trang web đã có. Đền vào địa chỉ ổn định mà người dùng có thể sử dụng khi họ truy cập, giữ lại các cổng và đường đi cần thiết cho hoạt động |
+| Category | `Customer Service` | Phải chọn. Nếu danh sách tải xuống thiếu phân loại mới, xác nhận phân loại đã được lưu lại và mở lại thêm cửa sổ |
+| Logo | Click vào click click upload image click | Tùy chọn. Sử dụng hình ảnh hình vuông với độ phân tích 100 x 100 để xem trước khi tải lên |
+| Introduction | Tìm kiếm lệnh và tình trạng phân phối | Tùy chọn. Giải thích mục đích của trang web, dễ dàng phân biệt hệ thống gần gũi với tên |
 
-- User.
-- Trang SaaS.
+Không lưu vào cửa bằng địa chỉ web có vé đăng nhập một lần, chữ ký tạm thời hoặc chứng chỉ họp. Nếu bạn đã đăng nhập và nhảy vào trang chi tiết của một đơn đặt hàng, bạn nên mở lại trang đầu tiên của doanh nghiệp để xác nhận địa chỉ có thể được sử dụng nhiều lần sau khi đăng ký.
 
-Chọn trang SaaS trong nhóm, như hình @fig-group-privileges-site.
+### Bước 3: kiểm tra danh sách các trang web
 
-![Sa2web group authorization for SaaS sites](/images/group-privileges-site.png){#fig-group-privileges-site}
+![Danh sách trang web cho thấy danh mục Orders, địa chỉ, khoảng thời gian làm mới và trạng thái tách biệt của tài khoản bàn điện thoại](/images/v2/sites-sites-en.png)
 
-## Truy cập User
+Các hộp tìm kiếm hỗ trợ tìm kiếm theo tên hoặc địa chỉ của một phần, không phân biệt kích thước chữ. Đăng nhập `orders.example.com` là một trang web ví dụ có thể được định vị. Nhấp vào nút đặt lại nút để xóa các điều kiện lọc.
 
-User đăng nhập tại:
+Kiểm tra phân loại, tên và địa chỉ. Trong ví dụ, khoảng thời gian tẩy rửa được hiển thị là đường viền ngắn, và phân chia tài khoản trên máy tính bảng điện thoại là No. **Các liên kết địa chỉ trong danh sách sẽ được mở trực tiếp trên trang thẻ mới**. Để xác minh quyền cấp phép nhóm người dùng, môi trường trình duyệt và danh tính kinh doanh, hãy truy cập từ lối vào thực tế của người dùng ở đầu tiên.
 
-```text
-https://<APP_DOMAIN>/app/login
-```
+## Đưa một tài khoản khách hàng cho trang web
 
-Trên trang chủ user, như hình @fig-user-access-saas, nhấn trang được cấp quyền để vào trình duyệt từ xa và truy cập trang SaaS, như hình @fig-user-access-saas-site.
+Bạn cần phải có quyền "Daptar Situs SaaS" và "Lập vào SaaS".
 
-![Sa2web user center](/images/user-access-saas.png){#fig-user-access-saas}
+### quản lý phân loại tài khoản
 
-![Sa2web user access to a SaaS site](/images/user-access-saas-site.png){#fig-user-access-saas-site}
+1. Nhập vào **Quản lý trang web → Danh sách các trang web SaaS** và nhấp vào mục phân loại tài khoản quản lý của bạn ở trên trang.
+2. Tìm trang web mục tiêu theo tên hoặc URL của trang web, và nhấp vào bảng xếp hạng tài khoản quản lý của trang web.
+3. Đơn đặt tên và thẻ cho mỗi dòng. Tên gọi ((`name`) chỉ được sử dụng chữ cái và số và không được lặp lại trên cùng một trang web. Đánh dấu ((`label`) được dùng để hiển thị cho người dùng đầu tiên.
+4. Ví dụ, thêm `support` và dọn dẹp các gói dịch vụ khách hàng. Sau khi được lưu lại, sau đó quay lại danh sách các trang web SaaS.
 
-Vì quản trị viên đã hoàn tất đăng nhập ở backend, user vào trang SaaS ở trạng thái đã đăng nhập. Tên tài khoản tự động được ẩn theo cấu hình để user frontend không thấy thông tin tài khoản chung.
+![Trang quản lý phân loại tài khoản, nơi hệ thống đặt hàng có phân loại tài liệu quản lý và phân loại tài chính](/images/v2/saas-types-en.png)
 
-## Danh sách Kiểm tra Chấp nhận
+Có hai nút lân cận trên dòng trang web. Nhấp vào **Manage Account Categories** có thể thêm xóa hoặc sửa đổi các thẻ. Đường bên phải **Account Category Config** được sử dụng để điều chỉnh các thiết lập đã được phân loại. Khi lập phân loại lần đầu tiên, chọn thứ nhất.
 
-- [ ] Frontend user có thể hiển thị trang được cấp quyền.
-- [ ] User không được cấp quyền không thấy trang.
-- [ ] Nhấn trang mở trình duyệt từ xa.
-- [ ] Tài khoản trình duyệt tương ứng vẫn ở trạng thái đăng nhập.
+![Orders Quảng cáo tài khoản, nhập vào support bên trái, và vào thẻ trước bên phải là support](/images/v2/saas-type-en.png)
+
+Trong danh sách kiểm tra sau khi lưu `support:Support`. Các dấu hiệu bên trái là tên phân loại, bên phải là biểu tượng. Khi bạn thêm tài khoản trình duyệt, hộp tải xuống sẽ hiển thị thẻ. Nếu bạn thấy nhãn gần, hãy quay lại đây để xác minh tên và trang web tương ứng.
+
+::: {.callout-warning}
+**Xem xét trước khi sửa đổi phân loại**
+
+Chỉ cần thay đổi văn bản hiển thị, giữ tên và thay đổi nhãn. Thay đổi tên sẽ được xử lý theo loại bỏ phân loại ban đầu, tạo ra phân loại mới. Các tài khoản của các nội dung cộng tác hoặc trình duyệt trang web vẫn tham khảo phân loại ban đầu, hệ thống sẽ từ chối xóa. Việc xóa thành công phân loại cũng sẽ xóa các tài liệu phân bổ quyền cho nhóm người dùng tương ứng và tài khoản người dùng.
+:::
+
+### Tinye thêm tài khoản và đăng nhập vào trang web kinh doanh
+
+Nhấp vào **Quản lý trang web → Danh sách các trang web SaaS** ở góc trên bên phải để thêm tài khoản vào tài khoản. Nhấp vào Submit và fill four items from top to bottom. Không cần phải điền mật khẩu trang web của doanh nghiệp trong biểu mẫu này.
+
+![Cho Orders chọn order01 trình duyệt và hỗ trợ tài khoản, ghi vào support01](/images/v2/saas-add-en.png)
+
+| Trường | Ví dụ | Cách chọn |
+| --- | --- | --- |
+| Select Navigator | `192.0.2.10/orders01` | Ví dụ xác nhận địa chỉ máy và ID trình duyệt, đặc biệt chú ý đến nhiều trình duyệt trên cùng một máy |
+| Select Site | `Orders` | Đồng thời kiểm tra tên và địa chỉ trang web để tránh chọn sai môi trường kiểm tra |
+| Select Account Category | `Support` | Các trang web được chọn để tải về các loại web. Đánh giá lại phân loại sau khi thay đổi trang web |
+| Account Name | `support01` | Các công ty được khuyến cáo phải phù hợp với danh tính kinh doanh, dễ dàng tìm kiếm và giao tiếp. Tên tài khoản không được sử dụng để tự động điền vào các biểu mẫu đăng ký của trang web kinh doanh |
+
+#### Login đầu tiên hoàn thành
+
+Khi sử dụng trang tập cùng với sách, chỉ cần nhấp vào "Login" của Control Panel để mở trang, tự hỏi A100.
+
+1. Trở lại danh sách, tìm kiếm theo tên tài khoản `support01`. Các bản ghi mới cho rằng "Logged Out" đã được đăng nhập. Sau khi xác minh địa chỉ trang web, ID trình duyệt và phân loại tài khoản, nhấp vào nút đăng nhập của mũi tên xanh trong hàng hoạt động.
+2. đăng nhập hệ thống đặt hàng trong trình duyệt mở để hoàn thành xác minh yêu cầu của trang web kinh doanh. Mở danh sách tài khoản hoặc tài khoản, kiểm tra tên người dùng thực tế, quyền phục vụ khách hàng và tổ chức của họ.
+3. Thôi lại trạng thái kiểm tra giao diện quản lý. Để cập nhật thẻ, nhấp vào "Còn hình Pen" và "Còn số đăng nhập" và "Sự gửi". Một lần nữa mở lại từ cửa đăng nhập và xác nhận cuộc họp vẫn còn hiệu quả.
+
+![Trong danh sách các trang web SaaS, support01 đã được đánh dấu là Logged In, kết nối orders01 và support](/images/v2/saas-list-en.png)
+
+::: {.callout-tip}
+**Đánh dấu trạng thái, thực tế cuộc họp và quyền truy cập**
+
+Thay đổi các plugin đã đăng nhập hoặc đã đăng nhập sẽ chỉ cập nhật các thẻ giao diện quản lý. Để rút khỏi trang web kinh doanh, hãy thực hiện các hoạt động rút khỏi trang trong trình duyệt tương ứng. Để ngừng cung cấp quyền truy cập cho một nhóm người dùng, hãy sửa đổi quyền SaaS của nhóm đó. Nếu trang web được bật [Đổi mới theo thời gian](https://www.sa2web.com/docs/vi/admin/sites#refresh), bạn cũng cần xác nhận tài khoản đã được đánh dấu là login login và các trường hợp đang hoạt động.
+:::
+
+### Quyền theo phân loại tài khoản
+
+1. Nhập vào **Cục quản lý → Cục danh sách** - Tôi đã nói. `Support` Người dùng xác nhận rằng `alice` .
+2. Nhấp vào các trang web SaaS của nhóm. Các phân loại tài khoản khác nhau trên cùng một trang web được hiển thị. Chỉ cần kiểm tra danh sách trang web, địa chỉ và phân loại tài khoản, chọn "Customer Service" của Order System và lưu lại.
+3. Sử dụng `alice` vào đầu đầu đăng nhập, mở "hệ thống đặt hàng" từ phân loại "customer service" để xác minh danh tính đăng nhập thực tế.
+
+![Nhóm dịch vụ khách hàng chỉ chọn dòng Support của Orders, và dòng Read only vẫn không được chọn](/images/v2/saas-group-en.png)
+
+Các địa chỉ của hai liên kết truy cập trên trên là hoàn toàn giống nhau, khác biệt ở hàng cuối cùng là "Cân loại tài khoản". Đường cao màu xanh cho thấy đã được chọn.
+
+**Bảo quản từng trang khi sửa đổi qua các trang.** Các hộp chọn toàn bộ trong đầu bảng chỉ thay đổi trạng thái chọn của trang hiện tại. Khi lưu, hãy gửi các phân loại trong và ngoài chọn của trang hiện nay. Thay đổi mã trang, trước khi tìm kiếm các trang khác hoặc đặt lại, hãy lưu lại các sửa đổi của trang hiện tại và sau đó vào xác nhận.
+
+Các quyền chức năng khác, máy chủ đại diện và Workspace cần được đặt riêng trong [Quản lý nhóm](07-users-permissions.qmd). Các website có thể được truy cập tạm thời qua các liên kết, xem [Quản lý cộng tác](04-collaboration.qmd):
+
+## Kết quả xác minh bằng hai phiên
+
+Tạo ra `https://<APP_DOMAIN>/app/login` từ trình duyệt độc lập, thay đổi vị trí vị trí vào tên miền hoặc địa chỉ thực tế. Người quản lý sẽ nhấp vào địa chỉ trực tiếp trong danh sách trang web, bỏ qua mục nhập người dùng được xác minh thứ nhất.
+
+| Ai làm thế? | Hoạt động | Những gì bạn thấy khi thành công |
+|---|---|---|
+| Alice | Nhập vào "Customer Service", mở hệ thống đặt hàng, nhập số mẫu kiểm tra để truy vấn | Bài tập trang quay lại A100 Yêu cầu trả hàng, trạng thái là Đã nhận hàng. |
+| Alice | Bắt cửa sổ kinh doanh và truy cập lại từ cửa | Các trang web thực tế vẫn hiển thị danh tính dự kiến. Nếu bạn muốn đăng nhập, hãy kiểm tra session từ tài khoản quản lý điều khiển. |
+| Bob | Tạo một trình duyệt tựa nhập trong trình duyệt tựa khác | Không thấy lối vào khách hàng này. Nếu thấy, hãy xem các phân loại và phân loại quyền phép khác của Bob |
+
+Nếu cả hai không thấy lối vào, hãy mở lại hai bảng ủy quyền của thành viên nhóm và SaaS, tìm `alice` và `support` tương ứng. Nếu bạn thấy lối vào nhưng không thể vào, hãy kiểm tra trạng thái của `orders01` và sự ràng buộc của `support01`. Hai lần kiểm tra xem liệu các loại thuốc có đủ điều kiện để vào và sử dụng thuốc môi trường nào sau khi nhập.
+
+Sau khi hoàn thành, bạn có thể truy cập vào [Liên kết hợp tác](04-collaboration.qmd).
+
+## Cách phân bổ tài khoản khi người dùng mở trang web
+
+Khi người dùng thường xuyên truy cập từ cửa hàng đầu vào của SaaS mà không xác định trình duyệt, hệ thống tìm kiếm tài khoản được phân bổ trước khi người dùng đó trong danh mục tài khoản được ủy quyền. Khi không tìm thấy tài khoản gốc, hệ thống sẽ cố gắng tìm kiếm theo tên tài khoản đã được lưu giữ. Khi vẫn không tìm thấy, chọn một tài khoản ngẫu nhiên từ phân loại này và lưu liên hệ phân bổ, tiếp tục truy cập ưu tiên tái sử dụng.
+
+**Các tài khoản trong cùng một loại có thể được chia sẻ bởi nhiều người dùng.** Ví dụ, khi các dịch vụ khách hàng được phân loại là một tài khoản, nhiều người dùng có quyền truy cập vào hệ thống đặt hàng bằng tài khoản đó. Khi cần phải tách biệt quyền kinh doanh, các tài khoản có quyền khác nhau được đưa vào các phân loại khác nhau và cấp phép riêng biệt. Sau khi thêm tài khoản mới, người dùng đã có sẽ không được tự động phân bổ lại.
+
+### Ví dụ: Có hai tài khoản trong cùng một phân loại
+
+Giả sử rằng một thành viên của nhóm dịch vụ khách hàng Alice được phân bổ vào `support01` khi truy cập lần đầu tiên. Sau đó, quản lý đã thêm vào cùng một loại `support02`.
+
+| Thao tác | Kết quả mong đợi |
+| --- | --- |
+| Alice mở lại sau khi đóng trang | Cung cấp tiếp tục sử dụng khi phân bổ ban đầu vẫn còn hiệu quả `support01` |
+| Nhóm mới mở cửa hàng của Huanh phục vụ khách hàng lần đầu tiên | Có thể sử dụng `support01` hoặc có thể sử dụng `support02` và không đảm bảo phân phối luồng |
+| Người quản lý chỉ đánh dấu `support01` là con ơi đã xuất hiện | Phân bổ ban đầu vẫn có thể chỉ ra nó. Các trang được người dùng xem phụ thuộc vào trạng thái đăng nhập thực tế |
+| Tài khoản gốc đã bị xóa và không có tài khoản thay thế cùng tên | Khi truy cập lại, bạn sẽ thử chọn trong số các tài khoản còn lại trong danh mục này. Nếu không có tài khoản trong phân loại, sẽ không có thông báo |
+
+Do đó, các tài khoản trong cùng một phân loại phải có quyền kinh doanh và phạm vi dữ liệu gần gũi. Không thể dự kiến nó sẽ được phân bổ cho người dùng đọc-thần vì một tên tài khoản có chứa "những nhị phân chỉ đọc nhị phân".
+
+## Classification and Account Maintenance
+
+| Những gì cần làm | Điều hành lối vào và chú ý |
+| --- | --- |
+| Setting riêng cho một tài khoản | Tìm trang web trong danh sách các trang web SaaS → Quản lý phân loại tài khoản, nhấp vào phân loại tài liệu phân loại tài chính, chọn đã được phân loại và sửa đổi sau khi lưu lại. |
+| Định hướng máy chủ đại diện, từ nhạy cảm hoặc Script cho một tài khoản riêng lẻ | Nhấp vào các tài khoản của các trang web SaaS để lưu trữ cấu hình sau khi sửa đổi. |
+| Xem quá trình sử dụng tài khoản | Khởi động [Ghi lại và phát lại](10-record-replay.qmd) và lưu trong cấu hình tài khoản. Trở lại danh sách, nhấp vào biểu tượng phát hành xanh của tài khoản để xem cuộc họp. |
+| Thay đổi trình duyệt | Nhấp vào các bài viết để chỉnh sửa bài viết, chọn các ví dụ mới và lưu lại. Các phiên đăng nhập của trình duyệt gốc sẽ không di chuyển, hãy kiểm tra lại trạng thái đăng nhập trong các trường hợp mới. Các cửa sổ chỉnh sửa không thể thay đổi danh mục trang web hoặc tài khoản. |
+| Xóa dữ liệu tài khoản | xác nhận các trường hợp tương ứng đang hoạt động, kiểm tra tài khoản và ID trình duyệt, thông báo cho người dùng liên quan lưu lại, sau đó nhấp vào mã phẩy da để xóa dữ liệu. Không thể hủy bỏ hoạt động, và có thể cần phải đăng nhập lại sau khi hoàn thành. |
+
+### Thay đổi trình duyệt liên kết tài khoản
+
+Ví dụ, ví dụ nguyên bản `orders01` sắp bị ngừng sử dụng, cần phải chuyển `support01` sang `orders02`. Trước tiên xác nhận các trường hợp mới có thể truy cập hệ thống đặt hàng và sắp xếp việc lưu trữ cho người dùng đã sử dụng tài khoản này.
+
+1. Tìm kiếm `support01`, ghi lại ID trình duyệt gốc, website và danh mục tài khoản, click vào edit button.
+2. Chọn trong menu của trình duyệt `orders02`. Dưới đây là một hình ảnh để thay đổi trạng thái thành "đóng" đã xuất hiện, để đánh dấu môi trường mới vẫn chưa được xác minh. Đặt tên tài khoản và gửi.
+3. Trở lại danh sách, xác minh ID trình duyệt đã được cập nhật. Sử dụng các mã đăng nhập này để truy cập vào các ví dụ mới, hoàn thành đăng ký kinh doanh và xác minh danh tính, và cập nhật trạng thái đánh dấu.
+4. Người dùng đã truy cập vào cửa hàng này trước đây đã mở lại để xác nhận tài khoản kinh doanh được dự kiến nhập. Nếu cùng một tài khoản cũng được sử dụng cho nội dung hợp tác, hãy đồng thời xác minh nhập hợp tác.
+
+![chỉnh sửa support01 và thay đổi lệnh 02, giao diện cho thấy cuộc họp đăng nhập sẽ không di chuyển theo trình duyệt](/images/v2/saas-edit-en.png)
+
+### Xóa, xóa dữ liệu và quyền thu hồi
+
+| Mục đích | Các hoạt động cần thực hiện |
+| --- | --- |
+| Một nhân viên làm việc | Kiểm tra quyền hạn cần thiết cho mối quan hệ thành viên nhóm người dùng và vị trí mới của họ để tránh ảnh hưởng đến các thành viên khác trong tài khoản chung |
+| Nhóm không cần thêm lối vào dịch vụ khách hàng | Tháo bỏ và lưu các lựa chọn phân loại tương ứng trong nhóm SaaS Website để kiểm tra xem các thành viên có được cấp phép từ các nhóm khác hay không |
+| Xóa dữ liệu trình duyệt của tài khoản được chỉ định | Sử dụng trơn da đỏ. Kiểm tra lại cuộc họp sau khi thanh toán, đăng nhập theo yêu cầu. Không sử dụng nó để thay thế quyền hủy bỏ |
+| Xóa tài khoản không còn sử dụng | Sử dụng rác đỏ. Đảm bảo xem có tài khoản nào còn sẵn sàng trong phân loại này và người dùng bị ảnh hưởng có thể tiếp tục nhập vào danh tính kinh doanh nào |
+
+Các nút trong hàng hoạt động `</>` được sử dụng để quản lý các API tùy chỉnh của các API, để xem tên API, đường trang, thời gian qua và trạng thái bật của tài khoản. Phiên bản SaaS thường được mở không cần thiết phải cấu hình API tùy chỉnh.
+
+## Tải đổi theo thời gian và tách tài khoản desktop từ điện thoại di động
+
+Nhấp vào bút chì vàng bên phải trang web để mở trang web chỉnh sửa bút chì. Chụp dưới đây cho thấy hai tùy chọn có thể được đặt riêng biệt. Hệ thống đặt hàng cần truy cập thường xuyên vào trang tổng quan, đồng thời yêu cầu các thiết bị di động và máy tính để bàn đăng nhập riêng.
+
+![chỉnh sửa trang web, làm mới khoảng thời gian 30 phút, làm mới địa chỉ chỉ vào bảng điều khiển, và chọn phân tách tài khoản desktop điện thoại di động](/images/v2/sites-edit-en.png)
+
+### Làm thế nào để điền vào cài đặt mới
+
+- **Tới thiệu URL** Là các trang được truy cập thường xuyên trong giao diện quản lý, có thể khác với trang đầu tiên mà người dùng truy cập vào trang web. Chọn một trang đọc-chỉ có thể được truy cập một cách an toàn sau khi đăng nhập, ví dụ như `https://orders.example.com/dashboard`: Tránh sử dụng địa chỉ rút đăng ký, gửi đơn đặt hàng hoặc sửa đổi dữ liệu.
+- **Tải lại khoảng cách (mínt)** Cấp vào số nguyên tích, ví dụ `30`. Đơn vị quản lý được tính theo 20 phút khi bạn đã điền vào URL mới nhưng không điền vào khoảng thời gian. Nhiệm vụ được kiểm tra mỗi phút và tăng thêm một số chậm trễ ngẫu nhiên cho lần thực hiện tiếp theo, có thể là thời gian truy cập thực tế chậm hơn một chút.
+- **Dừng thời gian làm mới** Tự thời gian tươi mới URL và lưu lại. Chỉ cần xóa khoảng không gian vẫn có thể được thực hiện theo khoảng thời gian mặc định. Đừng đặt khoảng cách là 0 hoặc âm.
+
+Cài đặt mới trên cùng một trang web sẽ được sử dụng cho các tài khoản SaaS và Workspace đủ điều kiện. Trước khi sửa đổi, kiểm tra xem cả hai lối vào có thể truy cập địa chỉ cập nhật này hay không.
+
+| Cách truy cập | Cần kiểm tra trước khi tẩy rửa |
+| --- | --- |
+| Trang SaaS | Tài khoản trình duyệt trang web được đánh dấu là "tấm vào" và các ví dụ trình duyệt bị ràng buộc đang hoạt động |
+| Không gian làm việc | Workspace đã được bật, đã kết nối các ví dụ của trình duyệt và ví dụ này vẫn tồn tại và có sẵn |
+
+Việc truy cập vào website của doanh nghiệp không thể đảm bảo rằng đăng nhập của họ vẫn là hợp lệ. Nếu địa chỉ mới đã được chuyển đến trang đăng nhập, bạn nên kiểm tra các cuộc họp của tài khoản kinh doanh và chiến lược đăng nhập trang web trước khi quyết định liệu có phải điều chỉnh khoảng thời gian làm mới không.
+
+### Khi nào để tách tài khoản điện thoại và máy tính để bàn
+
+Khi trang web kinh doanh yêu cầu thiết bị di động và máy tính để bàn duy trì trạng thái đăng nhập riêng, hãy chọn "Còn tài khoản máy tính để bàn di động tách" và lưu lại. Sau đó, bạn mở liên kết truy cập kinh doanh tương tự từ máy tính và điện thoại di động, kiểm tra danh tính đăng nhập thực tế, quyền trang và yêu cầu đăng nhập lại. Nếu bạn chỉ muốn điều chỉnh cách hiển thị trang, bạn có thể xem các thiết lập liên quan trong [Thiết lập trang web](12-sites-inner-sites-config.qmd).
+
+## Câu hỏi thường gặp
+
+| Hiện tượng | Cách khắc phục |
+| --- | --- |
+| Không tìm kiếm trang web hoặc tài khoản | Các tài khoản quản lý được phân loại theo tên trang web hoặc địa chỉ, và các danh sách của các trang web SaaS được tìm kiếm theo tên tài khoản. Sau khi chuyển trang, hãy sử dụng các từ khóa tương ứng. |
+| Không thể xóa hoặc đổi tên danh mục tài khoản | Xem [Nội dung hợp tác](04-collaboration.qmd) và tài khoản trình duyệt dưới danh mục này. Chỉ có việc sửa đổi đầu tiên để hiển thị văn bản là giữ tên gốc, thay đổi nhãn. |
+| Không có tài khoản được chọn để phân loại khi thêm tài khoản | Đảm bảo đã chọn đúng trang web và lưu lại các loại cho trang web này trong danh sách các trang web SaaS → quản lý tài khoản. |
+| Người quản lý nhìn thấy tài khoản nhưng không có nút đăng nhập | Kiểm tra xem vai trò quản trị viên có quyền truy cập riêng của các ứng dụng SaaS không. |
+| Người dùng không thấy lối vào | Kiểm tra các thành viên nhóm người dùng và các dòng ủy quyền, đặc biệt là xác minh phân loại tài khoản trên các trang web có cùng tên. |
+| Nhỏ cho các tài khoản không được phân loại | Kiểm tra xem có tài khoản nào trong phân loại này, ví dụ về trình duyệt bị ràng buộc vẫn tồn tại và xác nhận ví dụ có thể khởi động được. |
+| Đăng nhập khi mở | Kiểm tra xem bạn đã thay đổi trình duyệt, xóa dữ liệu, cho phép tách tài khoản desktop điện thoại hoặc phiên trang web của doanh nghiệp đã hết hạn. Chuyển lại bằng cách đăng nhập vào tài khoản tương ứng. |
+| User ID khi mở không phù hợp với dự kiến | Trước tiên xác minh thẻ nhập và quyền cho nhóm người dùng, sau đó xác minh danh tính đăng nhập thực tế của mỗi trình duyệt dưới danh mục này. Đừng chỉ định tên tài khoản của admin interface. |
+| Không tìm thấy biểu tượng phát hành xanh | Kiểm tra cấu hình tài khoản đã được mở để ghi lại và lưu lại. Green Arrows được sử dụng để đăng nhập, không giống như các nút phát. |

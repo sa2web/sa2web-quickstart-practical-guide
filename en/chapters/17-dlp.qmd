@@ -1,0 +1,340 @@
+# Prevent sensitive data leaks with DLP
+
+Can one test user type an ordinary note while a specific test marker is blocked? Start with the comparison at the end of the initial setup. The later sections cover file and API protection.
+
+The test can be done with a book-based practice page. The user can open a separate practice site for testing `alex`, inquire A100, and manually enter it in the Reply draft box. Keep another user to access the test page, but not the DLP test group to check. Each round records user names, operating times, input methods and intercepting hints.
+
+The management interface is opened **Data security management → Data leakage prevention** and enters the database of the data breach prevention center. The first **Test rules** defines the content to be identified, and the second **Protection strategies** selects the user group, operation and action after the hit. For example, allowing customer service to view orders while preventing modifications from being submitted to a designated interface.
+
+![The data breach prevention center's policies, rules, external services, file analysis and recording of data entry](/images/v2/dlp-overview-en.png)
+
+When first used, it is recommended to complete the procedure first. [Text input testing](https://www.sa2web.com/docs/en/enterprise/dlp#pilot). The test requires only one keyword rule and a general strategy, without the need to deploy external testing services or file analytics services. Using the English interface and example data in the context.
+
+## Prerequisites
+
+- [License](https://www.sa2web.com/docs/en/appendix/license) Effective, administrators have the right to block data breaches. When new policies or rules are added, the system will check the maximum number of licenses separately.
+- The target user and its resource authorization have been added in [Group management](07-users-permissions.qmd).
+- Using the sa2web version that already supports DLP. After upgrading or first enabling the protection policy, please close the original session and reopen the browser system.
+
+## Understanding several configuration objects
+
+| Objects | Purpose |
+| --- | --- |
+| Protection strategies | Specify which user groups to protect, what operations to do, and how to handle them after a hit |
+| Test rules | Defining what content is sensitive to, such as keywords, rules, file size or extension names |
+| Testing conditions | Specific judgments in a rule; ANY indicates any condition hit, ALL indicates all conditions are met |
+| The company is a leading provider of external testing services | HTTP JSON services provided by enterprises to return ALLOW/AUDIT/WARN/BLOCK decisions |
+| File analytics service | Extract the text of the file without returning the intercept decision; extract results to content rule testing |
+
+The strategy range is to select only user groups, without having to re-select Workspace, SaaS sites or internal sites. Access to resources is still decided by the user group management; The DLP strategy does not grant additional resource authorization. When users belong to multiple groups, multiple strategies may be applied simultaneously.
+
+## Protected operations and actions
+
+| Action | Detecting the passage | Common uses |
+| --- | --- | --- |
+| Access to the site | NAVIGATION | Allow lists or block lists |
+| [HTTP requests](https://www.sa2web.com/docs/en/enterprise/dlp#http-request) | HTTP_REQUEST | The target domain name and path are either left or blocked by the requested method before being sent |
+| Text input | TEXT_INPUT | Detect common input boxes, password boxes, text fields, and content for text editing |
+| Paste | PASTE | Detects content that is pasted to the editing area |
+| Uploaded files | FILE_UPLOAD | Detecting files sent to remote web pages |
+| Download files | FILE_DOWNLOAD | Detects files saved from remote environment to native |
+
+The processing actions of the web operations include: release `ALLOW` (), audit `AUDIT` (), alert `WARN` (), and blocking `BLOCK` (). The audit allows operations to continue, alerts users to show a risk warning and prevents denial of operations. HTTP requests only support passing and blocking.
+
+**Access to the site** Control which websites users can access. Enable sites that match only after a list is allowed, and enable sites that block only after a match is allowed. When not using the list, the rules bind to the movements and the timing of the unstressed timing. To distinguish between queries and submissions within the same website, please use [HTTP request rules](https://www.sa2web.com/docs/en/enterprise/dlp#http-request).
+
+## First setup: Blocking the input test mark
+
+This example allows the test user `alex` to continue operation when typical text is entered on the worksheet, and is blocked when it is entered `DLP_TEST_SECRET`. The new account was created in [Group management](07-users-permissions.qmd)  `DLP Test` and only added a test account to confirm that the account can open a test page. **Authorized resources for users within the strategy group** The worksheet is only the location of this verification.
+
+### Create rules and add keywords
+
+1. Open the new rules and click on the new rules. Name filled `Test marker`, type selected in the text box, matching method selected in the conditioned array (ANY) array, risk-level array selected in the array. Enabled and saved.
+2. Click on the "Conditions" for the test. Keep all the input controls in the array, select the keyword array for the condition type array, and fill in the operator `MATCHES`.
+3. Fill in the JSON line below in the condition value and click on the Add string. Confirm the following `KEYWORD` conditions. Only save the rule name or fill in the value in the input box, and the rule will not hit.
+
+```json
+{"values":["DLP_TEST_SECRET"]}
+```
+
+![Full input controls for Test Markers and keyword conditions added](/images/v2/dlp-rule-en.png)
+
+### Create a protection strategy
+
+Open Protection policies and click on Added Strategies. The name is `Support pilot`, type "Ordinary" and priority is `10`. Select "Enable Strategy" and "Rekord Block Events" and save the settings in the following chart to check the "Edit".
+
+![Support pilot enables and records events that stop, with priority of 10](/images/v2/dlp-policy-en.png)
+
+The logs of the block keep the days and blocks the files to keep the hours of the blocked original documents and the records of the events managed respectively. The diagrams `30` and `0` indicate that logs are kept set to 30 days, and that the object of the file is attempted to be cleared immediately after blocking the file. Test text input without the need to save files.
+
+### Save the user group
+
+To return to the list of strategies, click "Configure" on line `Support pilot`. Search and select `DLP Test`, see the selected group summary below, confirm that no official customer service group `Support` has been selected, and click "Save User Group Range". Re-enter the configuration page and confirm that the test group is still selected.
+
+![Select the DLP Test test group and save the range](/images/v2/dlp-scope-en.png)
+
+### Save the operation and bind the rules
+
+1. Select the text input from the control box that needs protection, select the control box when the control box is not hit, select the release bar, and click the control box to save the control box.
+2. In the saved text input line, click "rules/service binding", select `Test marker`, set "post-hit action" to "block" and click "rules to bind selected".
+3. Check the following linked list. In the diagram `Test marker` next to `Block` the binding is in effect. The button on the `0` indicates that there are currently no new rules selected. The following external services can be left empty.
+
+![Text input operation is tied to Test marker, hit action is Block](/images/v2/dlp-bind-en.png)
+
+### Verify input and paste
+
+Let `alex` close the original session and reopen the test page. First clear the input box, then test by item. The following results assume that no other strategies affect the test.
+
+| Testing actions | Expected result | Check first when the results are not correct |
+| --- | --- | --- |
+| Manual type `DLP_TEST_PUBLIC` | Input | Whether the text input is unstressed when the input is for release |
+| Manual type `DLP_TEST_SECRET` | Stop | Test group members, rule enabling status, keywords added and input controls |
+| Added adhesive paste after the same rule is saved and bound, paste test labels | Stop | Whether the line is tied to the stick |
+| Repeat testing using accounts that are not included in the test group | This strategy does not intercept | Whether other groups that are part of the account have strategies |
+
+The normal text can be written without recording after the event is stopped. If the interface has blocked the test tag but cannot see the event, click [Inquiry events](https://www.sa2web.com/docs/en/enterprise/dlp#events) to check the record switch and ClickHouse.
+
+::: {.callout-warning}
+**Using test data**
+
+Do not use authentication rules with real passwords, ID numbers or customer files. If a password check box or third-party check service is configured, the content of the check may contain credentials, and the receiving end, log and retention should be evaluated in particular.
+:::
+
+## From intercepting alerts to events
+
+Open the event log in the Data Leak Prevention Center, check the type of operation, strategy, rules and actions, according to the time and user search, see the refusal prompt on the page, and it is not yet possible to determine which strategy will be effective.
+
+If you only do the entrance exercise, you can end here. Stop using this dedicated test strategy and enter the same tag after closing the old session. If you are still blocked, check the other groups and site editing restrictions of the account. If you continue to test the rules below, please keep the original settings.
+
+## Scope of application of rules and conditional logic
+
+The risk level of the rules is used to mark events, and the action after the hit is set in the strategy. The same rule can be used for multiple strategies. The following condition value can be directly filled in the corresponding JSON input box.
+
+| Testing conditions | Operator | Examples of condition values | Matching effects |
+| --- | --- | --- | --- |
+| Key words | `MATCHES` | `{"values":["Internal","TestSecret"]}` | Contains any phrase |
+| Regular expression | `MATCHES` | `{"pattern":"TEST-[0-9]{6}"}` | The number containing the TEST - six digits after the TEST |
+| File extension name | `EQUALS` | `{"values":["pem","key"]}` | The extension is called pem or key, and omits the dot number when filling in |
+| File size | `GT` | `{"bytes":10485760}` | Files larger than 10 MiB |
+
+The same rule applies to ANY, and any condition is met. All conditions are met at the same time when using ALL. For example, setting the two file conditions on the table as ALL will only hit a file larger than 10 MiB and extend the name pem or key.
+
+After the text rule adds a keyword or a regular condition, you can select the following controls from the applicable range array in the string text input and click the string to save the applicable range range array.
+
+- All by default.
+- Typical input boxes include text, search, number, email, url, tel, and other types of input.
+- Password box.
+- Text area (textarea).
+- The content is available in the contented area.
+
+The controls can be arbitrarily multiple, except for all the controls. This scope determines whether the rules apply and then performs ANY/ALL conditional judgments; It is not another test condition, not participating in ANY/ALL. Rules for files, mixed rules or rules containing other conditions do not use this option.
+
+File rules can use metadata conditions such as file names, extension names, MIME, size, SHA-256. **Keyword/rule for successful extraction of text**; No result can be considered as having checked the contents of the file, nor can a failure to analyze be considered a normal blank file by obtaining feedback conditions.
+
+[WebAgents](22-webagents.qmd) The Manager Agent will also check the content of the target owner's input-to-pass text when sending chat messages or approval requests. The text rules for limiting specific controls will not be affected when no web page is entered. Only the release or the results of the audit allow the dispatch, warnings and blocks will be suspended. The scope of the chat in regular stations is as follows: [Configuration of the chat management interface](18-chat.qmd):
+
+## General strategies and exceptions
+
+The same user may belong to multiple groups. The system compares the usual strategies and the exceptional strategies to determine the final action.
+
+1. Only compare the strategies that produce detection results for this operation. The default value does not produce results alone when the normal rule is not executed and is set to default.
+2. The higher the priority values, the more priority is given in each category of strategy. Priority is given to the most powerful action according to `BLOCK > WARN > AUDIT > ALLOW`.
+3. The results of the exception strategy are used when there are exceptional results. Otherwise, the results of the general strategy are adopted. Both classes are left unresolved.
+
+For example, a common strategy prevents a test mark from being audited, and an exceptional strategy prevents the same mark from being set to be audited. The operation continued in an audit manner when both were hit. The standard strategy will still block the marking when the exception rule is not proposed and is set to default only.
+
+## Control HTTP requests by method and path
+
+The browser engine uses caching rules to check HTTP requests before sending requests. Conditions only check the request method, target domain name and path, not the correct request text. This operation only binds to the rules of HTTP requests for the type of string, and cannot bind to external detection or file parsing services.
+
+### Example: Allow queries to block changes to orders
+
+1. Add and enable an HTTP request rule in the Testing Rules. Click Testing Conditions to select `POST`, `PUT`, `PATCH`, and `DELETE`.
+2. Fill in the target domain name `api.example.org`, fill in the path `/api/orders`, select the parentheses of the directory and add the conditions. The actual test is to change the domain name and path of the test system.
+3. Add and save the "HTTP request" operation to the test group strategy. Select the rule in the "rules/service binding" and set the strike action to "block".
+4. Reopen the test session, verify with the query and edit functions of the test system. The following table assumes that only this rule applies.
+
+![The order interface matches the POST, PUT, PATCH, DELETE and directory front row](/images/v2/dlp-http-en.png)
+
+The chart shows the state before clicking on the button to add the button. The method, domain name and path summary should be added below. The first thing to do is to check the order, try to modify a test order, and then refresh the page to verify the data. If the query is also blocked, check whether the query interface is used in the same way `POST`. When the same methods, domain names and paths are shared and query-modified, only by requesting a distinction in the original language, this rule affects both operations simultaneously.
+
+| Requested | Expected result | Why |
+| --- | --- | --- |
+| `GET /api/orders` | Let go | GET not selected |
+| `POST /api/orders?draft=1` | Stop | Matching the directory itself, ignoring query parameters |
+| `PATCH /api/orders/42` | Stop | Subroutes under the matching directory |
+| `POST /api/orders-old` | Let go | Not in the specified directory |
+
+** Matching range. ** Each condition chooses at least one method. The domain name is matched correctly, the host name is filled in, and all domain names are left blank. The path is left blank to cover the entire path, starting with `/` when filled in, omitting query parameters and snippets. The exact path only matches the path itself. Blocking GET can cause pages or resources to not load.
+
+**When multiple rules hit** The engine checks the exception strategy first, and then the general strategy. Similar strategies are ranked by priority from large to small, with the same priority preventing them before being released. The rules of the first life determine the outcome. When an interface needs to be opened for a specific group, narrower release rules can be used to tie the exceptional strategy.
+
+## External testing services
+
+Add backend accessible HTTP (s) addresses to the External Detection Service, configure and enable authentication, request head, timeout, and failure mode. The service is then tied up in the corresponding operation of the protection strategy. Only creating services will not automatically enable detection. In addition to HTTP requests, an operation can bind multiple rules and external testing services.
+
+sa_admin sends a JSON POST request containing `userId`, `channel`, `url` and `domain`. Depending on the operation it also provides `text`, `element` or `file`. Some fields may be empty. The file inspection service receives JSON rather than a raw file upload. Ignore unused fields and handle cases where extracted text is unavailable.
+
+```json
+{
+  "userId": 42,
+  "channel": "TEXT_INPUT",
+  "url": "https://example.com/form",
+  "text": "DLP_TEST_SECRET",
+  "element": { "tag": "textarea", "contentEditable": false }
+}
+```
+
+Return HTTP 2xx and JSON:
+
+```json
+{"action":"BLOCK","severity":"HIGH","reason":"Testing sensitive markers in life"}
+```
+
+`action` supports ALLOW/AUDIT/WARN/BLOCK; `severity` supports LOW/MEDIUM/HIGH/CRITICAL. Don't include sensitive full text in your reasoning. Responding to illegal, non-2xx, timeout or connection abnormalities in a failure mode: OPEN produces a release result for the service, CLOSED produces a blocking result; other rules and strategies are still involved in the final decision.
+
+The key is to fill in the key. `username:password` The first is the "Header" and the "Header". `X-DLP-Authorization` ). The production environment uses a trusted HTTPS interface and restricts logs, data retention and access to third-party services. The event-only metadata-only metadsets do not mean that third parties will not receive the explicit content required for detection.
+
+## File analytics service
+
+No text analysis is required when checking only file properties such as extension names, size, etc. When you test the text in an Office document, PDF or image, select the source of the analysis and then bind the rules to the content of the file.
+
+### Manage interface configuration
+
+Add services to the file parsing service box, and select the source box for parsing the file deployment.
+
+![File analytics services select AI gateways, set failures processing, response timeout and file limits](/images/v2/dlp-parser-en.png)
+
+In the diagram, select an AI gateway, with a timeout of `30000` milliseconds, a single file limit of `20971520` bytes (~20 MiB) and a text extraction limit of `1000000` characters. Click "Add" to fill in the easy-to-recognize service name. When testing, prepare two documents of the same format, close to the same size, with only one of them written in the official language. The name of the file should not be marked in order to confirm that the hit is from the original letter.
+
+| Source of the analysis | Configuration and verification |
+| --- | --- |
+| AI gateway (default file analysis) | First, [Enable the AI gateway](20-agent.qmd) configure the default file parsing service and authorise the application in [AI based platform](https://www.sa2web.com/docs/en/ai/platform). DLP uses gateway addresses and credentials, extracts only text, does not create an index, and does not require knowledge base authorization. This option is not available when the gate is not enabled. |
+| External HTTP services | Deployable [sa2web-file-parser](https://github.com/sa2web/sa2web-file-parser) or compatible service. Pre-verified `GET /health` and certified `POST /parse` and filled in the addresses that can be accessed by the management service, such as `http://file-parser:4190/parse`: Fill in the service-side configuration tokens when using BEARER. |
+
+1. Set limits for time, file size and extracted text. Start with 30000 ms, 20971520 bytes (20 MiB) and 1000000 characters. Choose CLOSED if files that cannot be parsed must be blocked.
+2. New or hybrid rules for creating a file add the "file content keyword" or "file content rule" conditions. The following test conditions can be filled in when using keywords.
+
+   ```json
+   {"values":["DLP_TEST_SECRET"]}
+   ```
+
+3. In the protection strategy, upload and download the file of the file of a security guard to be checked separately. Open the corresponding operation's string rules/service binding string, bind the content rules and set the hit action, then bind the enabled parsing service. Each operation enables a maximum of one parsing service.
+4. The test is validated using two test documents of the same format, one containing test labels and one without. The OCR scan is used to confirm that the target language is written.
+
+::: {.callout-tip}
+**Addresses are accessed from the back end**
+
+Localhost in a container refers to the current container and cannot represent another container of parsing services. Use the container service name or address to which the backend can access, restrict network access and configure authentication; do not expose unverified interfaces to the public network.
+:::
+
+### Set up the default file parsing service with environmental variables
+
+If multiple strategies share an external parsing service, the default value for the management service `sa-app` can be set. **Priority for explicitly bound parsing services in strategy**. The default service is only used for uploading or downloading files that are protected and not tied to the parsing service, does not automatically create policies, nor does it appear in the list of services in the admin interface.
+
+When deploying Docker Compose, set the following variable in the installation directory `.env`. Please change the example address and the tokens to limit the reading rights of the file.
+
+```dotenv
+DLP_FILE_PARSER_URL=http://file-parser:4190/parse
+DLP_FILE_PARSER_TOKEN=replace_with_your_token
+APP_DLP_FILE_PARSER_MAX_FILE_BYTES=20971520
+APP_DLP_FILE_PARSER_MAX_TEXT_CHARS=1000000
+```
+
+| Environmental variables | Description |
+| --- | --- |
+| `DLP_FILE_PARSER_URL` | The full address of the parsing interface accessible to the admin service. Do not enable default parsing service when left unattended. |
+| `DLP_FILE_PARSER_TOKEN` | Certification tokens for analytics services. By default, the bearer certification is used, only filling in the badge itself. |
+| `APP_DLP_FILE_PARSER_MAX_FILE_BYTES` | The default byte limit for individual files is 20971520 (20 MiB). |
+| `APP_DLP_FILE_PARSER_MAX_TEXT_CHARS` | The default character limit for extracting text is 1000000. |
+
+The current installation template has been fed to `sa-app` with two upper-level variables. **Addresses and tokens also require explicit input containers**. The following content is incorporated into the installation directory `docker-compose.override.yml`: The file can be reconstructed when it is not present, and when it is already configured `sa-app` it only adds missing environmental variables, retaining the original settings.
+
+```yaml
+services:
+  sa-app:
+    environment:
+      DLP_FILE_PARSER_URL: "${DLP_FILE_PARSER_URL:-}"
+      DLP_FILE_PARSER_TOKEN: "${DLP_FILE_PARSER_TOKEN:-}"
+```
+
+Configure and reconstruct the management server container in the installation directory. Management services will be temporarily interrupted during operation.
+
+```bash
+docker compose config --quiet && docker compose up -d --no-deps --force-recreate sa-app
+```
+
+The default timeout is 30000 milliseconds, and analysis of failures is processed in CLOSED format. An analytics service can be created and tied up on the management controller when it is necessary to set up a separate authentication mode, timeout or failure processing for an operation. When validating the default service, select a test strategy that does not explicitly bind the analytics service to determine whether the content rules are being tested with a file containing the test tag.
+
+### Interface protocols and verification
+
+The following examples apply to external HTTP parsing services: The AI gateway uses its own file analysis interface.
+
+POST multipart/form-data: `file` for the original file, `filename` for the filename, `mimeType` for the MIME prompt.
+
+```sh
+curl -H 'Authorization: Bearer <Testing the key>' \
+  -F 'file=@test.docx' -F 'filename=test.docx' \
+  http://127.0.0.1:4190/parse
+```
+
+Successful response examples:
+
+```json
+{"status":"SUCCESS","text":"DLP_TEST_SECRET","truncated":false,"mimeType":"text/plain"}
+```
+
+The status, text and truncated must be checked, not HTTP 200 to represent the success of the analysis. UNSUPPORTED, ENCRYPTED, FAILED, OVERLIMITED, TIMEOUT, text interrupted or missing text are all considered to be analytical failures. OPEN produces a failed analysis audit and continues with other tests, CLOSED produces BLOCK; the final result is still a normal/exception strategy and a priority merger. OCR is not 100% accurate and should cover scanning, language packaging and image quality testing.
+
+## Local folders and download experiences
+
+The following pages link to the directory of the site:
+
+- Select/go through directories to read only the structure and metadata of the directory, not to scan all files immediately.
+- Each web page reads a file, the complete file is detected by uploading strategy, and then delivered to the remote web page; no direct loss of the transmitted sub-block for sampling testing.
+- The client's memory is temporarily stored when editing. The final complete file is checked by downloading strategy when saved and written down later; The content of the original file remains unchanged. The file selector itself may create the blank file first, which is not content storage.
+- The engine first query the real-time file strategy range. Without a response strategy, no additional files are scanned or stored at the back end; failures to query scope are not allowed to be detected.
+- This single-file channel has a maximum of 20 MiB and a maximum of 16 storage streams; it cannot be confused with the older version of the read protocol.
+
+When a normal web page is downloaded, the file is ready. The file indicates that the remote download and detection is complete, not the same as the browser has been saved to the machine. The client will attempt to download automatically; Click on the button to save it to the browser button when blocked. Retrieving the failure will show errors and can be retested; The engine retains the 60 seconds retest window after a take-back, and the local storage of the link is retained until the prompt is closed or the page is left.
+
+## Events and document records
+
+### Inquiry events
+
+The event logs the channel and action of the channel, and verifies the user, time, website or file, risk level and cause. The lists show user names first, and when users are not found, they show user IDs. Historical events and external call records are detected using ClickHouse, which still enforces rules when not configured.
+
+![The event record shows that text input from Alex was blocked, with a risk level of MEDIUM](/images/v2/dlp-events-en.png)
+
+When the test is performed, the channel is set to the string of text input, the action is set to block the string, and the search string is clicked. The record is found in `alex` in `help.intra.example` by time of testing. In the diagram `MEDIUM` the risk level of the rules is given, `Block` the binding action is given. When verifying the pasting, switch the path to avoid filtering conditions along the text.
+
+- The operation of the website access, text and files, which is finally activated as ALLOW, checks the logs of the event. AUDIT, WARN and BLOCK both check the record of the events that prevented the events. Any of the following strategies can be used to record the opening of the corresponding option.
+- HTTP requests only upload requests that have been blocked. Configure ClickHouse and select "Rekord blocking events" from the target strategy. The target address in the record will remove query parameters and snippets that do not contain the request text.
+- The audit content is fixed to a single metadata file. The system does not write the detection text or the hit extract into the event, but retains the relevant addresses, filenames, and reasons for disposal. The reasons for the return of external detection services should also be avoided to contain sensitive content.
+
+### Verify and clear files
+
+In the file recording, the file is query by file state, verifying the direction of transmission, file name, type, size and reason for disposal. **The settings that record only metadata do not control the original file retention.**
+
+Protected files need to be written down and stored before scanning. The object storage is configured to be used in the Garage. Local directories that use the managed service when not configured in Garage, by default `/var/sa/dlp/files`, can be set to `.env`  `DLP_FILE_STORAGE_LOCAL_PATH` to modify storage paths within the container. Prior to the modification, it was confirmed that existing files were still accessible under new paths, and if necessary, data was first migrated and reconstructed. `sa-app` Containers. When using the container, please check the upload, write permissions and disk space of the directory. Temporary storage failure will stop the operation of this file.
+
+The block file retains the blocked files for hours. The longest retention time for multiple strategic strikes. Set to 0 hours, the system will attempt to delete the file object immediately, and when the time is greater than 0 it will be dealt with after the cleaning task has expired. After the object is deleted, the file record can still be displayed as deleted.
+
+## Acceptance and troubleshooting
+
+1. Normal input release, sensitive input blocking; Verify the common box, password box, text area, rich text, and stickers respectively.
+2. Verify the validity of ANY/ALL separately from the scope of control, multi-rule binding, discontinuation strategies and exception priorities.
+3. Upload/download Office files that contain test tags to confirm the successful resolution and content rule hits; At the same time, verification of ordinary files, encrypted files, over-the-top files and services is not available.
+4. Local directories can be listed; Sensitive file reading is blocked; The original file was opened independently after the failure of sensitive storage, confirming that the amendment had not been submitted.
+5. Open local directories should not be intercepted by the text strategy as a whole when there is no document strategy. The DLP session needs to be reconstructed, which was not enabled.
+6. When the download button is ready to boot but you don't see the native file, click Save the link and check the browser for automatic download permissions and actual file withdrawal requests.
+7. When HTTP requests are not blocked as expected, check the actual request method, domain name and path, confirm that the strategy has bound the HTTP request rule, and check the exception rule in priority.
+8. Record the list for free time, check ClickHouse and Strategy Record options. When files fail to be stored, check the local directory of Garage or managed services based on the actual storage used.
+
+### From test group promotion to formal group
+
+1. Record the priorities, group scope and binding actions of each operation of the pilot strategy. When observing misreports, text rules can be tied to the error check box and the error check block selection can be kept. HTTP requests are allowed to be left or blocked only and should be tested separately.
+2. The formal grouping will be added to the strategy and preserved. The official group test account reopens the session, repeats normal operations and hits, and verifies the event.
+3. If the protection of the formal group is withdrawn, the group is deleted and saved, and the test group is kept in check. If it is necessary to suspend the entire strategy, click "Disable" in the strategy list. The same rule may be duplicated by multiple strategies, prior to verifying other users before changing the rules.
+
+The first test group was verified before production was launched and the scope was gradually expanded. Exceptional strategies, OPEN models, third-party explicit processing and OCR error recognition should be included in the enterprise risk assessment.

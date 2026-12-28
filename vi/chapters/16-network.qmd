@@ -1,0 +1,165 @@
+# Kiểm tra mạng cô lập và đường ra qua proxy
+
+Để thử nghiệm, hãy chuẩn bị một trang có địa chỉ xuất khẩu có thể xác minh. Trước tiên ghi lại kết quả dưới mạng thông thường, sau đó kích hoạt mạng cách ly.
+
+Nếu một nhóm cần phải xuất mạng cố định, họ có thể tạo ra một ví dụ về trình duyệt mạng độc lập cho nó. Các giao diện quản lý gọi mô hình này là **Mạng cô lập**. Người quản lý configure DNS và server đại diện trong các trường hợp, người dùng chọn nhập vào trong đám mây để chọn ID trình duyệt được cấp phép, không cần biết mật khẩu của server đại diện.
+
+## Chọn mô hình mạng
+
+| Sử dụng cảnh | Định hướng | Đường truy cập trang web mục tiêu |
+| --- | --- | --- |
+| Người dùng chỉ cần chọn kết nối trực tiếp khi duyệt trên đám mây hoặc [Normal ACC Server node](https://www.sa2web.com/docs/vi/admin/cloud-proxy) | Mạng thông thường, duyệt máy chủ đại diện trên đám mây nếu cần được cấp phép | Ví dụ về trình duyệt thông thường → trực tiếp kết nối hoặc các máy chủ đại diện được chọn → Trang web |
+| Muốn quản lý riêng biệt một ví dụ về DNS, máy chủ đại diện và ngoại lệ liên kết trực tiếp | Cắt mạng, lấp đầy máy chủ đại diện xuất khẩu | Các trường hợp cách ly → Các máy chủ đại diện xuất khẩu → Trang web |
+| Mạng của trình duyệt không thể kết nối trực tiếp với máy chủ đại diện xuất khẩu, nhưng có thể truy cập vào một máy chủ trung chuyển | Tránh mạng và chọn "Enable the routing proxy (optional) " | Các trường hợp cách ly → Cấp dịch vụ đại diện → Cấp dẫn đại diện → Trang web |
+
+**Mạng cách ly phải điền vào các máy chủ đại diện xuất khẩu, và các máy chủ trung gian sẽ bị tắt theo mặc định.** Cả hai đều hỗ trợ SOCKS5 và HTTP, có thể được kết hợp, tối đa tăng thêm một lớp chuyển đổi. Trung chuyển là người chịu trách nhiệm kết nối các xuất khẩu, và các trang web thường thấy địa chỉ Internet công cộng của xuất khẩu. Nếu không có cục chuyển khi chuyển đổi cấu hình, yêu cầu của máy chủ đại diện sẽ thất bại và sẽ không tự động nhảy qua cục chuyển.
+
+### Xác định đường mạng trước khi được configure
+
+Đầu tiên xác nhận IP nguồn mạng công cộng được cho phép bởi trang web của doanh nghiệp cho người quản lý mạng, sau đó xác định máy chủ đại diện xuất khẩu nào được sử dụng. Nếu các máy chủ đại lý xuất có nhiều địa chỉ Internet công cộng, hãy xác nhận rằng nó đã cố định địa chỉ mà nhóm này sử dụng. Các trường hợp của các khe cắm mạng chỉ xác định địa chỉ nội bộ, không thể xác định các cửa hàng mạng công cộng.
+
+| Nơi bắt đầu kết nối | Mục tiêu cần truy cập |
+| --- | --- |
+| Các trường hợp cách ly | Truy cập máy chủ đại diện xuất khi không bật chuyển, truy cập máy tính đại diện khi không bật. DNS chọn kết nối trực tiếp để truy cập máy chủ DNS |
+| Chuyển đổi máy chủ đại diện (nếu có) | Chủ sở hữu và cổng của máy chủ đại diện xuất khẩu. Ví dụ: chuyển đổi HTTP cho phép CONNECT đến SOCKS5 xuất ra `1080` cổng |
+| Export Agent Server | Trang web kinh doanh. DNS chọn để chạy trên máy chủ đại diện, cũng có thể truy cập vào các máy chủ và cổng DNS được chỉ định |
+
+Lập trình đầu tiên có thể được xác minh bằng một nhóm người dùng thử nghiệm. Các đoạn chụp dưới đây chỉ được dùng để trình bày với `team_a_01`, vị trí khe `7` ví dụ, máy chủ đại diện và địa chỉ DNS.
+
+## Tạo hoặc sửa đổi các ví dụ
+
+Trước tiên, thêm máy tính vào [Máy và trình duyệt](02-cloud-browser.qmd) để xác nhận dịch vụ keeper có sẵn. Khi cần phải chuyển đổi, hãy xác nhận trước rằng máy chạy trong trường hợp này đã được cập nhật lên phiên bản keeper hỗ trợ chuyển đổi trung gian.
+
+### Chọn các ví dụ và các khe cắm mạng
+
+Tìm kiếm theo ID trình duyệt trong danh sách trình duyệt. Hai ví dụ dưới đây hoạt động trên cùng một máy, sử dụng các khe `7` và `2` tương ứng. Trước khi thay đổi có ví dụ, nhấp vào dòng tương ứng **Network Details** (tạm dịch: Network Details) ghi lại cấu hình hiện tại, và sau đó nhấp vào chỉnh sửa biểu tượng bút chì.
+
+![Hai trường hợp cách ly trên cùng một máy và các cửa sổ mạng, trạng thái hoạt động và các thông tin chi tiết về mạng](/images/v2/isolated-list-en.png)
+
+1. Nhập vào trình điều khiển trình duyệt &gt; danh sách trình duyệt. Khi tạo mới, nhấp vào nút để thêm nút trình duyệt, chọn máy tính, phiên bản trình duyệt và điền vào ID trình duyệt duy nhất, ví dụ như `team_a_01`. Có những ví dụ về việc nhấp chuột vào edit button để sửa đổi mạng.
+2. Đặt các mô hình mạng lưới cục như cục cục cổng riêng biệt, và điền vào **Cỗ cổng mạng**. Số nguyên tố không được chiếm bởi các trường hợp cách ly khác trong hệ thống sử dụng, từ `1` đến `16383`: Các ví dụ trên các máy khác nhau cũng không thể chia sẻ các khe.
+### Setting DNS and Proxy Server
+
+Dưới đây là một bảng đầy đủ của các ví dụ đã được chỉnh sửa. Sau khi chọn **Isolated Network**, hãy điền vào **Network Slot** và configure DNS và proxy. Nếu bạn chỉ sử dụng proxy cấp 1, hãy giữ **Enable relay proxy** không được chọn và điền trực tiếp vào **Proxy Config** dưới đây.
+
+![Chỉnh sửa các khe cổng mạng team_a_01, chuyển đổi DNS, HTTP và SOCKS5](/images/v2/isolated-edit-en.png)
+
+1. Trong các mã nguồn DNS, chọn `tcp` hoặc `udp`, và điền vào IP và cổng DNS, thường là `53`. Nếu các ví dụ có thể truy cập trực tiếp DNS, chọn không chạy máy chủ đại diện. Nếu bạn cần truy cập DNS từ máy chủ đại diện xuất khẩu, hãy chọn "Vậy" để xóa máy chủ đại lý. Xem [Cách xử lý DNS và UDP](https://www.sa2web.com/docs/vi/admin/isolated-network#dns).
+2. Đơn vào hộp cấu hình của máy chủ đại diện của các máy chủ **Export Agent Server**. Chọn `socks5` hoặc `http`, chỉ điền tên chủ sở hữu hoặc IP trong host server của host, và các cổng được điền riêng biệt, có phạm vi từ `1` đến `65535`. Đơn đặt tên và mật khẩu khi cần xác nhận.
+3. Nếu cần phải kết nối xuất khẩu qua một máy chủ khác, hãy chọn "Enable the Output Proxy (optional) " và điền vào loại, chủ, cổng và thông tin xác nhận của máy chủ chuyển giao.
+4. Nếu có tên miền phải được liên kết thẳng, hãy nhấn vào nút Thêm vào dấu sau tên miền, mỗi dòng điền vào một dấu sau, ví dụ như `intranet.example`. Không nhập giao thức, đường hoặc cổng. Các yêu cầu phù hợp với các trạm sau sẽ vượt qua các máy chủ đại diện hai cấp chuyển và xuất.
+5. Khi tạo mới, nhấp vào tạo thấm, và nhấp vào khởi động thấm. Nhấp vào Save Save khi chỉnh sửa. Nếu ví dụ đang chạy, người dùng phải sắp xếp kết thúc phiên, sau đó nhấp vào nút dừng và bật để có thể cài đặt mới.
+
+### Thêm các ngoại lệ trực tiếp
+
+Cố gắng kiểm tra các sản phẩm được xuất khẩu bằng mặc định trước khi thêm ngoại lệ từng điều. Ví dụ, hệ thống kinh doanh cần mở trang giúp đỡ trực tuyến `https://help.intranet.example/manual` có thể được nhấp vào **Proxy Bypass Domain Suffixes** dưới **Add Domain Suffix** và điền `intranet.example`. Nếu chỉ muốn giúp kết nối trực tiếp với các trang web và các tiểu miền, phạm vi có thể được thu hẹp xuống còn `help.intranet.example`. Không bao gồm cả tên miền doanh nghiệp cần phải xuất khẩu mạng lưới công cộng cố định.
+
+![Thêm intranet.example trực tiếp vào bên dưới máy chủ đại diện xuất khẩu và giữ mật khẩu đã lưu](/images/v2/isolated-exit-en.png)
+
+Sau khi lưu và khởi động lại, hãy mở trang giúp đỡ và trang web kinh doanh ban đầu. Nếu trang giúp vẫn không thể truy cập, hãy kiểm tra DNS có phân tích tên miền nội dung của nó hay không, và kiểm tra các ví dụ về đường dẫn của máy chủ nội dung. Các ngoại lệ không tự động thay thế máy chủ DNS.
+
+::: {.callout-tip}
+**Chỉnh sửa mật khẩu và xóa chuyển đổi**
+
+Số sao trong "Dữ liệu mạng" cho thấy mật khẩu đã được lưu giữ. Khi các loại proxy, chủ, cổng và tên người dùng không thay đổi, mật khẩu sẽ giữ nguyên giá trị gốc.
+
+Tháo bỏ tùy chọn "Enable the midwifery proxy (optional) " và lưu lại, chỉ cần loại bỏ midwifery.
+:::
+
+## Ví dụ về các SOCKS5 xuất khẩu kết nối qua HTTP
+
+Giả sử rằng máy trong trình duyệt có thể kết nối với HTTP trung gian của công ty, chỉ có trung gian trung gian của máy chủ có thể truy cập vào các đầu ra SOCKS5 được chỉ định. Các trang web kinh doanh chỉ cho phép IP công cộng của các nước xuất khẩu. Dưới đây là giá trị ví dụ, hãy thay thế nó thành địa chỉ thực sự có sẵn.
+
+| Vị trí trang | Ví dụ cài đặt |
+| --- | --- |
+| Browser ID / Web slot | `team_a_01` / `7` |
+| Configuration DNS | `tcp`, `192.0.2.53`, và cổng `53`, chọn chọn phơi tắt các server đại diện |
+| Động cơ chuyển đổi máy chủ đại diện (có thể chọn) | Chọn, `http`, `192.0.2.20`, cổng `8080` |
+| Định hướng đại lý | `socks5`, `198.51.100.10` Cảng `1080` |
+| Thâm nhập tên miền của server đại diện | Không có trong khi kiểm tra lần đầu tiên |
+
+Các server đại lý xuất khẩu trong trường hợp này cần được chứng nhận, ví dụ tên người dùng là `team_a`. Đơn chứng thực xuất khẩu khi được đặt ra lần đầu tiên. Các máy chủ trung chuyển đại diện sử dụng thông tin xác nhận độc lập, trong trường hợp này không cần xác nhận, vì vậy tên người dùng và mật khẩu trong vùng trung chuyển vẫn trống.
+
+Trong ví dụ này, trình duyệt kết nối `192.0.2.20:8080` trước, được chuyển đổi sang `198.51.100.10:1080`. Các giao dịch xuất khẩu cần phải có thể truy cập các trang web kinh doanh và các dịch vụ TCP của `192.0.2.53:53`. Nếu trình duyệt có thể kết nối trực tiếp với cùng một xuất khẩu, thì việc chuyển đổi trung gian sẽ bị hủy bỏ, và cấu hình xuất khẩu sẽ không thay đổi.
+
+## Nhóm người dùng cho phép truy cập và người dùng
+
+1. Tìm mục tiêu trong hộp danh sách nhóm người dùng trong hộp quản lý nhóm người dùng &gt; Nhóm người dùng, xác nhận người dùng thử đã tham gia vào nhóm, và bật trình duyệt đám mây trong hộp quyền chọn nhị phân.
+2. Nhấp vào nhóm "Thayết lập mạng duyệt mây" và kiểm tra instance theo Chrome ID, IP và web slot, chọn `team_a_01` và lưu lại. Cho phép "Proxy duyệt mây" và "Proxy duyệt đám mây" tương ứng, chỉ cho phép proxy thông thường không hiển thị instance.
+Trong biểu đồ dưới đây, `Support` chỉ được chọn từ `team_a_01`. Hai dòng IP giống nhau vì đây là IP của máy. Các trường hợp khác nhau được phân biệt bằng **Chrome ID** và **Network Slot**. Các hộp kiểm đầu tiên sẽ chọn hoặc xóa tất cả các dòng, và trước khi lưu, hãy kiểm tra tình trạng của các instance khác.
+
+![Nhóm hỗ trợ chỉ cho phép team_a_01 ở khe 7.](/images/v2/isolated-group-en.png)
+
+3. Người dùng đăng nhập hoặc tươi mới người dùng ở đầu tiên, mở nút bên phải của hộp tìm kiếm trang, chọn cách mạng trong màn hình duyệt web của Cloud, `team_a_01` nhập toàn bộ địa chỉ và quay lại, mở cuộc duyệt web mới trên đám mây.
+
+Để hủy bỏ truy cập của nhóm vào instance, xóa chọn và lưu lại trên cùng một trang. Nếu người dùng thuộc nhiều [Nhóm người dùng](07-users-permissions.qmd), bạn cũng cần kiểm tra xem nhóm khác có được cấp cùng một instance không.
+
+Các tùy chọn nút được áp dụng cho việc duyệt trên đám mây bắt đầu từ hộp tìm kiếm. Nhấp vào các trang web SaaS, trang web nội bộ hoặc Workspace, vẫn mở theo quy định nguồn lực của riêng mình. Các trường hợp cách ly cũng không xuất hiện trong danh sách các trường hợp chuyển đổi của cửa sổ trình duyệt thông thường.
+
+## Cách xử lý DNS và UDP
+
+**Protocol Type** quyết định liên lạc giao thức được sử dụng để truy vấn và **Use Proxy** quyết định đường truy cập DNS. Ví dụ: chọn `tcp` và `Proxy` trong biểu đồ dưới đây, và xác nhận `192.0.2.53` từ bên xuất khẩu là có thể truy cập cổng TCP `53`. Nếu DNS của công ty chỉ cung cấp dịch vụ cho mạng địa phương mà máy duyệt đang ở, hãy thay đổi liên kết trực tiếp và điền vào địa chỉ DNS của mạng địa phương đó.
+
+![DNS configure, chọn TCP, Port 53 và run proxy server](/images/v2/isolated-dns-en.png)
+
+| Setting hoặc điều kiện | Hành vi thực tế |
+| --- | --- |
+| DNS chọn không chạy máy chủ đại diện | Các trường hợp cách ly truy cập trực tiếp vào DNS được xác định qua thẻ xuất khẩu của riêng mình. Các máy chủ phân tích chỉ có khả năng truy cập trên mạng địa phương |
+| DNS chọn để xóa server đại diện | Nhập vào DNS được xác định bởi máy chủ đại diện xuất khẩu. Khi bật chuyển đổi, việc tạo kết nối này cũng sẽ được chuyển đổi |
+| Các server cấp đại diện sử dụng HTTP | UDP DNS truy vấn cần phải được chuyển sang TCP, cảng không thay đổi. Lưu lượng UDP của các máy chủ đại diện khác sẽ bị từ chối, và lưu lượng trực tiếp không bị hạn chế |
+| Chỉ sử dụng SOCKS5 | UDP lưu lượng cần phải được các máy chủ đại diện yêu cầu hỗ trợ UDP ASSOCIATE cho mỗi dịch vụ SOCKS5 cấp. Khả năng mở trang web không thể đại diện cho UDP |
+
+**Các tên miền của server đại diện cần được phân tích trước.** Nếu tên miền được điền đầu tiên, và DNS chọn để thoát khỏi server trục trặc, người giữ vẫn cần phải hỏi trực tiếp DNS để tạo kết nối đầu tiên. Nếu không thể phân tích tên miền của máy chủ đại diện tại địa phương, có thể sử dụng IP của máy chủ Đại diện có thể truy cập, hoặc cung cấp DNS có sẵn tại địa phương. Nếu địa chỉ DNS tự nó là tên miền, hiện thực hóa sử dụng `1.1.1.1:53` phân tích hướng dẫn.
+
+Việc kiểm soát sau tên miền của máy chủ đại diện là để xác định các kết nối kinh doanh sau tên miền, và không chọn DNS riêng cho tên miền này. Khi truy cập vào trang web nội dung, hãy đồng thời xác nhận rằng DNS được chọn có thể phân tích tên web nội dung và ví dụ có thể liên kết thẳng đến địa chỉ phân tích.
+
+## Thử xác minh hiệu quả
+
+1. Xác nhận trạng thái trong danh sách trình duyệt là `running`, click vào Đánh giá thông tin IP, DNS và máy chủ đại diện của trình duyệt. Khi khởi động chuyển đổi, các node trong các node thông tin của server đại diện là `relay` node chuyển đổi trung gian, và các node xuất khẩu là `host` và `port` bên ngoài.
+Trong biểu đồ dưới đây, `method` chuyển sang HTTP trong `proxy`, `relay`  `192.0.2.20:8080` và ngoài `198.51.100.10:1080` để xuất SOCKS5. Mật khẩu được hiển thị là con số sao, chỉ cho thấy chứng chỉ đã được lưu giữ, xác nhận thành công cũng cần kiểm tra nhật ký của máy chủ đại diện.
+
+![Địa chỉ nội bộ của các ví dụ trong chi tiết mạng, cách phân tích DNS và cấu hình máy chủ đại diện hai cấp](/images/v2/isolated-details-en.png)
+
+| Địa chỉ cần xác minh | Giá trị trong ví dụ này | Nơi để xem |
+| --- | --- | --- |
+| IP máy chạy ví dụ | `192.168.10.20` | Danh sách trình duyệt, bảng quyền nhóm người dùng |
+| IP trong trường hợp | `10.200.0.30` | Browser IP Address trong các thông tin về mạng |
+| Địa chỉ nghe thanh của server đại diện xuất khẩu | `198.51.100.10:1080` | Proxy Info Nhà máy và cổng bên ngoài |
+| IP công cộng được xem trên trang web kinh doanh | Các địa chỉ của các công ty có thể khác với địa chỉ nghe theo | Log truy cập trang web kinh doanh hoặc kiểm tra trang web |
+
+2. Từ cửa truy cập của người dùng trong đám mây được ủy quyền, mở một trang web thử nghiệm không nằm trong phạm vi kết nối trực tiếp. Thông qua nhật ký truy cập trang web, xác minh nguồn gốc là xuất khẩu công cộng được dự kiến. **Các browser IP address của browser là địa chỉ nội bộ của các ví dụ, không thể dùng để đánh giá các xuất khẩu mạng công cộng.**
+3. Khi bật chuyển đổi, kiểm tra mục tiêu trong nhật ký kết nối của dịch vụ chuyển đổi để xác định chủ sở hữu và cổng của máy chủ đại diện xuất khẩu. Chỉ cần xem IP nguồn của trang web, bạn không thể phân biệt được việc đã bị chuyển đổi hay không.
+4. Nếu đặt tên miền liên kết trực tiếp, truy cập một trang web phù hợp riêng và xác minh nhật ký truy cập của nó. Nếu doanh nghiệp phụ thuộc vào UDP hoặc WebRTC, một kết nối kinh doanh thực tế cũng nên được khởi động.
+
+## #Keepers #How to avoid TUN Reversal
+
+Keeper là ví dụ về việc tạo ra một không gian đặt tên mạng Linux độc lập, trong đó khởi động trình duyệt và song-box. Lưu lượng ngoại tuyến thông thường của trình duyệt vào thẻ mạng ảo `tun0` và do song-box quyết định liệu máy chủ đại diện có được kết nối trực tiếp hay không. Các địa chỉ riêng, các định vị của người giữ và IP dịch vụ WebRTC, và các quy tắc liên kết trực tiếp cho lưu lượng truy cập được xác định và phù hợp với các kết nối trực tiếp sau khi kết nối. Các mạng cách ly sẽ không buộc tất cả các kết nối sử dụng cùng một đường ra khỏi mạng công cộng.
+
+Ví dụ như `team_a_01`, hố `7`, đặt tên cho không gian là `rbi-team_a_01`. Địa chỉ địa chỉ mặc định là `10.200`, mỗi slot được phân bổ một `/30` mạng lưới. Các vị trí khe `7` tương ứng `10.200.0.28/30`, thẻ lưới bên máy `rh7` là `10.200.0.29` và thẻ lưới bên ví dụ `rn7` là `10.200.0.30`. Cảnh sát thực tế được xác định trên máy tính `SUBNET_PREFIX`.
+
+Khi bật chuyển đổi, sing-box chuyển đổi từ máy chủ đại diện của kết nối ví dụ, và sau đó là các đầu ra kết nối chuyển đổi. Khi không được bật, bước đầu tiên là xuất server đại diện. Đầu tiên, các yêu cầu liên kết trực tiếp và khởi động DNS đều gắn thẻ mạng bên cạnh trường hợp `rn7` để tránh kết nối được tiếp quản `tun0` lần nữa. Khi lần đầu tiên sử dụng IP, địa chỉ này cũng được thêm vào danh sách loại trừ của TUN. Cần kết nối thẻ mạng vẫn còn hiệu quả khi sử dụng tên miền.
+
+## Câu hỏi thường gặp
+
+| Hiện tượng | Kiểm tra trước |
+| --- | --- |
+| Không thấy nút kéo menu, hoặc không có ví dụ nào được chỉ định trong menu | Trước tiên, xem quyền duyệt trên cloud và xem lại [Nhập trình cho phép các nhóm người dùng](https://www.sa2web.com/docs/vi/admin/isolated-network#access): Kiểm tra ID trình duyệt, tránh đặt tên lại với tên hoặc lưu trữ giá trị của máy chủ đại diện thông thường `direct` |
+| Khi lưu, báo hiệu rằng các khe đã tồn tại hoặc báo hiệu vượt ra khỏi hồ địa chỉ khi khởi động | Tìm các khe đã được chiếm trong danh sách trình duyệt, và các thềm trống trong phạm vi sử dụng |
+| Tình trạng đã `running` nhưng không mở được trang web sau khi chuyển đổi | Các phiên bản này được kiểm tra theo thứ tự để xem các trường hợp chuyển đổi, chuyển đổi sang xuất khẩu, xuất khẩu sang kết nối của trang web. Chuẩn đoán các cổng mục tiêu được cho phép bởi chứng thực hai cấp và HTTP CONNECT |
+| Trình trạm và người giữ trên cùng một máy, fill in `127.0.0.1` sau khi kết nối thất bại | Các trường hợp cách ly có địa chỉ vòng quay riêng biệt. `127.0.0.1` Nhỏ vào bản thân ví dụ, hãy điền vào địa chỉ máy mà ví dụ có thể truy cập và xác nhận máy chủ đại diện đang theo dõi nó tại địa chỉ đó |
+| IP có thể truy cập nhưng phân tích tên miền không thành công | Kiểm tra xem tên miền nhảy đầu tiên có thể phân tích tại địa phương hay không. Nếu DNS chạy trên máy chủ đại diện và liên kết có HTTP, kiểm tra các cổng TCP xuất vào DNS |
+| Các trang web có thể mở, cuộc gọi thực tế hoặc các hoạt động UDP khác thất bại | Kiểm tra xem các liên kết có chứa HTTP hay không. Các liên kết SOCKS5 cũng cần phải xác nhận từng bước về sự hỗ trợ của UDP ASSOCIATE |
+| Nguồn truy cập không phù hợp với dự kiến | Xác nhận đã khởi động lại các trường hợp và mở phiên duyệt đám mây mới, kiểm tra ID, địa chỉ Internet riêng, backlink và nhật ký của máy chủ đại diện hai cấp được chọn |
+| Tiếp tục báo `TUN not ready` | Kiểm tra môi trường hoạt động của keeper `/dev/net/tun`, song-box, quyền đặt tên không gian mạng và nhật ký keeper. Nếu báo hiệu dịch vụ nội bộ không thể phân tích, hãy kiểm tra cho người quản lý phân tích tên dịch vụ quản lý và lưu trữ |
+
+Người vận hành có thể thực hiện kiểm tra chỉ đọc sau đây trong môi trường keeper của trường hợp này. Thay thế ID, vị trí khe và địa chỉ ví dụ thành giá trị thực.
+
+```bash
+sudo ip netns list
+sudo ip -n rbi-team_a_01 link show tun0
+sudo ip -n rbi-team_a_01 addr show rn7
+sudo ip -n rbi-team_a_01 route get 203.0.113.80
+sudo ip -n rbi-team_a_01 route get 192.0.2.20 oif rn7
+```
+
+Mục tiêu ngoài mạng thông thường là qua `tun0` và câu hỏi nhảy đầu tiên được xác định `rn7` nên tìm ra đường đi qua thẻ mạng. Router queries chỉ xác minh đường mạng, chứng nhận máy chủ đại diện và chuyển tiếp thực tế vẫn cần kết hợp [Truy cập nhật ký](https://www.sa2web.com/docs/vi/admin/isolated-network#verify) xác nhận.

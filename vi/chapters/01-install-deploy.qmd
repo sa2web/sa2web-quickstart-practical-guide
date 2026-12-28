@@ -1,309 +1,392 @@
-# Cài đặt và Triển khai
+# Triển khai Sa2web và đăng ký giấy phép
 
-## Mục tiêu
+Khi đăng nhập được vào bảng quản trị bằng `system` và thấy giấy phép đã đăng ký trong Thao tác → Giới thiệu, bạn có thể sang Chương 2 để tạo trình duyệt. Chọn lộ trình phù hợp bên dưới.
 
-Chuẩn bị Docker và Docker Compose trên máy chủ Linux x86_64, tải gói cài đặt Sa2web, hoàn thành cài đặt lần đầu và kết thúc cấu hình tối thiểu có thể sử dụng: đăng ký license, thêm máy, thêm trình duyệt, cấp quyền nhóm và cuối cùng mở Cloud Browser từ frontend người dùng thông thường.
-
-Yêu cầu cơ bản chính thức của Sa2web là: 1 nhân CPU trở lên, khuyến nghị 4 GB bộ nhớ (tối thiểu 2 GB), Linux x86_64 và khả năng chạy lệnh Docker.
-
-Hướng dẫn này sử dụng **Ubuntu 24.04 LTS x86_64** làm ví dụ.
-
-## Chuẩn bị Máy chủ Ubuntu
-
-Chuẩn bị tối thiểu khuyến nghị:
-
-| Mục | Khuyến nghị |
+| Tình hình hiện tại | Bài viết này được đọc như thế nào? |
 |---|---|
-| Hệ điều hành | Ubuntu 24.04 LTS x86_64 |
-| CPU | 2 nhân trở lên tốt hơn cho kiểm tra và sử dụng thực tế |
-| Bộ nhớ | 4 GB trở lên |
-| Quyền hạn | root hoặc sudo |
-| Mạng | Máy chủ có thể truy cập nguồn image Docker và client có thể truy cập máy chủ |
-| Tên miền | Cho triển khai công khai, chuẩn bị tên miền phân giải đến IP công khai của máy chủ |
+| Dùng thử trong mạng nội bộ | Kiểm tra máy, cài đặt nội bộ, xác minh dịch vụ và đăng ký giấy phép. |
+| Tên miền công cộng | Trước tiên xác định DNS và cổng nhập cảnh, sau đó chọn cách tự động chứng nhận |
+| Đã vào được bảng quản trị | Kiểm tra giấy phép. Trước khi nâng cấp, [thử sao lưu và khôi phục](23-operations.qmd) rồi đọc cuối chương. |
+| Chỉ có tài khoản nhân viên | Các cửa sổ người dùng được cấp trực tiếp bởi người quản lý đăng nhập. Xem [Kết quả xác minh của người dùng trong Chương 3](03-saas-browser.qmd). |
 
-Trước khi cài đặt, hãy xác nhận các địa chỉ máy chủ:
+## Chọn chủ và bộ phận
 
-| Địa chỉ | Mục đích | Ví dụ |
-|---|---|---|
-| IP riêng (Private IP) | Truyền thông giữa dịch vụ Sa2web và các thành phần keeper/trình duyệt | `192.168.1.111` |
-| IP công khai (Public IP) | Điểm truy cập người dùng bên ngoài | `203.0.113.10` |
-| Tên miền | Chứng chỉ HTTPS sản xuất và địa chỉ truy cập | `browser.example.com` |
+Ba phần sau có thể được triển khai riêng biệt. Trước tiên, bạn cần phải truy cập trình duyệt bằng đường đầu tiên, và sau đó bạn cần mô hình để xem hai đường sau.
+
+| Thành phần | Tác dụng | Khi nào để cài đặt |
+| --- | --- | --- |
+| SA2WEB | Hệ thống trình duyệt, cổng thông tin người dùng và giao diện quản lý | Sắp đặt khi sản phẩm được triển khai |
+| AI Infra | AI, phân tích file và vector database | Bạn có thể sử dụng các chức năng như AI, OCR, cơ sở kiến thức, dịch thuật, và AI. |
+| Model Runner | Chạy mô hình trên máy của riêng bạn | Cần được cài đặt khi có lý luận tại địa phương. Sử dụng mô hình đám mây hoặc dịch vụ lý luận đã có |
+
+Các thành phần được đặt trên máy chủ và các thành phần được đưa vào địa phương. Để cho người dùng công nghệ truy cập vào các triển khai địa phương hoặc để các máy chủ gọi các đường tròn AI địa phương, hãy xem [Ba mô hình triển khai](https://www.sa2web.com/docs/vi/install/topologies):
+
+### Phần cứng và mạng
+
+- **SA2WEB**. CPU có ít nhất 1 lõi, bộ nhớ tối thiểu là 2 GB, khuyến nghị 4 GB và hơn. Đây là cấu hình khởi động của chương trình chính. Nếu chạy cùng AI Infra hoặc mô hình, hãy cùng bộ duyệt, lưu trữ thêm tài nguyên theo quy mô cơ sở dữ liệu kiến thức và yêu cầu mô hình. Lượng tải trọng cao nhất thực tế được đo theo [Capacity Assessment](https://www.sa2web.com/docs/vi/operations/capacity) trước khi lên.
+- **Model Runner**. Chuẩn bị đủ không gian đĩa để lưu trữ động cơ và trọng lượng mô hình, lưu trữ bộ nhớ hoặc lưu trữ hiển thị tùy thuộc vào kích thước mô hình. Nếu sử dụng GPU, hãy kiểm tra hệ thống mục tiêu và động cơ suy luận tương ứng có thể truy cập GPU hay không.
+- **Internet và tên miền** Người cài đặt cần truy cập vào các trang web và registry Docker Khi sử dụng Internet HTTPS, chuẩn bị tên miền và chỉ đến các liên kết truy cập Internet Khi đi frp, tên miền chỉ đến các máy chủ đang chạy `frps`
+
+## Kiểm tra hệ điều hành của riêng bạn
+
+Các phần mềm sau đây được chọn để chọn một. Người dùng Windows phải truy cập vào các thiết bị Ubuntu của WSL2 trước khi sử dụng.
+
+### Linux
+
+Nó hỗ trợ amd64 ((x86_64) và arm64 ((aarch64)). Docker Engine, Docker Compose v2 `curl` và `openssl`. Sa2WEB có thể hoàn thiện sự phụ thuộc thiếu hụt của Script trên Ubuntu/Debian, trong khi đó cần quyền root hoặc sudo. Trước khi triển khai AI Infra, hãy xác nhận Docker đã được khởi động và người dùng hiện tại có thể truy cập Docker.
+
+```bash
+uname -m
+docker info
+docker compose version
+```
+
+Việc cài đặt bằng tay, kiểm tra quyền và xác minh container xem [Cài đặt Docker](https://www.sa2web.com/docs/vi/appendix/docker). Các trang web có thể được xem theo bản phân phối hệ thống [Docker Engine cài đặt tài liệu](https://docs.docker.com/engine/install/):
+
+### macOS
+
+Nó hỗ trợ chip Intel Mac và Apple. Trước tiên cài đặt và khởi động Docker Desktop, xác nhận `docker compose version` đến **2.24.4 hoặc cao hơn** và sau đó thực hiện lệnh cài đặt trên máy tính xách tay của người dùng thông thường trên macOS. SA2WEB sẽ cài đặt cấu hình Compose dành riêng cho macOS.
+
+Model Runner chạy trên máy chủ macOS. Các chip của Apple cần phải sử dụng MLX để xác nhận động cơ và tương thích của mô hình, theo Model Runner. [Docker Desktop for Mac cài đặt tài liệu](https://docs.docker.com/desktop/setup/install/mac-install/)
+
+### Windows WSL2
+
+cài đặt Ubuntu trong Windows PowerShell và kiểm tra phiên bản phát hành sau khi khởi động lại theo lời khuyên. Bạn có thể thực hiện lệnh kiểm tra trực tiếp khi Ubuntu đã có.
+
+```powershell
+wsl --install -d Ubuntu
+wsl --list --verbose
+```
+
+Xác nhận Ubuntu `VERSION` là `2` và mở Ubuntu terminal. Đặt [Linux bước](https://www.sa2web.com/docs/vi/install/prerequisites#linux) để khởi động Docker Engine trong Ubuntu, sau đó thực hiện lệnh cài đặt trên cùng một thiết bị Ubuntu. Các thư mục cài đặt và gắn kết được đặt ưu tiên trên hệ thống file Linux của WSL, ví dụ như `/opt/sa` hoặc `~/sa2web-ai`. [Microsoft WSL cài đặt hướng dẫn](https://learn.microsoft.com/windows/wsl/install)
+
+Nếu chương trình sử dụng frp, nó cũng có thể chạy `frpc` trong Ubuntu để kết nối trực tiếp với các dịch vụ trong Ubuntu. Các máy tính Windows, thiết bị mạng địa phương và container có nhiều đường truy cập khác nhau. Khi không truy cập, hãy xác nhận sử dụng NAT hoặc mô hình gương của WSL và kiểm tra Windows và Hyper-V Firewall. [Microsoft WSL Networking](https://learn.microsoft.com/windows/wsl/networking)
+
+Nếu bạn muốn chạy Model Runner trong Windows gốc, bạn có thể chạy nó từ [Trang web](https://www.sa2web.com/download) download Windows ZIP, sau khi sập `Setup-Runner.cmd`. Trong WSL2, sử dụng lệnh cài đặt một phím Linux hoặc gói cài đặt Linux.
+
+## Cài đặt ứng dụng chính
+
+Trước khi thực hiện, ghi lại địa chỉ truy cập và danh mục cài đặt sẵn sàng cho người dùng. Các tên miền và IP xuất hiện trong lệnh sau đây là ví dụ. Khi nhiều máy được triển khai, `127.0.0.1` chỉ đề cập đến môi trường mạng hiện tại, các container và máy chủ không cần phải chia sẻ mạng.
+
+### Chọn địa chỉ truy cập và chứng chỉ
+
+Sau đây là 3 phương thức cài đặt có thể được lựa chọn. Lần đầu tiên thử và không có tên miền Internet, bạn có thể sử dụng trực tiếp phương thức mạng nội địa. [Tăng cấp và sao lưu](https://www.sa2web.com/docs/vi/install/deploy#upgrades-and-backups) .
+
+**Tên miền công cộng** . Đặt DNS trước để `app.example.com` chỉ vào mạng công cộng và TCP 80 và 443 cho phép máy chạy SA2WEB Caddy. Nếu đầu vào là máy chủ frp, hãy chuyển giao đầu tiên bằng cách tạo cổng [Chương trình 2](https://www.sa2web.com/docs/vi/install/topologies#local-stack).
+
+```bash
+curl -fsSL https://www.sa2web.com/setup.sh | sh -s -- --domain app.example.com --tls auto --lang en_US
+```
+
+**Internet hoặc thử nghiệm trực tuyến**. Không cần tên miền sẽ tự động xác định IP của chủ nhà. Bạn có thể chỉ định tên miền nội địa và hướng về chủ sở hữu được triển khai qua DNS hoặc host khách hàng nội địa.
+
+```bash
+curl -fsSL https://www.sa2web.com/setup.sh | sh -s -- --tls internal --lang en_US
+```
+
+**Địa chỉ tên miền nội địa cố định**. Ví dụ, DNS nội dung đã phân tích `sa.intra.example` đến máy chủ triển khai, muốn tất cả các thiết bị truy cập cùng địa chỉ, để thực hiện các lệnh sau đây:
+
+```bash
+curl -fsSL https://www.sa2web.com/setup.sh | sh -s -- --domain sa.intra.example --tls internal --lang en_US
+```
+
+Các chứng chỉ nội bộ cần chứng chỉ gốc của sự tin tưởng của khách hàng của Caddy. Tham khảo [Cài đặt chứng chỉ nội bộ](https://www.sa2web.com/docs/vi/appendix/internalcert).
+
+Khi cần một cổng hoặc chứng chỉ tùy chỉnh, nó hoạt động từ [Trang web](https://www.sa2web.com/download) lấy gói phát hành, và sau khi bị dập tắt `bash install.sh --advanced`. Khi sử dụng chứng chỉ tự chuẩn, đặt tên chứng chỉ và khóa riêng theo lời nhắc cài đặt là `cert.crt` và `cert.key`, đưa vào danh mục cài đặt `volumes/ssl/` và khởi động lại dịch vụ Caddy.
+
+### Cấu hình proxy khi cài đặt bị quá thời gian chờ
+
+Nếu cài đặt thành công, chuyển đến “Xác minh kết quả cài đặt”. Nếu bị gián đoạn, tìm **URL tải xuống đầu tiên gặp lỗi** trong nhật ký. Nếu thấy `TLS handshake timeout` khi Docker đang kéo image, tập lệnh đã được tải xuống. Hãy kiểm tra kết nối từ Docker tới registry.
+
+| Dấu hiệu trong nhật ký | Kiểm tra trước tiên |
+|---|---|
+| `Could not resolve host` khi tải `setup.sh` | Kiểm tra tên miền và cấu hình DNS của máy cài đặt. |
+| Trang chủ hết thời gian chờ trước khi trình cài đặt chạy | Kiểm tra kết nối trực tiếp. Nếu cần proxy, làm theo hướng dẫn tải tập lệnh bên dưới. |
+| `i/o timeout` hoặc `TLS handshake timeout` khi kéo image | Kiểm tra DNS và kết nối ra ngoài của máy chạy Docker. Chọn cách đặt proxy phù hợp. |
+| Registry trả về `unauthorized` | Kiểm tra địa chỉ registry, thông tin đăng nhập và quyền kéo image. |
+
+Thay `http://127.0.0.1:7890` bằng địa chỉ proxy thực tế. Chỉ dùng `127.0.0.1` nếu tiến trình gửi yêu cầu có thể truy cập proxy qua địa chỉ cục bộ của nó. Windows chạy proxy và WSL2 chạy Docker Engine có thể không dùng chung địa chỉ này.
+
+#### Tải tập lệnh cài đặt qua proxy
+
+Nếu bạn phải truy cập vào website thông qua proxy, hãy tải script xuống trong thư mục không và xem giúp đỡ.
+
+```bash
+curl --proxy http://127.0.0.1:7890 -fsSL https://www.sa2web.com/setup.sh -o setup.sh &&
+  sh setup.sh --help
+```
+
+Sau khi thấy các tham số cài đặt, hãy thực hiện script theo cách truy cập được chọn trước đó. Ví dụ, một mạng địa phương có thể thử thực hiện các lệnh sau đây.
+
+```bash
+sh setup.sh --tls internal --lang en_US
+```
+
+`--proxy` chỉ áp dụng cho lần tải bằng `curl` này. Docker tự kéo image. Nếu URL gặp lỗi thuộc registry, chọn hướng dẫn bên dưới theo nơi chạy Docker.
+
+#### Docker Engine chạy độc lập trên Linux hoặc WSL2
+
+Các bước sau đây áp dụng cho Docker Engine cấp hệ thống do systemd quản lý. Nếu bạn đang sử dụng Docker Desktop trên Windows trên WSL2 đầu cuối, hãy xem phần tiếp theo trực tiếp.
+
+Sửa `/etc/docker/daemon.json`. Nếu chưa có, tạo theo mẫu sau. Nếu đã có, sao lưu rồi thêm `proxies` ở cấp cao nhất, giữ nguyên các thiết lập khác. Nếu khóa đã tồn tại, chỉ sửa giá trị cần đổi.
+
+```json
+{
+  "proxies": {
+    "http-proxy": "http://127.0.0.1:7890",
+    "https-proxy": "http://127.0.0.1:7890",
+    "no-proxy": "localhost,127.0.0.1,::1"
+  }
+}
+```
+
+Ví dụ: sử dụng HTTP để chuyển các yêu cầu HTTPS, do đó cả hai địa chỉ đại diện đều được sử dụng `http://` Đánh cửa: Nếu kho kính Internet cần được kết nối trực tiếp, tên miền của nó sẽ được thêm vào `no-proxy` - Đánh dấu:
 
 ::: {.callout-warning}
-Sa2web hiện yêu cầu Linux x86_64 cho triển khai máy chủ. Windows, macOS và ARM64 không thuộc môi trường triển khai được hỗ trợ chính thức hiện tại.
+Khởi động lại Docker có thể làm gián đoạn các container khác trên máy. Hãy lên lịch bảo trì trước. Lệnh sau chỉ khởi động lại dịch vụ nếu cấu hình hợp lệ.
 :::
+
+```bash
+sudo dockerd --validate --config-file=/etc/docker/daemon.json &&
+  sudo systemctl restart docker
+```
+
+Nếu các gợi ý kiểm tra không hỗ trợ các lĩnh vực proxy, hãy lấy lại cấu hình gốc và thay đổi sử dụng [Các cách thay đổi môi trường systemd trong tài liệu chính thức Docker](https://docs.docker.com/engine/daemon/proxy/). Nếu chỉ cho việc cài đặt tạm thời, hãy hủy lại cấu hình kiểm tra và khởi động lại Docker vào thời điểm thích hợp.
+
+#### Docker Desktop trên macOS hoặc Windows
+
+Mở **Settings**, tìm **Proxies**. Trong **Docker Desktop proxy**, chọn proxy hệ thống hoặc nhập thủ công địa chỉ proxy HTTP và HTTPS, rồi áp dụng. Docker Desktop bỏ qua cấu hình proxy trong `daemon.json`. Xem [cấu hình proxy Docker Desktop](https://docs.docker.com/desktop/settings-and-maintenance/settings/#proxies).
+
+#### Kiểm tra việc tải ảnh Docker và tiếp tục cài đặt
+
+Sao chép tên đầy đủ của image bị lỗi từ nhật ký, gồm địa chỉ registry và thẻ phiên bản. Thay toàn bộ tên image trong ví dụ rồi chạy lại ở môi trường cài đặt ban đầu.
+
+```bash
+docker pull registry.example.com/project/image:tag
+```
+
+Nếu bạn thấy ảnh Docker đã được tải xuống thành công hoặc đã được phiên bản mới nhất, hãy thực hiện lại lệnh cài đặt với người dùng cài đặt ban đầu, danh mục cài đặt, tên miền và các tham số TLS. Nếu vẫn còn timeout, hãy xác nhận chủ sở hữu của Docker có thể truy cập địa chỉ và cổng của proxy. Sau khi cài đặt hoàn thành, hãy nhấn vào phần sau để kiểm tra container và trang đăng nhập.
+
+Xem [thiết lập proxy Docker trong hướng dẫn cài đặt Sa2web](https://www.sa2web.com/docs/vi/install/deploy#docker-daemon-proxy).
+
+### Xác nhận kết quả cài đặt
+
+Khi cài đặt lần đầu tiên, nó sẽ hiển thị giao thức sử dụng phần mềm, xác nhận theo lời nhắc. Script đang được cài đặt hiện tại `y` đồng ý, `n` hủy, và sẽ được truy vấn lại trực tiếp bằng Enter. Khi không có người tuân thủ, nó có thể được truyền trực tiếp sau khi đọc giao thức `--accept-license`.
+
+| Mục | Vị trí mặc định khi cài đặt |
+| --- | --- |
+| Đăng mục | Linux và WSL2 `/opt/sa` MacOS `~/sa` |
+| Control Interface | `https://portal.example.com/admin/login` |
+| Quản trị viên ban đầu | `system` Password được tạo bởi cài đặt Script bằng một nút |
+| Địa chỉ, tài khoản và mật khẩu | Người dùng xem khi cài đặt `~/.sa/credentials.txt` |
+
+Vào danh mục cài đặt thực tế trên máy chủ triển khai. Ví dụ sau đây sử dụng đường mặc định Linux hoặc WSL2, và macOS sẽ thay đổi dòng đầu tiên thành `cd ~/sa`:
+
+```bash
+cd /opt/sa
+docker compose config --quiet && echo "Compose OK"
+docker compose config --services
+docker compose ps -a
+```
+
+![Kiểm tra SA2WEB Compose Thiết lập và liệt kê các dịch vụ được định nghĩa hiện tại](/images/v2/deploy-compose-en.png)
+
+Trong biểu đồ `Compose OK` cho thấy cấu hình có thể phân tích. `config --services` Danh sách các dịch vụ được định nghĩa trong cấu hình. Xin tiếp tục xem trạng thái hoạt động thực tế `ps -a` và tập trung vào những điều sau đây:
+
+| Dịch vụ | Cách kiểm tra |
+| --- | --- |
+| `sa-caddy` | Truy cập giao diện quản lý từ mạng của người dùng. Nếu kết nối quá thời gian, kiểm tra phân tích tên miền, bản đồ cảng và tường lửa cửa vào. |
+| `sa-app`, `sa-db` | Xác nhận có thể mở và đăng nhập trang đăng nhập. Nếu nhập trở lại 502, hãy kiểm tra xem ứng dụng đã được khởi động hay không và ghi nhật ký kết nối cơ sở dữ liệu. |
+| `sa-keeper` | Sau khi đăng ký giấy phép, bạn sẽ thêm máy vào danh sách máy tính để xác nhận rằng bạn có thể đọc phiên bản trình duyệt tích hợp. |
+
+Nếu container được khởi động lại nhiều lần hoặc đã được rút khỏi, bạn có thể xem nhật ký của dịch vụ tương ứng trước. Trước khi cung cấp nhật ký cho người khác, hãy xóa mật khẩu, thẻ và chứng chỉ kích hoạt.
+
+```bash
+docker compose logs --tail 100 sa-caddy sa-app
+docker compose logs --tail 100 sa-keeper
+```
+
+### Nhận và đăng ký giấy phép
+
+Khi cài đặt, xác nhận giao thức sử dụng phần mềm, bạn cũng cần đăng ký giấy phép sản phẩm trong giao diện quản lý. Sử dụng thiết bị cài đặt đầu tiên của người dùng để thực hiện trên thiết bị của họ `cat ~/.sa/credentials.txt` xem thông tin đăng nhập được tạo ra bằng một nút cài đặt. Đừng gửi cho người khác những bức ảnh kết thúc chứa mật khẩu.
+
+1. Đăng nhập [SA2 WEB](https://www.sa2web.com/) và vào menu của tôi. Sử dụng bản miễn phí để có được bản miễn phí, người dùng đã mua có thể tìm thấy các đơn đặt hàng tương ứng.
+2. Tải lại mã giấy phép của đơn đặt hàng, click để xem chứng chỉ kích hoạt và sao chép đầy đủ cho `v3.` bắt đầu.
+3. Sử dụng giao diện quản lý đăng nhập `system` để mở hàm hoạt động hàm→ hàm đăng ký giấy phép. Đơn đăng ký giấy phép được điền vào hộp mã đăng ký giấy tờ và giấy chứng nhận hoạt động được điền trong hộp chứng chỉ đăng ký giấy giấy tờ. Không cần phải tải lên giấy chứng nhận HTTPS của tên miền. Thông tin về giấy phép phê duyệt của Thanh được gửi tại Thanh Operations Thanh.
+
+Mở trong giao diện quản lý tiếng Anh **Actions → Register License**. Trong biểu đồ dưới đây, hãy điền mã đăng ký ở trên và dán giấy chứng nhận kích hoạt cùng một đơn đặt hàng ở dưới đây.
+
+![Mã đăng ký và hộp nhập giấy đăng ký trong cửa sổ giấy phép đăng ký tiếng Anh](/images/v2/license-register-en.png)
+
+Các phương pháp để lấy bằng chứng và xử lý thất bại đăng ký xem [Nhận và đăng ký giấy phép](https://www.sa2web.com/docs/vi/appendix/license).
 
 ::: {.callout-tip}
-Nếu bạn chỉ kiểm tra trên LAN, có thể tạm thời dùng IP riêng cho cả trường IP công khai và tên miền. Địa chỉ truy cập sẽ trông như `https://192.168.1.105/`. Nếu thanh địa chỉ trình duyệt cảnh báo chứng chỉ không an toàn, xem @sec-safe-cert.
+**Những người tham gia tập trận đầu tiên có thể dừng lại ở đây.**
+
+Đóng trang quản lý và đăng nhập lại với địa chỉ bạn vừa ghi lại. Để xác minh thông tin ủy quyền trong "Thiết về", ghi lại địa chỉ và cổng Keeper thực tế (tạm dịch: `6061`): Đưa thông tin này vào số [Chương 2](02-cloud-browser.qmd). Nếu bạn có thể mở trang nhưng trình duyệt vẫn cho thấy sai lệch chứng chỉ, hãy kiểm tra và cài đặt [Chứng chỉ gốc mạng địa phương](https://www.sa2web.com/docs/vi/appendix/internalcert).
 :::
 
-## Cài đặt Docker và Docker Compose
+## Chọn đọc: kiểm tra các tham số và danh mục tùy chỉnh
 
-Docker hiện khuyến nghị cài đặt Docker Engine qua kho apt.
+Các lệnh sau đây cho phép bạn chọn trước khi cài đặt.
 
-```bash
-sudo apt update
-sudo apt install -y ca-certificates curl
-sudo install -m 0755 -d /etc/apt/keyrings
-
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
-  -o /etc/apt/keyrings/docker.asc
-sudo chmod a+r /etc/apt/keyrings/docker.asc
-```
-
-Thêm kho:
+Nếu bạn muốn xem các tham số trước, bạn có thể lưu lại JavaScript của Office vào một thư mục không gian và chạy các lệnh sau đây trong thư mục đó. Lệnh thứ hai chỉ hiển thị hỗ trợ.
 
 ```bash
-sudo tee /etc/apt/sources.list.d/docker.sources >/dev/null <<EOF2
-Types: deb
-URIs: https://download.docker.com/linux/ubuntu
-Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
-Components: stable
-Architectures: $(dpkg --print-architecture)
-Signed-By: /etc/apt/keyrings/docker.asc
-EOF2
-
-sudo apt update
+curl -fsSL https://www.sa2web.com/setup.sh -o setup.sh
+sh setup.sh --help
 ```
 
-Cài đặt:
+![Cài đặt Script Help bằng tiếng Anh, hiển thị các tham số có thể chọn như tên miền, ngôn ngữ, TLS và phiên bản](/images/v2/deploy-help-en.png)
+
+| Tham số | Sử dụng hướng dẫn |
+| --- | --- |
+| `--domain` | Chỉ cần điền tên miền hoặc IP, không có `https://`, cổng hoặc đường. Các chủ sở hữu thẻ Internet cho phép xác định rõ địa chỉ mà khách hàng có thể truy cập. |
+| `--tls` | Các tên miền công cộng trên mạng được đăng ký bằng chứng tự động `auto` và IP trên mạng hoặc tên miền nội địa `internal`. |
+| `--lang` | Tiếng Trung Quốc cho phép sử dụng `zh_CN` và tiếng Anh sử dụng `en_US`: |
+| `--version` | Định hướng phiên bản phát hành gói. Các ứng dụng đã được triển khai và cần phải kiểm tra trong danh mục cài đặt `.env`  `APP_VERSION`: |
+| `--no-bootstrap` | Khi hệ thống sẵn sàng phụ thuộc, bạn có thể vượt qua việc phụ thuộc vào cài đặt. |
+
+Nếu cần thư mục tùy chỉnh, hãy đặt Script bên phải đường ống `SA_INSTALL_PATH`. Ví dụ: cài đặt môi trường thử nghiệm nội tuyến đến `/srv/sa` và nâng cấp tiếp theo cũng nên sử dụng con đường này.
 
 ```bash
-sudo apt install -y \
-  docker-ce docker-ce-cli containerd.io \
-  docker-buildx-plugin docker-compose-plugin
+curl -fsSL https://www.sa2web.com/setup.sh | SA_INSTALL_PATH=/srv/sa sh -s -- --tls internal --lang en_US
 ```
 
-Xác minh:
+## Dùng vào việc cài đặt AI Infra
+
+Khi chạy các chức năng như AI AI agent, dịch, OCR hoặc knowledge base, người chủ sở hữu triển khai AI Infra khi xác định. Nó tự động chạy AI gateway, file parser và Qdrant.
 
 ```bash
-docker --version
-docker compose version
-sudo docker ps
+curl -fsSL https://www.sa2web.com/ai-infra/setup.sh | sh -s -- --lang en_US
 ```
 
-Đối với user không phải root, thêm user hiện tại vào nhóm `docker`:
+1. Lần đầu tiên cài đặt, đọc theo hướng dẫn và đồng ý sử dụng giao thức phần mềm AI Infra. Đồ sơ mặc định là `~/sa2web-ai`. Có sẵn `--install-dir /absolute/path` Chỉ định danh mục.
+2. Khi được cài đặt, thực hiện `docker compose ps` trong danh mục này và máy chủ triển khai thực hiện `curl -fsS http://127.0.0.1:6062/ready` kiểm tra trạng thái sẵn sàng của cổng mặc định. Khởi động `http://<AI_HOST>:6062/admin/` và đăng nhập `AI_ADMIN_PASSWORD` trong danh mục cài đặt `.env` trong mạng quản lý của nhà chủ hoặc người tin cậy đang triển khai.
+3. Thêm các dịch vụ mô hình đã có trên AI Controller hoặc tiếp tục cài đặt Model Runner bên dưới. Các ứng dụng được cấu hình theo [Triển khai và quản lý nền tảng AI](https://www.sa2web.com/docs/vi/ai/platform) mô hình và tạo ra ứng dụng trong **Applications License** để lưu giữ khóa API ứng dụng.
+4. Đền vào sau của SA2WEB **AI quản lý → Configuration of AI gateways** địa chỉ thực tế có thể truy cập được với `/v1` kết thúc) và áp dụng khóa API, cho phép AI dịch vụ và nhấp vào **Kiểm tra kết nối đã lưu**. Ví dụ về địa chỉ của ba chương trình này được xem [Triển khai Topop](https://www.sa2web.com/docs/vi/install/topologies): Khả năng mở các nhu cầu cho nhóm người dùng theo [Cổng AI và phân quyền người dùng](20-agent.qmd).
+
+### Kiểm tra kết nối đường trần và ứng dụng
+
+Thực hiện các lệnh sau trên máy chủ của AI Infra: Đổi thay các danh mục tùy chỉnh, địa chỉ nghe hoặc cổng.
 
 ```bash
-sudo usermod -aG docker $USER
+cd ~/sa2web-ai
+docker compose config --services
+docker compose ps -a
+curl -fsS http://127.0.0.1:6062/ready
 ```
 
-Đăng nhập lại terminal, sau đó chạy:
+![3 dịch vụ và gateway của AI Infra đã sẵn sàng để kiểm tra hoàn lại trạng thái sẵn sàng](/images/v2/deploy-ai-en.png)
+
+Trở lại `"status":"ready"` cho thấy trạm thông qua đã sẵn sàng. Sau đó, bạn sẽ thử nghiệm kết nối thực tế từ giao diện quản lý SA2WEB. Các địa chỉ và giấy chứng nhận được sử dụng khác nhau trong ba địa chỉ sau đây:
+
+| Sử dụng vị trí | Địa chỉ hoặc lối vào | Chứng chỉ sử dụng |
+| --- | --- | --- |
+| Administrator Login vào Controller AI | `http://<AI_HOST>:6062/admin/` | AI Infra `AI_ADMIN_PASSWORD` |
+| SA2 WEB Địa chỉ gọi đường trúng | Ví dụ, `https://ai.example.com/v1` | API Key của ứng dụng được tạo ra trong API của AI Control Panel License Tool |
+| AI quản lý các mô hình địa phương của máy chủ | URL Runner hiển thị khi cài đặt | Runner `config/runner.json` Trong `token` |
+
+![SA2WEB quản lý giao diện để điền vào địa chỉ trạm AI và khóa ứng dụng sau khi kiểm tra kết nối đã được lưu giữ](/images/v2/setup-connect-en.png)
+
+Sau khi thay đổi địa chỉ gateway hoặc khóa ứng dụng, hãy lưu trước, sau đó nhấp vào "Test saved connection". Nếu máy tính sẵn sàng kiểm tra qua nhưng kết nối của hệ thống điều khiển quản lý thất bại, hãy kiểm tra địa chỉ, cổng và đường `/v1` của cổng từ cuối mạng SA2WEB. Sau khi kết nối được thông qua, người dùng được ủy quyền sẽ thực hiện một yêu cầu thực tế để xác nhận rằng dịch vụ mô hình cũng có thể đáp ứng được.
+
+Nếu gateway chỉ cần truy cập SA2WEB hoặc frpc trên cùng một máy chủ Linux hoặc WSL2, bạn có thể đặt `AI_BIND_ADDRESS=127.0.0.1` trong `.env` của AI Infra và chạy cấu hình ứng dụng `bash deploy.sh --lang en_US`. MacOS truy cập dịch vụ máy chủ từ Docker container, kiểm tra khả năng thực hiện và tường lửa theo [Địa chỉ kết nối máy tính](https://www.sa2web.com/docs/vi/install/topologies#addresses).
+
+## Mô hình chạy bộ có thể được cài đặt
+
+Khi bạn cần chạy mô hình trên máy chủ của mình, hãy thực hiện trên Linux, macOS hoặc WSL2 của máy chủ đó:
 
 ```bash
-docker ps
+curl -fsSL https://www.sa2web.com/model-runner/setup.sh | sh -s --
 ```
 
-## Tải gói cài đặt Sa2web
+Được cài đặt theo mặc định trong danh mục mà lệnh thực hiện đang nằm `sa2web-model-runner/`: Lần đầu tiên cài đặt được xác nhận theo lời khuyên. Các thiết bị cài đặt sẽ chuẩn bị cho động cơ phù hợp, trọng lượng mô hình cần được tải xuống hoặc nhập thêm. Sau khi cài đặt kết thúc, ghi lại các đầu ra `Runner URL` và các cổng được cấu hình thực tế.
 
-Mở trang web Sa2web:
+Trong AI Infra **Model Running Management → Thêm máy chủ** bạn sẽ nhập vào Runner URL có thể truy cập từ container gateway, và trong Runner `config/runner.json`  `token`: Sau đó tải xuống hoặc nhập mô hình, khởi động các thí dụ và thử nghiệm chạy. Nếu Runner có tường lửa giữa các gateway, thì phải cho phép gateway truy cập các cổng nghe thực tế của các ví dụ mô hình. Giao diện hoạt động xem [Runner chạy mô hình địa phương](https://www.sa2web.com/docs/vi/ai/platform#runner-local-models).
 
-```text
-https://www.sa2web.com
+![Đơn vị điều khiển AI thêm Runner vào chủ đề khi bạn nhập ID chủ, tên, địa chỉ và thẻ](/images/v2/platform-runner-en.png)
+
+Khi cấu hình mới, bộ lắp đặt mặc định chọn các cổng có sẵn từ `8092` đến `8123`. Trong hình `8092` chỉ là ví dụ. Nếu chủ sở hữu hiển thị trực tuyến nhưng mô hình không thể gọi, hãy xác nhận mô hình đã được khởi động và kiểm tra xem các gateway có thể truy cập vào địa chỉ lý luận của mô hình được công bố không.
+
+### Cho phép configure proxy server (Proxy)
+
+**Tải xuống và cài đặt Script** Nếu chủ sở hữu cần truy cập vào web thông qua máy chủ đại diện, có thể cung cấp `curl` cộng với `--proxy`. Thay đổi địa chỉ ví dụ với địa chỉ máy chủ đại diện mà người dùng có thể truy cập. Các tham số này chỉ áp dụng cho việc tải xuống Script này.
+
+```bash
+curl --proxy http://127.0.0.1:7890 -fsSL https://www.sa2web.com/model-runner/setup.sh | sh -s --
 ```
 
-Nhấn menu **Download** ở trên cùng để mở trang tải, sau đó chọn phiên bản bạn cần, ví dụ Team Edition hoặc Enterprise Edition.
+**Tải về bộ cài đặt và động cơ** Nếu bạn cần một server đại diện, hãy nhập vào phần mềm Script được cài đặt ở bên phải của ống `--proxy`. Ví dụ, khi cả hai giai đoạn được tải qua cùng một máy chủ đại diện HTTP, các lệnh cài đặt trên được thay thế bằng các lệnh sau đây:
 
-Nếu chưa đăng nhập, bạn sẽ được yêu cầu tạo tài khoản hoặc đăng nhập trước khi tải. Nếu chưa có tài khoản, hãy đăng ký mới:
+```bash
+curl --proxy http://127.0.0.1:7890 -fsSL https://www.sa2web.com/model-runner/setup.sh |   sh -s -- --proxy http://127.0.0.1:7890
+```
 
-1. Nhập địa chỉ email.
-2. Nhập mật khẩu mong muốn.
-3. Nhập lại mật khẩu để xác nhận.
-4. Nhấn để nhận mã xác minh.
-5. Kiểm tra email và nhập mã.
-6. Đồng ý điều khoản.
-7. Nhấn tạo tài khoản.
+Bộ cài đặt sẽ viết cho các máy chủ đại diện được chỉ định `config/download-sources.conf`. Nếu cần phải tắt máy chủ đại diện khi cài đặt lại, nó có thể được truyền vào bên phải đường ống `--proxy ""`.
 
-Sau khi tạo tài khoản, quay lại trang tải và nhấn lại phiên bản mục tiêu. Trình duyệt sẽ tải gói cài đặt.
+**Tải về mô hình** Khi, trong AI Infra, bạn đặt một server đại diện riêng cho Runner. Các hoạt động sau đây được đề xuất trước khi tải về mô hình lần đầu tiên.
 
-::: {.callout-note}
-Tên gói thay đổi theo phiên bản. Hướng dẫn này dùng `browser_team_x.y.z.tar.gz` hoặc `browser_full_x.y.z.tar.gz` để đại diện cho tên file thực tế đã tải.
+1. Nhập **Model Running Management** và chọn chủ đề Runner đã được thêm vào, mở **Download Setting → Download Server Trợ lý**.
+2. Đền vào địa chỉ proxy HTTP, HTTPS hoặc SOCKS5. Ví dụ: Proxy HTTP của Runner tự động, bạn có thể điền vào `http://127.0.0.1:7890`. Xin vui lòng điền theo thỏa thuận thực tế, chủ sở hữu và cổng. Khi cần xác nhận, hãy điền vào tên người dùng và mật khẩu proxy để tránh ghi bằng chứng vào địa chỉ.
+3. Nhấp vào **Bảo vệ đại diện** để xác nhận trang hiển thị vỏ đã được bật để tải xuống vỏ máy chủ đại diện, và sau đó kiểm tra nguồn tải xuống trong danh mục mô hình. Khởi động, xóa địa chỉ và lưu trữ máy chủ đại diện trực tiếp.
+
+Nếu trang nhắc bạn phải cài đặt máy chủ đại diện chỉ thông qua các tệp định, hãy chỉnh sửa trong danh mục cài đặt trên Runner chủ sở hữu `config/runner.json`: Kết hợp các trường dưới đây `downloadProxy` vào lớp JSON trên cùng, giữ nguyên các trường như `token` và lưu lại Runner sau khi khởi động lại.
+
+```json
+{
+  "downloadProxy": {
+    "url": "http://127.0.0.1:7890"
+  }
+}
+```
+
+Khi cần xác nhận, hãy thêm các trường `username` và `password` vào `downloadProxy`. Nếu trang nhắc Runner chưa tải xuống khả năng tải xuống, hãy nâng cấp và khởi động lại Runner trước.
+
+::: {.callout-tip}
+**Scope of proxy server**
+
+Runner tải xuống và đo tốc độ nguồn của mô hình file và không tự động chuyển sang trực tiếp khi kết nối của server không kết nối. Các trình tải xuống sẽ không tự động đọc `HTTP_PROXY`  `HTTPS_PROXY`, hoặc `ALL_PROXY`. Các nhà trạm AI truy cập vào danh mục mô hình, yêu cầu lý luận của dịch vụ mô hình và Ollama kéo mô hình sử dụng cấu hình mạng riêng biệt.
 :::
 
-## Tải lên và Giải nén gói
+## Nâng cấp và sao lưu
 
-Tải gói từ máy tính cục bộ lên máy chủ. Bạn có thể dùng `scp`, bảng điều khiển máy chủ, bastion host, công cụ SFTP hoặc console nhà cung cấp đám mây.
+Các hoạt động được kiểm tra trước [Data directory và volumes](https://www.sa2web.com/docs/vi/operations/storage), hoàn thành [Hỗ trợ sao lưu và tập luyện phục hồi](23-operations.qmd) và xác định trước [Di chuyển và bước quay lại](23-operations.qmd).
 
-Ví dụ:
+### Xác định danh mục cài đặt và vị trí dữ liệu ban đầu
 
-```bash
-scp browser_team_x.y.z.tar.gz root@192.168.1.105:/opt/
-```
-
-Đăng nhập máy chủ, vào thư mục tải lên và giải nén gói:
+Hãy ghi lại phiên bản hiện tại, cài đặt người dùng và thư mục triển khai. Sử dụng ảnh chụp nhanh phù hợp hoặc ngừng viết khi lưu trữ dữ liệu. Các lệnh sau đây được sử dụng để xác minh phạm vi sao lưu, không sao chép dữ liệu. Không triển khai AI Infra, bạn đã bỏ qua hàng thứ hai.
 
 ```bash
-ssh root@192.168.1.105
-
-cd /opt
-tar -xzf browser_team_x.y.z.tar.gz
-cd browser_team_x.y.z
+cd /opt/sa && ls -d .env docker-compose.yml volumes data apply.sh
+cd ~/sa2web-ai && docker compose config --volumes
 ```
 
-Nếu bạn tải phiên bản Full, thay thế tên file và thư mục bằng tên thực tế:
+![Xem danh mục cấu hình và dữ liệu trong danh mục cài đặt SA2WEB và danh mục AI Infra](/images/v2/deploy-backup-en.png)
 
-```bash
-tar -xzf browser_full_x.y.z.tar.gz
-cd browser_full_x.y.z
-```
+Nếu được tự định nghĩa `DATA_PATH`, hãy sao lưu danh mục mà nó thực sự được chỉ định. Tên của các tập tin AI trong biểu đồ được lấy từ cấu hình Compose, và bạn cũng cần phải xác minh thực tế Docker của các tập thể tương ứng với dự án hiện tại khi sao lưu. Các bản sao lưu có mật khẩu và chìa khóa, hãy hạn chế truy cập và xác nhận có thể phục hồi.
 
-## Chạy Script Cài đặt
+### Tăng trình phần tử người dùng
 
-Sau khi vào thư mục đã giải nén, chạy trình cài đặt:
-
-```bash
-# Chạy script cài đặt
-chmod +x install.sh
-sh install.sh
-```
-
-Trình cài đặt hỏi các tham số triển khai lần lượt. Hãy điền trước bảng sau và nhập giá trị khi cài đặt.
-
-| Yêu cầu (Prompt) | Khuyến nghị |
-|---|---|
-| Thư mục cài đặt | Dùng mặc định nếu có thể. Nếu tùy chỉnh, dùng thư mục chuyên biệt và đảm bảo user hiện tại có đủ quyền hoặc có sudo. |
-| IP riêng máy chủ | Nhập địa chỉ riêng của máy chủ, ví dụ `192.168.1.105` |
-| IP công khai máy chủ | Triển khai công khai thì nhập IP công khai. Triển khai LAN thì nhập cùng IP riêng |
-| Tên miền | Dùng tên miền của bạn nếu có. Không thì dùng IP công khai hoặc IP riêng |
-| Tên hệ thống | Tên hệ thống hiển thị trên trang trình duyệt, ví dụ `Sa2web Demo` |
-| Mật khẩu user `system` | Đặt mật khẩu mạnh. Nhấn Enter trực tiếp dùng mật khẩu mặc định `abc123456` |
-| Tùy chọn tạo chứng chỉ | Chọn `1` để xin chứng chỉ tự động cho tên miền công khai, `2` cho chứng chỉ tự ký, hoặc `3` dùng chứng chỉ của bạn |
-
-Tùy chọn chứng chỉ theo tình huống:
-
-| Tùy chọn | Tình huống |
-|---|---|
-| `1` | Máy chủ triển khai trên internet công khai, tên miền đã phân giải đến máy chủ này, muốn xin chứng chỉ HTTPS miễn phí tự động |
-| `2` | Kiểm tra LAN, không có tên miền hoặc truy cập dựa trên IP tạm thời |
-| `3` | Tổ chức đã có chứng chỉ và cần dùng file chứng chỉ riêng |
-
-::: {.callout-note}
-Khi chọn tùy chọn `2` cho triển khai LAN, xem @sec-free-cert và @sec-safe-cert nếu bạn không muốn thanh địa chỉ trình duyệt hiển thị cảnh báo bảo mật.
-:::
-
-Nếu script tiếp tục hỏi các câu hỏi nâng cao không chắc chắn, nhấn Enter để dùng mặc định cho lần kiểm tra đầu tiên. Script tải image offline, tạo `docker-compose.yml`, ghi cấu hình và khởi động container.
+| Thành phần | Backup trước khi nâng cấp | Phương pháp nâng cấp |
+| --- | --- | --- |
+| SA2WEB | Các danh mục cài đặt `.env`, `volumes/`, `data/`, nhật ký cần lưu giữ, người dùng cũ `~/.sa/` và cơ sở dữ liệu. MacOS còn cần lưu lại danh sách Docker | Sử dụng người dùng cài đặt ban đầu để thực hiện lại lệnh cài đặt. Những người sử dụng `SA_INSTALL_PATH` tiếp tục xác định danh mục tương tự. Theo hướng dẫn phát hành, hãy kiểm tra `APP_VERSION` trong `.env` và thay đổi giá trị khi bạn cần thay thế phiên bản hình ảnh Docker của ứng dụng và chạy `bash apply.sh`. |
+| AI Infra | `.env` và nguyên `AI_MASTER_KEY`, quét dữ liệu đường dẫn, quát dữ liệu Qdrant | Thực hiện lệnh nhấn một lần nữa đối với danh mục gốc. `--version <VERSION>` có thể sử dụng để chỉ định gói phát hành và thẻ hình ảnh Docker để triển khai. |
+| Model Runner | Trong danh mục cài đặt `config/`, `data/`, `models/`, `engines/` | chạy trong danh mục cài đặt gốc `sh stop.sh`, thực hiện lệnh một phím từ danh mục gốc, hoặc sử dụng `--install-dir` để xác định danh mục gốc rõ ràng |
 
 ::: {.callout-warning}
-Không giữ mật khẩu mặc định `abc123456` trong sản xuất. Ngay cả khi bạn nhấn Enter khi cài đặt để test nhanh, hãy đổi mật khẩu `system` ngay sau lần đăng nhập đầu tiên và tạo quản trị viên dự phòng.
+**Kiểm tra file được gắn từ phiên bản cũ trước khi nâng cấp**
+
+Một số phiên bản cũ của các tài liệu AI agent, các phụ kiện trò chuyện, bộ sưu tập truyền thông và DLP có thể vẫn còn trong hộp `sa-app`. Trước khi được xây dựng lại, kiểm tra `/var/sa/agent-files`, `/var/sa/chat/attachments`, `/var/sa/media/favorites` và `/var/sa/dlp/files` đã được gắn trục trặc hay không. Nếu có tài liệu lịch sử chưa được gắn, hãy ngừng viết và sao chép tài liệu vào vị trí sao lưu, sau đó di chuyển đến danh mục dữ liệu tương ứng của phiên bản mới.
 :::
 
-Đối với triển khai công khai, cũng mở các cổng sau trong cài đặt mạng:
+### Thiết lập ứng dụng và kiểm tra
 
-| Cổng | Mục đích |
-|---|---|
-| 443(tcp), 80(tcp) | Cổng mặc định cho truy cập HTTP(S) |
-| 3478(tcp,udp) | Bắt buộc cho truyền thông WebRTC. Mở thêm cổng UDP như 49160-49200 nếu cần |
-
-## Lần truy cập đầu tiên Sa2web
-
-Sau cài đặt, mở địa chỉ triển khai trong trình duyệt:
-
-```text
-https://<APP_DOMAIN>/
-```
-
-Ví dụ:
-
-```text
-https://192.168.1.105/
-https://browser.example.com/
-```
-
-Địa chỉ đăng nhập admin console thường là:
-
-```text
-https://<APP_DOMAIN>/admin/login
-```
-
-Đăng nhập bằng user `system` và mật khẩu cấu hình khi cài đặt. Nhập mã xác minh theo yêu cầu trên trang, như hình @fig-admin-login.
-
-![Sa2web admin console login](/images/admin-login.png){#fig-admin-login}
-
-## Đăng ký License
-
-Sau khi đăng nhập admin console, mở hộp thoại đăng ký license, như hình @fig-register-license.
-
-![Sa2web license registration](/images/register-license.png){#fig-register-license}
-
-Sau đó quay lại trang web Sa2web:
-
-```text
-https://www.sa2web.com
-```
-
-Mở trang **My** và lấy license miễn phí từ trung tâm tài khoản. Copy `license` và `key` từ trang vào hộp thoại đăng ký license trong admin console và lưu, như hình @fig-get-license.
-
-![Lấy license từ trang web Sa2web](/images/get-license.png){#fig-get-license}
-
-::: {.callout-note}
-License miễn phí thường phù hợp cho học tập, xác thực và thử nghiệm quy mô nhỏ. Một số khả năng nâng cao có thể xuất hiện trong UI nhưng có thể không có hiệu lực tùy thuộc loại license.
-:::
-
-## Trạng thái dịch vụ và Log
-
-Xem trạng thái container:
+Sau khi sửa đổi `.env` trong danh mục cài đặt SA2WEB, hãy chạy lệnh sau đây trong danh mục đó. Xin đừng thực hiện `.env` như một kịch bản Shell. `apply.sh` sẽ đồng bộ cấu hình, tải xuống hình ảnh Docker và khởi động dịch vụ, được khuyến cáo thực hiện trong thời gian bảo trì.
 
 ```bash
-docker compose -f <thư-mục-cài-đặt>/docker-compose.yml ps
+bash apply.sh
+docker compose ps -a
 ```
 
-Xem log ứng dụng:
-
-```bash
-tail -n 200 <thư-mục-cài-đặt>/logs/app/app.log
-```
-
-Hoặc xem log Docker Compose:
-
-```bash
-docker compose -f <thư-mục-cài-đặt>/docker-compose.yml logs --tail 200 --follow
-```
-
-## Trình duyệt cục bộ và Chứng chỉ SSL
-
-### Sa2web Triển khai Công khai với Tên miền Riêng {#sec-free-cert}
-
-1. Tại nhà cung cấp tên miền, ví dụ Cloudflare, trỏ bản ghi DNS tên miền đến địa chỉ IP của máy chủ triển khai Sa2web.
-2. Mở cổng 80 và 443 trong cài đặt mạng của máy chủ Sa2web.
-3. Khi người dùng lần đầu truy cập `https://<domain>/`, dịch vụ Caddy của Sa2web tự động xin chứng chỉ tin cậy từ Let's Encrypt. Trình duyệt người dùng sẽ không còn hiển thị cảnh báo chứng chỉ không an toàn.
-
-### Sa2web Triển khai trên LAN với Chứng chỉ Tự ký Caddy {#sec-safe-cert}
-
-1. Trước tiên lấy chứng chỉ. Bạn có thể lấy `root.crt` từ `$INSTALL_PATH/data/caddy/pki/authorities/local/root.crt` và gửi cho user cài đặt. Hoặc user có thể nhấn menu pop-up góc dưới bên trái, nhấn **My Devices**, sau đó nhấn **Download Certificate**, như hình @fig-down-cert.
-
-![Sa2web download root certificate](/images/down-cert.png){#fig-down-cert}
-
-2. Sau khi tải chứng chỉ, cài đặt vào kho chứng chỉ gốc tin cậy, như hình @fig-install-root-cert.
-
-![Sa2web install root certificate](/images/install-root-cert.png){#fig-install-root-cert}
-
-3. Sau khi cài chứng chỉ, thoát trình duyệt và mở lại. Khi truy cập lại, trình duyệt không còn hiển thị cảnh báo chứng chỉ không an toàn, như hình @fig-safe-cert.
-
-![Sa2web trusted certificate](/images/safe-cert.png){#fig-safe-cert}
-
-Các điểm kiểm tra thường gặp:
-
-| Vấn đề | Kiểm tra gì |
-|---|---|
-| Không mở được trang | Nhóm bảo mật, tường lửa, phân giải DNS và chế độ chứng chỉ |
-| Đăng nhập thất bại | Mật khẩu `system` và mã xác minh |
-| Máy offline | IP máy, cổng `7000` và trạng thái container |
-| Trình duyệt không khởi động | Log Docker Compose và trạng thái máy |
-| Mạng cô lập không khả dụng | Cấu hình proxy trình duyệt và xem nhóm có được cấp quyền mạng cô lập đó không |
-
-## Danh sách Kiểm tra Chấp nhận
-
-- [ ] Docker hoạt động.
-- [ ] `docker compose` hoạt động.
-- [ ] Trình cài đặt Sa2web hoàn thành thành công.
-- [ ] Địa chỉ triển khai `https://<APP_DOMAIN>/` có thể truy cập.
-- [ ] `/admin/login` có thể truy cập.
-- [ ] User `system` có thể đăng nhập admin console.
-- [ ] License đã đăng ký.
-- [ ] Mật khẩu mặc định đã đổi.
-
-Tham khảo:
-
-- https://www.sa2web.com/docs/en/install/prerequisites
-- https://www.sa2web.com/docs/en/install/deploy
-- https://docs.docker.com/engine/install/ubuntu/
+Sau khi nâng cấp, kiểm tra lại giao diện quản lý, hệ thống trình duyệt, kết nối AI và cuộc gọi mô hình thực tế. Khi trang web không thể truy cập, bạn có thể truy cập vào thư mục cài đặt tương ứng `docker compose logs --tail 100` xem nhật ký và kiểm tra từng đoạn [Đưa ra nhận](https://www.sa2web.com/docs/vi/install/topologies#verify).

@@ -1,0 +1,49 @@
+# Présentation de la deuxième édition {.unnumbered}
+
+Une équipe de soutien partage un système de commande. Un nouvel employé doit rechercher des commandes, un superviseur examine les réponses et un invité ne peut voir des pages sélectionnées que lors de tests d'acceptation. Tous les trois ouvrent le même URL, mais chacun a besoin d'une identité d'entreprise différente et d'un ensemble de permissions. Ce guide vous emmène de la configuration de cette page de commande à la vérification et à la révocation de l'accès.
+
+Sa2web est un système de navigateurs qui fonctionne dans un environnement contrôlé. Les employés se connectent depuis leur appareil. Une instance du navigateur sur le serveur accède au site des commandes. Les administrateurs gèrent séparément les sessions, les accès et les règles. Vérifiez ce que chacun voit sur le portail, quel compte le site reconnaît et quelles opérations il autorise.
+
+![Comment Sa2web sépare les appareils utilisateurs des sites d'entreprise](images/01-overview.svg){#fig-overview}
+
+## Choisir un parcours {.unnumbered}
+
+| Votre but | Lire | Vérifiez le résultat |
+|---|---|---|
+| Configurer les commandes | [Installation](chapters/01-install-deploy.qmd), [Navigateurs](chapters/02-cloud-browser.qmd), [Comptes du service client](chapters/03-saas-browser.qmd) | Le service client peut rechercher les commandes. Les utilisateurs hors du groupe ne voient pas le lien. |
+| Invitez un invité ou changez de magasin | 4–7 | Les invités ne voient que des articles convenus. Les employés entrent dans le bon magasin. |
+| Enquêter sur une erreur | 8–10, 17 | Matches d'eau, répétition et DLP événements. Identifiez ce qui n'a pas été enregistré. |
+| Connectez un client ou personnalisez un site | 11–15 | Vérifiez les autorisations de connexion, d'écriture et de lecture et de rétroaction avec un compte de test. |
+| Gérer les itinéraires du réseau et les messages de l'équipe | 16–18 | Vérifiez la route de sortie et les destinataires d'un message d'essai. |
+| Automatiser les recherches, rédiger des réponses et comparer les sites | 19–22 | Suivez les résultats à la source. Gardez un réviseur humain pour les soumissions importantes. |
+| Maintenir une installation | [Répétition de mise à niveau](chapters/23-operations.qmd) et [Résolution des problèmes](chapters/a-troubleshooting.qmd) | Retourner en isolement et vérifier l'accès. |
+
+## Rechercher une commande fictive {.unnumbered}
+
+Utilisez les deux ordres fictifs dans l'exercice autonome. La page n'a pas de connexion, de base de données ou de bouton d'envoi. La mise à jour de la page ou le démarrage d'une nouvelle recherche éclaire le projet.
+
+::: {.content-visible when-format="html"}
+[Ouvrez l'exercice de recherche des commandes](labs/orders.html)
+:::
+
+Ouvrez `labs/orders.html`, saisissez `A100` dans **Numéro de commande** et cliquez sur **Rechercher**. Vérifiez que « A100 Demande de retour » et « Livrée » s’affichent. Recommencez avec `B200` et `Z999`. Comparez la saisie au résultat avant d’automatiser la recherche.
+
+![Le résultat A100 montre une question du client et un projet non envoyé](images/v2/order-lab-A100.png)
+
+### Ouvrir l’exercice dans le système de navigateurs {.unnumbered}
+
+1. **Explorez la page localement.** Double-cliquez sur le fichier HTML. Si vous lisez l'édition PDF, Word ou EPUB, ouvrez le fichier qui vous accompagne et comparez les résultats avec les captures d'écran.
+2. **Utilisez le Sa2web.** Accueillez le fichier HTML sur un site de test statique et copiez son intégralité HTTPS URL. Vérifiez que l'instance du navigateur peut y accéder, puis enregistrez le site comme indiqué dans [Chapitre 3](chapters/03-saas-browser.qmd). Un chemin de fichier local ou `localhost` ne montrera pas votre ordinateur depuis le serveur.
+3. **- Je vous demande de me connecter.** Utilisez un système de test avec authentification et un compte dédié. La page d'exercice vous permet de tester l'accès au portail, de rechercher, de localiser des éléments et de rédiger des réponses. Il ne peut pas vérifier les sessions sur site ou les rôles commerciaux. Ne saisissez jamais de données réelles.
+
+### Modifier une seule condition à la fois {.unnumbered}
+
+Utilisez des profils de navigateur locaux distincts pour l'administrateur, l'agent de support `alice` et le tiers `bob`. Nommez l' enregistrement du compte d' entreprise `support01` et l' instance du navigateur `orders01`. Après avoir enregistré chaque changement, fermez l'ancienne fenêtre et entrez à nouveau depuis le portail. Si quelque chose ne va pas comme prévu, enregistrez qui s'est inscrit, où ils sont entrés et la première étape qui a changé.
+
+Les captures d'écran de la console et de la barre d'outils proviennent de la documentation officielle et montrent l'interface anglaise. Recherchez les commandes, le support et l'espace de travail. Les images étiquetées Practice site montrent la page d'exercice en cours d'exécution dans un navigateur.
+
+## Pour les lecteurs de la première édition {.unnumbered}
+
+Pour un nouveau déploiement, commencez par les chapitres 1 et 2. La méthode d'installation, la source de mot de passe initiale et le port Keeper par défaut ont changé. Pour les mises à niveau, conservez vos paramètres de déploiement d'origine et vérifiez d'abord les montures de données. Essayez d'enregistrer un flux de travail dans le chapitre 19 sans modèle. Pour les tâches qui nécessitent un modèle, utilisez l'agent de la page actuelle ou WebAgents pour plusieurs sites.
+
+Cette édition s'appuie sur le [Sa2web documentation](https://www.sa2web.com/docs/fr/) et la mise en œuvre de la console d'administration et du système de navigateur. Les menus peuvent varier en fonction des autorisations de libération, de licence et de groupe. Suivez les liens de chaque chapitre pour les détails complets de la configuration.

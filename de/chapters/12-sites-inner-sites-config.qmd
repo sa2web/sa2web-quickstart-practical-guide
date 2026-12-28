@@ -1,0 +1,318 @@
+# Öffentliche und interne Websites konfigurieren {#sec-sites-inner-sites-config}
+
+## Machen Sie eine Veränderung, die Sie rückgängig machen können
+
+Verbergen Sie einen hilfreichen Tipp auf der Prüfstelle in Kapitel 3. Mit dieser Übung können Sie bestätigen, wo, wann und wie die Regeln installiert werden. Bitte wählen Sie einen unabhängigen Prüfstandort aus, um die Eingangsmöglichkeit zu vermeiden, die andere benutzen.
+
+1. Öffnen Sie die Übungsseite als Alice. Prüfen Sie, ob der Hinweis unter dem Suchfeld sichtbar ist und B200 den Status „Unterwegs“ liefert.
+2. Öffnen Sie im Kontrollfeld die "Site-Konfiguration" der Website und notieren Sie die ursprünglichen Kontrollregeln für das Verbergen von Seiten. Fügen Sie eine Regel in den Schritten dieses Kapitels hinzu "Seitenverbergen und Entfernen von Kontrollen". Füllen Sie die tatsächliche Praxis-Seite, Auswahlpunkt `.help-banner`.
+3. Nachdem Sie gerettet haben, betreten Sie das Portal wieder. Die Hilfe-Anforderung sollte verschwinden, und die Abfrage B200 sollte immer noch zum ursprünglichen Ergebnis zurückkehren. Wenn auch das Abfragenfeld verschwindet, überprüfen Sie, ob das gesamte Formular oder der äußere Behälter falsch ausgewählt wurde.
+4. Entfernen Sie nur die neu hinzugefügten Regeln und speichern Sie sie. Gehen Sie wieder rein und bestätigen, dass die Hilfe wieder auftaucht.
+
+Wenn Sie Ihren eigenen Testplatz verwenden, ersetzen Sie bitte nicht kritische Elemente, die auf dem Standort überprüft werden können. Verborgene Steuerungen betreffen nur die Anzeige und die Betriebsberechtigungen des Unternehmens müssen noch im Zielsystem eingestellt werden.
+
+In **Webseitenverwaltung → Liste der Webseiten** finden Sie bereits [Erstellt wurde](03-saas-browser.qmd) und klicken Sie auf das Registerkarten-Tab der Webseite. Überprüfen Sie zunächst den Namen und die Adresse der Website oben auf der Seite und ändern Sie dann die Einstellungen. Die Einstellungen für die Standortstufe können mehrere Konten mit derselben Standort- und Arbeitsfläche betreffen.
+
+Dieser Artikel verwendet als Beispiel Order-Systeme `Orders`, um zu zeigen, wie Log-in-Komponenten normal geladen werden, Hilfsbanner von Orderseiten versteckt und vor der Seite-Titel `[Orders]` hinzugefügt werden. Domain-Namen, Agent-Server-Adressen und Seiten-Elemente im englischen Screenshot sind Beispiele, bitte ersetzen Sie sie durch tatsächliche Websites.
+
+## Wählen Sie die Eintrittskonfiguration aus
+
+| Inhalt zu ändern | Einzug |
+| --- | --- |
+| Name der Website, Anmeldeadresse, Klassifizierung, Erfrischungsräume oder Trennung mobiler Desktop-Konto | [Liste der Websites → Bearbeiten](03-saas-browser.qmd) |
+| Entweder die Website oder die Website, die Website oder die Internetseite, die Website oder das Internetseite, oder die Website oder das Website, die sich auf die Website oder die Webseite befindet, oder die Website, in der Website oder im Internetseite. | Liste der Websites → Konfiguration der Webseite |
+| Proxy-Server, ein sensibles Wort oder Skript, das ein Konto klassifiziert | [Liste der SaaS-Websites → Verwaltung der Konto-Klassifizierung](https://www.sa2web.com/docs/en/admin/saas#account-types) → Konto-Klassifizierungskonfiguration |
+| Ein einziges Geschäftskonto oder Arbeitsplatz einzurichten | [Liste der SaaS-Websites](https://www.sa2web.com/docs/en/admin/saas#accounts) oder [Liste der Arbeitsplätze](05-multi-account.qmd) in der entsprechenden Zeile des Zylinderkonfigurationszylinders |
+
+So müssen alle Kundendienstleistungen zum Beispiel das gleiche hilfreiche Banner verbergen, und Regeln können auf der Website-Ebene hinzugefügt werden. Wenn nur eine Konto-Kategorie einen bestimmten Proxy-Server verwenden muss, überprüfen Sie zunächst die Konfiguration dieser Kategorie. Für die Zulassung von Einträgen und Benutzergruppen für Unternehmensnetzsysteme siehe [Internere Standorte](06-inner-sites.qmd):
+
+## Betriebsschritte
+
+1. Erfassung der ursprünglichen Konfiguration und Anpassung einer Einstellung am Prüfstandort. Die Regeln für die Filterung von Werbeanzeigen sollten auch mit Regeln für die Blockung von Anzeigen und mit Berechtigungen für das Filterung von Menüs verwaltet werden.
+2. Anpassung des Display- und Zugriffsverhaltens in den grundlegenden Einstellungen Windows, Dateien, Canvas, Anforderungsschöpfe, Seitensteuerung und Script sind erforderlich, um das Registerkarten Advanced Configuration zu öffnen.
+3. Bearbeiten Sie die Einstellungen der Liste-Klasse, wenn Sie die entsprechende Registerkarte hinzufügen hinzufügen, bearbeiten Sie die bereits vorhandene Registerkarte, wenn Sie in der Script-Bearbeitungskarte auf die Registerkarte Speichern klicken. Bestätigen Sie, dass die Liste aktualisiert ist, und klicken Sie am Ende der Seite auf das Registerkarten Speichern Sie Konfiguration.
+4. Nachdem Sie den gespeicherten Erfolgs-Anruf gesehen haben, schließen Sie die ursprüngliche Seite und öffnen Sie die Website wieder von der Vorderseite des Benutzers. Überprüfen Sie Logins, Sprünge und Änderungen der betroffenen Operationen.
+
+## Grundanforderungen
+
+Das nachfolgend aufgeführte Bestellsystem ermöglicht versteckte Kontonamen, Werbeblöcke und klare Wasserzeichen, wobei die Möglichkeit zur Kopie, Druck und Bearbeitung beibehalten wird. Der Kundendienst muss noch immer Bestellnummern kopieren, Bestellungen suchen und Notizen ausfüllen, und es wird empfohlen, dass der durchschnittliche Benutzer diese Operationen einmal durchführt, bevor er sich entscheidet, ob er die Beschränkungen erhöhen möchte.
+
+![Das Auftragssystem ist so eingerichtet, dass die Anzeigenblockierung, die Ausnahme von Domainnamen und die klaren Wasserzeichen möglich sind.](/images/v2/site-config-basic-en.png)
+
+| Einstellungen | Verwendung und Überprüfung |
+| --- | --- |
+| Simulatoren aktivieren, Browsermarken simulieren | Sie können Google Chrome, Microsoft Edge, Opera oder Vivaldi auswählen. Die ausgewählten Marken wählen automatisch "Simulator aktivieren". |
+| Ob nur Desktop-Versionen, Mobilgeräte-Modelle zugänglich sind | Wählen Sie die Desktop- und Mobilgeräte gemäß der Website aus, überprüfen Sie die Login-Seite, die Navigation und das Layout des Formulars. |
+| Verborgene Konto-Name, Verschlüsselung URL | Anzeige des Kontennamens und der Quelle-Adresse. Wenn die URL aktiviert ist, sind Benutzergruppenberechtigungen und Zugriffsrechte auf Geschäftswebsites immer noch erforderlich. |
+| Klares Wasser, dunkles Wasser | Sie ist auf der Webseite geöffnet. Verwenden Sie tatsächliche Zugriffskonten, um den Anzeigeffekt zu überprüfen. |
+| Kopieren, drucken und bearbeiten ist verboten | Beschränken Sie die entsprechende Tätigkeit. Nach der Aktivierung des deaktivierten Bearbeitungsprogramms konzentrieren Sie sich auf die Verifizierung von Logins, Suchen und das Ausfüllen von Formularen. Wenn Sie den Inhalt überprüfen möchten, siehe [Vermeidung von Datenverlust (DLP)](17-dlp.qmd). |
+
+### Anzeigenblockierung und Ausnahmen
+
+Installieren Sie die Filterregel unter [Einrichten → Adblocking-Regeln](https://www.sa2web.com/docs/en/admin/adblock) und wählen Sie "Ad-Interception aktivieren" in der Website-Konfiguration. Der Schalter setzt den Standardwert der Homepage ein, den Benutzer im Browsermenü separat anpassen können. Öffnete Fenster ohne Selbstdeckungseinstellungen erhalten auch Änderungen des Standardwerts.
+
+Die Ausnahme von der Anzeigeblockierungsregel besteht darin, in jeder Zeile einen Hostnamen auszufüllen. `example.com` Passt nur zum Host, `*.example.com` deckt den Host und seine Subdomains ab. Wenn die Login- oder Zahlungskomponente nicht geladen werden kann, überprüfen Sie, ob der entsprechende Host gefiltert wurde, und entscheiden Sie, ob eine Ausnahme hinzugefügt wird.
+
+Zum Beispiel wird die Bestellseite normalerweise angezeigt, aber die eingebettete Login-Komponente ist leer. Bestätigen Sie, dass die Komponente von `https://login.example.com/widget` geladen und durch Werbung gefiltert wurde, füllen Sie das Feld `login.example.com` aus und lassen Sie Protokolle und Pfade aus. Nach dem Speichern der Konfigurationsseite, der Neuaufnahme der Konfiguration, der Überprüfung der Ausnahmen, die immer noch in der Liste sind, und der Prüfung der Benutzer, um das Login- und Rebound-Verfahren zu überprüfen, ohne die Anzeigeabschluss separat anzupassen.
+
+## AI verwandte Einstellungen
+
+- **Teilen Sie den Übersetzungscache** Standard-Ausgeschaltet. Nach der Öffnung können Nutzer des Websites denselben Text kopieren und der Server speichert ihn 90 Tage lang. Eröffnet nur für Websites, die für den Austausch von Inhalten geeignet sind. Klicken Sie auf den Button, um den geteilten Übersetzungscache zu entfernen und bestätigen Sie, dass die geteilte Übersetzung aller Sprachen dieser Website sofort entfernt wird, während der persönliche Cache im Browser des Benutzers bleibt. Siehe [Übersetzung auf dem Web](https://www.sa2web.com/docs/en/ai/browser#cache).
+- **AI Einstellungen für die Locator** Öffnen Sie Attributnamen, die erforderlich sind, um die lokale Übereinstimmung mit CSS oder XPath zu ergänzen. Der erste Schritt besteht darin, das verschachtelte Positionierungsattributschacht zu öffnen und `data-section` nach Wunsch hinzuzufügen, getrennt durch eine Zeile oder einen Komma. Die maximale Anzahl der Einträge beträgt 64, wobei jede maximal 80 Zeichen enthält. Der Name des Eigentums beginnt mit einem Buchstaben oder einem Kleinbuchstaben, und der Rest der Zeichen kann mit Buchstaben, Zahlen, Kleinbuchstaben und Punkten, Initialen und Anhängen verwendet werden. Nicht mit einem Namen mit dem Beginn von `value` `srcdoc` oder `on` verwendet werden. Zusätzliche Attribute werden nicht automatisch dem Modell-Snapshot hinzugefügt. Siehe [Element-Lokatoren](https://www.sa2web.com/docs/en/ai/agent#locators).
+
+### Wie man das Standortattribut ausfüllt
+
+Angenommen, die Bestellliste und die Bestelldetails enthalten eine Schnur von Tasten und dass die Region, in der sich der Seite-Taste befindet, eine stabile Eigenschaft `data-section="order-detail"` hat. Öffnen Sie **Eingebaute Locator-Attribute** Überprüfen Sie die eingebaute Liste. Wenn diese Eigenschaft nicht in der Liste ist, füllen Sie das Eingabefeld oben `data-section` aus. Nach dem Speichern und Wiedereröffnen der Website überprüfen Sie, ob der Lokalisator zwischen den beiden Regionen unterscheiden kann.
+
+![Hinzufügen von Datenabschnitte-Eigenschaften zum Lokalisator AI und das Aufschließen einer Liste integrierter Eigenschaften](/images/v2/site-config-ai-en.png)
+
+Der Name des Grundstücks ist ausgefüllt. Ein vollständiger CSS-Selektor wie dieser wird verwendet, wenn Tasten im detaillierten Bereich eines Seiten-Skrips abgestimmt werden. `[data-section="order-detail"] button`.
+
+## Proxy-Server, Zeitzonen und Zugriff auf die Website
+
+Wählen Sie den Proxy-Modus aus, nachdem Sie Proxy aktiviert haben. Wählen Sie `fixed_servers` aus, wenn Sie es zum ersten Mal öffnen. Löschen Sie die Proxy-Einstellungen aus dem aktuellen Formular. Bitte bestätigen Sie, ob Sie diesen Proxy vor dem Speichern entfernen möchten.
+
+| Die Agentur | Konfigurationsmethoden |
+| --- | --- |
+| `direct` | Verwenden Sie eine direkte Verbindung. |
+| `system` | Systemproxy-Server, die Umgebungen mit Browsern ausführen. |
+| `auto_detect` | Automatische Erkennung der Agentenkonfiguration. |
+| `pac_script` | Füllen Sie für Browser-Instanzen das zugängliche PAC Script URL aus. |
+| `fixed_servers` | Füllen Sie den Proxy-Server aus, z.B. `http://proxy.example.com:8080`. Es unterstützt HTTP, HTTPS und SOCKS5. Füllen Sie den Benutzernamen und das Passwort ein, wenn die Authentifizierung erforderlich ist, und passen Sie die Liste der Proxy-Server nach Bedarf an. |
+
+### Zugriff auf Bestellsysteme mit einem festen Proxy-Server
+
+Angenommen, das Auftragssystem benötigt Zugang über den Proxy-Server des Unternehmens und das interne Portal `intranet.example.com` muss direkt angeschlossen werden.
+
+1. Wählen Sie `fixed_servers` in der Option Proxy Enable aus. Füllen Sie `http://proxy.example.com:8080` in **Proxy-Server** aus.
+2. In **Liste der Umgehungen** füllen Sie `intranet.example.com` aus. Wenn der Proxy-Server eine Zertifizierung anfordert, werden die Anmeldeinformationen der Proxy-server separat in den Feldern Benutzername und Passwort ausgefüllt.
+3. Speichern und wieder einladen Sie das Bestellsystem, vollständige Logging, Bestellanfragen und Download-Anhänge. Überprüfen Sie den Domain-Namen des Auftrags im Proxy-Server-Log, dann gehen Sie auf das interne Portal und bestätigen Sie, dass es wie erwartet angeschlossen ist.
+
+![Festgelegte Agent-Server-Adressen, Umgehung von Agent-Serverlisten und unabhängigen Agent-Server Authentifizierungsfelder](/images/v2/site-config-proxy-en.png)
+
+Wenn die Login-Seite geöffnet werden kann, aber auf die Einreichung gewartet wurde, überprüfen Sie den Login-Service, die Back-Jump-Seiten und die statischen Ressourcen, um zu sehen, ob verschiedene Domain-Namen verwendet werden. Jede der Domains muss vom Proxy-Server bestätigt werden, um direkt zugegriffen oder verbunden zu werden, und um die Liste zu korrigieren.
+
+### Zeitzonen, Kommunikation und Zugang zwischen Stationen
+
+- **Zeitzonen-Einstellungen** Unterstützung der Stadt- oder Regionalsuche und Wiederherstellung in lokale Zeitzonen. Datum und Uhrzeit in der überarbeiteten Geschäftsseite.
+- Die WebRTC-Kommunikation auf deaktivierten Seiten in **WebRTC wird eingerichtet** steuert die Webkommunikation und zeigt bei der Öffnung ein weiße Liste-Feld an. Websites, die auf Audio- und Videoanrufe angewiesen sind, sollten zuerst getestet werden.
+- **Verborgene, sensible Worte** Unterstützung für jede Zeile, um ein Wort einzugeben, und klicken Sie auf die Taste, um sensible Wörter hinzuzufügen. **Liste der blockierten URLs** verwendet, um Adressen hinzuzufügen, die blockiert werden müssen. Das zu überprüfende Ziel und die zu behalten normale Seite werden während der Prüfung gleichzeitig überprüft.
+- **Websites von Dritten** Sie können die Standardfunktion einstellen, um automatisch Cookies von Websites von Drittanbietern zu konvertieren oder manuell URLs hinzuzufügen. Modifizierte Logins von Drittanbietern, autorisierte Bounce-Backs und neue Fensterlinks verifiziert.
+
+## Hohe Konfiguration
+
+In der folgenden Tabelle sind die Anfangswerte der Admin-Schnittstellenformulare aufgeführt, wenn die entsprechenden Felder nicht gespeichert werden. Die Webseite ist bereits verfügbar, bitte aktualisieren Sie sie nach dem Hochladen auf die tatsächlichen Einstellungen.
+
+| Einstellungen | Erstwerte und Erläuterungen |
+| --- | --- |
+| Neues Fenster | Standard-Aktivierungspost, mehr als 20000 Millisekunden, und maximale Anzahl von Fenstern ist 3. Überprüfen Sie den Pop-up und kehren Sie zurück, wenn mehrere Fenster eingeloggt sind. |
+| Download und Hochladen | Der Standard ist "Beschränkt Download". Die maximale Uploadgröße beträgt 2147483648 Bytes (2 GiB) und die tatsächliche Übertragung ist auch von Geschäftswebsites und Gateways eingeschränkt. |
+| Paste | Die maximale Länge des zu klebernden Textes beträgt `2097152` und die maximale Länge der zu klebernden Datei beträgt `20971520`. Testtext und Dateieblechsel. |
+| Verarbeitung von Folien | Sie können WebRTC, True Color oder Rich Color wählen. Die Standard-Rich Color ist 0 Millisekunden. Die WebRTC zeigt die Intervallfelder bei der Auswahl nicht an. |
+| Zusammenkünfte und Seiten | Standardmäßig schalten Sie die Registerkarte Sitzungssitzung und die Registerkarte URL Änderung von Ereignissen ein und schalten Sie die Videobildkarte ab, um die Registerkarte zu unterstützen. Nach der Modifikation überprüfen Sie den Log-out, wieder eintreten und in die Seite springen. |
+| CSP Ausgeschaltet | Standard abgeschaltet. Öffnen Sie Inhaltssicherheitsrichtlinien, die Websites lockern und nur nach Bestätigung von Kompatibilitätsproblemen und Bewertung ihrer Auswirkungen nutzen. |
+
+### Überprüfen Sie Fenster und Dateigränge
+
+![Neue Fenster-Timeout in einer hochrangigen Konfiguration, maximale Anzahl von Fenstern, Downloadlimit, Upload- und Klebelimit und Canvas-Einstellungen](/images/v2/site-config-advanced-en.png)
+
+- **Log in to the pop-up window**. Beobachten Sie, ob die Login-Seite zur gleichen Zeit geöffnet wurde, bestätigen Sie die Seite und Detailsseite. Wenn Sie nach dem Schließen eines alten Fensters weitermachen können, priorisieren Sie die maximale Anzahl von Fenstern. Wenn das Fenster geöffnet ist, aber es länger dauert, bis es wieder aufspringt, überprüfen Sie die Zeitunterbrechung. In dem Diagramm sind die `20000` Millisekunden 20 Sekunden.
+- **Laden Sie das Anhang hoch**. Um die 10 MiB-Obergrenze festzulegen, füllen Sie den Byte `10485760` in der maximal hochgeladenen Größe der Zeichenfolge aus. Überprüfen Sie die Testdateien von 9 und 11 MiB bzw. überprüfen Sie die Einschränkungen des Geschäftssystems und des Gateways.
+- **Attachments**. Nach erfolgreichem Hochladen mit dem Dateiselektor passt die gleiche Datei vom Klippbrett ein. Wenn die Paste nicht funktioniert, überprüfen Sie die maximale Dateilange der Paste. Die maximale Länge des zu klebernden Textes ist die maximale Länge der zu eingefügten Text.
+
+### Seite-Verschleiern und Entfernen
+
+Zum Beispiel wird ein hilfreiches Banner für eine versteckte Bestellseite verwendet, um die entsprechende URL `https://orders.example.com/orders/` im versteckten Kontrollkästchen auf der Seite auszufüllen und den Selector `.help-banner` einzugeben. Klicken Sie auf die Taste, um den Taste "Selektor" hinzuzufügen, dann klicken Sie auf die Schaltfläche, um versteckte Steuerelemente hinzuzufügen und speichern Sie schließlich die Website-Konfiguration.
+
+In der nachfolgenden Tabelle wurden `.help-banner` Selektoren zur Liste hinzugefügt. Klicken Sie auf **Steuere die Kontrolle**, um zu bestätigen, dass die Adresse und der Auswahlgerät in der folgenden Regelnliste enthalten sind.
+
+![Bestell- und Hilfsbanner-Selektor ausgefüllt, wartet auf zusätzliche verborgene Kontrollregeln](/images/v2/site-config-hide-en.png)
+
+Nach der Speicherung und Öffnung von `https://orders.example.com/orders/123` bestätigen Sie, dass das Banner verborgen ist und die Bestelldetails noch in Betrieb sind. Öffnen Sie ein anderes Verzeichnis auf derselben Seite und bestätigen Sie, dass es keinen Fehler gibt, das Element mit demselben Namen zu verstecken. Wenn Sie das Banner wiederherstellen möchten, löschen Sie die entsprechenden Regeln aus der Liste der verborgenen Kontrollregeln und öffnen Sie die Seite nach dem Speichern wieder.
+
+Die Scroll-Seite entfernt den Steuerungsscroll mit den gleichen Konfigurationsschritten, entfernt aber das passende Element, was das von dem Element abhängige Script beeinflussen kann. Die Seite-Steuerung ändert nur die Präsentation der Seite, und die Betriebsberechtigungen des Unternehmens sollten immer noch von der Zielseite gesteuert werden.
+
+## Schriftkonfiguration
+
+Die Konfigurationsschicht JavaScript einer Website-Konfigurationsseite wird verwendet, um eine Reihe von Script-Regeln zur Zielseite hinzuzufügen. Jedes Skript wird nach dem entsprechenden URL-Skripttyp ausgeführt, wenn das Browser-System auf die Zielseite zugreift.
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `name` | String | Schriftname, empfohlen mit einem Web-Version-Hash-Format, wie z.B. `crm-login-v1`. |
+| `url` | String | Passt zu URLs. Die leere Zeichenfolge entspricht allen Adressen und lässt vermuten, dass die Produktionsumgebung so genau wie möglich geschrieben wird. |
+| `pageScript` | Boolische | Ob Script für Seiten verwendet wird. Nachdem das Skript geöffnet ist, kann es in einer Seiteumgebung ausgeführt und verwendet werden `window.api`. |
+| `sseScript` | Boolische | Ob Sie SSE / WebSocket Script verwenden möchten. Nur wenn `pageScript = false` angezeigt und wirksam ist. |
+| `selector` | String | Bedingungen für die Ausführung des Seiten-Skrips. Nur wenn die Seite mit dem CSS- oder XPath-Selektor übereinstimmt, wird das Skript ausgeführt, nachdem es ausgefüllt wurde. |
+| `content` | String | JavaScript Schriftinhalt. Verschiedene Eingabe- und Rückgabewerte für verschiedene Typen von Skripten. |
+
+### Beispiel: Fügen Sie Tags zum Titel der Bestellseite hinzu
+
+Wenn mehrere Geschäftssysteme gleichzeitig geöffnet werden, kann der Kundendienst dem Titel der Bestellseite ein Präfix hinzufügen, um Fenster leicht zu erkennen. Zuerst bestätigen Sie, dass die Bestellseite `.main-panel` enthalten ist, und öffnen Sie dann den Tab "Vorgeschrittene Konfiguration ", um den Tab " Konfiguration JavaScript " zu finden.
+
+1. Füllen Sie den Schriftnamen `orders-title-v1` aus und passen Sie den URL in `https://orders.example.com/orders/` aus.
+2. Wählen Sie "Seitenschrift" aus und füllen Sie `.main-panel` aus. Fügen Sie den folgenden Code in das Skript ein, um wiederholte Präfikse zu vermeiden.
+
+```js
+if (!document.title.startsWith('[Orders] ')) {
+  document.title = '[Orders] ' + document.title;
+}
+```
+
+![Hinzufügen von Befehlen-Titel-v1 Seiten Script, Grenz-Bereichspfad und Hauptpaneelselektor](/images/v2/site-config-script-en.png)
+
+3. Klicken Sie auf die Schaltfläche, um in der Rubrik (Zugeben) hinzuzufügen. Überprüfen Sie den Namen, die Adressen, die Schrifttypen und die Auswahlsysteme in der folgenden Liste. Wenn Änderungen an Script bereits verfügbar sind, klicken Sie auf die Schaltfläche "Bearbeiten" auf der Seite und speichern Sie die Schaltflappe "Bearbeiten" in der Bearbeitungszone.
+4. Klicken Sie unten auf Seite **Speichern Sie Config**. Geben Sie die Bestelldetailsseite erneut ein und bestätigen Sie, dass der Titel einmalig `[Orders]` erscheint, und öffnen Sie andere Verzeichnisse, in denen der Name unverändert bestätigt wird.
+
+![Speichern Sie Config unten auf der Seite, nachdem Sie Script in die Liste hinzugefügt haben](/images/v2/site-config-save-en.png)
+
+Wenn Sie diese Anpassung vorübergehend rückgängig machen möchten, speichern Sie den Inhalt des Skripts, löschen Sie das Skript aus der Liste und speichern Sie die Konfiguration. Öffnen Sie die Bestellseite wieder, um den Titel zu überprüfen.
+
+### PageScript
+
+Wenn `pageScript = true`, Script läuft als ein Page-Script, geeignet für das Handling von DOM, Formularen, Knopfklicks, Seitensprünge, Cover-Schichten, Benutzerdatenlesungen und Seitenverbesserungen.
+
+Betriebsverhalten:
+
+1. Das Browsersystem greift auf die Zielseite zu.
+2. Das System ist in Seiten initialisiert und im iframe `window.api` zugänglich.
+3. Wenn `selector` konfiguriert ist, kann nur der Auswählger das Script ausführen, wenn die Elemente abgestimmt sind.
+4. Das Script kann direkt mit `api.config`, `api.user`, `api.dom`, `api.utils` und `api.header()` verwendet werden. Voll API [Schrift API](14-script-api.qmd).
+
+Beispiel: Warten Sie, bis die Elemente erscheinen und verstecken Sie den Anzeigengebiet und lesen Sie die Produktkonfiguration.
+
+```js
+await api.utils.wait(
+  () => !!api.dom.querySelector(document, '.main-panel'),
+  10000,
+  200
+);
+
+const envName = api.config.envName || 'default';
+console.log('current env:', envName);
+
+const banner = api.dom.querySelector(document, '.ad-banner');
+if (banner) {
+  banner.style.display = 'none';
+}
+```
+
+### SSE und WebSocket Schrift
+
+Wählen Sie das Seiten-Skript aus und wählen Sie das SSE /Websocket-Skript. Die Abgleichszahl URLs wird auf Event-Stream-Schnittstellen oder Verbindungsadressen WebSocket verweisen. Der Motor verwendet die erste Übereinstimmungsregel, **Etwa zur gleichen Zeit**, um den Code auszuführen, der ausgefüllt werden soll, und kann `data`, `url` und `type` lesen. Füllen Sie die Funktionsstelle direkt aus, ohne `await` zu verwenden.
+
+| Szenario | Daten, die das Skript empfängt | Die Rolle der Rückgabewerte |
+| --- | --- | --- |
+| SSE | Ein Textclip von Eventsource-Nachrichtendaten oder Finger `text/event-stream` | Rückgabe des Textes nach der Verarbeitung. Halten Sie Ereignistrennungen auf, um das Flussformat nicht zu stören. |
+| WebSocket gesendet | `type` Für die zu übermittelnden Daten `send` und `data` | Gibt den Wert der ursprünglichen Versandmethode zurück, wenn nicht geändert `data`. |
+| WebSocket Empfänger | `type` für `message` und `data` für eingehende Nachrichten | Das Skript liest Nachrichten und gibt Wert zurück, die die Daten der Seite nicht ersetzen. |
+
+So ersetzt beispielsweise nur die abgestimmte Schnittstelle SSE den Testtext und die übrigen Daten werden wie bisher zurückgegeben.
+
+```js
+if (type === 'send' || type === 'message' || typeof data !== 'string') {
+  return data;
+}
+return data.replace('old text', 'new text');
+```
+
+### Gemeinsame Schnittstelle zur Abfangen von Script
+
+Bei `pageScript = false` und `sseScript = false` wird Script verwendet, um normale Schnittstellenantworten abzufangen. Das System verwendet die erste passende Schnittstelle URLs um die Antwort in Skript zu schreiben.
+
+Schrift-Ausführung:
+
+```js
+async (data, api, url, window, log) => {
+  // content The content of the script
+}
+```
+
+| Einzug | Typ | Beschreibung |
+| --- | --- | --- |
+| `data` | String | Original-Reaktionskörper. |
+| `api` | Gegenstand | Schrift API, Struktur siehe [Schrift API](14-script-api.qmd). |
+| `url` | String | Die Schnittstelle URLs ist blockiert. |
+| `window` | Gegenstand | Das obige Kontextobjekt mit `windowUrl`, `responseHeaders` und `responseCode` kann nicht verwendet werden, um die Seite DOM zu bedienen. |
+| `log` | Gegenstand | Das Script-Log-Tool. Vermeiden Sie die Aufzeichnung von Anmeldeinformationen oder Geschäftsunterlagen. |
+
+Der Rücklaufwert muss eine neue Reaktionskörperschnur sein.
+
+Beispiel: Umschreiben Sie die Schnittstellenreaktion JSON.
+
+```js
+const obj = JSON.parse(data);
+obj.debug = true;
+obj.fromScript = url.includes('/api/');
+return JSON.stringify(obj);
+```
+
+### Übereinstimmung mit den Vorschriften URL
+
+`url` Die folgenden Regeln werden durch die Felder unterstützt:
+
+| Schreibcode | Beschreibung | Beispiel |
+| --- | --- | --- |
+| `*` | Alle URLs passen. | `*` |
+| `regex:<EXPRESSION>` | URLs mit regelmäßigen Ausdrücken zu vergleichen | `regex:/api/chat` |
+| `exact:<URL>` | Genaues Übereinstimmen der vollständigen URLs | `exact:https://example.com/api/user` |
+| `script:<EXPRESSION>` | Ausführung des Ausdrucks mit der aktuellen URL als Variable `url` | `script:url.includes('/api/')` |
+| Gemeinsame Strings | Bestimmt, ob das Ziel URL mit diesem Zeichen beginnt | `https://example.com/api/` |
+
+Es wird empfohlen, dass die Herstellung von Script genaue Wege oder stabile Vorarmen verwendet, um das Risiko, unabhängige Seiten und Schnittstellen zu beeinflussen, zu minimieren.
+
+### Anfrage- und Antwortkopf
+
+Der Anfrage- und Antwortkopf in der Website-Konfiguration werden verwendet, um den angegebenen Header aufzuzeichnen, und das Seitenskript kann durch `api.header()` gelesen werden. Die vollständigen Parameter sehen Sie [Schrift API](14-script-api.qmd).
+
+Verwenden Sie Schritte:
+
+1. Hinzufügen Sie den Namen der zu registrierenden Anfrageheader in die Anfrageheader, z. B. `accept-language`.
+2. Fügen Sie den Namen des Antwortheads hinzu, der in den Kopf der Antwort aufgezeichnet werden muss, z.B. `content-type`.
+3. Speichern Sie die Konfiguration und erreichen Sie die Zielseite über das Browser-System.
+4. Lesen Sie das Skript der Seite.
+
+```js
+const language = await api.header('accept-language', true);
+const contentType = await api.header('content-type', false);
+```
+
+Hinweis:
+
+- Der Header-Name wird bei dem Lesen in einen kleinen Text geändert.
+- Nur Header, der konfiguriert und tatsächlich durch das Browser-System übertragen wurde, kann gelesen werden.
+- Der Antwortkopf kann ein Zeichenfolge-Array sein, und das Skript sollte mit dem Array und den leeren Werten kompatibel sein.
+
+### Auswahlsprache
+
+Script- und Seitenkontrolle-Selektoren unterstützen CSS und XPath.
+
+| Schreibcode | Beschreibung |
+| --- | --- |
+| `.button.primary` | - CSS Auswählger. |
+| `xpath://div[@id="app"]` | - XPath Auswählger. |
+| `.dialog:p` | Erhält die Elternteile wieder, um die Elemente zu entsprechen. |
+| `.dialog:p2` | Rückgabe des Parent-Elements zu den oberen beiden Ebenen. |
+| `.header:bottom` | In der Schichtgrenzmethode entfernen Sie das Zielelement unterhalb der Grenze. |
+| `.sidebar:right` | In der Methode der Schichtgrenze nehmen Sie die rechte Grenze des Zielelementes. |
+
+## Exporte von Plugins
+
+Klicken Sie oben auf das "Export-Plugin", füllen Sie den Namen, die Version und die Optionsnotizen aus und laden Sie `Name_VERSION.json` herunter. • Exportieren Sie Inhalte aus dem aktuellen Formular, einschließlich Anfrage- und Antwortkopf, Listen von Websites von Drittanbietern, Skripte, versteckte und gelöschte Steuerelemente, sensible Wörter und Schild URLs.
+
+Wenn Sie beispielsweise die verborgenen Regeln und die Überschriften der oben genannten Ordnungsseite in die Liste des Script hinzugefügt haben, füllen Sie den Namen `orders-ui`, Version `1.0.0` aus und erklären Sie beide Verwendungszwecke in der Fußnote. Nach dem Klicken auf das Plug-in wird die heruntergeladenen Dateien `orders-ui_1.0.0.json` genannt.
+
+![Exportieren Sie das Plugin "Orders-ui", füllen Sie Version 1.0.0 aus und verwenden Sie Anweisungen](/images/v2/site-config-export-en.png)
+
+Exportieren Sie alle Skripte und Steuerungsregeln der aktuellen Website, um sie zu überprüfen. Inhalte, die noch nicht in die Liste im Bearbeitungsfeld hinzugefügt werden, werden nicht mit den Plugins exportiert. Die Änderungen an der aktuellen Website werden bei Export beibehalten.
+
+Die Exportdateien umfassen nicht alle Einstellungen der Website, wie Proxy-Server, Zeitzonen, Browser-Simulationen. Überprüfen Sie die Schriften und sensiblen Wörter vor der Verteilung, um zu bestätigen, dass keine Daten, die nicht geteilt werden sollten, vorhanden sind. Installations- und Managementmethoden siehe [Schrift und Plugin](13-site-customization.qmd).
+
+## Überprüfung und Debugging
+
+| Symptome | Überprüfungsmethode |
+| --- | --- |
+| Nicht gültig bei der Speicherung von Standortinformationen | Überprüfen Sie die Anzahl der Eigenschaften, die Länge und den Namen der Reservierung. Der vollständige CSS-Selektor ist nicht erforderlich, um den Attributnamen auszufüllen. |
+| Speichern Sie Kontrollen oder Script nicht in Kraft | Geben Sie die Konfigurationsseite wieder ein und bestätigen Sie, dass die Regeln in die Liste hinzugefügt wurden. Überprüfen Sie die tatsächliche URL, Schriftart und Auswahl, dann öffnen Sie die Website wieder. |
+| Nur wenige Benutzer auf derselben Website haben Probleme | Vergleichen Sie die Konto-Klassifizierung, Konto- oder Arbeitsplatzkonfiguration. Adblocking überprüft auch, ob Benutzer den Standardwert der Website abgedeckt haben. |
+| Nicht in der Lage zu springen, nachdem Sie sich angemeldet haben | Überprüfen Sie den Proxy-Server, umgehend Listen, Anzeigenblockierung Ausnahmen, Blocking URLs, Websites von Drittanbietern und Einrichtung neuer Fenster. |
+| Schnittstelle- oder Ereignisfluss mit Anomalien | Überprüfen Sie, ob mehrere Regeln zur gleichen Adresse passen. Normalen Schnittstellen sollte die gesamte Reaktionsschnur zurückgegeben werden, und SSE muss das Event-Stream-Format behalten. |

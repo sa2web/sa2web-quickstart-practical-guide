@@ -1,0 +1,375 @@
+# Antworten mit der Wissensdatenbank entwerfen und freigeben lassen
+
+Für eine Rückerstattungsanfrage finden Sie zuerst den Quelltext und stellen Sie Ihre Antwort für eine Überprüfung an einen Aufsichtsberater vor. Speichern Sie während des Tests nur einen Entwurf. Überlassen Sie die letzte Sendaktion einem Mitarbeiter.
+
+Wissensbasis für abrufbare Geschäftsinformationen. Nach dem Hochladen analysiert das System die Dateien, zerlegt den Inhalt und erstellt einen Index. **Die auf der Liste aufgeführten Dokumente sind möglicherweise noch in der Verarbeitung.**. Bitte überprüfen Sie den Verarbeitungsstatus und überprüfen Sie das Original mit einer Kopie.
+
+## Eine validierte Antwort wird überprüft
+
+Die Untersuchung folgte der Praxisseite A100 des Buches und wurde durch die Kommentare des Kunden gelesen. Es wurde die Rücksendzeit, die erforderlichen Materialien und die Versandkosten gefragt. In der folgenden Prüfdokumentation sind nur die ersten beiden aufgeführt. **Kostenlose Versandkosten** gehörte zu den Kontrollergebnissen.
+
+Eine individuelle Praxis besteht darin, eine persönliche Bibliothek zu erstellen, manuell `returns.md` hinzuzufügen, usw. Nachdem der Index abgeschlossen ist, kann das Team die Build-Bibliothek überspringen, wenn es die Berechtigungsbibliothek hat.
+
+Bevor Sie beginnen, bestätigen Sie bitte, dass die AI Dienste in [AI Gateway- und Benutzerberechtigungen](https://www.sa2web.com/docs/en/ai/setup#permissions) aktiviert und autorisiert wurden. Das Hochladen von Dateien erfordert auch den verfügbaren Dateiparsierungsdienst. Der Index erfordert Vektormodelle und die entsprechende Anwendungsberechtigung für die Speicherung, Abrufung und Abfrage von Indexen. Der Administrator kann unter [Grundlegende Konfiguration der Wissensbasis der Plattform](https://www.sa2web.com/docs/en/ai/platform#configure-knowledge-base) telefonieren.
+
+## Wählen Sie persönliche oder gemeinsame Bibliotheken aus
+
+| Verwendungszwecke | Wer hat es erschaffen | Wer kann |
+| --- | --- | --- |
+| Personliche Notizen, Materialien im Zuge der Zusammenstellung | Benutzer erstellen persönliche Bibliotheken im Ordner Meine Kenntnisse | Schöpfer mit persönlichen Kenntnisrechte. Andere Benutzer in derselben Gruppe werden nicht automatisch zugreifen |
+| Teamsystem, Produkthandbuch, einheitliche Reaktion | Administratoren erstellen geteilte Bibliotheken in der Wissensbasismanagement-Suite | Lesen und Schreibenberechtigungen für jede Bibliothek nach Benutzergruppe |
+
+### Erstellen Sie eine persönliche Bibliothek
+
+1. Nachdem sich der Benutzer angemeldet hat, klicken Sie auf das Bild der Überschrift auf der Homepage → **Wissensbasis**.
+2. Klicken Sie auf die Schaltfläche, um eine persönliche Wissensbasis zu erstellen, die Box nach dem Verkauf zu benennen und die Regeln für die A100 zurückzugeben. Erstellen Sie das Add-on, indem Sie in der unteren rechten Ecke klicken.
+3. Wenn nur Teaminformationen sichtbar sind, überprüfen Sie bitte, ob die Gruppe geöffnet ist und die Datenbank mit personenbezogenen Daten eröffnet werden kann. Nach dem Widerruf der Genehmigung werden die persönlichen Bibliotheken aufbewahrt und nach der Erneuerung der Genehmigung weiterhin genutzt.
+
+In dem englischen Snippet **Erhebt eine Demo** zeigt die entsprechende Nachverkaufsdemonstration die Schale. Nach der Erstellung kehren Sie zur Liste zurück und bestätigen Sie den Bereich als `PRIVATE`. Notieren Sie die Bibliothek ID unter dem Namen und verwenden Sie sie, um zwischen derselben Bibliothek zu unterscheiden.
+
+![Erstellen Sie eine persönliche Wissensbasis, füllen Sie den Namen und die Nutzung der Bibliothek nach dem Verkauf aus](/images/v2/knowledge-personal-en.png)
+
+## Importe von Daten
+
+Öffnen Sie die Zielbibliothek **Unterlagen**. Die Homepage des Benutzers bietet Upload- und Add-Buttonen oben auf der Dokumentliste, und die Admin-Schnittstelle kann in Wurzeln oder angegebenen Verzeichnissen betrieben werden. Die Maus ist auf dem Symbol angehoben, um den Knopfnamen anzuzeigen.
+
+### Fügen Sie eine Rückmeldung manuell hinzu
+
+1. Klicken Sie auf die Zeile, in der sich die Box nach dem Verkauf, **Unterlagen** befindet, und überprüfen Sie den Namen der Bibliothek des geöffneten Bereichs. Das Auswahlfeld in der oberen Zeile der Reihenfolge der Suche steuert nur die Suche und die Abfrage, und der Ladenort wird durch die derzeit geöffnete Bibliothek bestimmt.
+2. Klicken Sie auf **Fügen Sie Dateien hinzu** (Datei hinzufügen), geben Sie `returns.md` ein und klicken Sie auf die rechte Spalte. Zurzeit wird nur ein leerer Entwurf erstellt.
+
+   ![Fügen Sie die Datei in das Dialogfeld hinzu und füllen Sie returns.md aus](/images/v2/knowledge-file-en.png)
+
+3. Klicken Sie auf die Zeile, in der sich die neue Datei **Inhalt anzeigen** befindet, und fügen Sie die folgenden zwei Zeilen Beispieltext in den Originaltext ein.
+
+   ```text
+   Der Rücksendungsantrag für die A100-Demonstrationswaren muss innerhalb von 7 Tagen nach Eingang des Visums eingereicht werden.
+   Bitte geben Sie bei der Bewerbung die Bestellnummer und das Foto der Ware an.
+   ```
+
+4. Klicken Sie auf **Halten Sie den richtigen und synchronisierten Index**. Klicken Sie nach der Rückkehr zur Liste auf die Aktualisierungs-Taste in der oberen rechten Ecke, damit sich der Verarbeitungssatz der Datei auf `COMPLETED` ändert. Die folgende Tabelle zeigt den Status der 1. Ausgabe nach Abschluss des Index.
+
+![Liste der Dokumente in der Bibliothek nach dem Verkauf, returns.md 1. Ausgabe wurde indexiert, Rechte Test-Recovery](/images/v2/knowledge-docs-en.png)
+
+### Überprüfen Sie den Verarbeitungsstatus
+
+1. Klicken Sie auf die Schaltfläche Status des Prozesses Aktualisieren. Der Entwurf muss in der ursprünglichen Form sein, `PENDING` zeigt an, dass die Zeile noch an der Stelle ist, `COMPLETED` zeigt an, dass das Indizieren abgeschlossen ist.
+2. In der Filterprüfung für das ausgefüllte Dokument geben Sie im Filter ein für das Dokument spezifisches Wort ein, wie z. B. die Produktnummer `A100`. Hier sind nur gemischte Abrufe in diesem Dokument verfügbar.
+3. Die Kontrolle des Hit-Snippets bestätigt den richtigen Inhalt. Die Scanning-Komponente oder das komplexe Formular sollten auch nach Abschluss der Verarbeitung aus Schlüsselnummern und Absätzen extrahiert werden.
+4. Wenn die Behandlung fehlschlägt, siehe die Gründe für die fehlgeschlagenen Unterlagen. Nachdem das Problem des Parsierungsdienstes, Modells oder der Datei behoben wurde, klicken Sie auf das Tab Parsieren erneut.
+
+Der Abfragtest in der Dokumentzeile befragt nur das aktuelle Dokument mit einer gemischten Abfrage und fordert eine Umordnung. Die folgenden Muster und Umschaltungen betreffen nur Queries zwischen den Büchern. Wenn ein einzelnes Dokument bei der Prüfung Fehler aufzeigt, können Sie diese Bibliothek unten auswählen, die Umordnung schließen und die Volltextfrage `A100` verwenden, um die korrekten, vektorbereinigten und umgeordneten Serviceprobleme zu unterscheiden.
+
+## Suche und Antworten
+
+Öffnen Sie die Wissensbasis auf der Homepage des Benutzers und wählen Sie **1 bis 20 Bibliotheken** aus der Liste "Rescue range". Wenn Sie sich zum ersten Mal anmelden, wird das System standardmäßig auf die ersten 20 zugänglichen Bibliotheken eingestellt. Bitte löschen Sie die alte Version des Archivs nur bei der Ansicht des aktuellen Systems. Um die Bibliothek nach der 20. Zeile zu befragen, löschen Sie zuerst die unnötige Option und wählen Sie dann die Zielbibliothek aus.
+
+### Zuerst begrenzen Sie die Reichweite, dann überprüfen Sie das Original
+
+In diesem Beispiel wird nur **Erhebt eine Demo** ausgewählt und **Handbuch zur Unterstützung** gelöscht. Im folgenden Diagramm steht `PRIVATE` für die persönliche Bibliothek und `GROUP` für die gemeinsame Bibliothek. Bitte überprüfen Sie auch den Namen, die Bibliothek ID und den ausgewählten Status.
+
+![Erhebungsmöglichkeit für persönliche Nachverkaufserzeigebüchereien, nicht geteilte Kundendiensthandbücher](/images/v2/knowledge-scope-en.png)
+
+| Modelle | Fragen zur Anwendung | Beispiel |
+| --- | --- | --- |
+| Volltextwiederherstellung | Die genauen Wörter, Typ, Nummer in der bekannten Quelle | `A100` |
+| Vektor-Aufnahme | Denken Sie an die Bedeutung, aber nicht an die ursprüngliche Wortlaut. | Wie lange kann ich die Ladung zurückgeben? |
+| Gemischte Abholung | Sowohl mit Worten als auch mit natürlichen Sprachproblemen | A100 Welche Materialien sind zurückzugeben? |
+
+Geben Sie `A100` in **Schlüsselwort oder Problem** ein und klicken Sie auf die Vergrößerungsglasse **Suchen**. Wenn erstmals überprüft wird, annullieren Sie Option **Verwenden Sie Ranger**, wenn kein Weiterleitungsdienst konfiguriert ist. Nach dem Erreichen der Ergebnisse wurde die `returns.md` gestartet, um zu überprüfen, ob das Original sowohl "7 Tage", "Bestellnummer" als auch "Foto der Ware" enthielt.
+
+![Mischverwertung A100 live returns.md, mit Kennzeichnung der Quelle und Rückgabevorschriften](/images/v2/knowledge-search-en.png)
+
+Die folgenden Punkte werden verwendet, um die Treffer zu bewerten. Bei der Prüfung der Geschäftsregeln sollten die Original- und zugehörigen Dokumente konsultiert werden. Wenn Sie nach der alten Regel suchen, überprüfen Sie den oben angezeigten Bibliotheksnamen dieses Ergebnisses und überprüfen Sie dann den Weg und die Version der Datei mit demselben Namen. Bitte klicken Sie nach Änderung des Bereichs erneut auf Suchen.
+
+### Abfragen und Überprüfungen von Referenzen
+
+Welche Materialien sind erforderlich, um den Antrag auf A100 gegen den Inhalt der Eingabebox zurückzuerweisen? Klicken Sie auf die Dialogblase **Fragen aus der Wissensbibliothek**. Die Antwort wird erstellt und der entsprechende Ausschnitt der Referenznummer geöffnet. Englische Version der gleichen Beispieldaten, die im folgenden Diagramm verwendet werden.
+
+![Wissensbasis F&A-Fragen erfasst Bestellnummern und Warenfotos mit Bezug auf 1 Öffnung mit returns.md Quelle](/images/v2/knowledge-ask-en.png)
+
+| Probleme bei der Prüfung | Schlussfolgerungen, die vom Originaltext unterstützt werden | Details zu überprüfen |
+| --- | --- | --- |
+| Wie lange kann ich eine Rückerstattung beantragen? | Innerhalb von 7 Tagen nach Erhalt des Visums | Ausgangspunkt ist der Abzug des Visums ohne einziges Datum oder Arbeitstag |
+| Welche Materialien sind bei der Anwendung erforderlich? | Bestellnummer und Foto der Ware | Zwei sollten gleichzeitig erscheinen. |
+| Wer zahlt für den Rückschiff? | Diese Informationen werden nicht bereitgestellt | sind als gültig gekennzeichnet und können nicht kostenlos versprochen werden |
+
+Wenn die resultierende Datei nicht in den verweisten Wissensschnippet abgerufen wird, kehren Sie zum einzelnen Dokumenttest zurück, um zu bestätigen, dass die Zielversion abgerufen werden kann. Wenn Sie die Übertragungsunterbrechung beantworten möchten, fragen Sie bitte erneut und überprüfen Sie die vollständige Antwort und den Hinweis.
+
+### Entwürfe von Antworten auf der Webseite
+
+Sie ermöglicht es auch AI Agenten, Informationen auf einer Webseite zu verwenden. Bitte geben Sie im Auftrag den Datenbanknamen oder ID an, insbesondere wenn mehrere Datenbanken mit demselben Namen vorhanden sind.
+
+```text
+Lesen Sie die aktuellen Fragen zu den Auftragseinstellungen und stellen Sie nur einen Entwurf einer Antwort vor, der auf der Wissensbasis nach dem Verkauf basiert.
+Listen Sie belegte Angaben und manuell zu prüfende Punkte getrennt auf. Senden Sie nichts ab.
+```
+
+Es kann auch direkt verwendet werden, wenn eine Antwort auf der Grundlage eines Textes auf einer Webseite erstellt wird. [Ausgewählte Text erzeugt Antworten](https://www.sa2web.com/docs/en/ai/browser#assist). Beachten Sie den Umfang der Suche, die die Funktion zu trennen eingestellt ist.
+
+## Überprüfen Sie die Antwort mit der Bestellseite
+
+Gehen Sie zu A100 neben "Antwort Entwurf" zurück und bestätigen Sie, dass der Agent AI nur Vorschläge generiert hat und keinen Inhalt gesendet hat.
+
+| Fragen der Kunden | Der Inhalt des Entwurfs ist erlaubt |
+|---|---|
+| Wann anzuwenden | Reserviert für 7 Tage nach Erhalt des Visums |
+| Was ist notwendig | Bestellnummer und Produktfoto, eine fehlt, bitte umarbeiten |
+| Wer zahlt die Versandgebühr? | Der Bericht gibt nicht an, dass eine weitere Überprüfung erforderlich ist. |
+
+Um dies zu tun, bereiten Sie bitte einen Kollegen oder eine Testgruppe vor, die bereits [Sprechen Sie im Bahnhof.](18-chat.qmd) geöffnet hat. Wenn Sie kein zweites Konto haben, können Sie überspringen zu Update und Reinigen.
+
+## Die richtige Ausführungsmethode zu wählen
+
+| Ziel | Einzug | Verwendungsfälle |
+| --- | --- | --- |
+| Sofortige Verarbeitung aktueller Webseiten | [AI ist ein AI Agent.](20-agent.qmd) | Lesen Sie einen Artikel, entwerfen Sie eine Antwort, füllen Sie ein Formular aus |
+| Öffnen Sie die angegebene Seite wieder, um nach Ablauf der Zeit zu laufen | AI Agentenpanel → Zeitplanung | Veröffentlichen Sie regelmäßig Ankündigungen und informieren Sie sich |
+| Schrittweise Arbeit nach Ziel, Prüfung der Ergebnisse und Entscheidung über die Folgestufen | Benutzer-Homepage → [WebAgents](22-webagents.qmd) | Einmalige oder zyklische Arbeit nach Bedarf |
+| Ein Teil der festgelegten Schritte erfordert eine Modellbeurteilung | Arbeitsfluss → AI Agentenmissionen | Entnehmen Sie das Feld, zusammenfassen Sie es und übergeben Sie es zum nächsten Schritt |
+| Synchronisierung mehrerer gespeicherter Workflows | Admin-Schnittstelle → automatisiertes Management | Der Entwurf wird von einer Seite abgeholt und auf einer anderen ausgefüllt. |
+
+### Überprüfen Sie die Berechtigungen vor dem Start
+
+1. Der Administrator aktiviert den Service AI unter [AI Gateway und Benutzerberechtigung](https://www.sa2web.com/docs/en/ai/setup#permissions), öffnet **AI ist ein AI Agent.** für die Exekutivgruppe und autorisiert den Zugriff auf die Website oder den Arbeitsplatz.
+2. Bei der Übermittlung einer Nachricht, bei der Anforderung von Hilfe oder bei der Erhalt einer Benachrichtigung zum Zeitpunkt der Ernennung ist eine Bestätigung des Standorts und der Fähigkeit des Empfängers, bei der Zielversammlung zu sprechen, erforderlich [In-App-Chat](18-chat.qmd).
+3. Alternativ überprüfen Sie beim Aufstellen von Aufgaben in den Workflow die Aufzeichnung von Workflow und die automatisierten Betriebsberechtigungen. Wenn eine Aufgabe eine Wissensbasis verwendet, muss der Ausführer auch die Leserlaubnis der Zielbibliothek haben.
+
+## Senden Sie Nachrichten, bitten Sie die Leute, überzunehmen oder zu überprüfen
+
+Bitte geben Sie in der Aufgabe **Benutzer oder Gruppen** den einzigen Benutzernamen oder den Namen der Gruppe an. Der Spitznamen und der Anzeigenname können sich von dem einzigartigen Namen unterscheiden. Die folgenden Beispiele verwenden fiktive Objekte, und vor der tatsächlichen Operation ersetzen Sie sie bitte durch Testkonten oder Gruppen, die die Berechtigung zur Empfangsverarbeitung haben.
+
+| Anforderung | Werkzeug | Was der Empfänger sieht | Nachfolgungsmaßnahmen |
+| --- | --- | --- | --- |
+| Die Ergebnisse der Mitteilung | `send_chat_message` | Gemeinsame Botschaften | Nicht auf eine Prüfung warten |
+| Eine Seite manuell zu bearbeiten | `request_handoff` | Unterstützungskarte und Fernunterstützung für den Eintritt | Warten Sie, bis der Prozess abgeschlossen ist |
+| Die Kommission hat die Kommission mit der | `request_approval` | Prüfungskarte, laufende Rechtsakte und Prüfleitungen | Weiter durch die Post und aufhören abzulehnen |
+
+### Wählen Sie den Empfänger aus dem Panel aus
+
+Geben Sie im Aufgaben-Eingabefeld `[[` ein, wählen Sie **Versendung einer Benachrichtigung**, **Antrag auf Überprüfung** oder **Unterstützungsanfrage** aus und suchen Sie nach Benutzern oder Gruppenchats. Es ist auch möglich, zuerst nach Objekten zu suchen und dann Operationen auszuwählen. Wählen Sie die Objekttags im Eingabefeld aus und überprüfen Sie sie, und schreiben Sie dann auf, was die andere Partei zu verarbeiten braucht und was der Agent AI als nächstes tun kann.
+
+![AI Agent sendet Benachrichtigungen, Anfragen zur Überprüfung und Anfragen nach Hilfemenüs im Eingabefeld](/images/v2/agent-chat-en.png)
+
+### Nur normale Nachrichten senden
+
+```text
+Die ersten drei Überschriften der aktuellen Seite werden in einer gemeinsamen Chat-Botschaft mit der notifizierten Nachricht unten zusammengefasst.
+Der einzige Benutzer namens Demo-Reader. Beginnen Sie keine Unterstützung oder Audits.
+```
+
+### Bitte melden Sie sich an.
+
+```text
+Öffnen Sie die Berichtsseite. Wenn Sie sich mit einem Browser anmelden müssen, bitten Sie den einzigen Benutzer, der den Demo-Operator nennt, um manuelle Hilfe.
+Nach Abschluss der Bearbeitung ist die Bestellbestätigung auf der Berichtsseite eingegeben worden und die Gesamtbestellnummer für heute gelesen.
+```
+
+Der Empfänger öffnet die Chatkarte **Anforderung einer künstlichen Hilfe** und verarbeitet sie in der folgenden Reihenfolge:
+
+1. Klicken Sie auf **Öffnen Sie das Browser-System** um auf die geteilte Seite zuzugreifen, um die Website und das Laufkonto zu bestätigen. Machen Sie einfach den Scan oder loggen Sie sich auf der Business-Seite an und geben Sie keine Passwörter oder Verifizierungscodes in Aufgaben oder Chats ein.
+2. Bestätigen Sie, dass der Bericht hochgeladen und die Kontrolle übertragen wurde. Der aktuelle Stand des Berichts wird derzeit in den Prozessanweisungen angezeigt.
+3. Klicken Sie auf **Handhabt, weiter** (bearbeitet, fortlaufend). Nachdem der Agent AI wiederhergestellt wurde, sollte zuerst die Seite überprüft und die Gesamtbestellnummer gelesen werden. Diese Bestätigung bedeutet lediglich, dass die Seite verarbeitet wurde und nicht durch eine Inhaltsprüfung ersetzt werden kann.
+
+![Zugriff auf die geteilte Seite in der Assist-Karte AI, Prozessanweisungen und Weitergabe-Taste](/images/v2/tasks-handoff-en.png)
+
+### Erst überprüfen und dann ausfüllen
+
+In der ersten Prüfung wird als erstes das tatsächliche Prüfobjekt aus dem Gremium ausgewählt, und der Empfänger wird erneut zur Überprüfung eingereicht. Die erste Runde ist die erste, in der der Kollege aufgefordert wird, den Antrag abzulehnen und bestätigt wird, dass die Entwurfskasse leer bleibt.
+
+```text
+Lesen Sie das aktuelle Arbeitsblatt und erstellen Sie eine Antwort auf der Grundlage der Wissensbasis nach dem Verkauf.
+Ich habe den Probanden gebeten, den Testinhalt zu überprüfen.
+Die zu übermittelende Antwort, die ursprüngliche Frage und das zu übermittelende Referenzmaterial sind in der Prüfungsberichtung aufzunehmen.
+Bei Ablehnung beenden Sie den Vorgang. Bei Zustimmung übernehmen Sie den freigegebenen Text unverändert ins Antwortfeld. Klicken Sie nicht auf Senden.
+```
+
+Die folgenden A100 Rücksendungsregeln werden in [Nachverkaufserzeignis](https://www.sa2web.com/docs/en/ai/knowledge#first-document) : Der Prüfer überprüft die Warennummer, den Zeitraum von 7 Tagen nach Eingang des Visums, die Bestellnummer und das Foto der Waren. Die Angaben geben nicht an, wer für die Transportkosten verantwortlich ist, und der Entwurf sollte sich nicht verpflichtet haben.
+
+![Die Inhaltsüberprüfungskarte zeigt, dass die A100 die ursprüngliche Antwort und den Status zurückgibt, indem Sie auf den Knopf "Weigern, aktualisieren" klicken](/images/v2/tasks-approval-en.png)
+
+| Die Tätigkeit des Wirtschaftsprüfers | Wie man die Mission fortsetzen kann |
+| --- | --- |
+| Genehmigung | Das Original darf in der Karte verwendet werden. In diesem Fall füllen Sie nur das Antwortfeld aus und die Versendung erfolgt immer noch durch künstliche Entscheidung. |
+| Ablehnen | Mission abgeschlossen. Erläutern Sie, welche Beweise in den Überprüfungsnotizen fehlen, ablehnen Sie den Entwurf und beantragen Sie eine Überarbeitung |
+| Erfrischungsstatus | Überprüfen Sie, ob der Antrag noch verarbeitet wird. Die Entscheidung des ersten autorisierten Mitglieders des Gruppenchats ist wirksam und andere Mitglieder müssen nicht erneut bearbeitet werden. |
+
+Nur auf Karten, die noch in der Verarbeitung sind und eine Antwortberechtigung auf das Leistungskonto haben, wird die Verarbeitungsknopf angezeigt. Wenn Sie die Karte sehen können, aber keine Taste haben, aktualisieren Sie zuerst den Status und überprüfen Sie, ob Sie der autorisierte Empfänger sind.
+
+Die ursprünglichen Fragen und Hinweise in der Überprüfungskarte sollten nicht mit dem zu füllenden Inhalt vermischt werden. Wenn erforderlich, wird die Überarbeitung des neuen Entwurfs nach Genehmigung der Prüfung erneut gestartet. Überprüfen Sie den Status der Karte und führen Sie Aufzeichnungen durch, wenn Zeitverletzungen, Stornierungen oder Inkonsistenzen überprüft werden. Fernbedienbare Zugriffslinks können aktuelle Geschäftsseiten anzeigen, aber nur für diejenigen mit Zugriffsrechten.
+
+Wenn die Anforderung keinen Empfänger findet oder das Versenden verbietet, überprüfen Sie den Typ des Empfängers, den einzigartigen Namen, den Status des Chat-Offens, die Gruppenmitgliedschaft und die Redeberechtigungen. Überprüfen Sie die weiße Liste der Kollaborationskommunikation, wenn Sie ein spezielles Agentkonto verwenden.
+
+## Aktualisiert und gereinigt
+
+- **Corrected text**. Öffnen Sie den Ordner, um den Inhalt zu sehen, speichern Sie ihn nach der Bearbeitung. Das System aktualisiert die ursprünglichen Dokumente, die zur Abrufung und Wiederindexung verwendet wurden, und hält die ursprünglichen Dateien hochgeladen. Der ursprüngliche Inhalt der heruntergeladenen Inhalte kann sich nach Ansicht der überarbeiteten Version vom ursprünglichen Text unterscheiden.
+- **Parallel geändert**. Wenn Sie aufgefordert werden, die Version zu ändern, wenn sie gespeichert ist, behalten Sie die manuellen Änderungen zuerst und öffnen Sie dann die neueste Versionsfusion, um die Inhalte von Kollegen nicht zu decken.
+- **Umbenannt**. Verwenden Sie den Dateinamen-Ordner, um die Datei zu bearbeiten und den Erweiterungsnamen zu behalten, während Sie auf den Referenztitel und das Index-Update warten.
+- **Delete**. Die Admin-Schnittstelle kann durch Verpackung von Verzeichnissen heruntergeladen oder gelöscht werden. Bitte überprüfen Sie den vollständigen Weg und den Unterkatalog, bevor Sie das Verzeichnis löschen. Bevor Sie die gesamte Bibliothek löschen, müssen Sie die Dokumentenreinigung abschließen. Die Informationen sollten heruntergeladen werden, wenn Sie Dateien behalten müssen.
+
+### Wie kann man die Einführung der neuen Vorschriften nach den Änderungen bestätigen
+
+In der Präsentationsbibliothek, "umgewandelt" in "umgewandert" innerhalb von 10 Tagen nach Eingang, speichern Sie den richtigen und synchronisierten Index. Nach Aktualisierung der verifizierten Versionnummer und des Verarbeitungsstatus. So zeigt die neue Version beispielsweise `COMPLETED` an, wobei zunächst `A100` in der Dokumentzeile gesucht wird, dann einfach die Demobibliothek ausgewählt und dann wieder gefragt wird: "Wie lange kann ich nach Erhalt des Visums eine Rückerstattung beantragen?" Sowohl die Antworten als auch die Referenzen sollten auf die neue Frist hinweisen. Nach der Übung kann die Probe für 7 Tage wiederhergestellt werden.
+
+## Häufig gestellte Fragen
+
+| Symptome | Überprüfung und Verarbeitung |
+| --- | --- |
+| Ich sehe die gemeinsame Bibliothek, aber ich finde nicht den Eingang, um eine persönliche Bibliothek zu erstellen. | Zugriff auf eine persönliche Wissensbasis für Benutzergruppen. Geteilte Bibliotheken `WRITE` sind nur für lizenzierte Bibliotheken verfügbar |
+| Datei-Upload vollendet, aber die Anzahl der Dateien ist nicht korrekt | Überprüfen Sie die Aufzeichnungen von Sprüngen und Fehlern in den Upload-Ergebnissen. Erst überprüfen Sie den Namen der Erweiterung, dann überprüfen Sie die Dateigröße und den relativen Weg |
+| Test-Wiederherstellungs-Button nicht verfügbar | Nach der Bestätigung, dass der Entwurf in seiner ursprünglichen Form erhalten und auf `COMPLETED` aktualisiert wurde, geben Sie nicht leere Schlüsselwörter in die Dokumentzeile ein. |
+| Volltextwiederherstellung mit Ergebnissen, gemischte Wiederherstellung versagt | Schalten Sie die Umleitung nach dem erneuten Test aus. Wenn es immer noch nicht funktioniert, überprüfen Sie bitte bei dem Administrator die Berechtigung des Vektormodells, die Indexierungsaufgaben und die Vektordienste |
+| Ich suche nach dem Original, aber ich beantworte keine Fragen. | Bitte bitten Sie die Administratoren, das Genehmigungs- und Abfragenmodell `ASK` der Anwendung zu überprüfen, das Fehlerregister auf der AI-basierten Plattform zum Zeitpunkt der Anfrage überprüft |
+| Der Text ist nach der Überarbeitung noch in der alten Datei | Öffnen Sie den Filter, um den Inhalt zu überprüfen und den aktuellen Text zu überprüfen. Bei der Speicherung eines überarbeiteten Textes speichern Sie den überarbeiteten Text als Alternative |
+
+::: {.callout-tip}
+**Wie Bibliotheken, Sammlungen, Wissensbanken ausgewählt werden**
+
+[Die Bibliothek](https://www.sa2web.com/docs/en/user/library) Die Dokumentation wird zur Lagerung und Verwendung verwendet. [Die Sammlung](https://www.sa2web.com/docs/en/user/favorites) Es ist einfach, auf die Webseite zurückzukehren oder den Text anzuzeigen. Um Informationen zur Teilnahme an der Suche und Beantwortung von Fragen zu erhalten, geben Sie den Inhalt in die Wissensbasis ein und bestätigen, dass der Index ausgefüllt ist. [Nachhaltige Lagerung](https://www.sa2web.com/docs/en/ai/extensions#storage) Es wird verwendet, um den Status der Aufgabe zu erhalten.
+:::
+
+## Team-Erweiterung: Mit gemeinsamen Bibliotheken und bestehenden Dokumenten
+
+### Erstellen und lizenzieren Sie gemeinsame Bibliotheken
+
+1. Der Administrator hat auf **AI Management → Wissensbasismanagement** zugegriffen und auf die Registerkarte "Erstellen einer Datenbank zum Teilen von Wissen" geklickt. Es wird empfohlen, Namen zu verwenden, die leicht zu unterscheiden sind, z. B. "Post-Sales Policy Kites" und "Post-Sale Training Kites".
+2. Geben Sie auf **Benutzergruppenverwaltung → Liste der Benutzergruppen → Authentifizierung** zugreifen und finden Sie diese Bibliothek im Berechtigungsfeld der Datenbank "Geteilte Kenntnisse".
+3. Die Daten werden in der Datensicherungsgruppe `WRITE` und in der Datenberatungsgruppe `READ` gespeichert und gespeichert. Loggen Sie sich mit zwei Testrechnungen ein, die bestätigen, dass die Prüfgruppe Fragen stellen kann; die Wartungsgruppe kann die Informationen hochladen und ändern.
+
+Siehe nachstehend als Beispiel **Handbuch zur Unterstützung** (Kundendiensthandbuch). Die Beschreibung kann in dem geeigneten Team, Datenspeicher und Instandhaltungsbeauftragten geschrieben werden, wodurch es den Benutzern einfacher ist, zwischen aktuellen Handbüchern und historischen Archiven zu unterscheiden.
+
+![Verwalten Sie die Schnittstelle zur Erstellung einer Datenbank zum Wissensharing](/images/v2/knowledge-shared-en.png)
+
+| Genehmigung | Ausführbare Operationen |
+| --- | --- |
+| `NONE` | Die Gruppe gewährt keinen Zugang |
+| `READ` | Anzeige, Download, Suche und Antwort |
+| `WRITE` | Die Leserberechtigungen sind enthalten und können hinzugefügt, geändert, neu analysiert und gelöscht werden |
+
+Der Benutzer ist in mehreren Gruppen und hat maximale Rechte auf die gleiche Datenbank. Um eine Gruppe auf `NONE` zu ändern, muss die Zulassung der anderen Gruppen überprüft werden. Die Schreibberechtigungen für geteilte Bibliotheken enthalten keine Berechtigungen zur Änderung der Benutzergruppe. Liste der Wissensbasis für die Verwaltung von Schnittstellen, die nur gemeinsame Bibliotheken verwalten.
+
+In dem folgenden Diagramm kann die Supportgruppe das Kundendiensthandbuch `READ` anzeigen und den Entwurf der Bibliothek `WRITE` pflegen). Die Finanzbibliothek ist auf `NONE` eingestellt. **Erlaubt persönliches Wissen** Die einzigen Steuerungen für persönliche Bibliotheksfunktionen sind die von der folgenden Bibliothek lizenzierten gemeinsamen Bibliotheken.
+
+![Unterstützungsgruppe geteilte Wissensbasis lizenziert, Kundendiensthandbuch gelesen, Entwurf Bibliothek WRITE, Finanzbibliothek NONE](/images/v2/setup-group-en.png)
+
+**Verwenden Sie ein regelmäßiges Konto bei der Überprüfung der Berechtigungen.** Öffnen Sie das Kundendiensthandbuch mit einem Konto, das nur der Überprüfungsgruppe gehört, bestätigen Sie, dass Sie die offiziellen Dokumente anzeigen und suchen können, aber keine hochgeladenen Eingabe. Der Benutzer kann mit dem Wartungsgruppe-Konto auf die gleiche Bibliothek zugreifen, um zu bestätigen, dass die Dateien hinzugefügt werden können. Sind die Prüfkonten gleichzeitig in zwei Gruppen, so ist es nicht möglich, die nur zu lesen gestellten Berechtigungen separat zu überprüfen.
+
+### Dateien hochladen oder Webseiten hinzufügen
+
+| Aktion | Wie man sie verwendet |
+| --- | --- |
+| Fügen Sie Dateien hinzu | Erstellen Sie `.md` oder `.txt` Dateien. Das neu erstellte Schablone zeigt die Registerkarte Entwürfe an, klickt auf die Registerkarte, um die Registerkarte Inhalt anzuzeigen, schreibt das Original ein und wählt die Registerkarte aus, um das Original zu speichern und die Registerkarte zu synchronisieren |
+| Hochladen von Dateien | Mehrere Möglichkeiten. Die Schnittstelle unterstützt TXT, MD, HTML, PDF, DOCX, XLSX, CSV, PNG, JPG, JPEG und WebP. Die tatsächlichen Parsierungsmöglichkeiten hängen vom Parsierungsdienst ab |
+| Laden Sie den Ordner hoch | Wählen Sie das Verzeichnis aus, das die Informationen enthält. Das System stellt die unterstützten Dateien zur Verarbeitung zurück und behält den relativen Pfad. Die identischen Dateien in verschiedenen Verzeichnissen können nach Pfad unterschieden werden |
+| Speichern Sie die Seite-Auswahl | Wählen Sie in der Remote-Webseite Text aus und klicken Sie in der schwebenden Menükarte auf "Wissensbasis zugreifen", wählen Sie eine Zielbibliothek mit Schreibberechtigungen aus und speichern Sie sie. |
+
+Nach dem Hochladen des Ordners überprüfen Sie die Übersprung- und Ausfalldateien, ändern und ergänzen Sie sie separat auf der Grundlage eines Anfrages. Wenn das Upload versagt, überprüfen Sie die oberste Grenze für einzelne Dateien auf der Seite. Sowohl die Management-Schnittstelle **AI Management → Wissensbasismanagement** als auch der Service AI haben Einschränkungen, wobei das effektive Maximum kleinere Werte aus den verfügbaren Konfigurationen abnimmt.
+
+Zum Beispiel haben hochgeladenen Verzeichnisse `2025/returns.md` und `2026/returns.md` gleichzeitig, und beide Dateien behalten ihre jeweiligen Pfade. Wenn die täglichen Fragen nur mit Bezug auf die bestehenden Regeln beantwortet werden sollen, wird empfohlen, die alte Version in eine separate Archivbibliothek zu platzieren. Das Verzeichnis kann zwischen Dateien unterscheiden und die Reihe von Quellen wird nach der Wissensbasis ausgewählt.
+
+## Erstellen von zeitlich festgelegten Aufgaben
+
+### Mitteilung zur einmaligen Einsatz-Mission-Verifizierung
+
+Zum Beispiel die stündliche Zusammenfassung der Wartungsbekanntmachung. Die folgende Anforderung wird in das Agentenpanel AI eingefügt und manuell ausgeführt. Bestätigen Sie den Titel, die Zeit und den Umfang der aktuellen Seite und setzen Sie die gleiche Aufgabe auf **Einmalig** und senden Sie sich die Benachrichtigung. So können Sie die Überprüfung der Webseitenlässigkeiten, die Steuerung der Zeit des Steueranlagens und die Chat-Benachrichtigungen trennen.
+
+```text
+Lesen Sie die aktuelle Seite und die letzten 3 Ankündigungen im Verzeichnis der Instandhaltungsbekanntmachungen mit Titel, Zeitplan und Auswirkungsbereich.
+Nur die tatsächliche Anzahl der Elemente wird aufgeführt, wenn weniger als 3 Elemente angezeigt werden, und die nicht angezeigte Feldmarkierung wird nicht als Zeichenfolge angezeigt.
+Wenn die Seite verlangt, sich erneut zu melden, erklären Sie, warum sie nicht gelesen wurde und halten Sie auf. Schicken Sie während der Aufgabe keine zusätzlichen Chat-Nachrichten.
+```
+
+1. Entfernte Seite geöffnet **Jede Hinrichtung sollte hier beginnen.**. Führen Sie eine nur zu lesen Aufgabe aus, überprüfen Sie die richtige Reichweite und das Ausgangsformat. Wenn der Auslaufversuch übersprungen wurde, gehen Sie zurück zur Startseite.
+2. Geben Sie Aufgaben in das Dashboard AI Agent ein, wählen Sie den Denkmodus aus und klicken Sie auf das Symbol " TIME Task " im Header.
+3. Der Check ist nur **Aufgabe URL**. Das System erfasst die vollständige Adresse des Hauptfensters des aktuellen Browser-Systems und behält Zugriffsmuster und Webseitenparameter bei. Um die Adresse zu ändern, wechseln Sie bitte zur richtigen Seite.
+4. Geben Sie die Zeit der ersten Hinrichtung an, die später als die aktuelle Zeit und innerhalb eines Jahres sein muss. Wählen Sie "einmalige Zeit" oder "Luppezeit". Füllen Sie den Minutenintervall während der Schleife aus und füllen Sie den Mindestwert aus, wie von der Schnittstelle angewiesen.
+5. Wählen Sie das benachrichtigte Thema, die Person, die den Chat geöffnet hat, andere verfügbare Nutzer oder Gruppen von Chats, zu denen sie beitreten. Die erste Überprüfung schlägt vor, ein Objekt mit einem Nickel- oder Coke-Label auszuwählen.
+6. Klicken Sie auf **Setzen Sie die aktuelle Aufgabe auf eine festgelegte Aufgabe**. Siehe die folgende Ausführungszeit in der Aufgabenliste. Wenn die gleichen Parameter wieder gespeichert werden, wird Ihnen das System mitteilen, dass sie gespeichert wurden.
+
+### Wechsel auf einen Check pro Stunde
+
+Nach Erhalt der ersten Benachrichtigung kann sie in die Ausführungseinstellung der gespeicherten Aufgabe in eine Schleife geändert werden und nach dem Speichern überprüft werden, ob auf die Wiederherstellungs-Taste geklickt werden muss. Sie können auch direkt auf die neu erstellte Schleife-Taske klicken. Erstens bestätigen Sie, dass die Liste keinen einzigen Zweck von Schleifeaufgaben enthält, um wiederholte Benachrichtigungen zu vermeiden.
+
+![Wählen Sie eine 60-minütige Schleife aus dem zeitlich festgelegten Aufgabenblatt aus, um dem Objekt zu mitteilen, dass es sich um einen Demo-Reader handelt](/images/v2/tasks-form-en.png)
+
+| Formularfelder | Wie man dieses Beispiel ausfüllt |
+| --- | --- |
+| Aufgabe URL | Lesen Sie die Adresse des Hauptfensters beim Öffnen des Timing-Panels. Die Adressen im Diagramm dienen nur zur Demonstration und sollten bei Verwendung im Arbeitsbereich und in den Parametern der Zielseite überprüft werden |
+| Erster Lauf | Die lokale Zeitzone des Browsers bei der Erstellung der Aufgabe wählt die zukünftige Zeit aus. Wenn Sie das Formular zum ersten Mal öffnen, füllen Sie es etwa 5 Minuten später aus, bleiben Sie länger und überprüfen Sie es erneut, wenn Sie es speichern |
+| Zeitplan | Wählen Sie **Wiederholung** aus und füllen Sie die ganze Zahl `60` auf **Intervall (minuten)** aus. Wenn nur einmal ausgeführt wird, wählen Sie **Lauf einmal.** aus und füllen Sie den Intervall nicht aus. |
+| Empfänger der Benachrichtigung | Persönliche Konten ausgewählter Bands **(ich)**. Nach der Bestätigung, dass der Benachrichtigungsinhalt geteilt wird, sollten Sie den Gruppen-Chat verwenden |
+
+Nach Ablauf des Zeitraums startet das System das unabhängige Ausführungsfenster im Browser mit der aktuellen Genehmigung des Schöpfers. Die Schöpfer müssen die Originaltag-Seite nicht offen halten. Der Log-in-Status von Websites von Drittanbietern kann noch veraltet sein. Speichern Sie die Systemergebnisse nach Ablauf des Laufs, melden Sie das angegebene Objekt an und schließen Sie das Ausführungsfenster. **Das Gegenstand, das mitgeteilt wird, ist das Ergebnis der Aufgabe** Wenn die Mission schriftlich geschrieben ist, kann sie zwei Nachrichten erhalten.
+
+### Überprüfen Sie die Ausführungsergebnisse im Benutzerpaneel
+
+Öffnen Sie das Timed-Task-Platz, klicken Sie auf **Erfrische meine geplanten Aufgaben** um die Liste zu aktualisieren und öffnen Sie dann die entsprechende Nummer. Wenn das Panel sichtbar ist, wird auch die Liste etwa alle 5 Sekunden aktualisiert.
+
+![Benutzeraktivität 23: Anzeige des Ausführungsverfahrens, Aufbewahrung der Ankündigungsergebnisse, Zeitplanung alle 60 Minuten und Pausenknopfen](/images/v2/tasks-list-en.png)
+
+In dem Diagramm `#23` zum Beispiel wird **Vollendung** eine Ausführung abgeschlossen und die folgende zeigt immer noch die Wiederholung alle 60 Minuten, die auf **Pause** geklickt werden kann. Wenn Sie keine weiteren Kontrollen benötigen, schalten Sie den Plan bitte aus. Um die nicht gelesenen Schritte zu finden, gehen Sie weiter mit **Durchführungsfortschritt**, überprüfen Sie den Status des Seitenprotokolls und die Aufgabenanforderungen.
+
+### Steuerung und Fehlerbehebung
+
+Der Schöpfer führt seine/ihre eigenen zeitlich festgelegten Aufgaben im Dashboard durch. Administratoren geben **AI Management → AI Agenten-Task-Management** ein, um die Aufgabe durch den Schöpfer, den Browser, die Aufgabe URL, den Status und die nächste Ausführungszeit zu überprüfen und den Prozess und die Ergebnisse auszuführen.
+
+![Verwalten Sie die Schnittstelle nach Aufgabennummer, um zu sehen, wer sie erstellt hat, Browser, Ausführungsergebnisse, Objektbenachrichtigungen und nächste Ausführungszeit](/images/v2/tasks-admin-en.png)
+
+Der Schöpfer wird gebeten, bei der Prüfung die Aufgabennummer und die ungefähre Ausführungszeit anzugeben. Wenn der Administrator die entsprechende Zeile gefunden hat, öffnen Sie **Aufgabe** die Check-Save-Anforderung, siehe **Durchführungsfortschritt** und **Ausführungsergebnis** und überprüfen Sie dann die rechte Seite des Objekts und die Programmberechtigung. Wenn die folgenden Ergebnisse eine Ausfallmeldung zeigen, überprüfen Sie bitte die Chat-Briefvergabe.
+
+#### Fest und zufällige Intervalle
+
+Klicken Sie auf die Aufgabenlinie **Bearbeiten Sie den Zeitplan**. Die Mindest- und Höchstintervalle werden einmal pro Stunde ausgefüllt. `60`. Das Ziel ist es, die Nummern `30` und `45` mit einem Intervall von 30 bis 45 Minuten zu füllen. Das System wird die nächste Ausführung in der Reichweite zufällig arrangieren. Der Höchstwert darf nicht kleiner als der Mindestwert sein.
+
+![Bearbeiten Sie den Schaltplan der Aufgabe 23, mit einem Mindestintervall von 30 Minuten und einem Maximalintervall von 45 Minuten, und einem automatischen Denkmuster](/images/v2/tasks-edit-en.png)
+
+Auf der oberen Seite der Admin-Seite ist **Mindestintervalle zwischen Aufgaben von AI Agenten** für die gesamte Lebensdauer einer Looping-Aufgabe gültig, und auch der anschließende Betrieb einer bestehenden Aufgabe ist begrenzt. Die nachstehende `3` zeigt den kürzesten zulässigen Intervall von 3 Minuten.
+
+![Einheitliche Einrichtung der Steuerungsplatz für die Funktion AI Agent Looping Minimumintervall von 3 Minuten](/images/v2/tasks-policy-en.png)
+
+#### Planungen zur Aussetzung oder Beendigung des Betriebs
+
+| Aktion | Wirkungen |
+| --- | --- |
+| Ändern Sie die Ausführungsinstellungen | Es ist möglich, die Art und Weise der Ausführung, die Intervalle und das Denken zu ändern. Die Managementplattform kann die Mindest- und Maximalintervalle festlegen, die beide die gleichen festen Intervalle darstellen und zu unterschiedlichen Zeiten die nächste Ausführung zufällig innerhalb des Intervalls arrangieren. |
+| Aufgeschaltet | Aufgeschaltete Nachfolgeplanung. Die bereits gestartete Aufgabe kann separat gestoppt werden, und die angepassten Einstellungen werden die geschaltete Aufgabe nicht automatisch wiederherstellen |
+| Schließen Sie das Ausführungsfenster | Der Antrag auf Beendigung des Laufs ist in der Regel innerhalb von 15 Sekunden wirksam. Wenn Sie das nächste Mal nicht weitermachen wollen, können Sie die Mission aussetzen. |
+| Löschen | Löschen Sie den Nachfolgeplan und bitten Sie, die Ausführung der Aufgabe einzustellen. Der durchschnittliche Benutzer kann nur die von ihm erstellten Aufgaben löschen |
+
+#### Überprüfung nach Phänomen
+
+| Symptome | Nähere Schritte |
+| --- | --- |
+| Zeit oder Intervalle sind nicht gültig, wenn sie gespeichert werden | Wieder die Zeit der zukünftigen ersten Hinrichtung auswählen. Das Schleifeintervall verwendet eine ganze Anzahl von Minuten, so dass das Panel auf den zulässigen Bereich geladen und dann gespeichert wird |
+| Keine Hinrichtung auf dem Zeitpunkt | Überprüfen Sie nach Ausschlüssen, nächsten Ausführungszeiten, ob der Browser online ist und ob der Schöpfer auf die Website zugreifen kann |
+| Das Ergebnis der Aufgabe zeigt eine Login- oder Leerseite an | Die gleiche Website wird mit dem Konto des Schöpfers wieder geöffnet, manuell angemeldet und verifiziert. Wenn die Startadresse falsch ist, schalte die alte Aufgabe auf und erstelle sie von der richtigen Seite |
+| Siehe Ergebnisse, aber keine Benachrichtigung | Überprüfen Sie die Benachrichtigung von Objekten und Lieferfehlern, die Bestätigung von Chatberechtigungen, Gruppenmitgliedschaft und Sprachberechtigungen. Wiederholen Sie den Schreibvorgang nicht, nur weil die Mitteilung fehlgeschlagen ist |
+| Zwei Mitteilungen gleichzeitig | Überprüfen Sie, ob zwei aktivierte Programme und eine Anforderung, die eine normale Nachricht gleichzeitig zu senden erfordert |
+
+## Anrufen AI Agent in einem Workflow
+
+Wenn Sie einen Workflow erstellen möchten, siehe [Aufzeichnung und Debugging](19-workflow.qmd). Die Eingabe- und Rückgabewerte für jede Aktion sind in [Verweis auf die Aktionsflächen des Workflows](https://www.sa2web.com/docs/en/appendix/workflow-actions#agentTask) und die Übertragung zwischen den Stationen in [Automatisierte Konstruktion](https://www.sa2web.com/docs/en/automation/management#bindings) angegeben:
+
+geeignet, feste Aktionen mit Schritten zu kombinieren, die den Inhalt einer Seite verstehen müssen, wie z. B. das Öffnen eines spezifizierten Arbeitsblattes und die Verarbeitungspunkte dann einem AI-Agent zuzuordnen.
+
+1. Öffnen Sie den Workflow im Browser-System und fügen Sie eine lokale Variable zum Text `summary` hinzu:
+2. Hinzugefügt **AI Agentenaufträge** (`agentTask`) nach den Schritten zur Öffnung des Arbeitsblattes. Füllen Sie das Schwellenfeld aus, um nur das aktuelle Arbeitsblatt zu lesen, fassen Sie die Frage und die Bestätigungsfragen in zwei Sätzen zusammen und ändern Sie das Seitenfeld nicht.
+3. Wählen Sie Modelle und denken Sie Muster für diesen Schritt. Variablen in der Datei oder Dateiliste, wenn sie beigefügt sind, sind erforderlich. Arbeitsflow-Denken-Muster, die getrennt festgelegt werden.
+4. Die Ergebnisse werden auf `summary` und in einem Schritt nach Modellierung und Überprüfung des Inhalts aufgeschrieben. Die Textvariable erhält eine Antwort, wählt die lokale Variable in JSON aus und überprüft `status`, `answer`, wenn der Ausführungsstatus gleichzeitig beurteilt werden muss.
+5. Verweise auf Ergebnisse in den folgenden Schritten. Wenn die Prüfung erforderlich ist, wird das endgültige Formular an die ersuchende Stelle übermittelt und die Seite mit demselben Inhalt ausgefüllt. Speichern Sie den Workflow nach der Überprüfung.
+
+![Die Aufgabenschritte für den AI-Agent in dem Workflow verwenden feste Aufgabenbeschreibungen, Standardmodelle und automatische Denkmuster, um Ergebnisse in eine Zusammenfassung zu schreiben](/images/v2/tasks-workflow-en.png)
+
+### Übergeben Sie die Zusammenfassung zum nächsten Schritt
+
+In der Schritt-Eigenschaft wird **Wertquelle** auf **- Wörtlich** eingestellt und füllt die Aufgabenbeschreibung aus. Speichern Sie **Bestimmungsvariable** auf `summary`. Wenn Sie die Ergebnisse automatisieren möchten, fügen Sie eine Text-Ausgabevariable `ticketSummary` hinzu und klicken Sie auf Link.
+
+| Schritte | Konfiguration | Ein-Schritt-Verifizierung |
+| --- | --- | --- |
+| Wartelemente | Wirkliche Auswahlgerät für die ausgewählte Einbuchstabenregion | Die Seite zeigt das Zielvorbild, das bereits geladen ist |
+| AI Agentenaufträge | Lesen Sie nur die allgemeinen Fragen und schreiben Sie den Text `summary` | Zusammenfassung, die mit der aktuellen Stellenliste übereinstimmt, keine Seite geändert |
+| Ausgangsvariable | Wählen Sie lokale Variablen für die Wertquellen `summary` und die Zielvorgaben `ticketSummary` aus | Nach vollständiger Resetung zeigt die Ausgabe die Zusammenfassung |
+
+Wenn Sie die lokale Variable mit JSON `agentResult` ändern, überprüfen Sie `status` und verwenden Sie dann die Vorlage `${local.agentResult.answer}`, um die Antwort zu extrahieren. Wenn der manuelle Abschalt erforderlich ist, wird der endgültige Entwurf an [Antrag auf Prüfung](https://www.sa2web.com/docs/en/appendix/workflow-actions#requestApproval) übermittelt und der angenommene Text in eine andere Textvariable gespeichert, gefolgt von dem Ausfüllungsschritt, der sich direkt auf diese Variable bezieht.
+
+Wenn Sie nur identifizieren oder übersetzen müssen, können Sie den String-Snippet → Textidentifikation → Übersetzungsstring direkt verknüpfen und das Ergebnis des vorherigen Schritts als nächste Eingabe verwenden. Wenn auf der gesamten Website benötigt wird, wählen Sie in **Automatisches Management → Liste der automatisierten Konstruktionen** neue Build-Automatisierung gespeicherte Workflow-Versionen aus, binden Sie Ziele und Eingaben, verbinden Sie Knoten, speichern und veröffentlichen. Vor dem Laufen überprüfen Sie den Workflow des Exekutiv-Teams, die Zielsites und die Berechtigungen AI.

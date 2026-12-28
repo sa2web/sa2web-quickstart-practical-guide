@@ -1,0 +1,365 @@
+# Enregistrer des flux de travail et créer des automatisations
+
+Donnez au flux de travail un numéro de commande. Il devrait remplir le champ, cliquer sur Rechercher, attendre et lire le titre. Enregistrer avec A100 et répéter avec B200. Si les deux coureurs retournent A100, vérifiez les étapes d'entrée et d'extraction même si le flux de travail est terminé.
+
+Tout d'abord, répétez sur une page et vérifiez que le changement du numéro d'ordre change le résultat. Ensuite, ajoutez le flux de travail enregistré à une automatisation afin qu'un collègue puisse rechercher à partir d'un formulaire. Aucun exercice ne nécessite AI.
+
+::: {.callout-warning}
+**Répétez les actions sur la page en direct**
+
+Les clics lors de l'enregistrement, le débogage en une seule étape et la reproduction complète peuvent modifier les données. Utilisez un compte de test et gardez désactivées les étapes de soumission, de paiement et de messagerie. L'arrêt du flux de travail ne peut pas annuler les actions que le site a déjà reçues.
+:::
+
+## Préparer des comptes et des pages
+
+1. Les administrateurs vérifient les autorisations des groupes utilisateurs dans [Gestion du groupe](07-users-permissions.qmd). **Enregistrement des flux de travail** Pour l'enregistrement, l'édition et le stockage, **Opération automatisée** pour la réposition et l'exécution. Deux autorisations sont requises pour terminer l'exercice.
+
+2. La requête manuelle n'est pratiquée que lorsque la requête manuelle est ouverte directement sur l'ordinateur domestique. Tout d'abord, la requête manuelle A100 et ensuite refroidir à la fenêtre courante Prêt à rechercher pour s'assurer que la fenêtre courant est contrôlée par elle-même.
+
+3. Ouvrez le menu à côté de l'adresse du système du navigateur et sélectionnez **Flux de travail** (Flow de travail). L'icône peut être suspendue pour voir son utilisation. Tirez les en-têtes pour déplacer le tableau, tirez les bords pour ajuster la taille. Le navigateur peut utiliser l'image pour garder le panneau en haut de la page lorsqu'il est pris en charge.
+
+Lors de l'enregistrement, le système enregistre le début du site. Le flux de travail de ce site est classé par le nom de domaine enregistré, e.g. `news.example.com` et `www.example.com` et peut être entré `example.com`. IP, les entrées de port localhost ou non par défaut doivent vérifier l'adresse réelle. Le flux de travail peut être trouvé dans la liste, pas toutes les pages auxquelles le compte courant peut accéder.
+
+## Deux, enregistrer une recherche
+
+1. Cliquez sur le coin supérieur gauche du panneau **Cercle rouge** pour commencer à enregistrer de nouveaux flux de travail. Conservez les modifications qui doivent être conservées. Pour ajouter des opérations aux flux de travail existants, veuillez utiliser [Ajouter le bouton à côté de la étape](https://www.sa2web.com/docs/fr/automation/workflow#record-here).
+
+2. Saisissez `A100` dans **Numéro de commande**, puis cliquez sur **Rechercher**. Arrêtez l’enregistrement dès que **A100 Demande de retour** apparaît. N’enregistrez jamais de comptes réels ni de codes de vérification.
+3. Vérifiez la navigation initiale, remplissez, cliquez sur trois étapes. Si vous enregistrez plusieurs clics non liés, arrêtez d'enregistrer, vérifiez et supprimez les étapes restantes. Le sélecteur suivant est conforme à la page du livre et doit être remplacé lors du changement de site.
+
+## Déclarer les variables d'entrée, de sortie et de localisation
+
+Cliquez sur la zone correspondante du panneau de flux de travail **Ajouter des variables**. Dans ce cas, trois variables sont sélectionnées, chaque type sélectionnant le texte.
+
+| Régional | clé variable | Le but |
+| --- | --- | --- |
+| Variables d'entrée | `keyword` | Chaque course est remplie par l'utilisateur ou saisie automatiquement. |
+| Variables locales | `firstTitle` | Enregistrez le texte de cette page Web extraite pour les étapes de lecture ultérieures |
+| Variable de sortie | `title` | Le résultat de l'appel est écrit à l'appelant en effectuant la sortie de la variable |
+
+Ouvrez le **Variables d'entrée**, remplissez le **La clé** sous le nom de `keyword`, tapez le **Le texte** et sélectionnez le **Règlement**.
+
+![Définition des mots clés pour les variables de texte](/images/v2/workflow-input-en.png)
+
+La clé variable commence par une lettre, suivie de lettres, de chiffres et de lignes minuscules, avec un maximum de 64 caractères. On ne peut pas changer de nom dans la même zone. **Nom** Il est possible de remplir des mots clés chinois faciles à lire, tels que " ". En l'absence de paramètres externes, les variables d'entrée ne peuvent être construites.
+
+## Modifiez les étapes et publiez les résultats
+
+Sélectionnez une ligne, modifiez l'action dans **Propriétés de la étape**. Cliquez sur **Passe ajoutées** pour entrer l'option ci-dessous. Les premières étapes peuvent être prises directement à partir des résultats de l'enregistrement, et l'attente, l'extraction et la sortie nécessitent généralement une addition manuelle.
+
+| Ordre | Action | Sélecteur d'éléments | Localisation de la source et du destinataire |
+| --- | --- | --- | --- |
+| 1 | [Navigation](https://www.sa2web.com/docs/fr/appendix/workflow-actions#navigate) | Aucune | Adresse de la page de recherche initiale qui conserve l'enregistrement |
+| 2 | [Remplissez](https://www.sa2web.com/docs/fr/appendix/workflow-actions#fill) | `#keyword` | Sélectionnez le filtre de variable d'entrée pour convertir le mot fixe enregistré en variable d'entrée `keyword` |
+| 3 | [Cliquez sur](https://www.sa2web.com/docs/fr/appendix/workflow-actions#click) | `#search` | Aucune valeur requise |
+| 4 | [Elements d'attente](https://www.sa2web.com/docs/fr/appendix/workflow-actions#waitFor) | `.result-title` | Attendez que le premier résultat apparaisse, la valeur laissée vide |
+| 5 | [Extrait du texte](https://www.sa2web.com/docs/fr/appendix/workflow-actions#extractText) | `.result-title` | Réglez la variable d'affectation ou de sortie à `firstTitle` |
+| 6 | [Variable de sortie](https://www.sa2web.com/docs/fr/appendix/workflow-actions#emitOutput) | Aucune | Sélectionnez les variables locales `firstTitle` et remplissez la cible `title` |
+
+Étapes 2 sont sélectionnées **Remplissez** Remplissez le sélecteur de la zone de recherche dans **Sélecteurs d'éléments** et sélectionner **Variable d'entrée** dans **Source de valeur** et puis sélectionner `keyword`.
+
+![Remplissez les étapes pour entrer la variable de mot clé liée à la zone de recherche # mot clé](/images/v2/workflow-fill-en.png)
+
+**Les résultats extraits ne seront pas automatiquement transmis en aval.** L'étape 5 place le résultat dans le flux de travail, et l'étape 6 le donne à l'appelant.
+
+Étape 6 sélection **Émettez la sortie**. Réglez **Source de valeur** à **Variable locale**, sélectionnez `firstTitle` et remplissez **Variable de destination** avec `title`.
+
+![Écrire la variable locale firstTitle au titre de la variable de sortie](/images/v2/workflow-bind-en.png)
+
+La seule chose qui peut être faite est de créer une page avec un livre après une requête réussie. `.result-title` Les résultats de l'enquête ont été publiés dans la revue Science and Technology. `.result-title:nth(1)` Sélectionnez le premier. `.result-title` C'est vrai.
+
+## Cinq étapes, modélisation en une seule étape, sauvegarde et réédition
+
+1. Retourner à la page de départ prévue, point **Un pas**, puis remplir les mots clés et exécuter. Chaque fois que vous vérifiez l'opération réelle, les éléments sélectionnés et la page changent. Si la seule étape est réussie et qu'il y a plus de étapes, la modification sera suspendue et le premier point sera modifié **Arrêtez !**.
+2. Le point **Répétez** modifie la variable d' entrée à `B200`. Confirmer que la page affiche de nouveaux résultats et que la sortie `title` est la même que le titre des titres de la page Web. Si vous voyez l'ancien titre, vous devriez attendre la marque complète de cette requête et extraire les résultats.
+3. Le point **Sauvez la journée.**, entrez le seul nom, tel que "titre de commande requise". Salvez l'ensemble de la structure et générez une version du flux de travail.
+
+## Vérifier avec un autre numéro de commande
+
+Chaque fois que vous regardez les résultats sur la page, voyez la sortie du flux de travail, et découvrez les premières étapes qui sont incompatibles avec les deux.
+
+| Les données de saisie `keyword` | Pages Web qui montrent | Qu'est-ce qui devrait être vérifié à la fin? |
+|---|---|---|
+| A100 | A100 Demande de retour · Livrée | `title` = A100 Demande de retour |
+| B200 | B200 Suivi de livraison · En transit | `title` = B200 Suivi de livraison |
+| Z999 | Commande introuvable | Le délai expire à l’étape d’attente du titre. Ne transmettez pas le résultat précédent aux étapes suivantes. |
+
+![À la suite de la requête de la page de pratique du livre B200, le titre et l' état sont mis à jour avec le numéro de commande](/images/v2/order-lab-B200.png)
+
+Si B200 affiche encore A100, vérifiez si l'étape 2 conserve une valeur fixe. Si la page change, mais que la sortie ne change pas, une seule étape vérifie `firstTitle` à l'étape 5 et `title` à l'étage 6. Les variables locales ne sont utilisées que dans ce flux de travail.
+
+![Après avoir interrogé Z999, la zone résultante n'avait que l'ordre qui n'avait pas trouvé de indices.](/images/v2/order-lab-Z999.png)
+
+**The next step is to practice**. Cette page d'exercice est mise à jour immédiatement lorsque vous cliquez sur la requête. La quatrième étape consiste à attendre inconditionnellement le remplacement du nickel, s'il existe. `.result-title` ”. Dans l'établissement de la branche, l'extraction et la sortie sont conservées, sinon la chaîne de texte fixe Order non trouvée est directement sortie à `title`. Retournez à l'entrée des trois groupes. Les sites réels asymétriques devront attendre la fin du tour, sinon le plug-in qui n'a pas encore été chargé sera jugé comme un bug sans résultats.
+
+## Le commissaire est responsable de l'exécution de la demande.
+
+La deuxième ronde du compte n'est disponible que lorsque l'autre utilisateur de test dispose d'un site cible et d'autorisations d'exploitation automatisées. Alice peut être poursuivie en pratiquant seule.
+
+Une automatisation peut contenir plusieurs flux de travail et un nœud de flux de travail peut lier plusieurs ressources d'exécution. Par exemple, lisez un titre et une police de la base de données, puis remplissez le même document dans deux espaces de travail. **Le connecteur détermine quand exécuter, quelles cartes de paramètres d'entrée déterminer à transmettre, et quels comptes l'exécuteur décide d'exécuter.**
+
+| Que faire ? | Les données de saisie | Autorisations requises |
+| --- | --- | --- |
+| Création et modulation de flux de travail | Système de navigation → [Flux de travail](https://www.sa2web.com/docs/fr/automation/workflow) | Autorisations de flux de travail pour enregistrer des groupes d'utilisateurs, autorisations d'exploitation automatisées |
+| Configurer les nœuds, enregistrer le projet et publier | Gérer l'interface → Gestion de l'automatisation → Liste de conception automatisée | Autonomes autorisations de liste de conception pour les rôles d'administrateur |
+| Définir les cadres, gérer les plans et afficher la mise en œuvre | Gérer l'interface → Automatiser la gestion → Automatiser l' liste | Autorisations d'inscription automatisées pour les rôles d'administrateur |
+| Vous courrez avec vos propres ressources | Nom d'utilisateur → cliquez sur le nom d'utilisateur | Autonomes autorisations d'exploitation pour les groupes d'utilisateurs |
+| Voir l'instantané des étapes, définir le numéro à retenir ou annuler | Gérer l'interface → Gérer automatiquement → Gérer la version du flux de travail | Une attribution séparée des autorisations de gestion de la version de flux de travail dans la gestion automatisée de la gestion des autorisations |
+
+La capacité des administrateurs à concevoir une automatisation ne signifie pas que l'exécutif dispose d'un compte cible. Aucun groupe d'utilisateurs n'est obligé d'être lié lors de la conception, et l'exécutif vérifie les autorisations actuelles du groupe d'utilisateur, les sites Web, l'espace de travail, les réseaux et les autorisations fonctionnelles lors de l'exécution. L'appel au AI, les bibliothèques de chat ou de médias doivent également avoir les autorisations correspondantes.
+
+## Automatisation nouvellement construite
+
+1. Cliquez sur **Liste des conceptions automatisées** Créez une nouvelle icône de maquillage automatique pour remplir le nom et la description. La case de modification peut être maximisée et l'icône peut être vue en suspendant le nom.
+2. Point **Ajout du flux de travail**, recherchez par nom ou nom de domaine initial et sélectionnez la version du flux de travail enregistrée. Dans la pratique initiale, sélectionnez "Titel d'ordre de requête" et courez à travers un nœud.
+3. Sélectionnez le nœud, ouvrez **Paramètres de nœud → ressources d'exécution**. Sélectionnez un compte d'essai enregistré ou un espace de travail pour l'exercice, et vérifiez l'entrée pour correspondre au site de départ lorsque vous enregistrez.
+4. Ouvrez **Parametres d'entrée automatisés** et confirmez qu' il y a des paramètres de texte `keyword`. Retournez au nœud et confirmez le flux de travail dans l' array de cartographie des paramètres d' entrée `keyword` pour entrer automatiquement `keyword`.
+5. Ouvrez **Parametres de sortie automatisés**, cliquez sur le bouton pour ajouter le bouton de sortie, remplissez le nom du paramètre `searchTitle`, sélectionnez le nœud de requête pour le nœud source et sélectionnez l'écoulement de travail de sortie `title`.
+6. Cliquez sur **Gardez le projet** et **Libéré** dans la version vérifiée et le projet d'état de la liste. La confirmation est activée dans la liste automatisée, et [- Il est en train de courir instantanément.](https://www.sa2web.com/docs/fr/automation/management#run). Le titre devrait revenir à l'objectif en détail au moment de la course.
+
+Les options de conception ne sont disponibles qu'après la sauvegarde du flux de travail. La rédaction automatisée n'est utilisée que pour la modification et l'exécution à l'aide de versions publiées. Une automatisation permet de 1 tonne de 30 nœuds, prenant en charge plusieurs nœuds de démarrage. La position sur la toile à gauche n'affecte que la disposition.
+
+Cliquez sur le nœud **Rechercher un guide** dans l'onglet, et sur le côté droit **Paramètres de nœud** vérifiez le nom et la version du flux de travail.
+
+![En anglais, les paramètres de classement des flux de travail et des nœuds](/images/v2/automation-design-en.png)
+
+## - Il est en train de courir instantanément.
+
+1. L'automatisation est disponible en **Liste automatisée** et est activée. L'administrateur sélectionne la ligne **Exécutif** puis clique sur l'icône Exécuter. Le nom d'utilisateur est utilisé par l'utilisateur pour s'identifier lorsqu'il se connecte depuis le menu du nom d'utilisator.
+2. En prévision du panneau, vérifiez l'exécuteur, remplissez la variable. L' exemple de la requête ci-dessus est rempli en `keyword` seulement.
+3. Point **Scope de prévisualisation et d'exécution**, vérification de chaque ressource d'exécution, en particulier de tous les espaces de travail, de plusieurs messages de compte et de notifications de chat de groupe. Les prévisions sont utilisées pour vérifier les objectifs et ne sont pas appuyées sur le bouton pilote d'un site Web d'entreprise.
+4. La mise en œuvre en temps opportun n'est pas sélectionnée, article **Exécution immédiate** • Le navigateur de planification côté serveur, ouvrant les liens d'accès correspondants dans la fenêtre d'exécution dédiée et exécutant le flux de travail. • La tâche se poursuivra après la fermeture du panneau de gestion. • Le temps nécessaire pour s'arrêter est "stop".
+
+Dans le schéma ci-dessous, l'exécuteur est `publisher` et le terme de recherche est `Installation guide`. Le premier point **Exécution d' avant-première** est la plage de vérification et le second point est le point de confirmation **Courage !**.
+
+![La version anglaise met immédiatement en place des cadres, des termes de recherche et des boutons d'aperçu dans le tableau de bord](/images/v2/automation-run-en.png)
+
+Lors de cette opération, l'exécuteur de l'analyse est remplacé par un utilisateur de test autorisé et le mot de recherche est remplacé par `B200`. Dans les détails d'exploitation, vérifiez que l'automatisation de `searchTitle` est pour B200 tonnes de livraison. Si la sortie de nœud `title` est correcte et que la sortie automatisée est vide, vérifiez quel nœud la chaîne de paramètres de sortie automatisée a été fixée à quelle version.
+
+## Comment modifier le flux de travail
+
+Après la première répétition réussie, il est nécessaire d'envisager des ajouts, des ajustements des types variables et des éléments complexes de positionnement.
+
+Le menu est ouvert lorsque la souris est déplacée, et le pointeur est arrêté au menu pendant l'enregistrement, suspendu sous l'enregistrements **Alt + Shift + H**, puis cliqué sur le sous-élément. Le mouvement de la souris normale n'est pas enregistré dans une séquence. Le rouleau enregistre l'emplacement et peut être utilisé pour confirmer si le clic peut rouler vers la cible par lui-même si le bouton est autorisé à entrer uniquement dans le viseur.
+
+Lors du lancement, l'adresse du site Web du flux de travail du serveur [En chiffré URL](12-sites-inner-sites-config.qmd) et les valeurs fixes des actions de navigation affichaient des adresses cryptées. Les adresses générées par la fenêtre actuelle sont utilisées lors de l'édition. Le système correspond et exécute les adresses restaurées avant de sauvegarder et de recharger le site, sans coller les chaînes de chiffrement ou en utilisant les adresses externes de la page de contrôle du navigateur comme objectif commercial.
+
+### Nouveau bâtiment, ajout et continuation après suspension
+
+| Localisation | Utilisée |
+|---|---|
+| Cercle rouge dans le coin supérieur gauche | Enregistrer un nouveau flux de travail |
+| points rouges à côté du nombre d'étapes plus bleu plus | Sélectionnez les sous-titres suivants |
+| Triangles qui se forment après la suspension | Continuez à enregistrer cette fois-ci. |
+
+Le tableau suivant montre le flux de travail après les opérations d'extraction et de sortie. Après avoir sélectionné l'étape 2, cliquez sur le point rouge plus le numéro à côté de **Les étapes (6)** pour ajouter avant de cliquer sur Recherche.
+
+![Version anglaise du kit d'outils de flux de travail et six étapes, sélectionnez Remplissez #keyword](/images/v2/workflow-steps-en.png)
+
+**Exemples d'additions** Supposons qu'une page de recherche dispose d'une zone déroulante de tri et que le tri manque lors de l'enregistrement. Pour compléter cette opération entre le remplissage du mot clé et le clic sur la clé de recherche, il suffit d'enregistrer l'étape manquante.
+
+1. La première étape consiste à préparer la page Web pour un mot clé rempli et pas encore recherché. Les étapes sélectionnées ne déterminent que la position de l'insert, et la page Web ne reviendra pas automatiquement à cette étape.
+2. Sélectionnez **Remplissez les mots clés** dans la liste des étapes, cliquez à côté du nombre de étapes **Point rouge plus bleu plus le numéro** puis sélectionnez la catégorie sur la page Web.
+3. Cliquez sur **Fin de l'enregistrement**. Confirmez l'ordre des étapes pour remplir le mot-clé → Sélectionnez la catégorie → Cliquez sur le bouton Recherche, puis enregistrez-le après une nouvelle vérification.
+
+Pour ajouter l'opération à la fin, sélectionnez la dernière étape, puis appuyez sur le même bouton d'ajout. Pour configurer manuellement l'action, cliquez sur l'étape "Cliquer" sur l'en-tête "Horloge" sur le côté droit de la rangée, avec les add-ons séparés **Passe ajoutées** ).
+
+### Sélectionnez le type de variable
+
+| Type de flux de travail | Ce qu'il faut mettre | Exemple |
+| --- | --- | --- |
+| Le texte `text`, HTML `html` | Contenu commun, formaté sous forme de texte formel | Le titre est en HTML avec le texte et l'image est en HTML |
+| Nombres `number`, valeurs de taureau `boolean` | Quantité, conditions | `3`, `true` et ne pas écrire la valeur bul comme une chaîne |
+| Documents `file`, documents multiples `files` | Références aux fichiers générés par le système | Couverture, liste de pièces jointes. Sélectionnez dans les bibliothèques multimédias ou les appareils locaux |
+| JSON `json` | Objets structurés, retour d'information sur le service | `{"name":"Manual","count":2}` |
+| L'array `array` | Un ensemble de valeurs qui peuvent être lues en appuyant sur la balise | `["Manual","News"]` - Ajouter ou supprimer des éléments des tableaux locaux |
+| Formulaire `table` | Les rangées de lignes | `[["Name","Count"],["Manual","2"]]` |
+
+Les variables de fichier peuvent être limitées aux noms d'extension ou aux types MIME, comme `.pdf,image/png` : Les étapes de téléchargement sur la page sont de lier la variable de fichier et ne peuvent pas écrire le chemin de fichier local. Les contrôles de [Tableaux de course automatisés](https://www.sa2web.com/docs/fr/automation/management#inputs) varient d'un type à l'autre.
+
+### Comment trouver les éléments
+
+Accès par le chemin [Sélectionnez l' élément pour obtenir le localisateur](https://www.sa2web.com/docs/fr/ai/agent#locators) depuis le menu de la page Web. Essayez de sélectionner un attribut stable ID ou business autant que possible. Le " sélecteur d'éléments " du flux de travail type chaque fois un candidat, sans avoir besoin d'ajouter une socle binaire dans le prompt agent AI.
+
+```text
+#search
+button[data-action="search"]
+xpath://button[@name="search"]
+```
+
+Seule la dernière ligne sans succès essaie la suivante. La ligne correcte est une erreur grammaticale, l'objet n'est pas unique ou les caractéristiques de l'élément ne sont pas compatibles avec l'enregistrement. XPath doit retourner l'élément et extraire la chaîne d'attribut avec la chaîne d. Lorsque la cible est dans un cadre intégré ou Shadow DOM, le champ de chemin correspondant est rempli de l'extérieur du cadre ou de l'hôte et les éléments internes sont ensuite localisés.
+
+- `.item:nth(2)` Le deuxième élément de correspondance peut être pris dans l'ordre du document et les nœuds croisés. CSS `:nth-child(2)` est jugé par la position inférieure à chaque nœud parent.
+- `.item:nth(2):p` Prenez l'élément parent de la seconde, `:p2` déplacer les deux couches vers le haut. Les onglets suivants sont répertoriés par écrit.
+- Cliquer, remplir et extraire une seule valeur sont les seuls objectifs nécessaires. Pour extraire des ensembles entiers de caractères ou d'attributs, utilisez [Array reçoit les résultats du lot](https://www.sa2web.com/docs/fr/appendix/workflow-actions#extractAttribute).
+
+### Comment sélectionner une source de valeur
+
+| Source de valeur | Rédaction et application |
+| --- | --- |
+| Vérité fixe | Ne pas insérer de variables. La case de valeur normale peut analyser JSON, comme `true` pour la sélection. |
+| Variables d'entrée | La sélection directe `keyword` et en conservant son type. Ne remplissez pas d'expressions dans la clé variable |
+| Variables locales | Références aux étapes précédentes comme `firstTitle` |
+| Expressions de modèle | Spell text, lire les champs ou calculer les valeurs numériques. Sélectionnez la variable avec la clé pour insérer la clé |
+| JavaScript | Ne pas accéder à la page DOM basée sur les calculs et les retours `inputs` et `locals` |
+| Pas réglé | Les paramètres de service sélectionnables ne sont pas transmis. Paramètres à configurer |
+
+Le modèle est numériquement simple `input`, `local`. Ci-dessous, quatre valeurs indépendantes doivent être déclarées à l'avance. Un sous-ensemble d'arrays à partir de 0.
+
+```text
+Le premier résultat pour ${input.keyword} est ${local.firstTitle}
+${input.price * input.quantity}
+${(input.count + 2) / 3}
+${local.rows[0].title}
+```
+
+Les quatre opérations exigent que le numéro de l'opérateur soit un nombre, et écrivent seulement une expression lors de la réception du numéro. Les modèles ne peuvent pas appeler la méthode objet. La source de la valeur JavaScript est utilisée pour trier le texte, et le résultat est rendu explicitement en nommant plusieurs variables dans un environnement séparé.
+
+```js
+return inputs.keyword.trim().replace(/\s+/g, ' ')
+```
+
+Pour lire ou utiliser des éléments de la page Web actuelle, utilisez un [Exécuter les actions JavaScript](https://www.sa2web.com/docs/fr/appendix/workflow-actions#executeJavaScript) séparé.
+
+### Modifier le processus enregistré
+
+La prochaine fois que vous ouvrirez le "Flow de travail d'État" à partir de **Liste des flux de travail** dans la case titre, recherchez par nom, parcourez la page et chargez le point **Le rédacteur en chef**. Le nom est par défaut lu uniquement, et le stylo à côté du point de temps doit être renommé. Vérifiez la référence automatique avant de supprimer.
+
+| Modifications à apporter | Action |
+| --- | --- |
+| Ajouter au milieu ou à la fin | Sélectionnez l'étape suivante pour insérer la position, puis cliquez à côté du nombre d'étapes **Point rouge plus bleu plus le numéro**. Voir [Exemples d'additions](https://www.sa2web.com/docs/fr/automation/workflow#record-here) |
+| Ajuster l'ordre | Arrêtez d'enregistrer ou de re-placer, faites glisser la poignée ou le texte sur la prise bleue. Le jugement de glissement ou le point de départ de la boucle déplace tout le bloc, et la marque de fin ne peut pas être glissée seule |
+| Saut temporaire | Sélectionnez " désactiver cette étape ". S'il y a des étapes ultérieures qui dépendent de la variable qu'il écrit, ajustez d'abord la dépendance. |
+| Vacu | Le bouton d'arrêt de l'icône supprime toutes les étapes et enregistre la version à enregistrer |
+
+Si vous êtes invité à créer un conflit de version, gardez vos propres modifications et rouvrez la vérification de la dernière version. Modifier et enregistrer directement lorsque la modulation échoue. Autorisations rencontrées ou erreurs commises, voir [Vérifie symptomatique](https://www.sa2web.com/docs/fr/automation/management#troubleshooting).
+
+## De requêtes uniques à plusieurs cibles
+
+### Sélectionner l'exécution des ressources
+
+| Comment choisir | Cas d'utilisation | Exécution de la vérification préalable |
+| --- | --- | --- |
+| Ressources spécifiées, options multiples | Les entrées fixes SaaS, sites Web internes, espaces de travail ou navigation dans le cloud | Nom de domaine du site, compte, réseau et statut de connexion. Navigation en nuage le long des connexions directes exécutives, des serveurs proxy ou des autorisations réseau isolées |
+| Toutes les zones de travail appartenant à l'exploitant | Ouvrez un espace de travail par exécutif sur un site Web | Sélectionnez d'abord le site. La modification de l'autorisation peut modifier le nombre d'objectifs suivants, et il convient également de noter les tâches en temps opportun. |
+
+Dans ce cas, seule la requête **Exemple / salle d'information** sous **Espaces de travail** est sélectionnée, de sorte que la requête n'est exécutée qu'une seule fois.
+
+![Test sélectionné à partir de la liste des ressources pour exécuter Workspace](/images/v2/automation-resources-en.png)
+
+Deux espaces de travail sont sélectionnés par le même nœud, et les détails d'exécution énumèrent deux éléments exécutables respectivement. Si vous ne souhaitez effectuer une vérification qu'une seule fois, vous devez placer l'audit à un nœud en amont d'une seule cible, afin de ne pas envoyer une seule demande d'audit à chaque espace de travail.
+
+## Cartographie de connexion et de paramètres
+
+Tirez le cercle bleu du côté supérieur droit du nœud en amont vers le côté gauche, ou cliquez sur les deux ports. Sélectionnez le lien pour voir **Cartographie des paramètres de connexion** ou sélectionnez le nœud en aval pour voir **Cartographie des paramètres d'entrée**. Incapable de se connecter à elle-même ou de former une dépendance circulaire. Le traitement des mêmes ensembles de données est demandé pour une utilisation dans le flux de travail [Action circulaire](https://www.sa2web.com/docs/fr/appendix/workflow-actions#control).
+
+Par exemple, pour recueillir les sorties de flux de travail `headline` et `body`, une autre entrée de flux de travail`section` et l'éditeur d'interface d'administrateur nécessitent trois entrées. Les deux liaisons en amont sont connectées à l'onglet "drafts" et les projets sont définis sur chaque rangée.
+
+| Entrée du projet | Source de valeur | Nœuds de source | Paramètres de sortie | Comment transmettre |
+| --- | --- | --- | --- | --- |
+| `title` (texte) | Sortie en amont | Rassemblement d'articles | `headline` | Vérité unique |
+| `content`(HTML) | Sortie en amont | Rassemblement d'articles | `body` | Vérité unique |
+| `category` (texte) | Sortie en amont | Recherche de répertoires | `section` | Vérité unique |
+
+Dans ce cas, les deux en amont n'ont qu'un seul objectif. Le nœud pour remplir le nœud de projet doit attendre deux nœuds prédéfinis et ne peut pas être attaché avec une ligne de connexion au lieu de trois entrées. Si le répertoire est fixe, vous pouvez supprimer la recherche du nœud du répertoire et changer `category` à une valeur fixe. Si vous voulez l'exécuter, sélectionnez l'adresse par défaut et modifiez l'entrée automatique.
+
+**Ne pas voir la sortie requise** Dans les détails de la version du flux de travail, vérifiez si une variable de sortie a été déclarée en amont, s'il existe une variable correspondante, `emitOutput` et vérifiez ensuite les types et les méthodes de livraison en amont. La nouvelle sortie est enregistrée dans le flux de travail et le nœud de conception est coupé à la nouvelle version. Les variables locales ne peuvent pas être lues directement entre les nœuds.
+
+### Comment sélectionner plusieurs résultats lors du téléchargement
+
+| Comment transmettre | Comment faire correspondre | Exemple |
+| --- | --- | --- |
+| Vérité unique | Le téléchargement peut être sélectionné automatiquement lorsqu'il n'y a qu'un seul résultat. Les multiples résultats précisent les ressources en amont | Lire un document à partir d'un compte spécifié et le distribuer à deux comptes |
+| Résultats de la même source | Lire les résultats des ressources correspondantes en amont | Un espace de travail utilise un schéma de lien, B utilise B. Les deux parties devraient avoir des objectifs identiques. |
+| Résumer tous les résultats des ressources | Fournir plusieurs résultats à l'entrée d'une collection qui peut les recevoir | Plusieurs titres sont passés à des matrices, et les résultats structurés peuvent être résumés en utilisant un tableau ou JSON, fichier ou plusieurs fichiers `files` |
+
+Si le but est d'attendre que le téléchargement soit terminé, il ne peut que se connecter. Pour prendre le résultat d'un nœud comme le résultat final de l'automatisation complète, sélectionnez le nœud source et la clé de sortie dans un autre **Parametres de sortie automatisés**.
+
+## Conception de tables de fonctionnement
+
+L'entrée du nœud de démarrage est automatiquement agrégée et les mêmes noms et types de paramètres peuvent être partagés. Lorsque le nom est différent, l'entrée de différents nœuds peut être mappée au même paramètre d'automatisation. Les nœuds peuvent également sélectionner pour ajouter une chaîne pour saisir automatiquement une chaîne de valeurs fixes ou une chaîne de valeur par défaut ou omettre une chaîne. Les articles obligatoires doivent être disponibles pour utilisation.
+
+Cet exemple utilisera les paramètres **La clé** The `keyword` The label **Étiquette** The `Search term`. Sélectionnez **Règlement** et annulez **Multiline** pour afficher une zone de recherche obligatoire en ligne unique lors de l'exécution.
+
+![Entrée automatique des noms, types et paramètres obligatoires de mots clés](/images/v2/automation-inputs-en.png)
+
+| Type de l'appareil | Configuration dans la conception | Comment remplir le poste lors de la course |
+| --- | --- | --- |
+| Le texte | Remplissez le nom et l'étiquette des paramètres. Le titre court supprime le "texte multiligne" et le sélectionne dans l'original. | Boîte de texte à ligne unique ou domaine de texte. Les sous-titres peuvent être insérés ou écrits à l'aide de AI |
+| Le texte | Sélectionnez le HTML | Dans SunEditor, vous pouvez modifier, insérer des images et des vidéos, ajuster les tailles et les alignements |
+| Numéros, valeurs de bul | Définir la valeur par défaut pour les types correspondants | Boîte numérique, boîte de sélection |
+| Fichiers uniques, plusieurs fichiers | Les types de fichiers autorisés, qui peuvent être remplis, et le nombre de fichiers qui peuvent être limités par séparation par virgule entre plusieurs types | Point de téléchargement, disponibilité du fichier, bibliothèque multimédia ou appareil local, etc. à partir de la source du fichier dans l'onglet de sélection |
+| Tableaux, matrices | Utilisation de l'ensemble JSON correspondant au type | Par exemple, la table est `[["ID","Title"],["1","Notice"]]`, le tableau est `["A","B"]`. |
+| Parametres JSON existants | La liste des types de paramètres nouvellement construits ne fournit pas JSON | Contenu structuré juridique à saisir avec JSON éditeur |
+
+La valeur par défaut laissée en vide n'est pas fournie et aucun remplissage n'est nécessaire `null`. Les chiffres `0` et les valeurs Bull `false` sont valables. L'entrée sensible ne peut pas enregistrer la valeur par défaut. Après avoir supprimé un nœud ou changé un paramètre en sortie en amont, vérifiez le filtre pour effacer le filtre d'entrée non référencé, de sorte que le formulaire en cours d'exécution nécessite toujours un remplissage.
+
+- **Matériaux** Optionnel [Collecte de texte](https://www.sa2web.com/docs/fr/user/favorites) et [Fichiers texte dans les bibliothèques multimédias](https://www.sa2web.com/docs/fr/user/library) et HTML aussi. Point à gauche, inséré après vérification de prévisualisation. L'entrée du domaine texte est ci-dessous, et l'entrée du texte riche est dans la barre d'outils.
+- **AI réécriture** Sur la base du langage formel actuel, **Créer des articles basés sur des bases de connaissances** doit être disponible [Base de connaissances](21-knowledge.qmd). Adoption de sources, de contenus et de supports pré-vérifiés.
+- **Fichiers** Sélectionner à partir de tables ou de listes de supports. Permet au type d'affecter les fichiers visibles. Après avoir changé d'exécuteur, l'accès aux annexes et aux médias officiels devrait être réexaminé.
+- **Vidéo** téléchargé par l'éditeur cible. Le flux de travail de conception est augmenté après la collecte de HTML. [Montage de vidéos en HTML](https://www.sa2web.com/docs/fr/appendix/workflow-actions#uploadVideos).
+
+## Exécution en temps opportun
+
+Sélectionnez **Mise en œuvre en temps opportun** dans le même panneau d'exécution, sélectionnez comment exécuter, remplissez l'heure de la future première exécution, vérifiez le fuseau horaire et appelez **Sauvez la journée.**. Le délai maximum d'exécution est fixé à 366 jours.
+
+| Exigence | Comment exécuter | Intervalle minimaux | Intervalle maximal |
+| --- | --- | --- | --- |
+| Exécuter uniquement à des moments précis | Exécuté une fois | Ne pas rempli | Ne pas rempli |
+| Une fois par heure. | Intervalle fixe | 60 | 60 |
+| 30 à 45 minutes à la fois | Intervalle fixe | 30 | 45 |
+
+Par exemple, 30 à 45 minutes. **Intervalle fixe**, l' intervalle minimum est rempli `30` et l'intervalle maximum est rempli `45` Veuillez sélectionner l'heure de la première exécution à l'avenir selon le fuseau horaire réel.
+
+![Temps, fuseau horaire et intervalles pour la première exécution dans le panneau de calendrier](/images/v2/automation-schedule-en.png)
+
+Remplissez l'intervalle **Minutes totales** et observez la valeur minimale affichée sur le panneau. La limite supérieure doit être au moins la limite inférieure. Chaque fois, le calendrier est réélu dans l'intervalle, et le temps est calculé en fonction du moment de la planification. La même phase du plan est toujours en cours de mise en œuvre et cette fois-ci, elle ne sera pas lancée. Dans le flux de travail [Attendant au hasard](https://www.sa2web.com/docs/fr/appendix/workflow-actions#sleep), seule l'exécution actuelle est suspendue, unités par seconde.
+
+Accédez à **Liste automatisée → Exécution en temps opportun** pour afficher les exécuteurs, les prochaines heures d'exécution et les programmes récemment exécutés, éditables ou supprimés. Le programme préserve la version automatisée et l'entrée du temps. Après la sortie de la nouvelle version, le programme est vérifié et réinitialisé au besoin. Retirez le programme ne cesse pas d'exécuter. Une défaillance de calibration prévue peut suspendre le programme et le sauvegarder à nouveau après erreurs de traitement.
+
+## Lire et exécuter des cartes et des historiques en temps réel
+
+- **Exécution en temps réel du graphique** Apare lorsque l'activité est en cours d'exécution. On peut distinguer plusieurs courses en courant ID. Après ouverture, regardez les dépendances avant-arrière par le lien, cliquez sur l'élément d'exécution pour le positionnement du nœud, vérifiez les objectifs, les étapes actuelles, les résumés d'action, les erreurs et la sortie.
+- **Les documents historiques** L'icône ne montre que l'historique de l'automatisation. **L'historique de la course** Il est entièrement automatisé et permet la recherche, la navigation et la visualisation de détails.
+- **Exécuter des liens de partage de fenêtres** L'administrateur est indiqué dans l'élément Exécution d'activité avec des liens disponibles. Après l'ouverture, la page peut être vérifiée pour voir si elle attend l'enregistrement ou la vérification. Les fenêtres peuvent contenir des données d'entreprise et ne sont disponibles que pour les personnes autorisées. Les détails peuvent être exportés vers JSON ou CSV.
+
+| État | Les prochaines étapes |
+| --- | --- |
+| Dans la ligne `QUEUED` | J'attends toujours que l'exécuteur reçoive. Vérifiez l'état en ligne du navigateur et les ressources disponibles tout en continuant à faire la queue |
+| `RUNNING` | Voir les actions en cours. L'affichage "Attendez que le flux de travail commence" n'a pas encore commencé la première étape. |
+| En attendant les utilisateurs `WAITING_FOR_USER` | Vérifiez les messages ou les cartes d'assistance ouverts, traités sur demande |
+| Succès, succès partiel, échec ou saut | Vérifiez séparément chaque cible et les dépendances en amont, en enregistrant les positions ratées et les cibles réussies |
+| Annulé, annulé ou intermitté | Vérifiez les opérations reçues sur le site Web pour confirmer s'il y a des entrées inachevées |
+| Il faut vérifier `NEEDS_REVIEW` | L'action est envoyée et les résultats sont incertains. Vérifiez le site Web de l'entreprise et décidez de l'exécuter |
+
+### Pour atteindre des objectifs échoués
+
+Par exemple, seuls les espaces de travail A, B et B ont échoué. La première étape consiste à vérifier si le projet a été généré et à éviter qu'il ne soit réécrit. Ouvrez l'élément d'exécution B après la fin de l'exécution initiale et réexécutez l'exécution du flux de travail cible **Première étape** après confirmation si **Exécuter ce flux de travail** est affiché. L'exécution initiale et la sortie actuelle sont utilisées pour générer des enregistrements indépendants.
+
+Dans les résultats de la vérification "Voir l'exécution manuelle", cliquez sur "Retourner à l'exécution originale". Le succès d'une course complète ne réapparaîtra pas automatiquement sur d'autres inconvénients. Si les résultats doivent encore être fournis, effectuer manuellement la mise en marche en aval correspondante dans la mise en marche initiale, en utilisant la sortie réussie mise à jour. Si vous souhaitez modifier la version d'entrée, d'exécution ou de flux de travail, commencez par la liste automatisée.
+
+## Des versions et des archives gérées
+
+| Action | Les effets |
+| --- | --- |
+| Afficher la version du flux de travail | Dans la version du flux de travail Java de la suite de gestion, recherchez par nom et pointez l'icône détaillée. Les étapes de recherche à gauche, les paramètres de positionnement et les conditions à droite. L'onglet de la page variable affiche l'énoncé de la version. Modifier le contenu à nouveau dans le tableau de travail Web |
+| Nommé | Le crayon à côté du nom du point est supprimé en saisissant ou en cliquant sur Esc. Le nom doit être unique, ne dépassant pas 128 caractères. Les noms affectant les versions ne montrent pas de changement à la version ID et sont déjà liés |
+| Définir le nombre de réservations | Par défaut, sauvegarder jusqu'à 3 versions de chaque flux de travail. Salvez les paramètres pour effacer les versions non référencées. Les versions automatisées, programmées ou référencées historiquement seront conservées |
+| Version abrogée | Bloquez la poursuite de la tâche en utilisant cette version. Vérifiez à l'avance l'automatisation et la programmation de ses références, en passant aux versions disponibles sur demande |
+| Automatisation mise à jour | Sélectionnez de nouvelles versions du flux de travail, vérifiez la cartographie des ressources et des paramètres, enregistrez et publiez des projets de documents dans le nœud. Uniquement sur le Web ne pas enregistrer et remplacer le nœud qui a été automatisé |
+| Disontinué, archivé et restauré | L'arrêt temporaire de la nouvelle opération est disponible sous forme de "arrêt d'utilisation". Conservation de l'histoire après archivage. Dans la liste des conceptions automatisées, sélectionnez les points "rearched", "reset" et restauration, qui sont toujours hors service après la récupération et doivent être activés alternativement. |
+
+## Vérifie symptomatique
+
+| Phénomènes ou codes d'erreur | Vérifiez d'abord |
+| --- | --- |
+| Je ne trouve pas de menu de flux de travail `WORKFLOW_ACCESS_DENIED` | Accès courant, autorisation du groupe utilisateur, connexion, contrôles. Distinction entre les privilèges du menu administrateur et les capacités exécutives |
+| `AUTOMATION_TARGET_DENIED`, `AUTOMATION_WINDOW_TARGET_MISMATCH` | Si l'exécuteur peut ouvrir manuellement l'entrée sélectionnée, si l'espace de travail, le compte et le réseau réels sont compatibles avec les nœuds |
+| `WORKFLOW_ORIGIN_DENIED` | Vérifiez l'enregistrement de la page de départ, l'adresse de navigation et les redirections de connexion. Un autre site Web d'entreprise peut enregistrer les flux de travail séparément et se connecter en automatisation |
+| `WORKFLOW_INVALID_VARIABLE`, `WORKFLOW_UNKNOWN_OUTPUT` | Vérifiez la clé de variable, le type, la zone de référence pour voir si la variable de sortie pointe vers la sortie déclarée. |
+| `AGENT_STALE_REF_TAKE_SNAPSHOT` | Le changement de page ou la mise à jour asynchrone remplace les éléments. Sélectionnez le sélecteur pour les nouvelles fonctionnalités de la page avant l'action |
+| `WORKFLOW_TARGET_PRIVATE`, `DLP_BLOCKED` | Vérifiez si la cible est un élément de confidentialité pour confirmer [Stratégies de copie, d'édition et de documentation](17-dlp.qmd) : Chargement de variables de fichier et de chargement de mouvements |
+| `WORKFLOW_NOT_RUNNING` | Confirmer si la ligne a été arrêtée, déconnectée ou s'il y a eu une défaillance antérieure. Après avoir vérifié les résultats du site, réaffiche correctement la page originale |
+| - Je suis en train de faire le vieux contenu. | Vérifiez la version de sauvegarde du flux de travail, la version de nœud de conception, la version de sortie automatisée, la version de liaison du programme à temps |
+
+Lors de la vérification, continuez à exécuter IDs, cibles, versions du flux de travail, étapes et codes d'erreur. L'utilisateur peut également accéder au compte, à son courrier électronique et à d'autres informations sensibles avant de fournir une capture d'écran ou d'exporter les résultats. Pour plus d' exemples, voir [Acquisition, audit et mise en libre circulation entre les stations](https://www.sa2web.com/docs/fr/automation/examples).

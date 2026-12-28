@@ -1,144 +1,255 @@
-# Enable Cloud Browsing
+# Connect Keeper and enable cloud browsing
 
-## Goal
+Register a host running Keeper in the admin console, then start a browser instance named `orders01`. The **machine list** shows which hosts can run browsers. The **browser list** shows which instances are running on each host. Check them in that order to distinguish connection failures from instance failures.
 
-Complete the basic **machine -> browser instance -> user Cloud Browser** flow so users can open a remote browser from the Sa2web frontend.
+In the English snippet, Machine represents the machine, Navigator represents the browser instance, and Chrome ID represents the browser ID. The screenshot is presented with the `team_a_01` representation, and when done, the uniform `orders01` is filled in. If you have a available example, write down the ID, and use this ID in the following text.
 
-Cloud Browsing creates separate remote browser profiles for each access environment based on the user, proxy, and isolated network.
+## Prerequisites
 
-For example, after User A accesses and logs in to a website through Cloud Browsing, User B will not inherit User A’s login state when accessing the same website. Their cookies, sessions, and other browser data remain isolated from each other.
+- If you use Docker Compose deployments, the installation directory is executed first `docker compose ps` to confirm that the service is started. First deployment still needs to be completed [License registration](https://www.sa2web.com/docs/en/appendix/license).
+- Administrators can access **Browser management → List of machines** and **Browser management → List of browsers**.
+- The target machine has started Keeper, and the management service can access its IP and port. Ports used when deploying see [Installation and upgrades](01-install-deploy.qmd).
 
-Likewise, even for the same user, if User A accesses the same website through Proxy A and Proxy B, the two access environments will use separate browser profiles. Their cookies, sessions, and other browser data remain isolated and are not shared between the two environments.
+## Let's get orders01 going.
 
-## Add a Machine
+### Adding machine
 
-Go to:
+1. Enter **Browser management → List of machines** and click on the button to add the machine button.
+2. Fill in the IP and Keeper ports of the machine to which the admin service can access. The default port is `6061` and can be filled in the range of `1` to `65535`. Already deployed Please verify the actual port. The same IP and port combination can only be added once.
+3. When saved, the admin service query the machine state and calls the Keeper binding interface to automatically access the built-in version. Return to the list of verified IP, port and built-in versions. When choosing to run a machine, reference can be made to the free memory, total memory, CPU number and load.
+
+![Add the machine and fill in Keeper's IP address and port](/images/v2/machines-machine-add-en.png)
+
+**How to choose a machine**
+
+Search the machine list by IP or CPU model. In the diagram below, the machine has 4 CPU cores, 8 GiB of memory and 6 GiB of vacuum. When preparing to add instances, observe the free memory and CPU load during peak business, and then launch an instance that opens a regular page, as opposed to resource changes. Video conferencing and multi-tag pages may take up more resources than a single static page.
+
+![Built-in versions of the machine list, empty memory, total memory, CPU number and load](/images/v2/machines-machine-en.png)
+
+The IP is read-only in the machine's edit window. If only the port changes, click Edit the port update and save. If you change the IP to another IP, add a new machine first and then create an instance for it.
+
+### Create a browser example
+
+Enter **Browser management → List of browsers** and click the button to add the browser button, then press the tables to fill in.
+
+| Field | How to fill in |
+| --- | --- |
+| Machines | The machine that runs the instance by IP and port selection. |
+| Browser version | By default select the built-in version of the plugin. Other available versions were returned by the Keeper of the machine. After switching the machine, please re-verify the version. |
+| Browser ID | The system is unique in that it uses only letters, numbers and lower case lines, such as `orders01`. |
+| Network mode | Common networks use host networks. Select [Isolated network](16-network.qmd) when DNS and outbound proxy servers need to be set separately for instances. |
+
+When first verified, select the newly added `192.168.10.20:6061`, keep the "built-in version" (Built-in Version), and fill in `orders01`, and select the "common network" (Host Network) in the network mode. If multiple machines in the download box use the same IP, check the port simultaneously.
+
+![Add a browser, select machines, built-in versions and normal networks, and fill in team_a_01](/images/v2/machines-browser-add-en.png)
+
+Select the network isolation, and fill in the only positive integers in the system, DNS and outbound proxy servers. Enable the Intermediate Agent Server when two-tier proxy servers are required. Domain names that must be directly connected can be added to the back of the domain around the proxy server. For more detailed examples see [Isolated networks and relay proxies](16-network.qmd).
+
+After clicking the hash created the hash, the instance initial state is `stopped`. The editors of the lists can modify versions and network settings, and the machine and browser IDs are determined at the time of creation.
+
+::: {.callout-warning}
+**Please record the original configuration before you go back to normal network**
+
+After switching from an isolated network to a normal network and saving it, the system will position the network slot to 0, clearing the isolated network DNS and proxy server configuration in the instance. Re-filled when the isolation network is enabled again.
+:::
+
+### Starting and entering business
+
+In the browser list, click on the boot to start the boot by searching for instance by browser ID, IP or version, and confirm status becomes `running`. After modifying the network or switching to a version of an instance that is already running, please confirm that no user is operating, then click Stop the Run and wait for the state to change to `stopped` and restart after the run.
+
+![Common instances of a network that has been stopped in the browser list and instances of isolated networks in operation](/images/v2/machines-browser-en.png)
+
+Two examples in the diagram show different operating inputs.
+
+- **team_a_01** Using a normal network, the slot is displayed as `0`. The state is `stopped`, and click the green triangle button on the right to start. Confirmation of the change to `running` and subsequent verification of operations.
+- **team_b_01** Using a network of isolation, the slot is `2`. Click on the Network Details tab to view the network configuration. The red square on the right is used to stop instances and the trash can is used to remove instances.
+
+## Here's the next step
+
+Go back to the browser list and search for `orders01`. The first time I saw the video was in the background. Find the machine, built-in version, normal network and `running` status that you have verified. The status is still `stopped`, see the page launch prompt and the Keeper log in Chapter 1.
+
+- **Limit access to the order system.** Go to [Chapter 3](03-saas-browser.qmd) and bind the running instance to the site’s browser account. Support staff do not need permission to browse arbitrary URLs.
+- **Employees need to enter their own address** Continue with the following exercise to verify cloud browsing with a separate test set.
+- **Employees have to choose their own stores**. First register the website in Chapter 3 and then go to [Chapter 5](05-multi-account.qmd) to bind workspace.
+
+## Open cloud browsing for testing users
+
+Create and enable dedicated test user `surf01` in "User Management → User List" and then click "User" to join the account in "Group Management → Group List". Open "Authorities" in the group and select Cloud browsing and saving. If you want to specify an export, assign a proxy or isolate a network instance. Only SaaS users can skip the cloud browsing license.
+
+Log in to session `https://<APP_DOMAIN>/app/login` using the independent browser and select the line using the following method:
+
+Cloud browsing is suitable for self-described purposes. Priority is given to business identity that requires prior registration. [Authorized business entries](https://www.sa2web.com/docs/en/user/site-access).
+
+## Select the line and open the address
+
+1. Log in to the user's homepage and open the menu of nodes next to the search box. If there is no menu, please check with the administrator [Cloud browsing permissions](07-users-permissions.qmd).
+2. Select direct connection, an authorized proxy server tag or a cloud browsing isolated network bar. The current option is verified on the shared device, and the browser may retain the previous option.
+3. Enter the full address, for example `https://example.com/`. If the website suggests, confirm that no other results have been selected and click back. When you need to open a suggestion, you can use the up and down button to select the direction of the return.
+4. Check the target page after entering a new window. When switching lines, restart access from the homepage and verify exports with the test pages provided by the organization.
+
+## How to handle input in search boxes
+
+| Input | Expected behavior |
+| --- | --- |
+| Selected results from the site | Open the business entrance |
+| Full HTTP or HTTPS address | Direct access to targets |
+| `example.com` | Automatically add HTTPS when identified as a domain name |
+| Common keywords | Configured for Administrators [Search engine](https://www.sa2web.com/docs/en/admin/search-engines) |
+
+The internal short host name and address of the port are recommended to write the full protocol. Search terms may be submitted to external search services, but do not enter any directory, customer information or credentials in internal links.
+
+## Re-logging after switching lines
+
+Cloud browsing distinguishes between user and line browsers. After switching to the proxy server or isolating instances, the cookies and local storage in the original line will not be migrated with it. When you need to continue with your original work, first verify the account and the previously selected node and then open the target address.
+
+## Not meeting expectations
+
+- Only when connected in a straight line, respectively, verify [Authorized by the General Agent](https://www.sa2web.com/docs/en/admin/cloud-proxy) and [Isolate network authorization](https://www.sa2web.com/docs/en/admin/isolated-network#access). The two are separately allocated.
+- When the specified address is open, the keyword search fails to verify the search template and the availability of the search service.
+- When business websites are different from cloud browsing exports, check [Set up the site's own proxy server](12-sites-inner-sites-config.qmd) and don't judge by the first page options.
+
+## Identify the local windows and remote pages
+
+After entering from [Applications](https://www.sa2web.com/docs/en/user/site-access) or [Cloud browsing](https://www.sa2web.com/docs/en/user/cloud-browser), first identify the two-layer operating area. The web browser management platform tag and download the remote tools in the page to manage the current business web pages.
+
+In the diagram below, the region with the tag page above belongs to the native browser, and the line below shows the address of the remote web page. The diagram shows the internal network environment with a certificate hint, which is used before the actual use [Configuring certificate trust](https://www.sa2web.com/docs/en/appendix/internalcert).
+
+![The cloud browsing opens the search results and the local address bar below shows the remote web navigation bar](/images/v2/cloud-browser.png)
+
+## Navigation and windows
+
+- The remote tool switch switches the browsing record using a remote tool switch. Save before refreshing or leaving the form. If you encounter a timeout, check the business records and decide whether to retest and avoid repeat submissions.
+- The address bar can be edited and the full address is entered after the return of the vehicle. The site may contain hidden addresses, display encrypted addresses or restrict access. The original entry can be opened from the first page when you need to re-enter.
+- When a web page requests to open a new window, verify the destination address in the prompt. When you don't see a page, check the other tag pages and pop-up window hints on the home screen. If the login jump still fails, please verify by the administrator [New windows and third party websites set up](12-sites-inner-sites-config.qmd).
+
+## Compare two content on the same page
+
+From the remote toolbar, select more menu tabs to select the split screen. Drag the title tab to adjust the position, determine which page the focus falls on, then scroll or input. Browsers that support images can also move the panel to a separate window. After the check-in, close the split screen and go back to the original page.
+
+If there is no split screen, please return to the original window that opens from the homepage. The page within the split screen and the AI agent or workflow execution window do not provide this access link.
+
+Split screen used to adjust display mode. To change the business identity, please return to the user's homepage to select the corresponding business entry.
+
+### Practice: Contrast orders and work orders
+
+Save the original page, open the split screen, drag the edge of the panel to adjust width. Open another test record of the same site within the split screen, verify order numbers on both sides. No split screen access links will appear again within the split screen.
+
+## More menus
+
+| Action | How to use |
+| --- | --- |
+| Save addresses or text | Open [Favorites](https://www.sa2web.com/docs/en/user/favorites), verify personal or shared scope |
+| Intercepting a region | Select the range of screens to screen the back of the screen. Text extracted [Screening characters](https://www.sa2web.com/docs/en/ai/browser) |
+| Read foreign language pages | Open [Translate pages](https://www.sa2web.com/docs/en/ai/browser) and cut back on request |
+| Repeated operation | Open after confirmation of permission to record [Workflow](19-workflow.qmd) |
+
+The selection button in the screenshot panel can specify the page elements to be screened. The following chart shows the selected reporting area, and after clicking on the screenshot, first verify the scope and then decide whether to save it.
+
+![Select the report element from the screenshot window, and the re-selection button is provided on the right](/images/v2/browser-capture-en.png)
+
+Before using the plug-in to copy a shared link, close the page containing the privacy information and verify the recipient. Sharing participants may see changes to the current page. When a deadline independent entrance is required for visitors, the administrator must create a [Collaborative links](04-collaboration.qmd).
+
+## When pages are unresponsive
+
+Check if there are any file options, confirmations or security tips to hide the page. Record the last operation and time, check if other websites are normal. The automation is already available to check the execution status of the same window and do not click on it again. Multiple windows are simultaneously viewed at Cartoon Time [Connection checks](https://www.sa2web.com/docs/en/operations/troubleshooting#tcp-tuning).
+
+## Readings: Adjusting existing instances
+
+The following content is available for maintenance of online examples. Readers who have just completed their first visit can skip the link.
+
+## Browser configuration
+
+For the maintenance of the system, brand and model of mobile phone available, see [Browser environment and device emulation](https://www.sa2web.com/docs/en/admin/browser-environment).
+
+Click the example operation column for the configuration of the mouse icon to open the browser settings. To switch the running package version on the machine, please go back to the list by clicking on the edit button. The kernel version of the plugin is in the browser environment.
+
+For example, business pages need to be in English and reports are verified by Beijing time. After opening the configuration, first confirm the ID in the title as `team_a_01`, search `Shanghai` in the time zone setting and select the corresponding time zone, in the language. `American English (en-US)`. After saving and restarting, open a record of the known time to verify the results of the display. If the website account also has language or time zones set, please verify simultaneously.
+
+![The browser setting for team_a_01 is Shanghai, the language is American English](/images/v2/machines-config-en.png)
+
+| Configuration | Uses and considerations |
+| --- | --- |
+| Core versions, operating systems, brands and branded versions | Select according to the compatibility requirements of the target site. The change of brand will clear the original brand version and will need to be re-selected. |
+| Phone model, time zone and language | Select the device and the area according to the access scene. Time zones support search and can be reset to local time zones. |
+| Start parameters, temporary directories and cache directories | Open the Advanced Configuration bar, and click on the key values to maintain the startup parameters. The directory path should be available on the machine running the instance. |
+| Hardware number | The only fields that allow for the number and the browser ID to be filled in when creating an instance are two fields. |
+| Integrated graphics cards, hardware acceleration and page rendering optimization | Adjusted for machine hardware and page display effects. It is recommended to change only one item each time and then use the same page of comparison. |
+| DoH service address | DNS over HTTPS is used to configure browsers. Multiple addresses are separated by spaces or English commas, leaving no space with DoH. DNS addresses and proxy server paths for isolated networks are set in the edit box. |
+
+After opening the Advanced Config tab, enter the name and value of the parameters separately after starting the parameter, and click Add the tab to add it to the list. The following Chrome settings set up the options for adjusting directories, hardware acceleration and rendering. When the page is checked for abnormalities, the original value is recorded and restored after easy testing.
+
+![High-level configuration boot parameters, cache directories, hardware acceleration, rendering optimization and deleting browser data buttons](/images/v2/machines-advanced-en.png)
+
+Click on the saved link after modification. After adjusting the start parameter, stop and restart the instance, and re-verify the configuration.
+
+### Delete the browser data
+
+::: {.callout-important}
+**This operation cannot be restored**
+
+After opening "Advanced Configuration", clicking "Remove browser data" and confirming it, the system will immediately close the page of the instance, removing login status, cache, and other browser data. Please verify the browser ID before using the instance and notify the user of the saved work. Please use "Stop" and "Start" in the lists when you only need to restart.
+:::
+
+The instance must be in the state of `running` when executing deletion, and the engine version supports this function. After completion, reopen the business page and log in again as needed.
+
+## Manage browser version
+
+Manage the browser version by clicking on **Browser management → List of browsers**. This is the running packages stored in the admin service. The list of versions in the instance editing window comes from a specific machine, and the two versions may differ temporarily.
+
+1. Confirm that the management service is licensed to access the service and has read-write permissions on directories that are directed to `app.keeperbase`.
+2. Find the required version and check engine and client status respectively. Click on the button to download a complete package that is missing or updated, and wait for the progress to be completed.
+3. Wait for the node to sync, then go back to the browser list editing instance, select the target version and save it. Verify the business page after restarting the instance.
+
+![Engine undownloaded in version management, client updates and both packages are the latest examples](/images/v2/machines-versions-en.png)
+
+For example, the engine in the diagram `v2.0.1` shows that the mouse has not downloaded the mouse, and the client shows that the keyboard has updated the mouse. Click on this row to check the status of the two columns respectively. To allow `team_a_01` to use this version, the last option is to select `v2.0.1` in the edit window of the instance. The download run pack does not automatically switch instances from the built-in version of the plugin to the specified version.
+
+The version management page will show the version name, engine status, client status and download operations. The status meaning is as follows:
+
+| State | Meaning |
+| --- | --- |
+| Undownloaded | License Service returned the version, but `app.keeperbase` no corresponding type of run packages are in the local directory |
+| Updated | The version runs locally, but the built-in version on the license service is higher |
+| Updated | A locally constructed version is greater than or equal to a constructed version returned by the license service, or a locally construct version does not appear in the license service return list |
+
+When downloading, the system executes the download task on the Control Panel thread and displays the download progress on the page. The download process supports interrupted transmission, and temporary files are saved to temporary directories. After the download is complete, move to directory `app.keeperbase/<VERSION_NAME>/`. The mobile will clean up the same type of operating packs from the old version directory before moving, avoiding keeping multiple client or engine packs under the same version.
+
+Common running packet file names are as follows:
 
 ```text
-Browser Management > Machine Management
+client_<version>_<buildVersion>.tar.gz
+engine_<version>_<buildVersion>.tar.gz
 ```
 
-Click **Add Machine** and fill in:
+`version` is the browser version name and `buildVersion` is the build version. The system identifies the file name by type: `client` indicates the browser client, `engine` indicates the browsing engine.
 
-| Field | Recommendation |
-|---|---|
-| IP address | The private IP of the current Sa2web deployment server |
-| Port | Default `7000` |
+## Keeper internal interface
 
-After saving, return to the machine list and confirm that the machine status is normal, as shown in @fig-add-machine.
+The management service provides the keeper version query and download interface for automatic updates to the engine and client nodes. Calling these interfaces requires the use of JWT tokens for internal interfaces.
 
-![Sa2web add machine](/images/add-machine.png){#fig-add-machine}
+| Interface | Description |
+| --- | --- |
+| `GET /internal/navi/keepers` | From `app.keeperbase` collect local running packs, return versions, types, build versions and file names |
+| `GET /internal/navi/downKeeper?version=<version>&type=<type>` | Download local run packages of specified versions and types, supporting HTTP Range interrupt downloads |
 
-## Add a Browser
+The engine nodes will promptly request `/internal/navi/keepers` and check `keeperBag.config.enginePath` the corresponding version catalog of `BUILD` files below. If the local build version is less than the engine build version returned by the server end, or the local version is not available, call `/internal/navi/downKeeper` download the engine pack and decompress it to the engine directory.
 
-Go to:
+The client node also makes timely requests `/internal/navi/keepers` and checks `/var/sa/caddy/client` the corresponding version catalogue `BUILD` files below. If the local build version is less than the client build version returned by the service end, or the local build does not exist, call `/internal/navi/downKeeper` download the client package and decompress it to the client directory.
 
-```text
-Browser Management > Browser List
-```
+## Verify the result
 
-Click **Add Navigator**, as shown in @fig-add-browser, and fill in:
+- In the machine list, check the built-in version and in the browser list, check for instances of machines, versions, network modes and operating status.
+- Open the actual business entrance, verify the page and login identity of an authorized ordinary user. In isolated instances, click on the network details to view the internal IP, DNS and proxy servers, and then click on [Verify that it is effective](https://www.sa2web.com/docs/en/admin/isolated-network#verify) to verify the actual output.
 
-| Field | Recommendation |
-|---|---|
-| Machine | Select the machine you just added |
-| Browser version | Use the built-in browser version |
-| Browser ID | Enter an easy-to-recognize ID, such as `chrome100` |
+For example, a SaaS site will first check the binding ID in the site's browser account as `orders01`. The authorized user can open the site from the front end of the user while verifying the window opened at **The following pages link to the list of pages:**. If users see the input and enter the wrong business account, prioritize checking the linking relationship between the site browser account and the instance to avoid misreading the login data for other instances.
 
-Choose the network mode based on your scenario:
+## Frequently asked questions
 
-| Mode | Description |
-|---|---|
-| Host Network | Uses the server's local network. HTTP/SOCKS5 proxies can be configured. Suitable for general access scenarios |
-| Isolated Network | Creates an independent network environment for this browser. DNS, UDP, WebRTC, and other traffic are taken over. Suitable for scenarios with stronger network isolation requirements |
-
-If you choose **Isolated Network**, you need to configure a network proxy for the current browser. Proxies configured elsewhere in the system, such as site-level proxies, will be chained on top of this network proxy.
-
-After saving, click to start the browser. When the status becomes `Running`, the browser instance can be scheduled, as shown in @fig-browser-status.
-
-![Sa2web add browser](/images/add-browser.png){#fig-add-browser}
-
-![Sa2web browser status](/images/browser-status.png){#fig-browser-status}
-
-## Configure the Browser
-
-In the browser list, click the "![](/images/wrench.png){width=20px}" button to open the browser configuration page.
-
-Common settings include:
-
-- Kernel version.
-- Operating system.
-- Browser brand.
-- Browser version.
-- Mobile phone model.
-- Time zone.
-- Language.
-
-![Sa2web browser configuration](/images/browser-config.png){#fig-browser-config}
-
-For more complete configuration details, see the browser instance configuration section in @sec-sites-inner-sites-config, "Site and Inner Site Configuration".
-
-## Create and Authorize a Group
-
-Go to:
-
-```text
-Group Management
-```
-
-Add a new group, such as `demo`, as shown in @fig-group-management. Then open the user configuration for the group and add the test user to it. During the first test, you may only have the `system` user, so add it to the group and save, as shown in @fig-group-users.
-
-![Sa2web group management](/images/group-management.png){#fig-group-management}
-
-![Sa2web group users](/images/group-users.png){#fig-group-users}
-
-Next, open **Privileges** and select the features required by the `demo` group. For minimum validation, select at least **Cloud Browser** and save, as shown in @fig-group-privileges.
-
-If you used an isolated network earlier, also go to:
-
-```text
-Cloud Browser Isolated Networks
-```
-
-Select the browser you just created, such as `chrome100`, and save, as shown in @fig-group-privileges-isolated.
-
-![Sa2web group privileges](/images/group-privileges.png){#fig-group-privileges}
-
-![Sa2web isolated network authorization](/images/group-privileges-isolated.png){#fig-group-privileges-isolated}
-
-## Verify the User Frontend
-
-Open the user frontend:
-
-```text
-https://<APP_DOMAIN>/
-```
-
-You can also open the login page directly:
-
-```text
-https://<APP_DOMAIN>/app/login
-```
-
-Log in as an authorized user. After entering the frontend, you will see a search and URL input box near the top center of the page, with proxy and network selectors nearby.
-
-If you configured an isolated network, first choose the authorized browser in the network dropdown, such as `chrome100`. Then enter a keyword or URL in the input box:
-
-```text
-demo
-https://www.sa2web.com
-```
-
-If a new tab opens and web browsing works normally, Cloud Browser is available, as shown in @fig-cloud-browser.
-
-![Sa2web Cloud Browser](/images/cloud-browser.png){#fig-cloud-browser}
-
-## Acceptance Checklist
-
-- [ ] The machine has been added with port `7000`.
-- [ ] The browser has been added and is in `Running` state.
-- [ ] The user has been added to the correct group.
-- [ ] The group has been authorized for **Cloud Browser**.
-- [ ] If using an isolated network, the group has been authorized for the corresponding browser.
-- [ ] The user frontend can open Cloud Browser.
-- [ ] The remote browser can access the test page.
+| Symptom | Troubleshooting steps |
+| --- | --- |
+| Adding a failed or no built-in version of the machine | Check for IP and port duplication to confirm Keeper status and connect to the interface from the environment in which the admin service is located. |
+| Failure to create instances | Check if the browser ID is duplicate or contains illegal characters. The isolated network also checks whether the slot has been occupied by instances on other machines. |
+| Still displayed after launch `stopped` | Re-query the ID, verify the Keeper status of the machine and the available memory. If you have switched to the original version, check if the machine still provides the target version and, if necessary, revert to verify the original version. |
+| Pages can be opened, but the exports of isolated instances do not meet expectations | Verify the actual browser ID, network slots and outbound proxy servers used to check whether the target domain name is trying to circumvent the rules. Save the configuration and restart the instance re-verification. |
+| The admin service has downloaded the version, which is still not selected in the instances | Confirm the correct machine selected, check if the nodes can access the two internal interfaces above and if the JWT configuration is correct. Reopen the edit window after sync. |
+| Instances running and users still can't see the input | Check the user group authorization, website account allocation or Workspace enabled status. If you want to check the occupancy of instances, you can view the current window in the window list. |

@@ -1,99 +1,140 @@
-# Enable Collaboration Links
+# Share collaboration links with guests
 
-## Goal
+Create a short-lived link to the test site from Chapter 3 and open it yourself as a guest. Add just one item with fictional data and skip sorting. Check the entry and permissions, pause the link, then try it in a fresh session to confirm it no longer grants access. Never send the practice link to customers.
 
-Generate controlled access links for temporary users, contractors, or customers so they can access specified sites without owning normal accounts.
+After a second test project, the project order and first visit items are changed. Guess, changing the two items in the list will change the designated homepage?
 
-## Create Collaboration Content
+Putting the website and workspace that visitors want into a collaborative content and distributing it via links. **List of projects** decides which page visitors see in the order of each entry on the home page, **First visit to project** decides which one they first enter when opening a link.
 
-Go to:
+When collaborative content is already available, it can be directly [Adjusting project order](https://www.sa2web.com/docs/en/admin/collaboration#item-order), [Linking](https://www.sa2web.com/docs/en/admin/collaboration#first-item) or [Suspended access](https://www.sa2web.com/docs/en/admin/collaboration#link-access).
 
-```text
-Collaboration Content Management > Collaboration Content List
-```
+## Prerequisites
 
-Create a collaboration content collection, as shown in @fig-create-collaboration-content, and fill in the collection number, title, and validity period.
+- Managed projects require the use of collaborating lists of content. Link creation and management also require the use of collaborating link listing permissions.
+- Ready as needed [Websites and browser accounts](03-saas-browser.qmd)  [Workspaces](05-multi-account.qmd), or [Internal sites](06-inner-sites.qmd). The same content can be used in combination with the three types of projects.
 
-![Sa2web create collaboration collection](/images/create-collaboration-content.png){#fig-create-collaboration-content}
+## Create collaborative content and add projects
 
-Click the "![](/images/plus.png){width=20px}" button to add collaboration SaaS sites and site account categories, as shown in @fig-add-collaboration-content. One collaboration content collection can contain multiple site account categories.
+1. Enter **Collaborative content management → List of collaborative content** and click on the button to add button.
+2. Fill in the title, enter the number or click on the button to generate the number button. The number of days is filled in with a value greater than 0 (default 30 days), state the option to fill in the link, fill in the description of the content, and click the link submit. The number is fixed after creation and can be edited by clicking on the button to edit the title, date, status and content.
+3. Click on the column of the corresponding string operation **+(Added projects)**. Select the type and site, then click on the table to select the last one and submit. Repeat this step and add more projects.
 
-![Sa2web add collaboration SaaS site](/images/add-collaboration-content.png){#fig-add-collaboration-content}
+| Type | What to choose | Which login environment to use |
+| --- | --- | --- |
+| SaaS | Classification of websites and accounts, such as customer service | The website accounts and browsers assigned to visitors under this category are used. |
+| Workspaces | Websites and Workspace, such as the Collaborative Design Kit | Using a browser tied to Workspace. Workspace must be enabled and the browser bound. |
+| Internal systems | Internal websites and login access to ID tags, such as reporting only to read accounts | The user can log in to the internal website using the selected session. |
 
-The collaboration content list is shown in @fig-collaboration-content-list.
+Illustrate with an English interface. When adding an internal system to collaborative content **Partner Portal**, select the reporting site **Reports** at **Select Site** and select `reportviewer` at **Access as**. The user's identity is selected when visiting the reporting system.
 
-![Sa2web collaboration content list](/images/collaboration-content-list.png){#fig-collaboration-content-list}
+![Add the project window to the English version, select internal system Reports and access identity reportviewer](/images/v2/collaboration-access-en.png)
 
-## Create a Standard Collaboration Link
+::: {.callout-warning}
+**Select the identity of the internal website**
 
-Go to:
+Only users or administrators who have access to the website and are enabled and have access to it through the user group are eligible. The co-authors share the login session of their chosen users, and logging out of the site will affect those who share the session. Recommended for private accounts suitable for the scope of collaboration-ready permissions.
+:::
 
-```text
-Collaboration Content Management > Collaboration Link List
-```
+## Adjusting project order
 
-Click the "![](/images/add-collaboration-url.png){width=80px}" button to open the add collaboration link dialog, as shown in @fig-add-collaboration-url-dialog.
+In **Collaborative content management → List of collaborative content** the target line is found by numbering or heading. Directly in this row **Items** column operation, without opening the edit pop-up window.
 
-In the dialog, choose:
+![SaaS, Workspace and internal systems in the list of projects. Each project has a drag handle on the left, and upside down arrows and deletion buttons on the right.](/images/v2/collaboration-items.png)
 
-- Collaboration content collection.
-- Browser instance.
-- Initial collaboration site to open.
-- Collaboration site path, which should start with `/`.
-- Whether to enable a collaboration access password.
+- **Drag** Press the pointed handle on the left side of the project, drag it to the target position and see the blue line of the project.
+- **Moving by item** Click on the left-hand side of the link to move the link or ↓ Move the link, each time one moves. Only one project does not display the order controls.
+- **Confirm results** Every move is saved automatically. Wait for the button to be restored and continue operation. The new project is defaulted at the end of the row, and the list can still be seen in the order it was saved.
 
-![Sa2web add collaboration link](/images/add-collaboration-url-dialog.png){#fig-add-collaboration-url-dialog}
+For example, if you move the third column in the chart to the Reports tab twice, visitors will see the report entry of the content in the Collaboration System tab after they refresh the homepage. The link that originally specified the first visit to the Workspace will still be open.
 
-After adding it, the link appears in the collaboration link list, as shown in @fig-collaboration-url-list.
+If other administrators have modified this content, the page will prompt changes to the entries or sequences. The waiting list is reloaded, and the content is updated and moved.
 
-![Sa2web collaboration link list](/images/collaboration-url-list.png){#fig-collaboration-url-list}
+::: {.callout-warning}
+**Deleting projects will affect links already**
 
-In the list, click the "![](/images/link.png){width=20px}" button to copy the collaboration link to the clipboard. You can then send it to temporary users, contractors, or customers.
+When you click red × and confirm deletion, the system will delete the normal and super collaboration link records of the first-time access to the project. Adjust order using a handle or arrow.
+:::
 
-Click the "![](/images/key.png){width=20px}" button to enable password access and view the password for the link. After temporary users open the link, they must enter the password to continue, as shown in @fig-collaboration-url-password.
+## Create links and set up first-time visitor projects
 
-![Sa2web collaboration link with password input](/images/collaboration-url-password.png){#fig-collaboration-url-password}
+Access **Collaborative content management → Collaborative link list** and selected entry according to the number of visitors.
 
-Click the "![](/images/unlock.png){width=20px}" button to disable password access.
+| Type | Create an entry | Access modes |
+| --- | --- | --- |
+| Common collaborative links | Click on the URL to add collaborative URLs | `/url/<uid>` The user can also access the user's account by sending a separate message to a visitor. |
+| Super Collaborative links | Click on the URL for the link to the link to add link | `/urls/<collSn>` Distributable to multiple people. Fill in the positive integer and the system creates a collaboration account by name. |
 
-Standard collaboration link format:
+1. **Select collaboration content.** Find the target content by number and title. When creating links, the system sets the length of service for a collaborative account by the number of days of content. The content number will not automatically adjust the length of an existing account.
+2. **Verify the browser.** When creating a common link, if a browser filter option appears, it is possible to keep the filter unspecified or instances specified. The list only provides browsers that have accounts in all SaaS project account categories. Workspace and internal systems are used along their respective access environments.
+3. **Select user group.** When maintaining the default option, the system uses the configured [Default collaboration group](https://www.sa2web.com/docs/en/admin/settings#collaboration-group). Specify other groups that require user group management permissions. Collaborative accounts also receive the selected resource permissions, which are checked before distribution [Group permissions](07-users-permissions.qmd) to avoid additional unrelated resources being opened.
+4. **Set up first-time access projects and paths.** After selecting the project, you can fill in the in-app paths that start with a single `/` step, such as selecting the file Reports tab and filling in `/reports/monthly`. Do not fill out the full address or address starting with `//`. Use project inputs when leaving a path empty. The first visit to the project must be the current collaboration content.
+5. **Submit and copy links.** Select "Enable Access Password" and "Open Chat" on request. After enabling the password, the system will display the generated password when submitting it.
 
-```text
-https://<APP_DOMAIN>/url/<uid>
-```
+Multiple links can be created with the same content, each specifying different first-time visitor projects and paths. The adjustment of the project order will not change the selected first visiting project.
 
-Standard collaboration links are suitable for one user, one-time access, or small-scale distribution.
+After logging in, if a personal menu is available, the co-operator can click on my link and copy their own access address. When you need to log in to the same account again, use a personal link to avoid distributing your personal entry as a multi-user superlink.
 
-## Super Collaboration Links
+## Manage distributed links
 
-If one link needs to support multiple users accessing at the same time or in batches, use a super collaboration link:
+| Requirement | Operation and impact |
+| --- | --- |
+| Suspend a common link | Click on the link link in the link list to access the link and confirm. The system disables the link while trying to close the browsing window for the corresponding collaboration account. |
+| Suspended all batch access | The link is deactivated in the URLs of the Super Collaboration URL. All sub-links are simultaneously restricted, and the normal link list shows that the hyperlink has been disabled. Access is restored, the superlink is enabled first, and the switch and validity of each sublink is verified. |
+| Increase the number | Edit the superlink and change the "number" to a new total. For example, from 10 to 15 you add 5 new names. The number cannot be reduced. |
+| Change or delete the password | Click the appropriate link line to reset the password and save the new password, or click the password filter to clear the password filter and confirm the password verification can be removed. |
 
-```text
-https://<APP_DOMAIN>/urls/<collSn>
-```
+If the system prompt still has a window that is not confirmed to be closed, the link is disabled. Please visit the window list to check the relevant window to confirm that the session in use has been closed.
 
-In the collaboration link list, click the "![](/images/super-collaboration-url.png){width=90px}" button to open the super collaboration link page.
+## Chat permissions for co-workers
 
-Click **Add** to open the add super collaboration link dialog, as shown in @fig-add-super-collaboration-url. You can configure:
+When creating ordinary or super-collaborative links, you can select "Open Chat" and decide whether to allow users to search. When a visitor needs to be received by a designated person, a private chat welcome message can be set in the link form. For specific steps see [Collaborative link chat settings](https://www.sa2web.com/docs/en/chat/admin#guests). Before inviting visitors to join the existing group, please check [Historical attachments and images for new members to view](https://www.sa2web.com/docs/en/chat/groups#history).
 
-- Collaboration content collection.
-- Number of collaboration users allowed to access.
-- Initial collaboration site to open.
-- Collaboration site path, which should start with `/`.
-- Whether to enable a collaboration access password.
+## Pre-distribution checks
 
-![Sa2web add super collaboration link](/images/add-super-collaboration-url-dialog.png){#fig-add-super-collaboration-url}
+Can be provided by invitation alone [Visitor use instructions](https://www.sa2web.com/docs/en/user/collaboration).
 
-After adding it, the link appears in the super collaboration link list, as shown in @fig-super-collaboration-url-list.
+- The domain name and certificate used by the links can be opened by external visitors.
+- Verify the SaaS account classification, Workspace and internal website access identity to confirm that visitors will only see what is expected.
+- The number of links, reservations and usage range are in line with business requirements.
+- Use the test device to open the link to confirm that the jump, login and browser load are normal.
 
-![Sa2web super collaboration link list](/images/super-collaboration-url-list.png){#fig-super-collaboration-url-list}
+## Verify the result
 
-Super collaboration links are suitable for bulk distribution, customer delivery, events, and similar scenarios.
+- Open ordinary or super collaboration links, verify first-time access to projects and paths.
+- Refresh the user's homepage to check if the available items in the same content are ranked as expected. Enter the project and verify the login environment.
+- The link replication function generates access addresses under the current domain name.
+- Disabled or expired links should be denied access. After the superlink names are used, new visitors can no longer receive accounts.
 
-## Pre-Publishing Checklist
+## Frequently asked questions
 
-- [ ] The link opens normally.
-- [ ] Only necessary sites are exposed.
-- [ ] The account type is correct.
-- [ ] The password access policy fits the current scenario.
-- [ ] The expiration time and allowed user count are correct.
+**Why is a user's homepage missing a project?**
+
+First confirm that the collaborative link is enabled, service has started and has not expired. Workspace needs to be enabled and the browser is tied. The internal website also checks whether the account of the identity of the visitor is still enabled and [User group](07-users-permissions.qmd) whether access to the site is still available.
+
+**Why is there no browser available in the regular link?**
+
+If all projects are workspace or internal systems, no browser is required in the link. If there are multiple SaaS projects, check if the accounts in the respective account category bind to a common browser instance. In the absence of a common example, the form will not display browser options.
+
+**Why does Workspace open and SaaS not?**
+
+Both can use different browser instances. Go to the Webmaster page of the SaaS website and find the accounts under the corresponding account category and check if the linked instances are available. Click on the edit button when you need to switch, select the browser and submit it. The switch will not migrate the login session to the original instance, and if necessary, re-log in the new instance.
+
+After receiving the invitation, verify the sender and domain name. The link may represent your access identity directly, please keep it separately.
+
+## First visit
+
+1. Open the full link in the home browser. `/url/` The path starts corresponding to a collaborative account, `/urls/` and the path starts for multiple people to access the name.
+2. If the page requests access to a password, use the password provided by the inviter as an alternative. The code for the target business website is not required here.
+3. Check the first time you open a project and path by clicking on the page prompt. If you go back to the homepage, find the project in the Collaboration System folder and click on it. When multiple projects are available, select other assigned projects from the return list.
+4. For example, in the menu, click on the link to copy and save properly. Next time you use a personal link to your account. Do not forward personal links to other visitors.
+
+## When not accessible
+
+| Symptom | Please invite people to check |
+| --- | --- |
+| Superlink without available names | Number allocated and whether additional numbers are needed |
+| Previously available, now prompted to fail | Service duration, personal links and access switches to higher superlinks |
+| Displaying the wrong page after logging in | First visit to project, in-app path and target business account |
+| Open one project and fail another | According to workspace status, internal website authorization or SaaS login status |
+
+When requesting help, provide the project name, erroneous hints and timing, and hide the personal identity in the link. The administrator may inspect the site on a case-by-case basis in accordance with [Collaborative link maintenance instructions](https://www.sa2web.com/docs/en/admin/collaboration#link-access).

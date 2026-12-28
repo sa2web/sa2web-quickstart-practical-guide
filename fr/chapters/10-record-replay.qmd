@@ -1,0 +1,94 @@
+# Enregistrer et consulter les sessions
+
+Deux agents de soutien ont utilisé le même compte d'entreprise. Avec seulement le temps et le nom du compte, comment pouvez- vous identifier qui a effectué une action? Pratiquer avec deux séances de test superposées.
+
+L'enregistrement et la lecture sont utilisés pour examiner les pages Web que les utilisateurs voient dans leur système de navigation et effectuer des opérations. Par exemple, lors de la vérification du traitement d'une commande, l'opérateur peut rechercher à partir de [Liste des personnes](https://www.sa2web.com/docs/fr/enterprise/replay#by-user) et le compte de service client partagé ne peut rechercher qu'à partir de [Liste des comptes](https://www.sa2web.com/docs/fr/enterprise/replay#by-resource).
+
+Si vous souhaitez enregistrer l'opération en tant qu'étape répétable, utilisez [Enregistrement des flux de travail](19-workflow.qmd). Les retours sont utilisés pour afficher des sessions historiques et ne renvoient pas de formulaires sur le site d'origine.
+
+## Sélectionnez la plage d' enregistrement
+
+Première confirmation [Licence](https://www.sa2web.com/docs/fr/appendix/license) qu'il contient des fonctionnalités d'enregistrement et de lecture. Configurer le groupe d'utilisateurs ou les autorisations de gestion des ressources requises pour l'enregistrement. Les utilisateurs doivent toujours obtenir une autorisation d'accès séparée aux sites Web, comptes ou espaces de travail.
+
+| besoins en enregistrement | Ouvrez dans l' interface de l' administrateur | Méthodes de configuration |
+| --- | --- | --- |
+| Suivre le processus d'un groupe d'utilisateurs visitant | [Gestion du groupe → Liste du groupe](07-users-permissions.qmd) | Trouvez un groupe d'utilisateurs, cliquez sur "Autorisations", sélectionnez "Récord Replay" et sauvegarder |
+| Enregistrement de l'accès à un système interne | [Gestion du site → Liste des sites internes](06-inner-sites.qmd) | Ouvrez la configuration du site cible, ouvrez l'onglet enregistrement et lecture dans l'onglet Configuration avancée et sauvegardez-le |
+| Enregistrer l'utilisation d'un compte SaaS | [Gestion du site → Liste des sites SaaS](03-saas-browser.qmd) | Trouvez le compte spécifique sous le site, ouvrez la configuration du compte, ouvrez le relais d'enregistrement et sauvegardez le fichier dans l'onglet Configuration avancée |
+| Accès enregistré à l'espace de travail spécifié | [Gestion du site → Liste des espaces de travail](05-multi-account.qmd) | Ouvrez la configuration de l'espace de travail cible, ouvrez l'enregistrement et la lecture de la souris dans la souris de configuration avancée et sauvegardez-la |
+
+Par exemple, dans les comptes SaaS, cliquez sur l'icône du couple le long du compte cible, déverrouillez **Configuration avancée** (configuration avancée), ouvrez **Enregistrement et lecture** (réplique d'enregistrement), puis cliquez sur le bouton en bas de la page.
+
+![Les commutateurs d'enregistrement et de lecture sont désormais disponibles dans la version anglaise des comptes SaaS en haute configuration](/images/v2/replay-setting-en.png)
+
+**Les groupes d'utilisateurs et les ressources peuvent être configurés pour déclencher l'enregistrement pour chacun d'eux.** Par exemple, vous pouvez ouvrir le compte pour enregistrer l'utilisation d'un compte de service client partagé et le changer séparément. D'autres comptes sur le même site ne pourront pas être enregistrés. Si le groupe d'utilisateurs auquel appartient le visiteur ouvre et ferme également le compte de service à la clientèle, la nouvelle session de l'utilisateur peut encore être enregistrée.
+
+La navigation dans le cloud permet aux utilisateurs d'enregistrer et de jouer à travers le groupe d'utilisateurs. Pour arrêter d'enregistrer la session de suivi d'un utilisateur, vérifiez le changement de tous les groupes d'utilisateurs et les ressources cibles auxquelles cet utilisateur appartient. L'arrêt de l'interrupteur ne supprimera pas les sessions enregistrées.
+
+::: {.callout-tip}
+**Confirmer que l' enregistrement est ouvert**
+
+Après avoir sauvegardé les paramètres, fermez la session du système de navigateur d'origine et redécouvrez la ressource cible depuis la fin de l'utilisateur. Lors de l'enregistrement, une ligne rouge apparaît sous la barre d'outils du navigateur, montrant **REC** en haut à gauche.
+:::
+
+## Recherche de sessions enregistrées
+
+### Voir par visiteur
+
+Allez dans la zone de contrôle de l'utilisateur sous la souris, [Liste des utilisateurs ou liste des administrateurs](07-users-permissions.qmd) trouvez la personne cible, et cliquez sur l'icône verte de jeu circulaire dans la souris. Après avoir entré dans le système de chat, la barre de session affiche le nom de domaine et la durée d'accès, adapté à la recherche d'enregistrements en fonction des personnes et du temps de visite.
+
+### Voir par site, compte ou espace de travail
+
+1. Envoyez la liste des sites Web internes dans la colonne ci-dessous **Gestion du site** et consultez la liste des sites web SaaS ou la liste des colonnes de l'espace de travail. Les administrateurs doivent avoir accès aux listes correspondantes.
+2. Le bouton d'exploitation d'enregistrement cible clique sur l'icône de lecture circulaire verte. La souris est garée sur l'icône pour voir l'enregistrement et la re-enregistrement de pointe de souris.
+3. Sélectionnez la date d'accès. La chronologie répertorie les séances où différentes personnes ont visité la ressource, et chaque enregistrement montre le visiteur et l'heure. La souris peut être arrêtée dans la barre de session pour voir les détails, puis sélectionnée pour vérifier le visiteur au-dessus de la zone de jeu.
+
+Les icônes de la liste des ressources sont affichées avec le commutateur d'enregistrement de la ressource. ** Si vous n'avez ouvert que des enregistrements de groupe, veuillez rechercher des enregistrements dans la liste des personnes. ** Les comptes SaaS sont distingués par compte, veuillez vérifier le nom du compte lors de la recherche. Si le système ne trouve pas le nom d'utilisateur du visiteur, la chronologie identifiera le visiteur avec `#userID`.
+
+## Utilisation d'un système de relais
+
+Le tableau suivant est un calendrier des versions en anglais de la lecture du même compte SaaS. Alex a commencé à venir à 9h10 et Sam a commencé à venir vers 9h20. Les deux réunions se chevauchent, donc elles apparaissent sur des lignes différentes. Sélectionnez Sam vers 09:25 pour voir l'opération, **Sam (18h00)** puis jouez la progression vers environ **05:00**.
+
+![La version anglaise de la chronologie de lecture, deux fois en superposition en trois sessions SaaS par Alex, Sam et Taylor](/images/v2/replay-timeline-en.png)
+
+1. **La date choisie.** Cliquez sur la date pour ouvrir le calendrier et la date avec les points ronds est en cours de réunion. Il peut également être utilisé pour changer la flèche droite avant, le lendemain. La session est archivée par date de création, et la session de minuit est recherchée dès le début de la journée. Cliquez sur Retour à la journée actuelle et vous pouvez revenir à la journée.
+2. **Sélectionnez la séance.** Trouvez l'heure d'accès dans la ligne de temps suivante. Les lignes de session qui se chevauchent dans le temps sont affichées. La souris peut être placée à l'heure cible, rouler le rouleau à la ligne de temps à l'échelle ou utiliser le glisser à l'échel. La ligne temporelle peut être traînée et déplacée horizontalement dans l'espace. Le 40x dans le diagramme montre le rapport d'échelle de la ligne temporelle, ce qui n'a rien à voir avec la vitesse de jeu.
+3. **Commencez à jouer.** Cliquez sur l'élément de session puis cliquez sur le bouton de lecture. Cliquez sur pause lorsque vous devez vérifier un pas. L'espace de jeu montre les progrès actuels et le temps total de la session.
+4. **Sautez à l'heure précise.** Cliquez sur la barre de progression située en dessous de la zone de jeu. Le système restaure la page du point de contrôle valide le plus récent avant l'heure cible, puis ajoute des modifications entre les heures cibles. Ce n'est que lorsque la requête est réussie et qu'il n'y a pas de point de vérification que la requête peut être restaurée à partir de la réunion. Si la requête échoue ou si les données du point de contrôle sont invalides, la page sera invitée à ne pas charger. Le rappel de chargement peut être présenté brièvement lors du positionnement.
+5. **Ajustez le mode de vision.** Vous pouvez choisir entre 0,5x et 32x ou passer à plein écran. Le système se souviendra de la vitesse de lecture dans le navigateur actuel. L'écran est verrouillé par défaut pour éviter une opération de souris pour modifier le contenu de lecture. Cliquez sur l'icône en forme de verrou pour passer à l'état de verrouillage.
+
+Si un autre enregistrement existe pour le même jour, la lecture se poursuit automatiquement. Lors de la navigation par ressource, la session suivante peut appartenir à quelqu'un d'autre. Vérifiez le nom au-dessus du joueur.
+
+## Quel contenu peut être vu
+
+Le système de relais a reconstitué des images basées sur la structure web (DOM) et les changements de ressources enregistrés lors de l'enregistrement. Certains contenus dynamiques ne peuvent conserver que l'emplacement de la page d'origine.
+
+| Contenu | Performance de lecture |
+| --- | --- |
+| Textes, styles, images et polices archivées | L'affichage des images et des polices par progression de session dépend de la manière dont les ressources correspondantes ont été archivées |
+| Pages de défilement, formulaires typiques, sélection de texte | Changements dans le temps d'enregistrement |
+| Boîte de saisie de mot de passe | Gardez la case d'entrée, le mot de passe et les points de contrôle où le contenu n'est pas écrit à la session et enregistré. Les claviers sont filtrés après avoir changé la même boîte d'entrée |
+| Vidéo, audio, WebRTC, appels, toile de toile | Ne pas enregistrer ou ne pas reproduire ces flux multimédias et contenu en toile, la page peut conserver une zone vide |
+| Liste des participants, planches de presse et opérations du système de fichiers | Aucune liste de participants enregistrée et aucun tableau de bord ou système de fichiers native utilisé lors du recyclage |
+
+::: {.callout-warning}
+**Protection des informations sensibles**
+
+Les cases de texte, de texte et d'images de page normales peuvent toujours contenir des informations personnelles, des codes de validation ou des données d'entreprise. Le filtrage des cases de mot de passe ne peut pas couvrir la situation où un site Web copie des mots de passe dans d'autres zones de texte normales, ni réécrire des vidéos historiques. Veuillez sélectionner la plage d'enregistrement réelle, limiter les autorisations de lecture et informer clairement le visiteur.
+:::
+
+## Rétention et dédouanement
+
+La session est enregistrée par défaut **15 jours** à partir du moment de la création de la session. La tâche de nettoyage vérifie les sessions dépassées et les ressources d'archives connexes toutes les 30 minutes. L'exploitant peut vérifier les paramètres du système `replay.maxDays` et nettoyer les journaux. Si un élément de session existe mais ne peut pas être chargé, vérifiez l'index d'enregistrement dans ClickHouse et le fichier d'archives dans Garage.
+
+## Vérifiez la configuration et vérifiez les problèmes
+
+Deux utilisateurs autorisés peuvent accéder à la même ressource ouverte pour enregistrement. Ouvrez séparément les pages avec des images, faites défiler et remplissez le texte de test non sensible. Après la session, l'utilisateur accède au système de lecture à partir de la liste des ressources, vérifie les deux visiteurs, puis clique au milieu de la barre de progression pour vérifier si les images, le texte et la position de roulement correspondent à l'heure.
+
+| Symptome | Contrôle recommandé |
+| --- | --- |
+| Une nouvelle séance sans ligne rouge et REC | Vérifiez les autorisations, les membres du groupe d'utilisateurs et les interrupteurs d'enregistrement. Confirmer que la configuration a été sauvegardée et réaccédée à la ressource cible |
+| Liste des ressources sans icônes de lecture | Vérifiez que la configuration de haut niveau de l'enregistrement a été activée → Recording Repeat Recordings. Seulement lorsqu'un groupe d'utilisateurs est enregistré, voir la liste des personnes |
+| Les délais non enregistrés | Vérifiez les dates des visites, les visiteurs et les ressources spécifiques. Les enregistrements antérieurs peuvent avoir dépassé la période de conservation |
+| Sélectionnez l'écran vide après la session | Cliquez sur Jouer d'abord. S'il n'y a que des lacunes dans la zone de vidéo, de téléphone ou de toile, veuillez confirmer la plage d'enregistrement sur la liste de contrôle |
+| Si l'image manque, que le saut échoue ou que le relais échoue, réessayez. | Sélectionnez à nouveau après la séance. Si cela se produit à plusieurs reprises, enregistrez l'heure d'accès, le nom de la ressource et l'emplacement de lecture incorrect, et vérifiez la demande de stockage et de ressource sous [Interruption du transport](a-troubleshooting.qmd) |

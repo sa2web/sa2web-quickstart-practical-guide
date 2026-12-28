@@ -1,100 +1,306 @@
-# Manage Users and Permissions
+# Manage users, roles and groups
 
-## Goal
+Alice is leaving the support group, but Bob still needs to handle orders. Revoking access for the whole group would affect them both. In a dedicated test group, check which applications an employee can access and which administrative actions a supervisor can perform.
 
-Build a system of users, administrators, roles, permissions, and groups so frontend access and backend administration can be authorized by responsibility.
+## Exercise 1: Pass the guest entry from Alice to Bob
 
-## Create Users
+Complete the initial setup in [Chapter 3](03-saas-browser.qmd). If you do not yet have two regular users, read the sections on creating users and groups below.
 
-Go to:
+1. Note that the current members of the `Support` group, as well as the websites and accounts selected in the "SaaS Websites" category, were classified.
+2. Go to Group Management → Group List → Support → Users. Select `bob` and clear `alice`. Save and reopen the member list to verify the change. Leave the group’s SaaS permissions unchanged.
+3. Close the test window and re-log in respectively. Bob should be able to query A100 and Alice should not be able to see the customer service entrance. If Alice is still visible, click the tab to check her other groupings.
+4. According to previously recorded recovery team members, Alice can be accessed again, Bob can't see the entrance. Subsequent chapters still use Alice.
 
-```text
-User Management > User List
-```
+This test verifies the authorization for re-entry. If the employee has a window in use, they must also verify the existing session separately. Do not use the disappearance menu to infer that the business session that has been opened is over.
 
-The user list page is displayed, as shown in @fig-user-list.
+## From the source of the access authority
 
-![Sa2web user list](/images/user-list.png){#fig-user-list}
+| Symptom | Check first | Verification methods |
+| --- | --- | --- |
+| Administrator can't see the menu | [Roles and permissions of administrators](https://www.sa2web.com/docs/en/admin/users) | Re-login the admin interface, confirm the menu and operate buttons |
+| Ordinary users cannot see SaaS | Group members and website account classification | Verify the same address in step by step |
+| Workspace not available | Work space permissions, specific space permissions and instance status | Open new spaces and authenticate with member accounts |
+| No cloud browsing node found | Cloud browsing functionality and allocation of proxy servers or isolated instances | Open the menu of nodes on the homepage |
+| Web pages open but not written | Website account permissions, website editing restrictions [DLP](17-dlp.qmd) | Contrasting tips and event timing |
+| Access to additional resources for visitors | [Default collaboration group](https://www.sa2web.com/docs/en/admin/settings#collaboration-group) And link to specified group | Verify all inputs with test links |
 
-The user list mainly contains two types of users: normal users and collaboration users. Normal users can log in directly to the Sa2web frontend. Collaboration users are created automatically by collaboration links. Their usernames usually start with `v`, and they cannot enter the Sa2web frontend through the normal login page.
+## How Multiple Groups Affect Authorization
 
-Click **Add User** to open the add user dialog, as shown in @fig-add-user, and fill in the username, nickname, email, phone number, password, user type, and status.
+When a user query a user group's functional permissions, the control panel can access permissions as long as one of the groups assigns the permissions. For example, users belong to both the customer service group and the training group, and both groups open screenshots and check the training group after deleting the screenshots of the customer service group. Don't think of a function that isn't selected in one group as a rejection of the others.
 
-![Sa2web add user](/images/add-user.png){#fig-add-user}
+The scope of resources, shared library read-write, identity of business websites and security policies need to be verified separately. Even if a function is allowed to be used, it may not have specific resources or be blocked by the strategy applied.
 
-Normal users can log in at:
+## Allocation and retrieval
 
-```text
-https://<sa2web-domain>
-```
+1. Specifies account classification for ordinary customer service options. Members responsible for running automation only verify operating permissions separately, granting recording and design capabilities on request. External AI agents use [Private accounts](https://www.sa2web.com/docs/en/admin/users#agent) and independent user groups.
+2. After saving, the group accounts and non-group accounts without authorization are tested once. Verify the entrance, actual identity and permitted operations.
+3. When transferring or leaving office, check all team members, administrator roles, personal equipment, collaborative links and tasks that are still being performed. Removing membership does not delete accounts.
+4. Re-log in to verify new sessions while checking for existing windows and tasks. Alternatively, close the relevant window, disable the account or disable the link when access is interrupted. Record the time of change and verify the results.
 
-or:
+## Exercise 2: Let the administrator only maintain the user
 
-```text
-https://<sa2web-domain>/app/login
-```
+Additionally, a Control Panel Test Administrator was created to create a dedicated role under the heading "Configuration Administrator and Roles", which only granted user listing and added user permissions. The administrator account is used to view the user list and create a temporary test user to check whether the account can access the unauthorized browser management menu. If there is a surplus menu, check the other roles tied by the administrator individually. The temporary account was suspended by the original administrator upon completion.
 
-## Create Administrators and Roles
+The following is a list of specific steps by operation object. The first exercise is to change the group member and the second exercise is to change administrator role.
 
-Go to:
+## Select account type
 
-```text
-User Management > Admin List
-User Management > Role List
-User Management > Permission List
-```
+| Use case | Accounts | Where to manage it |
+| --- | --- | --- |
+| Employees log in to the front end of the user, using the website and Workspace | Regular user | User management → List of users |
+| Visitors access the designated project via a link | Collaborators | [Collaborative content and collaborative links](04-collaboration.qmd) |
+| External AI agents such as Codex, OpenCode, and Muse operate web pages through `@sa2web/mcp`. | This is the first time I've seen this. | User management → List of agents |
+| Management system configuration, users and resources | Administrator | User management → List of administrators |
 
-Create roles by responsibility. Do not let every administrator use the highest privilege level long term.
+After logging in `https://<APP_DOMAIN>/admin/login`, select the corresponding entry according to the task. If you can't find a menu, check if the administrator role has permission to do so.
 
-### Add a Role
+### Decide which permissions to grant
 
-Open the role list, as shown in @fig-role-list. Click **Add Role**, enter the role name, and save.
+For example, the customer service team requires employees Alice to view orders, the administrator Alex to open up new employees, and an external AI agent to query orders and contact staff when necessary.
 
-![Sa2web role list](/images/role-list.png){#fig-role-list}
+| Problems to be Solved | Location configuration | How to verify |
+| --- | --- | --- |
+| Which websites and workspace accounts can be opened by Alice or an AI agent? | [Group management → Group list](https://www.sa2web.com/docs/en/admin/groups) | Open the user frontend or query the target list of Agent to access the website to verify business identity |
+| Alex can open which admin interface menus and add users | [Role list, authorization list and administrator list](https://www.sa2web.com/docs/en/admin/users#admins-and-roles) | Re-log in to the admin interface, verify menus and real operations with Alex's account |
+| Who can use the site to chat, who can search for contacts | [Chat settings for lists of accounts](https://www.sa2web.com/docs/en/admin/users#chat-permissions) | Verify search and chat with test accounts |
+| External AI agents can send messages or ask for assistance to anyone | [List of agents → Collaborative communication](https://www.sa2web.com/docs/en/admin/users#agent-chat) | Verify the list of permits and default recipients |
 
-### Add an Administrator
+Below is a screenshot using English interfaces and sample data. The account, role and user group name can be set according to business needs.
 
-Open the admin list and click **Add Admin**. The add admin dialog appears, as shown in @fig-add-admin. Fill in the username, password, email, phone number, status, and assigned role.
+## Create regular users
 
-![Sa2web add administrator](/images/add-admin.png){#fig-add-admin}
+### Fill in account information
 
-### Permission Management
+The entrance **User management → List of users** Click on the "Add User" button in the upper right corner. The user name is created by the customer. `alice` .
 
-Open the permission list, as shown in @fig-permission-management. Select a role and choose the permissions required by that role. Click **Save Permissions** in the lower-right corner to save.
+![Add the regular user Alice, fill in the username, email, nickname, enabled status and password](/images/v2/users-users-en.png)
 
-![Sa2web permission management](/images/permission-management.png){#fig-permission-management}
+| Field | What to enter |
+| --- | --- |
+| Username | Must be used to identify accounts when logging in and group users. Please verify the spelling of the user name in the saved edit window as read only |
+| Email | The employee must fill out the valid mailbox, e.g `alice@example.com` |
+| Nickname, phone number, nickname, mobile | Optional. ID with username and postcode when renaming |
+| Status | It's up to you. The active button is activated immediately when you log in. The first option is to disable the plugin (Inactive) if the authorization has not been completed |
+| Password | Required when creating. The new password is left blank when the data is modified only after being passed to the user through a controlled channel |
 
-### Disable Administrators and Users
+### Allocating resources and verifying
 
-In the admin list or user list, click **Edit** and change the user status to **Inactive**.
+1. Click Save the button to go back to user list search `alice`. Confirm account type, mailbox and status. The list supports search by username, mailbox or nickname, and can be sorted by regular users and co-operators.
+2. Open **Classification of the list → Classification of lists** and find the customer service group. First, check the group's existing websites, workspaces, functionality permissions and cloud browsing range, then click "User", select `alice` and save.
+3. If only orders are allowed to be viewed, the group's Workspace tab verifies the business accounts allocated and their actual permissions. See [Group management](https://www.sa2web.com/docs/en/admin/groups) for configuration details.
+4. Open the session in an independent browser `https://<APP_DOMAIN>/app/login` and log in with Alice. Confirm that orders can be entered into the Workspace; the page shows the expected business identity and checks for unallocated resources.
 
-## Manage Frontend Resources with Groups
+### Query, edit and manage equipment
 
-A group can centrally manage frontend-visible resources, as shown in @fig-group-management-2:
+The user can verify the current device from [Personal menu](https://www.sa2web.com/docs/en/user/profile). Combined [User logs](https://www.sa2web.com/docs/en/admin/user-logs) verification time when dealing with abnormal logins. When switching or discontinuing, check all group and activity windows under [Restore permissions](https://www.sa2web.com/docs/en/admin/permissions).
 
-- Users.
-- SaaS sites.
-- Workspaces.
-- Inner sites.
-- Permissions.
-- Cloud Browser proxies.
-- Cloud Browser isolated networks.
+![Keyword and type screening, chat status and user operation buttons in the user list](/images/v2/users-userslist-en.png)
 
-![Sa2web group management](/images/group-management-2.png){#fig-group-management-2}
+The following operations can be performed from left to right in the target user's line. First verify the user name and then operate the account with the same name.
 
-Create groups based on real business needs, for example:
+| Operating icons | Purpose |
+| --- | --- |
+| Chat bubble | Open the chat window, edit the chat window and set up chat and search permissions |
+| Eyes | View account details, verify user information |
+| Pencil | Edit the mailbox, nickname, phone number, status or new password. New passwords will keep the original password empty |
+| Display | View the device ID, IP, language, time zone, user-agent and time information of the logging device. Device ID verification before removal of the device |
+| Play | See the user's [Recording and replay](10-record-replay.qmd) records available depending on the recording setting |
+| Trash can | Delete the user. Temporary suspension of access allows you to edit your account and change it to a plug-in |
 
-```text
-Operations Team
-Customer Support Team
-Finance Read-Only Team
-Contractor Collaboration Team
-Customer A Project Team
-```
+When staff are tuning, they first verify the resource differences between the old user group and the new user group, remove no longer needed membership relationships, and then verify their own accounts. Only changing the nickname or mailbox will not change user group authorization.
 
-## Acceptance Checklist
+## Create a user group
 
-- [ ] Normal users cannot enter the admin console.
-- [ ] Administrators only have permissions required by their responsibilities.
-- [ ] User resources are managed through groups.
-- [ ] Unauthorized sites are invisible.
+Following is the support of the customer service group. Readers who have completed the communication exercises can directly verify the existing user group. Alex, CRM and workspace in the screenshot are other example data, respectively exchanged for their own users and resources.
+
+1. Access the administrator account with user group management permissions **Group management → Group list**. First search the user group by name, and click on the button to restore the button to clear the filter.
+2. Click on the button to add user group folder (Add Group), enter the user group name `Support` and click on the button submit (Submit).
+
+![Create a user group called Support](/images/v2/groups-add-en.png)
+
+Go back to the list and find `Support` row. Stop the mouse on the icon to see the operation name. The following operations are from left to right for editing names, users, SaaS sites, workspace, internal sites, permissions, cloud browsing proxy servers, cloud browse isolation networks and deletions respectively.
+
+![Operational input of customer service and financial groups from the user group list](/images/v2/groups-list-en.png)
+
+If a user group is already used, verify the resources and functionality that are already open. New members will also receive these permissions after joining.
+
+## Add or remove users
+
+1. Click on the target group to check the group name at the top of the page.
+2. You can search by username or mailbox, or by user type. Select the accounts you need to join, check the mailbox and state, and click Save.
+3. Reopen the group’s user list and search for the new member. Their checkbox should still be selected. To remove a member, clear the checkbox and save. This keeps the user account intact.
+
+![Support group selected Alex and Jamie, not Casey](/images/v2/groups-users-en.png)
+
+In the diagram, `alex` and `jamie` have been selected. To allow [AI agent users](https://www.sa2web.com/docs/en/admin/users#agent) to access the business system through an external AI agent, save the current page and then switch the user type to "Agent" and search and select the corresponding account. If an AI agent only visits a workspace, it is recommended to build a group separately so as not to have access to the other resources of the customer service group at the same time.
+
+::: {.callout-tip}
+**Save by page when changing across pages**
+
+The user, SaaS website and internal website page headings checkbox only changes the current page. Save the current page selection and unselected records when they are submitted. Save the changes to this page before turning the page, changing the filtering conditions or searching for other content.
+:::
+
+## Allocating business resources
+
+### SaaS sites
+
+Open SaaS Sites and search by name or URL. **A URL can appear in several rows. The last column identifies the account category.** Select only `Support` for `CRM`, leave `Billing` unchecked and save.
+
+![Authorized by CRM for customer service and financial account categories respectively](/images/v2/groups-sites-en.png)
+
+A business account is selected here. If you see the entry but cannot open it, check whether there are any available web browser accounts, login status and instance running status under [SaaS sites](https://www.sa2web.com/docs/en/admin/saas#access) for this category.
+
+### Workspaces
+
+Click on workspace to find the target site. To allow customer service to use the designated business identity, select `Support Desk` and save it. Only when you really need all the space under the site, select "All Workspaces" on the right.
+
+![CRM only authorizes Support Desk Workspace](/images/v2/groups-workspace-en.png)
+
+Access to the workspace functionality of the workflow within the check group and [List of workspaces](05-multi-account.qmd) Confirm that the space is enabled, bind the correct browser instance. After opening a member account, verify the login identity of the business website.
+
+### Internal sites
+
+Click on "Internal site" and search `Help Desk` The user can access the "internal system" from the front end. For specific examples see WEB [Internal site user group authorization](https://www.sa2web.com/docs/en/admin/inner-sites#access) .
+
+## Configuration permissions
+
+Click "Authorities" to select and save them according to business needs. The customer service group in the chart below enables cloud browsing, workspace, water printing and browser AI, and accesses read permissions to the customer service knowledge base.
+
+![Support group function permissions and library-by-book authorization for knowledge sharing databases](/images/v2/groups-permissions-en.png)
+
+| Use case | How to Configure and Verify |
+| --- | --- |
+| Protect access content | Select watermark or blindprint as needed. For example, check the input, paste or file transfer, link to the user group in [DLP data against leaks](17-dlp.qmd). DLP does not grant additional website or workspace permissions. |
+| Recording the access process | Select "[Record the replay](10-record-replay.qmd)" to open a new browser system session with the user within the group and check the log logs. When you only need to record a single internal website, it can be opened in the advanced configuration of that website. |
+| Screening and automation | The browser menu is screenshot, running automation, and recording workflows are authorized respectively. Open permissions on request when users only need to perform tasks already performed |
+| Using cloud browsing | First open the cloud browsing bar, then return to the user group list to select the proxy server or isolate instances that are allowed to be used |
+
+### Cloud browsing proxy servers and isolated networks
+
+- **Cloud browsing proxy servers**. Click "Cloud Browsing Proxy" and select the proxy that allows [Common proxy nodes](https://www.sa2web.com/docs/en/admin/cloud-proxy) to be used and save it.
+- **Cloud browsing isolation network**. Click on "Edit Cloud Browsing Isolation Network" to select the instance according to Chrome ID, machine IP and network slot. Only normal proxies will not display the isolated instance. Configuration and verification see [Isolating user groups authorized](https://www.sa2web.com/docs/en/admin/isolated-network#access).
+
+The user within the group refreshes the homepage, opens the node menu, selects the target node and enters the full web address, and starts a new cloud browsing session. Please verify the export address [Log of website access](https://www.sa2web.com/docs/en/admin/isolated-network#verify).
+
+## Configuring administrators and roles
+
+### Step 1: Create a role
+
+Enter **User management → Role list** and click on the button to add the character button. Role names must contain at least 2 characters and be unique. Example use `Support accounts` for administrators responsible for employee accounts. The rights of the existing role can be used directly if they are fully in line with the requirements.
+
+![Create Support accounts roles](/images/v2/users-roles-en.png)
+
+### Step 2: Choose your role
+
+In **User management → List of permissions** top option `Support accounts`, wait for the already authorized load. The menu of the corresponding admin interface controls the project with the menu tag. Adding users, adding administrators, and other operations have separate permissions.
+
+![Select Support accounts roles from the permissions list, User List and Add Users](/images/v2/users-perms-en.png)
+
+| The tasks to be completed | Permissions to be verified |
+| --- | --- |
+| Create regular users | "User List" and "Add Users" are the only ones selected in the example above. |
+| Create an administrator | List of Admins Added Admin Admi |
+| Maintaining Roles and Authorizing | List of authorisations for the use of the term "Crown" and "Crowns" |
+| Maintenance of external AI agents | List of Agent codes. Verify user group management permissions if business resources are to be allocated |
+
+To see the selected number at the bottom of the page, click "Save permissions". After switching to other roles, click back and check the selected item. **All-selection and cancellation of all-selection works for all authorized user groups**. Please confirm which administrators are using it before adjusting the shared role.
+
+### Step 3: Create Administrators and assign roles
+
+The entrance **User management → List of administrators → Add administrator** Fill in your username, password, email, nickname and phone number, and select "Enable". `Support accounts` The first is the "Add" button.
+
+![Creating Administrator Alex, just select Support accounts roles](/images/v2/users-admins-en.png)
+
+Administrators can select multiple roles. **Selected results saved when editing will replace the original list of characters**, please keep the remaining required selection items when adding roles. Only when changing roles, the new password remains empty.
+
+Re-login the admin interface with Alex to confirm that users can see lists and to test the environment to verify the user's actions. As configured in the diagram above, Alex has not yet been granted permission to manage user groups. If the user name and target user group are provided when the resource is allocated by another administrator after opening, the user name can be provided when the user is contacted.
+
+## Creating an AI agent user
+
+An AI agent user is an account used by an external client to log into a browser system. For example, a dedicated agent can be created to allow Codex to query orders through `@sa2web/mcp` and only allocate the order query workspace to it. Employees use [Built-in AI agent](20-agent.qmd) in their browsers using the current user identity without the need to re-create an Agent.
+
+1. **Create an account.** Enter **User management → List of agents** and click on the button to add Agent button. Recommended for use with the label "Signal", e.g. to query customer service orders. Please fill in the mailbox and select the option to enable and save the box. The system automatically generates user names, client IDs `clientId` and client keys `clientSecret`.
+   ![Added the Order lookup, mailbox and enabled status in the Agent form](/images/v2/users-agent-en.png)
+
+2. ** Distribution of resources. ** The entrance ** User Group Management → User Group List**, click "User" in the target group, filter the type to "Agent", select the generated user name and save it. Check out the group's existing [Resources and Powers](https://www.sa2web.com/docs/en/admin/groups). It is recommended to use a separate group, authorise only workspace designation, and use only read business accounts if only orders are allowed.
+3. ** Copy the address of the login. ** Go back to "Agent List" and click on the copy icon in the operation column for the row. The full log-in address is given as `SA2_LOGIN_URL` to the process running `sa2-mcp`. For specific installation and client configuration see [MCP AI agent accessed](11-mcp.qmd).
+4. Authorisation to verify  Have an external AI agent call `sa2_list_available_targets`, or run [`sa2 targets`](https://www.sa2web.com/docs/en/appendix/cli) on a terminal with the same login address configured. Confirm the list containing the expected targets and no additional authorization, and open the target verification business identity.
+
+![Client ID, key, chat status and operation column in the Agent list](/images/v2/users-agentlist-en.png)
+
+Pay attention to distinguish between the two copy buttons. **Client key** The sidebar only copies the key. **Action** Duplicate the full login address of the double-page icon near the deleted button in the column. The latter used when configuring `SA2_LOGIN_URL`.
+
+::: {.callout-warning}
+**Addresses containing key**
+
+Full addresses are available for logging in. Please enter protected environment variables through the key storage or environment variables of the client and avoid writing them into a prompt, screenshot, code repository or log.
+:::
+
+### Maintaining the ID of an AI agent
+
+- **When changing or leaking keys** The user can access the account by clicking on the user's account, re-placing the key in the Agent list box, replicating the login address, updating the client using the account and restarting the MCP service. Old addresses can no longer be used for new logins.
+- **When renewal certificates are required** Click on the button to undo the token. The operation will cancel the refresh tokens, and the client will still be able to log in again using a valid login address. Please disable your account to block new logins.
+
+### Configure Agent collaboration communication
+
+If the order inquiry assistant still needs to contact the person, confirm that the corresponding line has been opened in the Chat Agent list box and click on the Chat Collaboration Communication Box icon next to it. You can skip this when you only need to visit a web page.
+
+1. Select a user or group, search and select the target for which the contact is allowed. The list is open for Agent not to send messages.
+2. Select the default notification of default approval of the default and default of artificial assistance of the default. For example, sending a task notification to the customer service group will send requests for manual processing to the workspace staff Alex.
+3. Click Save the button to make calls to external clients `sa2_list_communication_targets` and check the list of permissions and default goals. The default receiver setting does not grant additional approval or browser access.
+
+![Agent collaboration communications allows Alex to be contacted by the customer service team and set default notification, approval and artificial assistance targets, respectively](/images/v2/admin-chat-agent-en.png)
+
+The usual message is different from the process of processing the artificial assisted card, see [MCP collaborative communication](https://www.sa2web.com/docs/en/appendix/mcp#communication) and [Artificial Assistance and Recovery](https://www.sa2web.com/docs/en/appendix/mcp#handoff).
+
+## Chat permissions
+
+In the chat status column of the user list, the green bubble indicates that the chat has been opened and the magnifying glass indicates that it allows users to search. To change the settings, click on the bubble on the right side **Operating column**.
+
+![Open chats for Alice and allow users to search within the chat box](/images/v2/admin-chat-users-en.png)
+
+- **Regular users or already collaborative users**. On request, select "Open Chat" and "Allow Chatbots to Search Users". Alice can search for another colleague who has already opened a chat and send a test message to each other.
+- **Administrator**. Set chat permissions separately in the administrator list. When viewing the client information of the private chat user, the user is given the option to display the client information.
+- **AI agent users**. Switch to chat status in the Agent list and then verify the [Collaborative communication](https://www.sa2web.com/docs/en/admin/users#agent-chat) list of permissions.
+
+See more settings [Enabling and configuring chat](https://www.sa2web.com/docs/en/chat/admin#permissions).
+
+## The authorization proposal
+
+| Roles | Applicable objects | Recommended authorization |
+| --- | --- | --- |
+| System administrator | Operations and Platform Manager | All the admin interface menus, system settings, licenses and logs |
+| Operations manager | Department or Project Manager | Users, websites, workspace, user groups, collaboration |
+| Auditors | Security or compliance personnel | [User logs](https://www.sa2web.com/docs/en/admin/user-logs), [Recording and playing](10-record-replay.qmd), [Instrument panel](https://www.sa2web.com/docs/en/admin/dashboard) |
+
+## AI functionality licensing
+
+Select the browser AI, AI agent or personal knowledge base respectively in the "Authorization" section. Set the library by library in the "Share knowledge base authorization" section at the bottom of the page, and click "Save".
+
+| Option | Effects on Group Members |
+| --- | --- |
+| `NONE` | This group does not grant permission to the library. Keep this in the example financial library |
+| `READ` | Read the data. Select this when requesting customer service `Support FAQ` |
+| `WRITE` | Written and read. For members responsible for maintaining data |
+
+The maximum permissions are when users access the same shared library from multiple groups. If the user can still write, check if other groups have been granted `WRITE`. Personal knowledge base content will not be automatically shared as a result of joining a user group. See [AI gateway and user permissions](https://www.sa2web.com/docs/en/ai/setup#permissions) and [Shared knowledge base](https://www.sa2web.com/docs/en/ai/knowledge#shared).
+
+## The account and the role are wrong
+
+| Symptom | Check the steps |
+| --- | --- |
+| Not searching for newly created accounts | Clear keywords and type screenings. Common users and co-workers look up user lists, external AI agents look up Agent lists, admin control accounts look up Administrator lists. |
+| Login but no order Workspace | Confirm that the user group is the correct user name, check if the group has assigned the target workspace and business accounts, and log back in to verify |
+| Open user lists and notify users of insufficient permissions when added | Check the role selected by the current administrator and confirm in the authorization list that the role has saved "Add Users" permissions |
+| Old menus can still be seen after changing roles | Re-login and check whether the administrator has assigned other roles that contain this permission |
+| Agent can search the web but can't send messages | Verify the chat open status, allow lists, and default recipients and group membership. Confirm the available target with `sa2_list_communication_targets` |
+| External clients cannot log in after repositioning the key | Re-copy the full login address, update the environmental variables that actually start the MCP process, restart the service and verify the target list |
+
+## The wrong group
+
+| Symptom | Checking and processing |
+| --- | --- |
+| No entrance is visible after joining the user group | Reopen the user page to confirm that the member has been saved, and then verify the corresponding resource, function permissions and resource enabled status |
+| Access after removal of user group | Check whether other groups have been assigned the same resource. Workspace also needs to verify the entire station's authorization. Re-logged and validated with new session |
+| Only one member wants to stop access | Delete the member in the user section. Deleting the website authorization directly affects the entire group. |
+| Change the name or disable the entire group | Change the name with pencil icons. When you are ready to delete, check your member, resource and associated policies, confirm the impact, then click Delete and confirm |

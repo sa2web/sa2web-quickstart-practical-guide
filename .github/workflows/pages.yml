@@ -29,73 +29,14 @@ jobs:
       - name: Setup Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
-      # ----------------------------
-      # Render English book
-      # ----------------------------
-
-      - name: Render English book
+      - name: Build and assemble all editions
         run: |
-          quarto render en --to html
-
-      # ----------------------------
-      # Render Chinese book
-      # ----------------------------
-
-      - name: Render Chinese book
-        run: |
-          quarto render zh --to html
-
-      # ----------------------------
-      # Render Hindi book
-      # ----------------------------
-
-      - name: Render Hindi book
-        run: |
-          quarto render hi --to html
-
-      # ----------------------------
-      # Render Vietnamese book
-      # ----------------------------
-
-      - name: Render Vietnamese book
-        run: |
-          quarto render vi --to html
-
-      # ----------------------------
-      # Render Korean book
-      # ----------------------------
-
-      - name: Render Korean book
-        run: |
-          quarto render ko --to html
-
-      # ----------------------------
-      # Render Japanese book
-      # ----------------------------
-
-      - name: Render Japanese book
-        run: |
-          quarto render ja --to html
-
-      # ----------------------------
-      # Assemble final website
-      # ----------------------------
-
-      - name: Assemble website
-        run: |
-          mkdir -p publish/en
-          mkdir -p publish/zh
-          mkdir -p publish/hi
-          mkdir -p publish/vi
-          mkdir -p publish/ko
-          mkdir -p publish/ja
-
-          cp -a en/_book/. publish/en/
-          cp -a zh/_book/. publish/zh/
-          cp -a hi/_book/. publish/hi/
-          cp -a vi/_book/. publish/vi/
-          cp -a ko/_book/. publish/ko/
-          cp -a ja/_book/. publish/ja/
+          for lang in en zh hi vi ko ja es fr de pt ru; do
+            python3 "$lang/scripts/check_project.py"
+            quarto render "$lang" --to html
+            mkdir -p "publish/$lang"
+            cp -a "$lang/_book/." "publish/$lang/"
+          done
 
           cp site/index.html publish/index.html
           cp site/robots.txt publish/robots.txt

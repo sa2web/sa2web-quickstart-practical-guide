@@ -1,0 +1,127 @@
+# Resolução de problemas
+
+Registrar a hora de acesso, o ponto de entrada, o utilizador, a instância e a última ação bem sucedida. Remova links de login, tokens e dados de negócios dos registos antes de compartilhá-los.
+
+## Objetivo
+
+Fornecer instruções regulares de manutenção, métodos de controlo de saúde e caminhos típicos de controlo de problemas após a implantação.
+
+## Comando comum
+
+Vai para o diretório de implantação real. Os seguintes exemplos são para Linux e instalações padrão de WSL2, e o macOS vai mudar a primeira linha para `cd ~/sa || exit 1`:
+
+```bash
+cd /opt/sa || exit 1
+docker compose ps -a
+docker compose logs --tail 200 sa-app
+```
+
+[Keeping up with the logs, updating the city database and maintaining downtime](https://www.sa2web.com/docs/en/operations/maintenance) · [Data directory](https://www.sa2web.com/docs/en/operations/storage) · [Restore the backup](23-operations.qmd)
+
+## Verificação de saúde
+
+| Verifique o objeto | Comando ou entrada | Resultados normais |
+| --- | --- | --- |
+| Status do contêiner | `docker compose ps` | Serviços essenciais para a execução |
+| Saúde aplicada | `https://<APP_DOMAIN>/status/health` | Retorna `{"status":1,"msg":"ok"}` e faz [Verificação dos componentes de utilizador](23-operations.qmd) |
+| Interface de gestão | `/admin/login` | Abre a página de login |
+| Próximo do utilizador | `/app/login` | Abre a página de login |
+| HTTPS | Endereços do navegador | Certificado válido ou compatível com a estratégia de autossíntese na Internet |
+| Recursos de reciclagem | `/__replay__/...` | Os recursos da empresa podem ser carregados |
+
+## Problemas típicos
+
+| Sintoma | Razões possíveis | Sugestões de tratamento |
+| --- | --- | --- |
+| Não consigo encontrar os meios de colecção ou os antigos anexos | Mudanças no armazenamento ou no carregamento | Verificado [Localização dos ficheiros](https://www.sa2web.com/docs/en/operations/storage) e [Migração de versão antiga](https://www.sa2web.com/docs/en/operations/upgrade#legacy) |
+| Um recurso que falta após o login | Verão, Função ou Grupo de Utilizadors não correspondentes | Contraste entre [Características e versões](https://www.sa2web.com/docs/en/features) e [Fonte autorizada](07-users-permissions.qmd) |
+| Página não aberta | Nome de domínio não resolvido, porta não aberta, Caddy não iniciado | Verifique DNS, 80/443, firewall e registos de contêineres |
+| Acesso simultâneo a fluxos, cabeçalhos de rede pública, lentos ou múltiplas janelas | Os túneis de Frp estão desempacotados, as saídas da rede pública estão obstruídas ou a largura de banda subterrânea está disponível | [Verificação das transmissões de radio e de radio TCP](https://www.sa2web.com/docs/en/operations/troubleshooting#tcp-tuning) |
+| O administrador não pode entrar. | Erros de palavra-passe, inicialização não concluída, cache do navegador | Verifique as credenciais atuais do administrador, verifique as informações de instalação quando você entrar pela primeira vez e verifique o registo de aplicaçãos |
+| Os utilizadores não podem ver o site | Grupos de utilizadores não licenciados, descargabilidade do site, classificação sem site | Verifique a autorização e o status dos sites SaaS para grupos de utilizadors |
+| Os utilizadors não podem ver o espaço de trabalho | Grupo de utilizadors não autorizado Espaço de trabalho | Adicionar permissões no grupo de utilizadors Gestão de espaço de trabalho |
+| Nenhum caso isolado encontrado na navegação em nuvem | Falta de permissões de navegação em nuvem ou permissões de instância | Verificado [Autorização de grupo de utilizadors e acesso de utilizador](https://www.sa2web.com/docs/en/admin/isolated-network#access) |
+| WebAgents não estão disponíveis, os passos de página estão em fila ou os alvos estão suspensos | AI Portais de acesso desligados, falta de autorização, falta de disponibilidade do navegador, número insuficiente ou orçamento | Por [WebAgents Passo de verificação](https://www.sa2web.com/docs/en/ai/webagents#troubleshooting) Verificado |
+| Instanças de isolamento não iniciam, nomes de domínio não podem ser analisados ou exportados | TUN não está pronto, DNS inacessível, falha de autenticação do servidor proxy ou regras de linha de acesso | Verificar o registo do cartão de rede, roteamento e servidor proxy de dois níveis de acordo com [Passo para isolar falhas de rede](https://www.sa2web.com/docs/en/admin/isolated-network#troubleshooting) |
+| Acesso incomum ao sítio | Classificação de contas, scripts, alterações às políticas do site-alvo | Verifique a configuração do site, a configuração da classificação da conta e o script correspondente URL |
+| Falha o certificado automático | Nome de domínio que não se refere ao público IP ou ao porto | Confirmar a resolução do nome de domínio e as regras de entrada 80/443 |
+| Reciclagem não disponível | Recursos de gravação, indexação de sessões ou arquivamento não abertos não disponíveis | Primeiro verifique o [Intervalo de registo e data de acesso](10-record-replay.qmd), depois verifique se o ClickHouse ' s `packet_info`, armazenamento de objetos de garagem e `/__replay__/` solicitação foi bem sucedido |
+
+## A primeira ecrã é lenta ou WebSocket Cartão
+
+Quando executado de acordo com [Regimes de implantação local](https://www.sa2web.com/docs/en/install/topologies#local-stack), os dados da página são transmitidos do local frpc para o público frps e, em seguida, do público portal de Internet para o navegador. Verifique se a largura de banda de transmissão no local está cheia. As duas seguintes otimizações não conseguiram aumentar o limite de largura de banda das linhas.
+
+Abra duas janelas na mesma rede, uma com uma página grande carregada e a outra clicando e rolando continuamente. Registrar a hora da primeira ecrã, atrasos de resposta em outra janela e WebSocket reconetões. Apenas um item é ajustado a cada vez e repetido três vezes nas mesmas condições de armazenamento em cache, em comparação com a média de tempo e o número de repetições.
+
+### Quando várias janelas são mapeadas simultaneamente, a duplicação multicast TCP do teste para fechar frp
+
+A frpc permite que vários servidores proxy compartilhem uma conexão TCP quando se conectam à frps através de TCP. A perda da re-embalagem pode fazer outras ligações esperar. Fechar a duplicação pode reduzir esse impacto, mas aumenta o custo de construir conexões e o uso de descriptores de ficheiros, deixando um único WebSocket com apenas uma conexão.
+
+O servidor público de Internet é pre-backupado `frps.toml` e todos os conectados a ele `frpc.toml` : [Fim de serviço](https://gofrp.org/zh-cn/docs/reference/server-configures/) e [Cliente](https://gofrp.org/zh-cn/docs/reference/client-configures/) devem ser consistentes. Adicionar ou alterar esta linha antes do primeiro cabeçalho de cada ficheiro (e.g. `[[proxies]]` ).
+
+```toml
+transport.tcpMux = false
+```
+
+Quando uma tabela já é `[transport]` estabelecida diretamente dentro da tabela `tcpMux = false` para evitar a redefinição. Configuração de verificação do diretório de instalação em ambas as extremidades.
+
+```bash
+# Public network server
+./frps verify -c frps.toml
+
+# Every customer
+./frpc verify -c frpc.toml
+```
+
+Reiniciar desconecta os canais existentes. Reinicie o frps durante a manutenção, reinicie todo o frpc e confirme que o servidor proxy está ligado novamente. Se a conexão falhar ou o atraso for aumentado, restaurar os dois backups finais e reiniciar na mesma ordem.
+
+### Teste BBR + fq quando o servidor público da Internet envia dados para o navegador lentamente
+
+Operações nos dados do TCP diretamente para o navegador **Rede aberta host Linux**. Quando a entrada for revertida pelo servidor proxy Caddy, selecione para executar o host Caddy na rede pública. [BBR](https://github.com/google/bbr/blob/master/Documentation/bbr-quick-start.md) Ajuste de banda larga e atraso de volta para volta da taxa de transmissão, [Fq](https://man7.org/linux/man-pages/man8/tc-fq.8.html) Ajuste de embalagem baseado em fluxo de embalagens. Estas anomalias do sistema também afetarão outros serviços da mesma máquina. Não é preciso usar um Mac local.
+
+Primeiro, registem os valores atuais e as filas de exportação. No exemplo `eth0`, alterar o cartão de exportação da rede pública real.
+
+```bash
+sysctl net.ipv4.tcp_congestion_control net.core.default_qdisc
+sysctl net.ipv4.tcp_available_congestion_control
+tc qdisc show dev eth0
+```
+
+Se não houver `bbr` na lista de disponíveis, encontre `sudo modprobe tcp_bbr` e verifique novamente. Esqueça isto quando não estiver disponível. Alterações provisórias do valor padrão após a confirmação do suporte.
+
+```bash
+sudo sysctl -w net.core.default_qdisc=fq
+sudo sysctl -w net.ipv4.tcp_congestion_control=bbr
+```
+
+Reabra a página e verifique as conexões e filas reais durante a transmissão. Se a porta HTTPS for alterada, por favor, substitua-a. `443`.
+
+```bash
+ss -tin '( sport = :443 )'
+tc qdisc show dev eth0
+```
+
+- [TCP Controle obstruído](https://docs.kernel.org/networking/ip-sysctl.html) O valor padrão para novas conexões. Verifique se a ligação correspondente está exibida `bbr`. O sufixo de monitorização para outros algoritmos que foram conectados ou designados pode ainda utilizar o algoritmo original.
+- [Coisas de ordem](https://docs.kernel.org/admin-guide/sysctl/net.html#default-qdisc) As alterações não substituirão a fila existente. Verifique se a ecrã `qdisc fq` está exibida, ver as subcoordenadas abaixo de `mq` para o cartão de rede de várias fileiras. `fq_codel` e `fq` Diferentes. Se a fila não for alterada, os efeitos do BBR só podem ser avaliados temporariamente. Quando uma fila precisa ser alterada, pode ser reiniciada durante a manutenção, mantendo o host, mantendo as regras de limite de velocidade personalizadas existentes.
+
+**Sustentabilidade**. As definições necessárias serão escritas em `/etc/sysctl.d/99-sa2web-network.conf` e os ficheiros foram pre-backupados. Execução `sudo sysctl -p /etc/sysctl.d/99-sa2web-network.conf` Verifique os resultados da carga.
+
+```ini
+net.core.default_qdisc = fq
+net.ipv4.tcp_congestion_control = bbr
+```
+
+**Back to Back**. Revocar a configuração escrita atual e executar os valores nos dois comandos `sysctl -w` acima após o valor original do registo ser substituído. Reconectar e verificar a fila de exportação. Se a fila de cartões de rede tiver sido alterada, restaurar a fila original e verificar-a durante a manutenção.
+
+## Problemas de chat no aplicação
+
+- [Sem bolhas de chat ou busca de entrada do utilizador](https://www.sa2web.com/docs/en/chat/admin#permissions)
+- [Chat repetidamente, anexos falharam, chamadas falharam](https://www.sa2web.com/docs/en/chat/notifications#troubleshooting)
+- [O ecrã de bloqueio não recebe notificação ou não pode abrir Web Push](https://www.sa2web.com/docs/en/chat/notifications#deploy)
+
+## Propostas alterações
+
+- Registre a configuração antiga antes de modificar o Script, plugins, servidor proxy ou espaço de trabalho do site.
+- A versão principal atualiza o pré-backup `$INSTALL_PATH/volumes` `$INSTALL_PATH/logs` e os dados do banco de dados.
+- Antes da ligação de colaboração de distribuição externa, o utilizador deve abrir todo o teste utilizando o teste não privilegiado.
+- Após o script ser ativado no local de produção, deve ser organizado o pessoal das empresas para assinar e aceitar páginas-chave.

@@ -5,3 +5,5 @@ _book/
 
 /.quarto/
 **/*.quarto_ipynb
+
+!styles/preamble.tex

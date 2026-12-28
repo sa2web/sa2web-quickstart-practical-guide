@@ -1,0 +1,49 @@
+# Einführung in die zweite Auflage {.unnumbered}
+
+Ein Support-Team teilt ein Bestellsystem. Ein neuer Mitarbeiter muss Bestellungen suchen, ein Vorgesetzter überprüft Antworten, und ein Gast kann ausgewählte Seiten nur während der Akzeptanzprüfung sehen. Alle drei öffnen die gleiche URL, aber jeder braucht eine andere Geschäftsidentität und eine Reihe von Genehmigungen. Dieser Leitfaden führt Sie von der Einrichtung der Bestellseite bis zum Testen und Widerruf des Zugriffs.
+
+Sa2web ist ein Browsersystem in einer kontrollierten Umgebung. Mitarbeiter melden sich auf ihrem Gerät an. Eine Browserinstanz auf dem Server ruft das Bestellsystem auf. Administratoren verwalten Sitzungen, Zugänge und Regeln getrennt. Prüfen Sie, was jede Person im Portal sieht, welches Konto die Website erkennt und welche Aktionen dieses Konto ausführen darf.
+
+![Wie Sa2web Benutzergeräte von Geschäftsseiten trennt](images/01-overview.svg){#fig-overview}
+
+## Leseweg auswählen {.unnumbered}
+
+| Ihr Ziel | Lesen Sie | Überprüfen Sie das Ergebnis |
+|---|---|---|
+| Bestellsystem einrichten | [Installation](chapters/01-install-deploy.qmd), [Browser](chapters/02-cloud-browser.qmd), [Supportkonten](chapters/03-saas-browser.qmd) | Der Support kann Bestellungen suchen. Außerhalb der Gruppe ist der Zugang nicht sichtbar. |
+| Einladet einen Gast oder wechseln Sie die Geschäfte | 4–7 | Die Gäste sehen nur vereinbarte Gegenstände. Die Mitarbeiter betreten den richtigen Laden. |
+| Erforsch einen Fehler | 8–10, 17 | Wasserzeichen, Wiedergabe und DLP Ermittlung der nicht aufgezeichneten Ereignisse. |
+| Verbinden Sie einen Client oder ein Site anpassen | 11–15 | Überprüfen Sie die Anmelde-, Les- und Schreibberechtigungen und den Rücklauf mit einem Testkonto. |
+| Verwalten Sie Netzwerkrouten und Teamnachrichten | 16–18 | Überprüfen Sie die Ausgangsroute und die Empfänger einer Testnachricht. |
+| Automatisierte Suche, Entwürfe von Antworten und Vergleiche von Websites | 19–22 | Spuren Sie die Quelle. Behalten Sie einen menschlichen Prüfer für wichtige Einreichungen. |
+| Instandhaltung einer Installation | [Erweiterungsprobe](chapters/23-operations.qmd) und [Fehlerbehebung](chapters/a-troubleshooting.qmd) | Wiederherstellen Sie die Einzeltung und überprüfen Sie den Zugang. |
+
+## Eine Beispielbestellung suchen {.unnumbered}
+
+Verwenden Sie die beiden fiktiven Befehle in der Übung. Die Seite hat keine Login-, Datenbank- oder Send-Taste. Wenn man die Seite erfrischt oder eine neue Suche beginnt, wird der Entwurf frei.
+
+::: {.content-visible when-format="html"}
+[Öffnen Sie die Bestellsuche](labs/orders.html)
+:::
+
+Öffnen Sie `labs/orders.html`, geben Sie unter **Bestellnummer** den Wert `A100` ein und klicken Sie auf **Suchen**. Prüfen Sie, ob „A100 Rückgabeanfrage“ und „Zugestellt“ erscheinen. Wiederholen Sie den Test mit `B200` und `Z999`. Vergleichen Sie Eingabe und Ergebnis, bevor Sie die Suche automatisieren.
+
+![Das Ergebnis A100 zeigt eine Kundenfrage und einen nicht gesendeten Entwurf](images/v2/order-lab-A100.png)
+
+### Die Übung im Browsersystem öffnen {.unnumbered}
+
+1. **Erforschen Sie die Seite lokal.** Doppelklicken Sie auf die Datei HTML. Wenn Sie die Ausgabe PDF, Word oder EPUB lesen, öffnen Sie die folgende Datei und vergleichen Sie die Ergebnisse mit den Screenshots.
+2. **Nutz Sa2web.** Hosten Sie die Datei HTML auf einer statischen Teststelle und kopieren Sie ihre vollständige HTTPS URL. Überprüfen Sie, ob die Browser-Instanz es erreichen kann, und registrieren Sie die Website wie in [Kapitel 3](chapters/03-saas-browser.qmd) gezeigt. Ein lokaler Dateipfad oder `localhost` wird nicht auf Ihren Computer vom Server verweisen.
+3. **Test-Eintrag.** Verwenden Sie ein Prüfsystem mit Authentifizierung und einem speziellen Konto. Die Übungsseite ermöglicht es Ihnen, den Zugang zum Portal zu testen, zu suchen, Elemente zu finden und Entwürfe zu beantworten. Es kann keine Website-Sitzungen oder Geschäftsrollen überprüfen. Geben Sie nie echte Daten ein.
+
+### Pro Durchlauf nur eine Bedingung ändern {.unnumbered}
+
+Verwenden Sie separate lokale Browserprofile für den Administrator, Support Agent `alice` und Nichtmitglied `bob`. Nennen Sie die Geschäftskonto-Erfassung `support01` und die Browser-Instanz `orders01`. Schließen Sie das alte Fenster und betreten Sie das Portal. Wenn sich etwas von der Erwartung unterscheidet, melden Sie, wer sich angemeldet hat, wo sie eingegeben sind und welcher erste Schritt sich unterschieden hat.
+
+Die Bildschirme der Konsole und der Werkzeugleiste stammen aus der offiziellen Dokumentation und zeigen die englische Schnittstelle. Suchen Sie nach Bestellungen, Support und Arbeitsplatz. Die Bilder mit der Bezeichnung "Practice site" zeigen die Übungsseite, die in einem Browser ausgeführt wird.
+
+## Hinweise zur ersten Auflage {.unnumbered}
+
+Für eine neue Einsatzbereitschaft beginnen Sie mit den Kapiteln 1 und 2. Die Installationsmethode, der ursprüngliche Kennwort-Quell und der Standardport Keeper sind geändert. Bei Upgrades behalten Sie Ihre ursprünglichen Einsatzinstellungen und überprüfen Sie zuerst die Datenmontage. Versuchen Sie, einen Workflow in Kapitel 19 ohne Modell aufzuzeichnen. Für Aufgaben, die ein Modell erfordern, verwenden Sie den aktuellen Seiten-Agent oder WebAgents für mehrere Websites.
+
+Diese Ausgabe stützt sich auf die [Sa2web Dokumentation](https://www.sa2web.com/docs/en/) und die Implementierung der Admin-Konsole und des Browser-Systems. Die Menüs können je nach Freigabe, Lizenz und Gruppenberechtigungen variieren. Folgen Sie den Links in jedem Kapitel für die vollständigen Konfigurationsdetails.

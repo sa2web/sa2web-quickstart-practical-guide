@@ -1,0 +1,165 @@
+# Verify isolated networks and proxy routing
+
+Choose a page that shows the test instance’s outbound IP address. Record the result on the standard network before enabling network isolation. Check external pages, internal domains and what happens when the proxy is unavailable.
+
+If a team needs a fixed network output, it can create a browser instance for it that is a separate network. The management interface calls this model **Isolated network**. Administrators configure DNS and proxy servers in instances where users can access the cloud by selecting an authorized browser ID without knowing the proxy server password.
+
+## Selecting the network mode
+
+| Use case | Recommended configuration | Path to the target site |
+| --- | --- | --- |
+| Users can choose to connect directly or in the cloud only when browsing [Common Actor Server nodes](https://www.sa2web.com/docs/en/admin/cloud-proxy) | Normal network, browser proxy server on request with permission from the cloud | Common browser instances → Direct or selected proxy server → Web site |
+| DNS, proxy servers and direct link exceptions that want to manage a particular instance separately | Isolate the network, fill out the export agent server | Isolated instances → Exporting proxy servers → Websites |
+| The browser's network cannot directly connect to the outbound proxy server, but can access a router server | Isolate the network, and then select "Enable proxy switching (optional) " | Isolated instances → Switched agent servers → Export agent servers ← Websites |
+
+**The isolated network must fill out the export agent server and the default shutdown of the intermediate agent server.** Both support SOCKS5 and HTTP, and can be mixed to add up to one layer of redirection. The central transformer is responsible for connecting the exports, and the website usually sees the public Internet address of the exports. If the switch is not available after configuration, the request for the proxy server will fail and will not automatically skip the switch.
+
+### Prior to configuration, confirm network paths
+
+First, the network administrator confirms the public Internet source IP allowed by the business website, and then determines which outbound proxy server is used. If the export agent server has multiple public Internet addresses, confirm if it is fixed for the address used by the team. In the case of a network slot, the internal address is determined only and the public network output cannot be specified.
+
+| Where to Start Connecting | Objectives that need to be accessible |
+| --- | --- |
+| Isolated instances | Access the outbound proxy server when the proxy server is not enabled, access the proxy servers when the prox is enabled. DNS servers are also accessible when you choose to connect directly |
+| Delete the proxy server (if any) | Host and port of export agent server. For example, HTTP switching requires that CONNECT be allowed to export to SOCKS5 `1080` ports |
+| Export agent server | Business site. DNS to access the designated DNS servers and ports when choosing to run on the proxy server |
+
+The first configuration can be done with a user group verification test. The following English snippet is used for display only in `team_a_01`, slot `7` for example, the proxy server and DNS addresses.
+
+## Create or modify instances
+
+Add a machine to confirm the keeper service is available in [Machines and browsers](02-cloud-browser.qmd). When you need to switch, confirm that the machine running the instance has been updated to the keeper version of the switch proxy server.
+
+### Selecting instances and network slots
+
+Search by browser ID in the browser list. The two examples below run on the same machine using slots `7` and `2` respectively. Before modifying an existing instance, click the corresponding row **Network Details** (web details) to record the current configuration and then click Pencil icon edit.
+
+![Two isolated instances on the same machine and their network slots, operating status and network details](/images/v2/isolated-list-en.png)
+
+1. Go to the browser management &gt; browser list menu. When newly created, click the button to add the browser button, select the machine, browser version and fill in the unique browser ID, such as `team_a_01`. There are examples of clicking on the edit button to modify the network.
+2. Set the grid mode to be a grid isolation grid, and fill in **Network slots**. The integer that is not taken up by other isolated instances in the operating system ranges from `1` to `16383`. The same can be said of the different machines, where the slot is not shared.
+### Set up DNS and proxy servers
+
+The following table shows the complete list of instances that have been edited. After selecting **Isolated Network**, fill in **Network Slot** and configure the DNS and proxy downwards. Keep **Enable relay proxy** unselected when using only a first-level proxy, and fill in **Proxy Config** directly below.
+
+![Edit team_a_01 to network slots, DNS, HTTP and SOCKS5 outputs](/images/v2/isolated-edit-en.png)
+
+1. In the DNS configuration folder, select `tcp` or `udp`, and fill in the DNS IP and port, usually as `53`. If the instance has direct DNS access, select Do Not Run on the proxy server. If you need to access DNS from the outbound proxy server, select the proxy server button. See [How to handle DNS and UDP](https://www.sa2web.com/docs/en/admin/isolated-network#dns).
+2. Fill in the server configuration box for the server **Export agent server**. Select `socks5` or `http`, fill in the hostname or IP only in the Hostname server, and port individually, ranging from `1` to `65535`. Fill in the user name and password when authentication is required.
+3. If you need to connect to an export via another server, select "Enable the proxy for export (optional) " and fill in the type, host, port, and authentication information of the export proxy. Confirm that the export proxy allows the port to be connected.
+4. If a domain name must be linked in a direct manner, click the link to add a domain name back-end, filling one back-end in each row, for example `intranet.example`. Do not fill in protocols, paths or ports. Requests to match the backend will bypass the middle and export two-level proxy servers.
+5. Click Create a button when you create a new one, and then click Start a button. Click on the save button when editing. If the instance is running, arrange for the user to end the session first, then click on the button to stop the session and the button to start the session, so that the new configuration is effective.
+
+### Added direct exceptions
+
+It is recommended to first verify the default output and then add exceptions to the rule. For example, the business system needs to open an in-net help page `https://help.intranet.example/manual` which can be filled out by clicking **Proxy Bypass Domain Suffixes**  **Add Domain Suffix** below `intranet.example`. If you only want to help the site and its subdomains connect directly, the range can be reduced to `help.intranet.example`. Do not include business domain names that require fixed public network exports.
+
+![Add intranet.example directly to the back of the outbound proxy server and save the saved password](/images/v2/isolated-exit-en.png)
+
+Save and restart the help page and the original business website respectively. If the help page is still inaccessible, first check if the DNS can parse the inline domain name and then check the route of the instance to the inline server. The direct exception is that DNS servers are not automatically replaced.
+
+::: {.callout-tip}
+**Edit passwords and remove switches**
+
+The star number in the "Network Details" indicates that the password has been saved. The password will remain empty if the proxy type, host, port and username remain the same. After modifying any of these, please re-enter the password if you need to authenticate. To delete the password, select "Delete the saved password".
+
+Delete the option "Enable a routing proxy (optional) " and save, only removing a routing. Cut back to "Ordinary network" and save the network slots, DNS, and two-tier proxy configurations that will remove the instance.
+:::
+
+## Example of SOCKS5 exports connecting through HTTP
+
+Assume that the browser's machine can connect to the company's HTTP proxy server, and only the proxy server can access the designated SOCKS5 output. Business websites only allow the public IP of the export. For example, please change the address to the actual address available.
+
+| Page location | Example settings |
+| --- | --- |
+| Browser ID / network slots | `team_a_01` / `7` |
+| DNS configuration | `tcp`, `192.0.2.53`, port `53`, and select the proxy server to boot |
+| Enable the proxy server as a substitute (optional) | Selected, `http`, `192.0.2.20`, port `8080` |
+| The Agency | `socks5`, `198.51.100.10` port `1080` |
+| Bypassing the backdrop of proxy domain names | Left blank during initial verification |
+
+Export agent servers in this case require certification, with the example user name being `team_a`. Fill in the actual certificate of export when first configured. The transfer agent server uses independent authentication information, and in this case, the transfer does not require authentication, so the username and password in the transfer zone remain empty.
+
+In this example, the browser connects first `192.0.2.20:8080` and is connected by a switch `198.51.100.10:1080`. Exits require access to business websites and TCP services `192.0.2.53:53`. If the browser can connect directly to the same export, the output configuration remains unchanged.
+
+## User group authorization and user access
+
+1. Find the target group in the User Group Management &gt; User Group List tab, confirm that the test user has joined the group, and enable the cloud browser tab in the User Panel Authorization tab.
+2. Select `team_a_01` and save the instance by clicking on "Editing Cloud Browsing Isolation Networks" in the group, and verifying the instance according to Chrome ID, IP, and network slot.
+In the table below, the `Support` group was chosen from only `team_a_01`. The two lines of IP are the same because the machine IP is shown here. In this instance, the difference between **Chrome ID** and **Network Slot** is given by: The headline checkbox will select or delete all rows at once, and please check the status of other instances before saving.
+
+![Support group only authorizes slot 7 for team_a_01](/images/v2/isolated-group-en.png)
+
+3. The user logs in or refreshes the front end of the user, opens the button to the right of the homepage search box, pulls the menu, selects the isolation web browser in the cloud browser under the button `team_a_01`, enters the full address and returns to the car, opening a new cloud browsing session.
+
+To revoke the group's access to the instance, delete the selection and save it on the same page. If the user belongs to more than one [User groups](07-users-permissions.qmd), check whether the other group has granted the same instance.
+
+The node option is used for cloud browsing starting from the search box. When you click on a SaaS website, internal website or Workspace, it remains open according to the respective resource configuration. The isolated instance will not appear in the list of common browser window switching instances.
+
+## How to handle DNS and UDP
+
+**Protocol Type** decides which path to access DNS is used, and **Use Proxy** decides which path is used to query the transmission protocol. For example, the following options `tcp` and `Proxy` The export side shall confirm `192.0.2.53` The TCP port `53` I'm going to get it. If a company's DNS only serves the local area network where the browser is located, please change the direct link and fill in the DNS address for that local area network.
+
+![DNS configuration, TCP, port 53 and run proxy servers](/images/v2/isolated-dns-en.png)
+
+| Settings or conditions | Real behavior |
+| --- | --- |
+| DNS selects the default server to run | Isolation instances access the specified DNS directly via their own export network card. A parser that is only accessible by local networks |
+| DNS selects to run the proxy server | Access to the specified DNS by the outbound proxy server. The connection is also switched when the switch is enabled |
+| Any level proxy server uses HTTP | UDP DNS queries that require proxy servers are changed to TCP, and port remains unchanged. UDP traffic for other servers that require proxy servers will be rejected, and explicitly directed traffic is not restricted |
+| Use only SOCKS5 | UDP traffic requiring proxy servers requires support for UDP ASSOCIATE in every level of SOCKS5 service. The UDP is not available to the public |
+
+**The domain name of the proxy server itself needs to be analyzed first.** If the first jump is filled in as a domain name, even if the DNS chooses to run the proxy server loop, the keeper will still need to query the DNS directly to establish the first connection. If the proxy server domain name cannot be parsed locally, the IP of the proxy servers can be used, or the DNS is provided locally. If the DNS address itself is a domain name, then the current implementation is to use `1.1.1.1:53` guided parsing.
+
+Bypassing the proxy server domain name backlinks, the controls identify business connections after the domain name, and do not select DNS for these domains separately. When visiting an internal web site, please confirm that the DNS selected can parse the internal network name and that the addresses to which it is parsed can be directly linked in the case.
+
+## Verify that it is effective
+
+1. Confirm status in the browser list as `running` by clicking on the browser IP, DNS and proxy server information. When switching on, the node in the information box of the server servers `relay` is the switching node, and the outer layer `host` and `port` are the output nodes.
+In the following graph, `method` for `proxy`, `relay` in `192.0.2.20:8080` for HTTP, and the outer layer `198.51.100.10:1080` for SOCKS5 output. The password is a star number, which indicates that the credentials have been saved and that the authentication is successful.
+
+![Internal addresses of instances in network details, DNS parsing methods and two-tier proxy server configuration](/images/v2/isolated-details-en.png)
+
+| Addresses to be verified | Value in this case | Where to look |
+| --- | --- | --- |
+| Running instance of machine IP | `192.168.10.20` | List of browsers, user group authorization table |
+| In-house IP of instances | `10.200.0.30` | Browser IP address in the details of the web |
+| Listening address of the export agent server | `198.51.100.10:1080` | Proxy Info External hosts and ports |
+| The public IP seen on business websites | The export network may decide that the listening address is different | Logs of access to business websites or test sites |
+
+2. Open a test site that is not in direct connection from the cloud browser entry of an authorized user. The website's log verifies whether the source is the expected public internet export. **IP addresses are the internal addresses of instances and cannot be used to judge public Internet exits.**
+3. When switching is enabled, check the destination host and port of the outbound proxy server in the connection log of the switching service. The only way to tell if the source IP of the website is blocked is by looking at the source IP.
+4. If you set up a direct link to a domain name, then visit a matched site separately and verify its access log. If a business relies on UDP or WebRTC, a business connection should be initiated.
+
+## How to avoid TUN backflow
+
+Keeper creates a separate Linux network naming space for instance, in which the browser and sing-box are launched. The browser's normal off-line traffic enters the virtual network card `tun0` and is determined by sing-box whether the proxy server is connected or not. The rules for the traffic of the private Internet addresses, the configured keeper and the IP of the WebRTC service, and the identification of the tracking links that match the tracking link are all in line. Isolated networks will not force all connections to use the same public network outputs.
+
+In `team_a_01` slot `7` for example, name space as `rbi-team_a_01`. The default address prefix is `10.200`, with each slot assigned a `/30` subnet. The slot space `7` corresponds to `10.200.0.28/30` and the machine side grid card `rh7` is `10.200.0.29` and the instance side grid card `rn7` is `10.200.0.30`. The actual forehead is on the machine `SUBNET_PREFIX` as a target.
+
+When switching is enabled, sing-box switches from instance connection to the proxy server and then switches to output. When not enabled, the first jump is to export the proxy server. First, the direct connection request and DNS boot bind the instance-side network card `rn7` to avoid the connection being taken over again `tun0`. When the first jump uses IP, the address is added to the TUN exclusion list. Network card binding is still valid when using domain names.
+
+## Frequently asked questions
+
+| Symptom | Check first |
+| --- | --- |
+| No node can see the dropdown menu, or no instances specified in the menu | First, check the cloud browsing permissions and then check [User group instance authorization](https://www.sa2web.com/docs/en/admin/isolated-network#access). Verify browser ID, avoid renaming with the common proxy server name or retain value `direct` |
+| When saving, prompting slots to exist or prompting to exit the address pool when starting | Look for slots that have been filled in the browser list, and change the empty thresholds within the range |
+| Status is `running` but the site is not open after switching on | In order to check the instance to the middle, middle to the output, connectivity of the export to the website. Verify the target port allowed by the two-level authentication and HTTP CONNECT respectively |
+| A proxy server and keeper on the same machine, fill in `127.0.0.1` after connection failure | Isolated instances have separate ring addresses. `127.0.0.1` Point to the instance itself, fill in the machine address to which the instance can be accessed, and confirm that the proxy server is listening at that address |
+| IP accessible but domain name resolution failed | Check if the first jump domain name can be localized. If DNS runs on a proxy server and the link contains HTTP, check the TCP port of the DNS exits |
+| Web pages open, real-time calls or other UDP business failures | Check if the link contains HTTP. The entire SOCKS5 link will also need to be confirmed in stages of support for UDP ASSOCIATE |
+| Access sources not expected | Confirm that instances have been restarted and that a new cloud browsing session has been opened, then check the selected ID, private Internet address, direct link backlink and two-level proxy server logs |
+| Start the newsletter `TUN not ready` | Check the keeper in the operating environment `/dev/net/tun`, sing-box, network naming space permissions and keeper logs. If prompted that the internal service cannot be parsed, first check the keeper for the management service and storage service name parsing |
+
+The operator can perform the following read-only checks in the keeper environment of the instance. Replace the example ID, slot and address with actual values. The first route query should use an out-of-network target with no hit linear rule, and the second one should use the first jump IP.
+
+```bash
+sudo ip netns list
+sudo ip -n rbi-team_a_01 link show tun0
+sudo ip -n rbi-team_a_01 addr show rn7
+sudo ip -n rbi-team_a_01 route get 203.0.113.80
+sudo ip -n rbi-team_a_01 route get 192.0.2.20 oif rn7
+```
+
+The normal outbound target should be via `tun0` and the first jump query specified `rn7` should be able to find the route through the network card. Routing queries can only verify network paths, and proxy server authentication and actual forwarding are still required to combine [Access log](https://www.sa2web.com/docs/en/admin/isolated-network#verify) confirmation.

@@ -1,18 +1,28 @@
 # Glossary
 
-| Term | Meaning |
-|---|---|
-| Browser Runtime | Browser runtime environment that executes page JavaScript, cookies, sessions, and network requests |
-| Machine | Node that hosts the remote browser runtime environment |
-| Browser | Sa2web browser instance |
-| SaaS Site | External business site accessed from the user frontend |
-| Inner Site | Entry point to an internal enterprise business system |
-| Workspace | Business entry that fixes a site account, browser environment, and configuration |
-| Group | Authorization unit that combines users, sites, workspaces, permissions, and networks in batches |
-| Collaboration Link | Controlled access link for collaboration or temporary users |
-| Encrypted URL | Capability that hides the origin address shown in the user frontend |
-| Replay | Recording and replay of remote browsing access |
-| MCP | Model Context Protocol |
-| `@sa2web/mcp` | Sa2web MCP / CLI npm package |
-| `sa2` | Sa2web recommended remote browser CLI |
-| Passkey | Passwordless authentication method based on standards such as WebAuthn |
+## Login and Resources
+
+| Name | Meanings in the manual |
+| --- | --- |
+| Platform accounts | Login user's front end identity. Administrators get menu permissions by role in the admin interface |
+| Web browser account | Business account records for related websites, account classifications and browser instances |
+| Classification of websites / Account classification | The former organizes the website, while the latter distinguishes between business accounts that can be allocated under the same website. Classify accounts by using the domain name along the interface |
+| Browser example / window | An instance provides a running environment, and an instance can have multiple windows. Closing windows has different effects than deleting instances |
+| Workspaces | Binding business entries in a specified browser environment, see [Workspace management](05-multi-account.qmd) |
+| Collaborative content / Collaborative links | Content determines which projects are accessible, links provide access access and access control for visitors |
+
+## Network and access
+
+| Name | Where to Choose |
+| --- | --- |
+| Browser system | The user operates Sa2web via a native browser, which runs browser instances in a controlled environment and accesses business websites. "Browser System Menu" refers to the menu in the toolbar above the business page. |
+| Cloud browsing | Enter the address or keyword entry on the homepage |
+| Cloud browsing proxy servers | Common agent server nodes selected by users on the homepage |
+| Site agent server | Administrator accessed the designated method by [Site configuration](12-sites-inner-sites-config.qmd) |
+| Isolate network / switch to proxy server | The former uses instance-independent network environments, the latter for connecting target exports, see more [Network path](16-network.qmd) |
+
+## Content and tasks
+
+- [Favorites](https://www.sa2web.com/docs/en/user/favorites) Save links or content. [Document and media libraries](https://www.sa2web.com/docs/en/user/library) Distinguished by source and reuse of files. [Knowledge base](21-knowledge.qmd) Create an index for information, for retrieval and questions.
+- [Workflow](19-workflow.qmd) Record and edit the operation steps. [Automation](19-workflow.qmd) Sort execution order, input and schedule.
+- [AI is an AI agent](20-agent.qmd) Accept user tasks. [WebAgents](22-webagents.qmd) Coordinates multiple AI agents around a single target. [AI agent users](https://www.sa2web.com/docs/en/admin/users#agent) is the type of account used by external AI agents to connect platforms.

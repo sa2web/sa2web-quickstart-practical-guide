@@ -1,0 +1,900 @@
+# Référence de l’API de scripts {#sec-script-api}
+
+Ce chapitre est organisé par API. Si vous êtes nouveau dans les scripts de page, essayez l'exercice ci-dessous dans l'environnement de test de [Chapitre 13](13-site-customization.qmd). Pour référence, utilisez le tableau pour passer à l'interface dont vous avez besoin.
+
+| Opérations à réaliser | Découvrez dans ce chapitre |
+|---|---|
+| Rechercher les champs de requête, attendre les résultats, ajouter des suggestions à la page | `api.dom`, `api.utils` |
+| Lire la configuration ou enregistrer les données pour les utilisateurs actuels | `api.config`, `api.user` |
+| Interface de demande d'entreprise, vérifier le chef de demande qui a été enregistré | `api.http`, `api.header` |
+| Recherche de base de connaissances, traduction ou identification d'images | Base de connaissances, questions et réponses et contenu web, navigateur AI |
+| Notifier le compte spécifié ou envoyer des messages au groupe | Notifications sur site, scripts de page chat API |
+
+## Pratique: ne lisez que les titres de commande que vous venez de voir
+
+Recherchez A100 manuellement sur la page d’exercice, puis exécutez ce code dans l’environnement des scripts de page. Il lit uniquement le résultat existant. Si vous ouvrez le fichier HTML directement dans un navigateur local, la plateforme ne fournit pas `window.api`.
+
+```js
+const heading = window.api.dom.querySelector(document, '.result-title')
+console.log(heading ? heading.textContent.trim() : 'No readable order title')
+```
+
+La console doit afficher « A100 Demande de retour ». Cherchez Z999 et relancez le code. Le message « No readable order title » doit apparaître. Si l’élément reste introuvable, vérifiez le résultat, le sélecteur et le cadre d’exécution. Si `api` est indéfini, vérifiez l’environnement.
+
+## L'environnement à l'interface
+
+PageScript peut être utilisé pour lire les configurations, envoyer HTTP demandes, appeler personnalisé API, gérer les données utilisateur, utiliser DOM, appeler des outils généraux et lire les têtes de requête enregistrées et les têtes de réponse via `window.api` en utilisant AI, bases de connaissances, notifications sur place et chats.
+
+PageScript et Interface commune InterceptionScript peuvent être utilisés `window.api`. SSE Script ne garantit que l' entrée `data` et ne dépend généralement pas de `window.api`.
+
+```ts
+interface Window {
+  api: {
+    ai: AiApi;
+    notifications: NotificationApi;
+    user: UserApi;
+    chat: ChatApi;
+    http: HttpApi;
+    config: Record<string, unknown> | undefined;
+    dom: DomApi;
+    utils: UtilsApi;
+    header(headerName: string, isRequestHeader: boolean): Promise<string | string[] | null>;
+  };
+}
+```
+
+## `api.config`
+
+Lisez la configuration personnalisée dans l'environnement Script du site Web.
+
+```ts
+config: Record<string, unknown> | undefined
+```
+
+Exemple:
+
+```js
+const apiBase = api.config?.apiBase;
+```
+
+## `api.http`
+
+`api.http` Fournir des outils de requête HTTP pour le script utilisateur. `api.http.ajax` La demande réelle sera exécutée dans le processus principal du navigateur et n'est donc pas limitée par la stratégie CORS de la page.
+
+### `api.http.ajax(options)`
+
+Envoyez HTTP demandes.
+
+```ts
+ajax(options: {
+  url: string;
+  method?: string;
+  data?: any;
+  headers?: Record<string, string>;
+  timeout?: number;
+  dataType?: 'json' | 'text' | 'html' | 'arrayBuffer';
+  contentType?: string;
+  processData?: boolean;
+}): Promise<{
+  ok: boolean;
+  status: number;
+  statusText: string;
+  data?: any;
+  error?: string;
+  timeout?: boolean;
+}>
+```
+
+| Option | Type de l'appareil | Par défaut | Définition |
+| --- | --- | --- | --- |
+| `url` | la chaîne | - | Je vous demande le URL. |
+| `method` | la chaîne | `GET` | Métode HTTP. |
+| `data` | tout autre | - | Demandez des données. `GET` et `HEAD` La requête sera ordonnée séquentiellement dans la chaîne de requête; d'autres méthodes seront inscrites dans le corps de requête. |
+| `headers` | `Record<string, string>` | `{}` | Je vous demande de me faire une tête. |
+| `timeout` | numéro | - | Temps d'arrêt, unité de millisecondes. C' est seulement plus grand que `0`. |
+| `dataType` | `'json' \| 'text' \| 'html' \| 'arrayBuffer'` | `json` | Comment répondre à l'analyse. |
+| `contentType` | la chaîne | `application/x-www-form-urlencoded; charset=UTF-8` | Le type de contenu de l'organisme demandé. |
+| `processData` | booléen | `true` | Qu' il soit ou non séquencé automatiquement `data`. Lorsqu'il est réglé sur `false`, entrez directement `data` en tant que demande. |
+
+Value de retour:
+
+| champ | Type de l'appareil | Définition |
+| --- | --- | --- |
+| `ok` | booléen | HTTP 2xx répond à `true`; erreur d'analyse, erreur HTTP, délai, suspension ou erreur de réseau est `false`. |
+| `status` | numéro | Code d'état HTTP: `0` indique le temps d'arrêt, la suspension ou la défaillance de la couche réseau. |
+| `statusText` | la chaîne | HTTP texte de statut; lorsque non- HTTP échoue, il est marqué comme `timeout`, `abort` ou `error`. |
+| `data` | tout autre | Données de réponse après analyse réussie. |
+| `error` | la chaîne | Messages d'erreur lors de la résolution d'une défaillance ou non de la défaillance HTTP. |
+| `timeout` | booléen | La demande de temps de retrait était de `true` lorsque le temps de retrait a été suspendu en raison de la configuration. |
+
+Exemple:
+
+```js
+const ret = await api.http.ajax({
+  url: 'https://example.com/api/profile',
+  method: 'GET',
+  dataType: 'json',
+  timeout: 10000
+});
+
+if (ret.ok) {
+  console.log(ret.data);
+}
+```
+
+```js
+const ret = await api.http.ajax({
+  url: 'https://example.com/api/items',
+  method: 'POST',
+  contentType: 'application/json',
+  data: { name: 'demo' }
+});
+```
+
+### `api.http.invokeApi(apiName, postData)`
+
+Par nom, appeler l'administrateur dans la configuration personnalisée API de l'interface d'administration (connue sous le nom de API API personnalisé dans l'interface). Il est adapté pour ouvrir une page spécifiée lors d'une session déjà connectée, attendre que la page soit rendue, puis renvoyer les données requises au script d'appel. L'adresse HTTP connue, qui peut être utilisée pour envoyer une demande directement, `api.http.ajax`.
+
+```ts
+invokeApi(apiName: string, postData?: unknown): Promise<unknown>
+```
+
+| Parametres | Définition |
+| --- | --- |
+| `apiName` | Le seul nom universel enregistré par l'interface d'administration, distinguant les polices de type grandes et petites, e.g `help_ticket_count` |
+| `postData` | Facultatif. L'objet, le tableau, la chaîne, le nombre, la valeur de la masse ou `null`. Entrée en omettant le `null`. L'envoi direct d'objets, pré-appel `JSON.stringify` permettra au script cible de recevoir des chaînes |
+
+Lors de l'appel, le système ouvre une fenêtre temporaire dans une instance d'un navigateur qui fonctionne déjà, charge la page configurée, puis exécute l'administrateur écrit `execute(params)`. Dans ce cas, le récepteur `params` `postData` ne soumet pas automatiquement ces paramètres sous forme de formulaires au site cible. Le système ferme la fenêtre temporaire après l'exécution et conserve la session permanente initiale. Appeler Script directement pour retourner la valeur par `await` sans avoir à la lire à nouveau `.data`.
+
+#### Sélectionnez le compte ou le site Web pour exécuter le API
+
+L'administrateur entre **Gestion du site** et clique sur `</>` sur l'icône de la ligne cible, en administrant la personnalisation API ). Si vous avez plusieurs comptes sur le même site, confirmez l'état de connexion du compte d'entreprise que vous souhaitez utiliser.
+
+| Où l'administrer | Environnement de navigateur utilisé par API |
+| --- | --- |
+| [Liste des sites SaaS](03-saas-browser.qmd) | Comptes de navigateur Web sélectionnés et instances de navigateur connexes |
+| [Liste des espaces de travail](05-multi-account.qmd) | Sélectionnez l' instance du navigateur liée à l' espace de travail et la session dans cet espace |
+| [Liste des sites internes](06-inner-sites.qmd) | Utilisez la session interne du site Web de cet utilisateur pour appeler une instance réseau normale dans laquelle les utilisateurs sont répétés ou distribués |
+
+Confirmez l'instance avant d'appeler [Liste des navigateurs](02-cloud-browser.qmd) comme `running` et la page d'affaires de vérification peut être ouverte lors de la session correspondante. L'appel au API ne démarre pas automatiquement les instances ou ne complète pas les connexions d'entreprise pour les utilisateurs.
+
+::: {.callout-warning}
+**Activer la plage de données pré- vérification**
+
+La version actuelle permet aux utilisateurs authentifiés d'appeler n'importe quel personnalisé activé API via Script fiable. Les autorisations de menu pour gérer les entrées et les autorisations de groupe d' utilisateurs pour le site ne peuvent pas être utilisées pour restreindre qui peut appeler le API. L'identité de l'appelant provient de la fenêtre d'appel, qui est entrée dans `userId` et ne peut pas être modifiée. Vérifiez les paramètres, les opérations et les champs de retour autorisés par Script, en particulier lors de l'utilisation d'un compte commercial partagé, pour éviter de retourner des informations d'identification, du contenu de la page complète ou des informations de clients non liées.
+:::
+
+L'exemple suivant montre comment créer un API pour lecture uniquement sur un site internet interne `Help Desk` pour mesurer statistiquement le nombre d'œuvres actuellement spécifiées sur une page. Capture d'écran en anglais à l'aide de données d'exemple. Pour trouver le site, cliquez sur l'icône bleue `</>` à droite.
+
+![Gérer les icônes personnalisées API dans la rangée du bureau d'aide dans la liste des sites Web internes](/images/v2/invoke-api-entry-en.png)
+
+Confirmez que la fenêtre est intitulée **Gérer les personnalisations APIs · Help Desk** et cliquez sur le bouton pour ajouter API personnalisé. Voici une liste des sites Web actuels APIs, des noms qui sont vérifiés à plusieurs reprises dans tout le système.
+
+![Ouvrez la liste des personnages API pour la première fois en cliquant sur Ajouter personnalisé API](/images/v2/invoke-api-empty-en.png)
+
+#### Remplissez le nom, le chemin de la page et le temps d'arrêt
+
+| champ | Remplissez cet exemple | Configuration |
+| --- | --- | --- |
+| Personnaliser le nom API | `help_ticket_count` | À partir de l'alphabet, il ne peut contenir que des lettres, des chiffres et des minuscules, jusqu'à 128 caractères. |
+| Voie de page | `/tickets` | La longueur de la page est de 2048 caractères. Une seule ouverture `/` ne peut pas remplir l'adresse complète, `//` une adresse d'ouverture ou une inversion de la pente |
+| temps de réparation | `30000` | Entrez une valeur de 1 à 600000 millisecondes. La valeur par défaut est de 30000. Incluant la création de fenêtres, le chargement des pages, l'exécution des scripts et la transmission des résultats |
+| Activé | Sélectionnée | Après avoir sauvé, vous pouvez l'appeler par son nom. Dans la phase de préparation, vous pouvez annuler la sélection et activer le script après vérification. |
+| JavaScript | Fonction complète dans la section suivante | Ça doit être, jusqu'à un million de caractères. Nom de la fonction de réserve `execute`, support d' attente asynchrone |
+
+Par exemple, lorsque l'entrée du site est `https://help.intra.example/portal/home`, le remplissage de `/tickets` ouvre `https://help.intra.example/tickets`. Si la feuille de calcul est réellement située au `/portal/tickets`, veuillez remplir le chemin complet contenant le `/portal`.
+
+![Ajouter help_ticket_count, remplir les chemins de page, le temps d'arrêt, l'état activé et JavaScript](/images/v2/invoke-api-form-en.png)
+
+#### Exécuter le script pour écrire la page de destination
+
+La structure HTML de la feuille de calcul et des journaux est d'abord identifiée sur le site cible. Les charges régulières de liste sont `data-ready="true"` lorsqu'elles sont complètes, chaque ligne ayant un seul ID et un seul statut. Lorsque vous utilisez réellement, veuillez modifier les valeurs de sélection et d'état en fonction de la page d'activité.
+
+```html
+<section id="tickets" data-ready="true">
+  <div data-ticket-id="1" data-state="open"></div>
+  <div data-ticket-id="2" data-state="closed"></div>
+  <div data-ticket-id="3" data-state="open"></div>
+</section>
+```
+
+La fonction suivante est collée dans la boîte d'entrée de l'interface d'administrateur **JavaScript**, en remplacement de l'exemple par défaut `return params`. Ici, `document` il fait référence à la feuille de calcul dans la fenêtre temporaire. Le code est exécuté dans un environnement séparé, lisible à la page DOM, et ne peut pas s'appuyer sur Node.js, la variable globale ou l'extrémité d'appel de l'environnement principal de la page. `window.api`.
+
+```js
+async function execute(params) {
+  const state = params?.state ?? 'open'
+  if (!['open', 'closed'].includes(state)) return { error: 'INVALID_STATE' }
+  for (let i = 0; i < 50; i++) {
+    const list = document.querySelector('#tickets[data-ready="true"]')
+    if (list) {
+      return { state, count: list.querySelectorAll(`[data-ticket-id][data-state="${state}"]`).length }
+    }
+    await new Promise(resolve => setTimeout(resolve, 100))
+  }
+  return { error: 'LIST_NOT_READY' }
+}
+```
+
+La requête maximale du script est d'environ 5 secondes. La liste est renvoyée lorsque l'ordre de travail a été chargé mais n'est pas qualifié. `count: 0`. Si vous ne trouvez pas toujours une balise prête, retournez `LIST_NOT_READY` pour distinguer entre les listes vides, les journaux de saut et les pages chargées lentement. Une liste de roulement à double page ou virtuelle ne contient que des statistiques sur les enregistrements dans le DOM actuel.
+
+Cliquez sur "Enregistrer" et retournez à la liste pour vérifier le nom, le chemin, le délai et le **Actifié**. Si vous avez besoin d'arrêter l'appel, annulez directement la case d'activation de l'onglet. Cliquez sur "Modifier" pour modifier le script et mettre à jour tous les appels en synchronisation après le changement de nom.
+
+![Enregistrer la ligne help_ticket_count pour afficher le chemin, 30 000 millisecondes de temps, activer la case et modifier le bouton supprimer](/images/v2/invoke-api-saved-en.png)
+
+#### Appeler et vérifier dans le script de la page
+
+Exécutez le code suivant dans l' environnement Script à la page [Scripts et plugins](https://www.sa2web.com/docs/fr/admin/scripts-plugins#debug). L' environnement principal de la page Web normale n' est pas inséré dans SA2WEB `window.api`. Le code d'appel est rempli avec la fonction d'interface de gestion ci-dessus.
+
+```js
+async function showTicketCount() {
+  try {
+    const result = await window.api.http.invokeApi('help_ticket_count', {
+      state: 'closed'
+    })
+    if (result.error) {
+      console.warn('Unfinished work statistics', result.error)
+      return
+    }
+    console.log(result.state, result.count)
+  } catch (error) {
+    console.error('Customized API Calling for failure', error.code, error.message)
+  }
+}
+
+showTicketCount()
+```
+
+En utilisant les trois feuilles de calcul d'exemple ci-dessus, on peut vérifier les paramètres et les valeurs de retour individuellement.
+
+| Mode d'appel | Value de retour attendue |
+| --- | --- |
+| `await api.http.invokeApi('help_ticket_count')` | `{"state":"open","count":2}` |
+| `await api.http.invokeApi('help_ticket_count', { state: 'closed' })` | `{"state":"closed","count":1}` |
+| `await api.http.invokeApi('help_ticket_count', { state: 'bad' })` | `{"error":"INVALID_STATE"}` |
+
+`INVALID_STATE` et `LIST_NOT_READY` sont les résultats opérationnels des fonctions d'exemple de retour actives, qui sont vérifiées par l'interface `result.error`. Si la fonction lance une exception, la page ne peut pas s'ouvrir ou appeler à une pause, Promise sera rejetée et entré `catch`.
+
+#### Vérifiez les codes d'erreur
+
+| `error.code` | Méthode de vérification |
+| --- | --- |
+| `API_NOT_FOUND` | Copiez les noms de la liste, vérifiez leur taille, leur format de caractères et si vous devez les renommer ou les supprimer. |
+| `API_DISABLED` | Vérifiez la case d'activation dans la liste personnalisée API pour le compte ou le site Web |
+| `UNAUTHORIZED` | Confirmer que l'utilisateur est connecté et exécuter des appels depuis une fenêtre de navigateur valide |
+| `API_UNAVAILABLE` | Vérifiez l'état des instances d'exécution, la liaison des comptes et la connectivité des services. Les sites Web internes ont également besoin d'instances réseau communes disponibles |
+| `API_WINDOW_FAILED` | Vérifiez si l'instance cible peut créer une fenêtre et afficher le journal du moteur de navigation pour l'heure correspondante |
+| `API_NAVIGATION_FAILED` | Ouvrez l'adresse cible dans le même environnement commercial, vérifiez les adresses du site Web, les chemins, les réseaux et les serveurs proxy |
+| `API_TIMEOUT` | Vérifiez les temps de chargement et les conditions d'attente. Définir un nombre limité d' attentes pour Script et réserver du temps pour les résultats de navigation et de retour |
+| `API_EXECUTION_FAILED` | Exceptions au nom, à la syntaxe et à l'opération de la fonction. La première étape consiste à valider l'entrée avec `async function execute(params) { return params }` puis à restaurer progressivement le fonctionnement de la page |
+| `API_RESULT_INVALID` | La valeur de la séquence JSON est clairement retournée. Convertir le nœud DOM au texte ou à la propriété requis pour éviter de renvoyer les références `undefined`, `BigInt` ou en boucle |
+
+## `api.user`
+
+`api.user` Utilisé pour lire et écrire des données liées à l'utilisateur pendant l'exécution d'un script.
+
+Parametres généraux:
+
+| Parametres | Type de l'appareil | Par défaut | Définition |
+| --- | --- | --- | --- |
+| `site` | booléen | `false` | Si le site est stocké séparément. |
+| `account` | booléen | `false` | Si le compte est divisé. |
+| `did` | booléen | `false` | Si le dispositif est stocké séparément. |
+
+### `api.user.put(name, value, site, account, did)`
+
+Enregistrez la valeur de clé spécifiée.
+
+```ts
+put(
+  name: string,
+  value: string,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<{ status: boolean }>
+```
+
+Exemple:
+
+```js
+await api.user.put('token', 'abc123');
+```
+
+### `api.user.get(name, site, account, did)`
+
+Lisez les valeurs clés spécifiées.
+
+```ts
+get(
+  name: string,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<{ value: string | null, status: boolean }>
+```
+
+Exemple:
+
+```js
+const ret = await api.user.get('token');
+console.log(ret.value);
+```
+
+### `api.user.remove(name, site, account, did)`
+
+Supprimer la valeur de clé spécifiée.
+
+```ts
+remove(
+  name: string,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<{ status: boolean }>
+```
+
+Exemple:
+
+```js
+await api.user.remove('token');
+```
+
+### `api.user.incr(name, step, site, account, did)`
+
+Ajoutez la valeur numérique de la clé spécifiée par longueur d'étape. La clé est créée lorsque la clé n'est pas présente et est donnée comme `step`.
+
+```ts
+incr(
+  name: string,
+  step?: number,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<{ status: boolean, value: number | string }>
+```
+
+Exemple:
+
+```js
+const ret = await api.user.incr('count', 1);
+console.log(ret.value);
+```
+
+### `api.user.decr(name, step, site, account, did)`
+
+Pas à pas diminue le nombre de clés spécifiées. La clé est créée lorsque la clé n'est pas présente et est donnée comme `step * -1`.
+
+```ts
+decr(
+  name: string,
+  step?: number,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<{ status: boolean, value: number | string }>
+```
+
+Exemple:
+
+```js
+const ret = await api.user.decr('count', 1);
+console.log(ret.value);
+```
+
+### `api.user.startsWith(prefix, site, account, did)`
+
+Trouvez tous les noms clés pour spécifier les données qui démarrent la mise en avant.
+
+```ts
+startsWith(
+  prefix: string,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<Array<{ name: string, value: string }>>
+```
+
+Exemple:
+
+```js
+const items = await api.user.startsWith('cache:');
+```
+
+### `api.user.countAll(name, site, account)`
+
+Nombre statistique de dossiers pour la spécification des noms clés.
+
+```ts
+countAll(
+  name: string,
+  site?: boolean,
+  account?: boolean
+): Promise<{ value: number, status: boolean }>
+```
+
+Exemple:
+
+```js
+const ret = await api.user.countAll('token');
+console.log(ret.value);
+```
+
+### `api.user.sumAll(name, site, account)`
+
+La somme statistique des valeurs numériques du nom de clé correspondant.
+
+```ts
+sumAll(
+  name: string,
+  site?: boolean,
+  account?: boolean
+): Promise<{ value: number, status: boolean }>
+```
+
+Exemple:
+
+```js
+const ret = await api.user.sumAll('score');
+console.log(ret.value);
+```
+
+## `api.dom`
+
+`api.dom` Il fournit DOM requêtes, jugements de visibilité, écoutes de connectivité, écoutes de taille et capacités de création de couches de couverture.
+
+Sélecteur pris en charge:
+
+| Code d'écriture | Définition |
+| --- | --- |
+| `.button.primary` | Le sélecteur CSS. |
+| `xpath://div[@id="app"]` | Le sélecteur XPath. |
+| `.dialog:p` | Retourne les éléments parents à correspondre aux éléments. |
+| `.dialog:p2` | Retourner l'élément parent correspondant aux deux niveaux supérieurs. |
+| `.header:bottom` | Dans la méthode de limite de couche, retirez l'élément cible en dessous de la limite. |
+| `.sidebar:right` | Dans la méthode de limite de couche, prenez la limite droite de l'élément cible. |
+
+### `api.dom.createMutationObserver`
+
+Créer et mettre en cache le `MutationObserver`. Si `ele[bindStr]` existe déjà, il reviendra directement à un observateur déjà existant.
+
+```ts
+createMutationObserver(
+  ele: Element,
+  bindStr: string,
+  childList: boolean,
+  subtree: boolean,
+  attributes: boolean,
+  characterData: boolean,
+  fn: (mutations: MutationRecord[]) => void
+): MutationObserver
+```
+
+Exemple:
+
+```js
+api.dom.createMutationObserver(
+  document.body,
+  '__bodyObserver__',
+  true,
+  true,
+  false,
+  false,
+  (mutations) => console.log(mutations)
+);
+```
+
+### `api.dom.querySelector`
+
+Demandez le premier élément correspondant.
+
+```ts
+querySelector(doc: Document, cssOrXPathSelector: string): HTMLElement | null
+```
+
+Exemple:
+
+```js
+const el = api.dom.querySelector(document, 'xpath://button[contains(.,"Submitted")]');
+```
+
+### `api.dom.querySelectorAll`
+
+Recherchez tous les éléments correspondants.
+
+```ts
+querySelectorAll(doc: Document, cssOrXPathSelector: string): HTMLElement[]
+```
+
+Exemple:
+
+```js
+const buttons = api.dom.querySelectorAll(document, 'button.primary');
+```
+
+### `api.dom.isVisible`
+
+Jugez si les éléments sont dans la zone visible de la section transversale.
+
+```ts
+isVisible(ele: HTMLElement): Promise<boolean>
+```
+
+Exemple:
+
+```js
+if (await api.dom.isVisible(el)) {
+  console.log('visible');
+}
+```
+
+### `api.dom.getVisibleRect`
+
+Faites voir le rectangle de la région actuelle de l'élément.
+
+```ts
+getVisibleRect(ele: HTMLElement): Promise<DOMRectReadOnly>
+```
+
+Exemple:
+
+```js
+const rect = await api.dom.getVisibleRect(el);
+console.log(rect.left, rect.top, rect.width, rect.height);
+```
+
+### `api.dom.getConnectListeners`
+
+Accédez à la liste des moniteurs connectés en cours.
+
+```ts
+getConnectListeners(): Array<{
+  querySelector: string;
+  callback: (isConnected: boolean) => void;
+  isConnected?: boolean;
+}> | undefined
+```
+
+Exemple:
+
+```js
+api.dom.addConnectListener('.modal', () => {});
+console.log(api.dom.getConnectListeners());
+```
+
+### `api.dom.addConnectListener`
+
+Surveillance de la présence ou de la disparition de l'élément cible dans le document.
+
+```ts
+addConnectListener(
+  cssOrXPathSelector: string,
+  callback: (isConnected: boolean) => void
+): void
+```
+
+Exemple:
+
+```js
+api.dom.addConnectListener('.dialog', (isConnected) => {
+  console.log('dialog:', isConnected);
+});
+```
+
+### `api.dom.removeConnectListener`
+
+Retirez le moniteur connecté correspondant au sélecteur sélectionné.
+
+```ts
+removeConnectListener(cssOrXPathSelectors: string[]): void
+```
+
+Exemple:
+
+```js
+api.dom.removeConnectListener(['.dialog', '.toast']);
+```
+
+### `api.dom.addResizeListener`
+
+Cette méthode et les deux méthodes de couverture de couche inférieure à `createObserver` sont par défaut `true` et `delayTime` sont par défaut 500 millisecondes. Pour chaque liaison individuelle, différentes méthodes sont utilisées. `bindWindowStr`.
+
+Écoutez les changements de taille et de position des éléments cibles. Lorsque l'élément n'est pas présent, des commentaires sont reçus. `new DOMRect(0, 0, 0, 0)`.
+
+```ts
+addResizeListener(
+  cssOrXPathSelector: string,
+  bindWindowStr: string,
+  callback: (rect: DOMRect) => void,
+  createObserver?: boolean,
+  delayTime?: number
+): ResizeObserver | (() => void)
+```
+
+Exemple:
+
+```js
+api.dom.addResizeListener('.target', '__targetResize__', (rect) => {
+  console.log(rect.width, rect.height);
+});
+```
+
+### `api.dom.createOverlayBy`
+
+Créer une couche de positionnement fixe qui suit l'élément cible dans une zone visible.
+
+```ts
+createOverlayBy(
+  cssOrXPathSelector: string,
+  bindWindowStr: string,
+  createObserver?: boolean,
+  delayTime?: number,
+  fn?: (rect: DOMRectReadOnly) => void
+): HTMLElement
+```
+
+Exemple:
+
+```js
+const overlay = api.dom.createOverlayBy('.target', '__overlay__');
+overlay.style.border = '2px solid #f00';
+overlay.style.pointerEvents = 'none';
+overlay.style.zIndex = '999999';
+```
+
+### `api.dom.createOverlayByBorder`
+
+Créez une couche de couverture de positionnement fixe à travers quatre bords. Chaque côté peut être une valeur de pixel numérique ou un sélecteur. La limite du sélecteur peut être associée à `:top`, `:right`, `:bottom`, `:left` précisant quel côté utiliser.
+
+```ts
+createOverlayByBorder(
+  bindWindowStr: string,
+  top: string | number,
+  right: string | number,
+  bottom: string | number,
+  left: string | number,
+  createObserver?: boolean,
+  delayTime?: number
+): HTMLElement
+```
+
+Exemple:
+
+```js
+const panel = api.dom.createOverlayByBorder(
+  '__centerPanel__',
+  'header:bottom',
+  20,
+  'footer:top',
+  '.sidebar:right'
+);
+panel.style.background = 'rgba(0,0,0,.08)';
+```
+
+## `api.utils`
+
+### `api.utils.wait(fn, timeoutMs, intervalMs)`
+
+La fonction condition synchronisée est exécutée immédiatement, puis vérifiée par défaut toutes les 100 millisecondes jusqu'à ce que la vraie valeur soit retournée. Quand la fonction conditionne provoque une anomalie, Promise la rejette.
+
+```ts
+wait(
+  fn: () => boolean,
+  timeoutMs: number,
+  intervalMs?: number
+): Promise<void>
+```
+
+J' ai été jeté après un super-temps `Error("Timeout: function did not return true in time.")`.
+
+Exemple:
+
+```js
+await api.utils.wait(
+  () => !!api.dom.querySelector(document, '.ready'),
+  10000,
+  200
+);
+```
+
+### `api.utils.runScript(code, callback)`
+
+La page actuelle synchronise le code authentifié JavaScript comme objet fonctionnel. Veuillez écrire explicitement lors de la dévaluation de `return`: Lorsque cela réussit, appelez `callback(result, null)` et renvoyez le résultat de l'exécution. Lorsqu'une anomalie synchrone survient, l'appel `callback(null, error)` est effectué et l'anomalie retourne à l'objet.
+
+```ts
+runScript(
+  code: string,
+  callback?: (result: any, error: Error | null) => void
+): any
+```
+
+```js
+const title = api.utils.runScript('return document.title');
+console.log(title);
+```
+
+## `api.header(headerName, isRequestHeader)`
+
+Lisez la tête de requête ou la tête de réponse du registre du système de navigateur.
+
+```ts
+header(
+  headerName: string,
+  isRequestHeader: boolean
+): Promise<string | string[] | null>
+```
+
+| Parametres | Type de l'appareil | Définition |
+| --- | --- | --- |
+| `headerName` | la chaîne | Utilisez un en-tête de requête ou un nom de en-tête d'intervention identique en taille à l'enregistrement. |
+| `isRequestHeader` | booléen | `true` Lire la tête de la demande, `false` Lire la tête des réponses. |
+
+Note:
+
+- Seuls les têtes de requête ou les têtes de réponse ajoutées à la configuration du site Web sont enregistrées.
+- L'en-tête de la demande provient du système de navigateur lorsque la demande est envoyée.
+- L'en-tête de la réponse est l'en-têt que le système de navigation reçoit lorsqu'il répond.
+- La tête de réponse peut retourner l'ensemble de chaînes.
+
+Exemple:
+
+```js
+const cookie = await api.header('cookie', true);
+const setCookie = await api.header('set-cookie', false);
+```
+
+## Base de connaissances des requêtes et des pages Web
+
+PageScript utilisation `window.api` pour appeler les méthodes suivantes, abrégées dans l'exemple comme `api` : Veuillez confirmer que le compte courant a été reçu [Autorisations de navigateur AI](20-agent.qmd) et a des autorisations de lecture et d'écriture correspondantes pour la cible [Base de connaissances](21-knowledge.qmd) avant l'utilisation. `knowledgeBase` Remplissez la base de connaissances ID.
+
+| Méthode | Le but |
+| --- | --- |
+| `api.ai.ask({ knowledgeBase, question, context })` | Demandez à la bibliothèque spécifiée. `question` est le problème, `context` est l'option de contexte supplémentaire. Écrit aussi `api.ai.ask(knowledgeBase, question, context)` |
+| `api.ai.askStream({ knowledgeBase, question, context }, options)` | Recevez des réponses et des références de la source. Omission `context` et `options` |
+| `api.ai.reply({ text, knowledgeBase })` | Le projet de réponse a été élaboré conformément au `text` reçu. contourner `knowledgeBase` ou passer une chaîne vide pour récupérer la base de connaissances lisible du compte courant |
+| `api.ai.writableKnowledgeBases()` | Retourne les tableaux `bases`, chacun contenant `id` et `name`, pour lesquels l'utilisateur choisit de collecter des cibles |
+| `api.ai.capturePage({ knowledgeBase, text, title, url })` | Accédez au texte officiel, au titre et aux adresses de source HTTP (S) fournies par Script à la bibliothèque écritable. Lisez les résultats de confirmation `text`. La même bibliothèque est restituée lorsque le même original est disponible `duplicate: true` |
+
+La fonction suivante montre la réponse en paragraphes, en renvoyant le texte complet et les références après avoir été complétées. La première chose à faire est de créer `const controller = new AbortController()` et entrer `controller.signal` et appeler `controller.abort()` lorsque l'utilisateur arrête de poser des questions.
+
+```js
+async function askWithSources(knowledgeBase, question, output, signal) {
+  output.textContent = ''
+  const result = await api.ai.askStream(
+    { knowledgeBase, question },
+    {
+      signal,
+      onDelta(text) { output.append(text) },
+      onSources(sources) {
+        console.log(sources.map(s => [s.citation, s.filename]))
+      }
+    }
+  )
+  return result
+}
+```
+
+Chacune des sources de référence `sources` contient un numéro de référence `citation`, document ID `documentId`, extrait ID `chunkId`, nom de fichier `filename` et extrait original `text`. Si la récupération de `degraded` à `true` est dégradée, veuillez vérifier la source avant de répondre.
+
+Avant la collecte, les utilisateurs peuvent confirmer la bibliothèque cible et le texte correct. `capturePage` Pour écrire dans une base de connaissances, Script doit extraire le texte à enregistrer.
+
+```js
+async function saveSelection(knowledgeBase) {
+  const text = window.getSelection()?.toString().trim()
+  if (!text) return
+  const { bases } = await api.ai.writableKnowledgeBases()
+  if (!bases.some(base => base.id === knowledgeBase)) return
+  return api.ai.capturePage({
+    knowledgeBase, text, title: document.title, url: location.href
+  })
+}
+```
+
+## Le navigateur AI
+
+La génération, la traduction, la reconnaissance et les méthodes de réponse aux questions rendent une promesse. Après avoir lu avec succès la langue officielle de `result.text`, `model` et `provider`, il peut être omis. L'appel de défaillance est utilisé pour capturer les anomalies `try/catch` et peut être distingué selon `error.code` le flux sous-autorisé, limité, etc.
+
+### Export de texte et de flux
+
+| Méthode | Le but |
+| --- | --- |
+| `api.ai.generate({ prompt, context })` | Générer du texte à `prompt`. Disponible `context` Fournit original à traiter |
+| `api.ai.translate(text, target)` | Translatez le texte dans la langue cible. `{ text, target }` également transmissible, comme `{ text: 'Ready', target: 'zh' }` |
+| `api.ai.generateStream`, `api.ai.translateStream`, `api.ai.replyStream` | Le premier objet de la demande de contre-mesures transmises, le second les options de débit transmises |
+
+`api.ai.askStream` Le flux de texte ci-dessus et le flux de reconnaissance d'image dans le contexte partagent trois options. `onDelta(text)` Seul le texte est reçu dans ce nouvel ajout, `onSources(sources)` une liste de référence est reçue, `signal` et une demande est utilisée pour annuler la demande. Quand la promesse sera accomplie, `result.text` le texte complet est inclus et est ajouté directement à l'aperçu.
+
+Chaque cadre de page peut gérer jusqu'à 4 demandes de streaming simultanées. La limite ci-dessus est reçue `AI_RATE_LIMITED`, plus de 140 secondes sont reçues `AI_MODEL_TIMEOUT`, et l' annulation active est reçue `AI_CANCELLED`. Lorsque la page `pagehide` est activée, les flux inachevés sont supprimés.
+
+### Reconnaissance et génération d'images
+
+`api.ai.ocr({ image, prompt })` extrait de texte, `api.ai.analyze({ image, prompt })` description ou analyse d'images. `prompt` Omise. `image` Soutenir les adresses HTTP (S), les données d'image URLs ou `Blob` et utiliser les formats PNG, JPEG ou WebP, ne dépassant pas 8 MiB. L' utilisation des appels `api.ai.ocrStream(request, options)` ou `api.ai.analyzeStream(request, options)` simplifiés. L'entrée `ocrLayout: true` peut demander des informations de mise en page, mais lire toujours la sortie du modèle de `result.text`.
+
+Pour afficher le texte sélectionné sur l'original, appelez `api.ai.showOcr(element)` pour cliquer sur la page. Le document actuel contient `img` ou `canvas` éléments chargés et toujours connectés, avec un total de 16 millions de pixels. Le premier est que le téléphone est toujours réidentifié. Le `text` retourné est dans l'ordre alphabétique, le `blocks` contenant chacun `text` et `box` éléments. Les coordonnées sont disposées en `[left, top, right, bottom]`, avec le coin supérieur gauche de l'original comme point de départ, et l'axe longitudinal est unifié en 0×1000.
+
+```js
+const image = document.querySelector('img.receipt')
+if (image?.naturalWidth) {
+  const { text, blocks } = await api.ai.showOcr(image)
+  console.log(text, blocks.length)
+}
+```
+
+`api.ai.generateImage({ prompt, context, size, n, quality, outputFormat })` Il nécessite la capacité de générer des images. Il suffit de `prompt`. Le modèle est disponible dans une variété de tailles et de matériaux, notamment: `n` 1×4, `outputFormat` `png` `jpeg` ou `webp` selon le modèle. Le tableau `images` résultant contient `base64`, `contentType` et `revisedPrompt` optionnels. La première image disponible `'data:' + image.contentType + ';base64,' + image.base64` montre `image` dont `result.images[0]` est tiré.
+
+### Reconnaissance du langage et écriture audio
+
+| Méthode | Entrée et sortie |
+| --- | --- |
+| `api.ai.recognize({ audio, language })` | `audio` La vidéo est disponible pour téléchargement à 20 MiB. Retour à la reconnaissance de texte `text` |
+| `api.ai.recognizeRecorded(audio, language)` | `audio` La chaîne Base64 originale est un enregistrement des données, et le préfixe URL est supprimé. Les deux méthodes d'identification peuvent soit contourner la détection automatique `language`, soit entrer un code de langue à petite échelle de 2×3 bits, tel que `zh` |
+| `api.ai.dictation(request)` | Gérer les sessions en temps réel en suivant l'ordre |
+
+1. Appel `api.ai.dictation({ type: 'start', language: 'zh' })` et session IDs depuis le résultat `dictation.sessionId`.
+2. Envoyé par bloc `{ type: 'audio', sessionId, audio }`, `audio` Il s'agit d'une chaîne audio Base64 de 24 kHz à canal unique PCM16LE. Le texte temporaire actuel est remplacé par le texte `dictation.partial?.text`.
+3. Envoyez `{ type: 'commit', sessionId }` et lire la finale `text` et `dictation.itemId` Le terme de la session est utilisé pour la fin de la session. `finish` et la fin de la réunion est utilisée `cancel` et les deux sont transmis `sessionId`.
+
+## Notifications intégrées à l'application
+
+`api.notifications.send(request)` L'utilisateur peut envoyer une notification au compte spécifié et le destinataire n'a pas besoin d'ouvrir le chat. Retour sur `{ ok: true, id, recipientCount }` sur succès. La promesse est rejetée et peut être vérifiée si l'expédition échoue. `error.code`.
+
+| Parametres | Définition |
+| --- | --- |
+| `usernames` | L'utilisateur doit saisir 1 ton100 de noms d'utilisateur valides. Les comptes répétés ne sont livrés qu'une seule fois. Si un compte n'existe pas, s'il est désactivé ou s'il ne correspond qu'à lui, l'envoi complet échoue. |
+| `title`, `content` | Le titre doit être complété en 160 caractères. Le texte officiel ne dépasse pas 10 000 caractères. |
+| `type`, `targetPath` | Tapez par défaut `BUSINESS`. Les chemins autorisés dans l'application peuvent être spécifiés, par exemple `/app/index`. Afficher les détails des notifications uniquement lorsque vous sautez les chemins |
+| `expiresAtMs`, `requestId` | Millisecondes Unix sélectionnées de temps d'expiration et demande d'identification. Réessayer la même notification à l'aide du même identifiant et du contenu demandé, et de nouveaux événements à l'aide d'un nouvel identifiant |
+
+```js
+async function notifyOwner(username, eventId) {
+  return api.notifications.send({
+    usernames: [username],
+    title: 'Report generated',
+    content: 'Please visit the workspace to see it.',
+    targetPath: '/app/index',
+    requestId: eventId
+  })
+}
+```
+
+## PageScript Chat API
+
+PageScript est utilisé `window.api.chat` et WinConfig pageScript est utilisé `api.chat`. L'expéditeur est déterminé par le compte appartenant à la fenêtre du système de navigation, et Script ne peut pas spécifier d'autres expéditeurs. Avant d'utiliser l'application, veuillez confirmer que le moteur et l'arrière-plan de gestion prennent en charge l'interface de chat et qu'ils ont été utilisés comme compte de fenêtre. [Ouvrez la conversation](https://www.sa2web.com/docs/fr/chat/admin#permissions).
+
+| Méthode | Comment utiliser |
+| --- | --- |
+| `isEnabled()` | Demandez si le compte courant est ouvert pour le chat. La demande d'échec est inhabituelle et ne peut pas être jugée non ouverte en conséquence |
+| `listConversations({ before, limit })` | Lisez votre propre séance, pas la lecture marquée. Chaque page contient 50 éléments par défaut, avec 1 à 100 éléments, et la page suivante `before` passe le dernier élément de cette page `id` |
+| `send({ username, content, clientMessageId })` | Chat privé avec le nom d'utilisateur unique et organiser une réunion si nécessaire |
+| `send({ groupName, content, clientMessageId })` | Envoyer au groupe qui a été ajouté selon [Six noms de groupes uniques](https://www.sa2web.com/docs/fr/chat/groups#identity) |
+
+Le sujet de la conversation `type` est `PRIVATE` ou `GROUP`. Le nom de l'affichage `name` peut être un surnom. Seul un des numéros `username` et `groupName` est sélectionné lors de l'envoi et `id` ou `groupId` ne peut pas être appelé comme adresse d'envoi. `memberCount` `unreadCount` et `muted` indiquent le nombre de membres non lus et leur interdiction de s'exprimer, respectivement.
+
+L'exemple suivant définit une fonction d'envoi. Le seul numéro du nom du groupe et de l'événement d'entreprise vérifiés est inséré lors de l'appel. La première séance confirme la cible, et le groupe ou la personne a été interdit d'envoyer.
+
+```js
+async function notifyGroup(groupName, eventId) {
+  const chat = window.api.chat
+  if (!(await chat.isEnabled())) throw new Error('Current account not open for chat')
+
+  const limit = 50
+  let before
+  while (true) {
+    const page = await chat.listConversations({ before, limit })
+    const group = page.find(item => item.type === 'GROUP' && item.groupName === groupName)
+    if (group) {
+      if (group.muted) throw new Error('Current accounts in the group have been banned')
+      return chat.send({
+        groupName: group.groupName,
+        content: 'The inspection is complete.',
+        clientMessageId: eventId
+      })
+    }
+    if (page.length < limit) throw new Error('The group chat that is not accessible')
+    before = page[page.length - 1].id
+  }
+}
+```
+
+Le texte officiel est non vide, avec un maximum de 2000 caractères. Le premier d' entre eux a été le retour réussi des `id`, `conversationId` et `clientMessageId`. L'appelant doit enregistrer les anomalies, vérifier les autorisations de compte, l'adhésion, la parole interdite et la portée des communications de l'agent.
+
+`clientMessageId` Éliminé, généré automatiquement par défaut. Si l'entreprise doit réessayer, générer et conserver un identifiant de caractères 8×64 bits, chiffres, lignes descendantes ou chaînes avant de le soumettre. Le même identifiant, cible et orthographe sont utilisés après le super-temps pour éviter la répétition de l'envoi. Différents événements utilisent des identifiants différents.

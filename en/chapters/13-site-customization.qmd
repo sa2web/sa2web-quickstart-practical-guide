@@ -1,132 +1,122 @@
-# Customize Sites {#sec-site-customization}
+# Debug scripts and publish plugins
 
-## Goal
+Add a distinctive marker to the test order page title. Before publishing, export the original configuration and record the script’s matching rules. Open another page outside the scope and verify that its title stays unchanged.
 
-Use scripts in advanced site configuration, or scripts under site plugins, to hide, remove, and rewrite pages, data, and interfaces inside a site.
+**Single-configuration, multi-end use.** For example, the customer service team wants to highlight overdue orders on the order page. Administrators can only import plugins into the order system and the customer service staff can access the site via SA2WEB on their computers, mobile phones or tablets to see the same tips without having to install a step-by-step extension.
 
-## 1. Advanced Site Configuration
+The SA2WEB website plugins have a greater advantage over the traditional Chrome extension at **Deployment and Unified Maintenance across devices**. Script is loaded with websites in the browser system, meaning that the user's mobile browser does not support the installation of the desktop version of Chrome extension, but can also use these functions. The administrator integrates the plugin and users can reopen the website using the new version.
 
-Go to:
+## What plugins can do
 
-```text
-Site Management > Site List > Configuration
+| Capabilities | Example of application |
+| --- | --- |
+| Enhance the page | Locate order lines, mark outdated orders, add operation hints, or hide controls unrelated to current business. |
+| Assisted form operation | Wait for the form to load, pre-fill in the commonly used fields, check the required items, and prompt the user to submit after verification. |
+| Processing of interface data | Read the configured request head and response head, rewrite the JSON returned by the matching interface, and allow the page to display the data needed by business. |
+| Processing real-time messages | Convert SSE event stream text, process WebSocket data to send or read messages received. |
+| Reuse of the site configuration | Export multiple scripts, page control rules, lists of third-party websites and the names of the headers that need to be recorded to a JSON file, and replicate them on other websites or environments. |
+
+When a website is modified, you can add a script directly to [Site configuration](https://www.sa2web.com/docs/en/admin/site-config#script-configuration). When behaviour needs to be distinguished by business identity, it can be configured separately in [SaaS account classification or account](03-saas-browser.qmd), [Workspaces](05-multi-account.qmd) or [Internal sites](06-inner-sites.qmd). The JSON plugins are available directly when available. [Import to the website](https://www.sa2web.com/docs/en/admin/scripts-plugins#publish).
+
+## Download the editor and write the script
+
+Go ahead [Sa2web Plugin Editor Project home page](https://github.com/sa2web/sa2web-plugin-editor), open [Releases Download page](https://github.com/sa2web/sa2web-plugin-editor/releases), unfold **Assets** and download the editor distribution packages for developing computers. Only those who write and tune plugins need to install an editor.
+
+Open the editor and fill in **Name**, `OrdersDemo`  **Version**  `1.0.0`, **Description**  `Mark the orders page`. You can write the script locally, and fill in the tokens and test addresses when you connect. Add the following examples to the order page title `[Demo]` to help directly determine whether a script is in effect.
+
+### Example: Add test tags to the order page title
+
+In the script configuration area, enter the script name `Mark orders` and select **Page Script**. The matching URL is set to `https://orders.example.com/orders/` in front of the business page, and the selector to `h1`. This is **Address of the business website**, which is different from the SA2WEB user center address used when dial-in. Before testing, please scroll before the actual page and confirm that the page has a corresponding title.
+
+Enter the following in the code area by clicking **Add**: Click **Save** when the script is already available to edit. Code editors support input `api.` See [Script API](14-script-api.qmd) tips.
+
+```js
+const title = document.querySelector('h1');
+if (title && !title.textContent.startsWith('[Demo] ')) {
+  title.prepend('[Demo] ');
+}
 ```
 
-Script-related configuration and terms include:
+The script only changes the title that is currently displayed on the page. No repeated marking is added when repeatedly executed. When you need to process an interface or event stream, click the type selected in the table below.
 
-| Configuration | Purpose |
-|---|---|
-| Request headers / response headers | Allows scripts to read specified headers |
-| Page script | Select `Page Script` when the script operates on page content, such as DOM, forms, buttons, redirects, and page enhancements |
-| SSE script | Select `SSE script` when the script rewrites server-sent event streams |
-| Standard interface interception | When neither of the above two options is selected, the script rewrites standard non-SSE interface response bodies |
+| Type of script | Editor options | Writing points |
+| --- | --- | --- |
+| PageScript | Select Page Script | The URLs can be matched to fill in the CSS or XPath selector. |
+| SSE / WebSocket Script | Delete Page Script and select SSE Script | Matching the connection addresses, synchronizing data processing. When WebSocket receives a message, the return value does not replace the original message. |
+| Common interface response script | Both are not selected. | Match the interface URL to return a complete response to the correct text string. |
 
-## 2. Scripts and Plugins
+For matching rules, parameters and examples see [Script description in the configuration of the website](https://www.sa2web.com/docs/en/admin/site-config#script-configuration). Try to use a clear URL prefix or `exact:` precise matching as much as possible, and avoid execution on unrelated pages.
 
-Operation path:
+## Open the connection mode in the admin interface
 
-1. Click **Manage Plugins** in the site list.
-2. Create a plugin.
-3. Fill in the name, version, remarks, and associated site.
-4. Upload the plugin or enter configuration.
-5. Add a script.
-6. Set the matching URL, script type, selector, and content.
-7. Verify with a test account.
+First, [Create a targeted website](03-saas-browser.qmd) in the SA2WEB admin console. Linked accounts require the permission to scan a website list and can access the business page to be tested from the front end of the user.
 
-Scripts can also be used for account types, workspaces, and inner sites.
+1. Access **Site management → List of sites** and open **Plugin Management** by clicking on the Control Panel plug-in bar on the target website.
+2. In **Plugin name for online debugging** enter `OrdersDemo` and click **Create debug plugin** (create a modeling plugin). The system created a version of the modulation plugin `1.0.0` and automatically generated the modulation commands.
+3. Immediately copy the tokens. `Debug only` indicates that the plugin is for modeling sessions only, `Enabled` indicates that online modeling is enabled. The regular visitor will not load this modulation plugin.
 
-## 3. Sensitive Page Content Controls
+![The English version of the plugin admin page, OrdersDemo, shows Debug only, Enabled, Generate token and Revoke](/images/v2/plugin-management-en.png)
 
-Suitable for:
+The official plug-in is available when you click on the link **Generate token** (generate tokens). The session was modeled using synced synchronized modules, while the other sessions continued to use the plugin's formal configuration.
 
-- Hiding prices.
-- Hiding customer privacy fields.
-- Removing buttons and areas that employees are not allowed to operate.
-- Hiding page areas for specific URLs.
-- Rewriting a page area.
+::: {.callout-warning}
+**Only one display of the debug tokens**
 
-Selectors may become invalid after the target site changes, so regression testing is required.
+Re-generating tokens disables the old tokens and clears the old templates on the server. Clicking **Revoke** (revocation) also removes the tokens and the interview, and the formal configuration remains unchanged. Please keep the local draft and sync it again after using the new tokens.
+:::
 
-## Page Script Tool
+## Fill out the tokens and verify the script
 
-Writing and testing scripts directly on the web page is not convenient. You can download the official script editor from GitHub: https://github.com/sa2web/sa2web-script-editor.
+Go back to the editor and paste the token generated by the admin interface to **Debug token**, and fill in the SA2WEB user center address in **Test URL**. Verify the settings in the diagram below, especially by paying attention to the name of the plugins must be consistent with the admin interface.
 
-After downloading and extracting the installation files, click `sa2web.exe` to start the script editor, as shown in @fig-sa2web-script-editor.
+![The Sa2web Plugin Editor is a plugin with the name, debug tab, version, description, test address and launch button](/images/v2/plugin-editor-en.png)
 
-![Sa2web script editor](/images/sa2web-script-editor.png){#fig-sa2web-script-editor}
+| Field | Examples and uses |
+| --- | --- |
+| Name | `OrdersDemo` The name of the plug-in that generates the token must be fully consistent with the name of the token, and note the size. |
+| Debug token | Paste a copy of the next step of the demo command. Only online connectivity is required. |
+| Version | `1.0.0`, which must be completed when exporting, corresponding to JSON `ver`. |
+| Description | `Mark the orders page`, must be filled when exported, corresponding `remark`. |
+| Test URL | `https://app.example.com/app/index` and fill in **SA2WEB User Center** the HTTP (S) address. The same source must be entered after logging in. `/app/index`. |
 
-The following two examples demonstrate the feature.
+1. Click **Launch**. The editor saves the local draft and opens the test window. If you are not yet logged in, log in to the administrator account with website listing permissions.
+2. Once the window is entered with the same source as the Test URL, `/app/index` the editor synchronizes the current configuration with the name and tokens of the plugins. After the synchronization is successful, the window will be reloaded to the test address and will briefly display the success prompt.
+3. In this window, open the target website and go to the order page to confirm that the title appears once. `[Demo]`. Open the unmatched page again and confirm the title is unchanged.
+4. Open the same page from a normal browser session and confirm that there is no modulation tag. After modifying the script, click again **Launch** to sync the new version. Restart will close the test window, save the work in the window first.
 
-## Example 1: Change the Official Website Header Background to Coral
+The editor automatically saves the local draft, which contains the test addresses and the test order tab. The test window uses independent, persistent sessions, which may retain log-in status. After connecting to the shared device, please withdraw your account, uncheck the token and empty the token field in the editor.
 
-1. Enter `https://www.sa2web.com` in the URL field.
-2. Select `Page script`, which means the script operates on page content.
-3. Enter `*` in `CSS/XPath selector`, which means the script below runs when a matching element appears on the page.
-4. Enter the following JavaScript code in the script box, as shown in @fig-script-background:
+## Export plugins and import them to the target site
 
-```JavaScript
-// Please write your code here...
-// Execute the event listener function when the header element appears on the page.
-api.dom.addConnectListener("header", () => {
-  // Find the header element on the page.
-  const header = api.dom.querySelector(document, "header");
-  // Change the background color of the header element to lightcoral.
-  header.style.backgroundColor = 'lightcoral';
-});
-```
+**Launch only synchronized test drives.** To allow ordinary users to use the plugins, verified configurations need to be posted to the target site.
 
-![Sa2web background-color script](/images/script-background.png){#fig-script-background}
+1. Fill in the editor's name, version and description, and check the script list. Click **Export Plugin** and get `Name_VERSION.json`. When starting or exporting, the editor will automatically submit the current script drafts with the name or code filled in. Please fill in the code and add the script name.
+2. Check the exported files. The top layer contains `name`, `ver`, `remark` and `content`. The editor will not export the command line or test address, but the script and sensitive words will be exported as configured. Please check to see if it contains data that should not be distributed.
+3. Go back to **The following pages link to the following pages**, check the target site, click **Upload Plugin** (upload plugins), and select an extension named `.json`.
+4. Verify the name, version and description of the plugin, and remove the debug tabs that are no longer in use. The order page is reopened on PC and mobile phones via SA2WEB using the regular user account. The headings should appear at both ends once `[Demo]` and other pages should not be marked.
 
-Click **Run Script** to test the script. The website on the left opens and the script runs, as shown in @fig-script-editor-run-script.
+If the computer end is normal, the mobile end is not working, check whether the phone has jumped to different domain names or paths and verify that the mobile version title is still `h1`. If there are differences, separate matching rules can be added to the mobile version in the same plugin.
 
-![Sa2web script test result](/images/script-editor-run-script.png){#fig-script-editor-run-script}
+[See the example plugins OrdersDemo_1.0.0.json](https://www.sa2web.com/docs/en//examples/OrdersDemo_1.0.0.json). The example is extracted by the editor and matches the domain name of the example. Please change the matching address to verify on the test site.
 
-After the result meets expectations, copy the content above into the page, as shown in @fig-edit-script-on-page.
+::: {.callout-warning}
+**Uploads add a new plugin record**
 
-![Sa2web fill script into advanced site configuration](/images/edit-script-on-page.png){#fig-edit-script-on-page}
+The system will load all the applicable plugins on the target website. Uploading JSON with the same name or higher will not automatically replace old records. Please keep the old version of the file before updating and check the repeated URL rules. The current configuration can be modified by clicking on the tab's turbocharger to modify the configuration bar, and then clicking on Save the configurationbar. This operation directly updates the official content.
+:::
 
-Click **Add**, then click **Save Config**. When users log in and access the site from the frontend, the navigation bar turns coral, as shown in @fig-official-change-background.
+### Backup and back-up
 
-![Sa2web frontend access result](/images/official-change-background.png){#fig-official-change-background}
+- The original version of JSON was exported from the plugin configuration page before the modification, and records the websites and versions. When backuping the official plugins, confirmation of the export is the official configuration.
+- If you want to withdraw the demo, click the withdrawal button and reopen the website verification.
+- If the newly uploaded plugins are duplicated with the old version, verify the name, version and time of creation, only delete the newly added error records. If the old version has been removed, upload the backup and replicate it in regular session.
 
-## Example 2: Show Page Views in the Middle of the Official Website
+## Frequently asked questions
 
-This example mainly uses `api.user` to store and display data, with persistent storage in the database. Here it is used to show a page-view counter on the official website page, as shown in @fig-script-add-page-count.
-
-```JavaScript
-api.dom.addConnectListener('body', async (con) => {
-  if (window != window.top) return;
-  if (window.isCounted) {
-    return;
-  }
-  window.isCounted = true;
-  // Count page views by current site only.
-  await api.user.incr('counter', 1, true, false, false);
-  // Get page views by current site only.
-  const ret = await api.user.get('counter', true, false, false);
-  document.body.insertAdjacentHTML('beforeend', `<div style='position: fixed;background-color:red;color:white;left:50%;top:50%;width:100px;height:100px;line-height:100px;text-align:center;font-size:50px'>
-  ${ret.value}</div>`);
-});
-```
-
-![Sa2web add page-view counter script](/images/script-add-page-count.png){#fig-script-add-page-count}
-
-About one minute after clicking **Add** and **Save**, access the site from the Sa2web frontend. A red box appears in the middle of the page, showing the page-view count. Each visit or refresh increases the count by 1, as shown in @fig-script-page-count.
-
-![Sa2web page counter effect](/images/script-page-count.png){#fig-script-page-count}
-
-Of course, `api.user` provides more APIs than these. It can also store and retrieve data by account and by device. See @sec-script-api for the complete API.
-
-These two examples only demonstrate some of the most basic site customization features. You can also integrate deeply with enterprise systems through other APIs, such as `api.http`, to provide a better experience.
-
-## 4. `window.api`
-
-Page scripts and standard interface interception scripts can use:
-
-```ts
-window.api
-```
-
-It mainly includes APIs related to `user`, `dom`, `utils`, `config`, and `header()`.
-
-For the complete interface, see @sec-script-api.
+| Symptom | Method of checking |
+| --- | --- |
+| Launch is Waiting | Verify that the protocol, domain name and port are the same as the Test URL after logging in to the test window, and that the path is `/app/index`. |
+| Invite names or tokens invalid | Verify the name and size of the plugins, confirming that the tokens are from the same record and have not been reproduced or revoked. |
+| Prompted to configure too large | The control panel limits the length of the modulation configuration sequencing to 2 million characters. Try again after clearing the excess scripts, embedded big data or repeat rules. |
+| Sync succeeds but the page is unchanged | Confirm access to the plug-in site from the debug window, check the actual address, selector and script type of the page. |
+| Page effects appear twice | Check whether the site itself has added the same rules repeatedly in multiple official plugins and current demo versions. |

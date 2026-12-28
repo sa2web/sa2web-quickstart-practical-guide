@@ -1,0 +1,133 @@
+# Changer de compte avec les espaces de travail
+
+Si un agent de support doit passer de deux magasins à deux, créez un espace de travail de test pour chacun. Enregistrer le nom du magasin, le compte et l'instance du navigateur dans chaque espace de travail. Passez en arrière et en avant deux fois, en vérifiant le magasin présenté sur le site à chaque fois.
+
+Un espace de travail ouvre un environnement de navigation précis. Sur le site **Orders**, créez **Day shift** pour l’équipe de jour et **Night shift** pour l’équipe de nuit. Associez chacun à une instance distincte.
+
+Créer Workspace d'abord [Site enregistré](03-saas-browser.qmd) et aucune classification de compte SaaS n'est requise. Aux fins de l'attribution systématique des comptes d'entreprise aux utilisateurs, voir [Les sites SaaS](03-saas-browser.qmd):
+
+## Préconfiguré
+
+Cette page fournit un exemple de deux classes de systèmes de commande. Dans les cours de jour et de soirée, chaque utilisateur utilise une instance de navigateur. Les administrateurs se connectent au site Web de l'entreprise dans le navigateur correspondant et ouvrent ensuite l'accès aux deux groupes respectivement. La capture d'écran anglaise suivante utilise les données d'exemple suivantes.
+
+| Espaces de travail | Le navigateur ID | Groupe | Objectifs de vérification |
+| --- | --- | --- | --- |
+| Day shift | `orders01` | Day team | Seul Day shift apparaît sous Orders. Vérifiez le compte de jour après ouverture. |
+| Night shift | `orders02` | Night team | Seul Night shift apparaît sous Orders. Vérifiez le compte de nuit après ouverture. |
+
+- En [Catégories et sites](03-saas-browser.qmd), il a été confirmé que le système de commande avait été configuré dans la catégorie des codes de service client et que l'adresse pouvait être consultée depuis l'environnement du navigateur cible.
+- Préparez un exemple dans [Gestion des machines et des navigateurs](02-cloud-browser.qmd) et notez l' adresse de la machine et le navigateur ID. Sélectionnez les instances correspondantes lorsque différentes classes nécessitent un environnement de connexion indépendant.
+- Les administrateurs doivent supprimer les autorisations de liste d'espace de travail. Les sites Web d'entreprise doivent également s'ouvrir depuis l'interface d'administrateur avec un bloc de permissions de connexion à l'espace de travail, et des autorisations de gestion de groupe d'utilisateurs pour les membres de l'administrateur et les exigences d'autorisation. Vérifiable au milieu du [Liste des autorisations](https://www.sa2web.com/docs/fr/admin/users#admins-and-roles).
+
+## Créer et activer l'espace de travail
+
+### Trouver le site Web concerné
+
+Entrez le **Gestion du site → Liste des espaces de travail** et recherchez par nom ou adresse du site. Dans `Orders`, par exemple, trouvez la ligne `https://orders.example.com/` et cliquez sur la colonne verte + colonne dans la colonne Espace de travail.
+
+![Commandes dans les listes d'espace de travail de l'espace blanc et du espace du soir du site, vert plus pour ajouter de l'escale](/images/v2/workspaces-list-en.png)
+
+Le graphique montre une liste de ceux qui ont été créés. L'étiquette bleue signifie "activé" et la étiquette grise signifie "arrêté". La même ligne peut avoir plusieurs espaces, avec son propre bouton d'exploitation à côté de chaque nom.
+
+### Remplissez le nom et attachez le navigateur
+
+![Créer Day shift pour le site 12, choisir le navigateur actif orders01 et activer l’espace](/images/v2/workspaces-add-en.png)
+
+| champ | Value d'exemple | Comment remplir le poste |
+| --- | --- | --- |
+| Site ID | `12` | Le site Web est automatiquement inscrit par l'utilisateur à partir de la page précédente et ne peut être lu que. Si vous sélectionnez le mauvais site, retournez la liste et choisissez à nouveau |
+| Nom de l'espace de travail | `Day shift` | Si nécessaire, l'extrémité avant de l'utilisateur affiche ce nom. Il est recommandé d'utiliser un nom qui distingue les classes, projets ou magasins |
+| Navigateur | `192.0.2.10:9000 (orders01) - running` | C'est à vous de décider. Vérifiez les adresses, les ports, le navigateur IDs et l'état d'exploitation, en particulier en faisant attention à plusieurs instances sur la même machine |
+| C'est la première fois que je vois ça. | Activé | La valeur par défaut est "Inactive" lors de la création. |
+
+Cliquez sur le bouton pour revenir à la liste après avoir enregistré le bouton, et vérifiez le nom et l'état de l'espace. Lors de l'ajout de postes tardifs, cliquez toujours sur la ligne "A" + "A" du système de commande, remplissez `Night shift` et sélectionnez `orders02`.
+
+::: {.callout-warning}
+**Vérifiez l'autorisation de l'ensemble de la station avant d'ajouter de l'espace**
+
+L'espace nouvellement créé est également dans le champ d'application de l'autorisation lorsque l'ensemble du site a été autorisé à un groupe d'utilisateurs. Si vous souhaitez effectuer l'enregistrement et la vérification des activités, veuillez modifier le groupe d'utilisateurs pertinent pour le lieu désigné existant uniquement avec autorisation. Ne vous fiez pas uniquement à l'utilisation d'un tuyau pour isoler les espaces non ouverts.
+:::
+
+### Connectez-vous au site Web de l'entreprise
+
+1. Trouvez la balise Yellow-Bell-Bell et cliquez sur la flèche verte de la balise pour vous connecter. Le lien d'adresse dans la liste ouvrira l'adresse directement et utilisera le bouton de connexion de l'espace de travail pour vérifier l'environnement de liaison.
+2. L'enregistrement complet de l'entreprise et la vérification nécessaire dans un navigateur ouvert. Ouvrez le profil du site Web d'entreprise, vérifiez le nom d'utilisateur, l'organisation ou le magasin et confirmez que vous pouvez voir le contenu nécessaire à la classe.
+3. Fermez la page et entrez dans le même espace de travail pour vérifier que la session est toujours valide. Les mêmes étapes sont suivies pour vérifier l'espace de passage tardif, en confirmant les deux espaces en utilisant leurs identités attendues respectives.
+
+Les noms des espaces de travail ne sont utilisés que pour identifier les entrées. Le changement de nom pour lire uniquement le code ne changera pas les autorisations d'exploitation dans le système d'ordre. Lorsque vous avez besoin de lire uniquement les visites, veuillez utiliser le site Web d'entreprise pour un compte avec des autorisations uniquement pour lecture.
+
+## Autorisation et vérification des groupes d'utilisateurs
+
+Entrez **Gestion du groupe → Liste du groupe** et trouvez l'onglet groupe, cliquez sur l'onglet utilisateur pour ajouter et enregistrer des membres. Retournez à la liste des groupes d'utilisateurs, cliquez sur l'onglet Espace de travail du même groupe et trouvez le système de commande par nom ou adresse du site Web.
+
+### Ouvrez uniquement les espaces spécifiés
+
+Le groupe blanc n' a besoin que de `Day shift`. Si c'était à l'origine une autorisation du site complet, supprimez d'abord le "Tout les espaces sélectionnés" dans le coin supérieur droit du site, puis sélectionnez `Day shift` séparément, laissant `Night shift` non sélectionné, et cliquez sur "Enregistrer" en bas de la page.
+
+![Groupe blanc seulement sélectionné Chemin de jour, Chemin de nuit non sélectionné, coin supérieur droit non ouvert autorisation de station complète](/images/v2/workspaces-group-en.png)
+
+De même, le groupe du soir ne choisit que `Night shift`. Lorsqu'un groupe doit utiliser plusieurs espaces spécifiés, il peut être sélectionné individuellement. Lorsque vous modifiez les résultats de plusieurs pages, enregistrez la page actuelle avant de passer au code de la page ou de rechercher d'autres sites Web, puis réenregistrez le contrôle.
+
+### Ouvrez l' espace de travail de la station entière
+
+Si un groupe a besoin d'accéder à **Toutes les ajouts existants et ultérieurs** sous le système de commande, sélectionnez Tous les espaces de travail dans le coin supérieur droit du site et enregistrez-le. Le tableau suivant montre une méthode d'autorisation différente dans le même groupe. Veuillez conserver les paramètres de la section précédente pour une visite en blanc.
+
+![Sélectionnez Toutes les espaces de travail dans le coin supérieur droit de commandes, et la case de sélection pour chaque espace sera nette.](/images/v2/workspaces-all-en.png)
+
+**Comment distinguer les deux autorisations ?** Après avoir cliqué sur " Sélectionner tous les espaces ", la sélection des espaces individuels ci-dessous sera effacée et le système sauvegardera toute l'autorisation de la station. Le coin supérieur droit de chaque option peut également indiquer que tous les espaces existants ont été sélectionnés, mais chaque espace reste dans l'option et le système conserve les autorisations individuelles. Les deux espaces auront une portée d'accès différente lorsque de nouveaux espaces seront ajoutés.
+
+### Vérification à partir de l'utilisateur avant
+
+1. Connectez-vous au groupe blanc [Utilisateur régulier](07-users-permissions.qmd) `https://<APP_DOMAIN>/app/login` et trouvez le serveur de service client ((Workspace).
+2. Cliquez sur la carte système de commande pour ouvrir la liste. La confirmation n' est montrée que `Day shift` et l' environnement entourant `Browser-orders01`. Cliquez sur le côté droit pour accéder à la flèche.
+3. Vérifiez l'identité de connexion réelle et la disponibilité opérationnelle des sites Web d'entreprise. Les comptes du groupe sont ensuite enregistrés de manière indépendante, confirmant que les chiffres `Night shift` et `Browser-orders02` sont indiqués.
+
+![Sur le portail, Orders affiche Day shift et Browser-orders01 avec une flèche d’accès à droite](/images/v2/workspaces-home-en.png)
+
+Si le même utilisateur voit deux entrées, vérifiez si l'utilisateur est ajouté. **Tous les groupes d'utilisateurs**. Un groupe a choisi une classe en blanc, tandis que l'autre groupe a attribué une station complète ou un quart tardif, et les utilisateurs pouvaient toujours voir deux espaces. Après vérification du registre de réajustement, voir [Gestion du groupe](07-users-permissions.qmd).
+
+## Configuration et entretien quotidien
+
+| Action | Cas d'utilisation |
+| --- | --- |
+| Édition de crayon et de crayon | Changez le nom de l'espace, connectez un navigateur ou activez l'état. Enregistrez le nom de l'espace à modifier avant la vérification |
+| Configuration de la turbocommande | Ajustez le serveur proxy, le fuseau horaire, les mots sensibles, l'interception d'adresses et les paramètres Script dans l'espace. Il est recommandé d'ajuster un seul élément à la fois et de vérifier à partir de l'entrée correspondante. |
+| Icônes de jeu vert | Voir les sessions de l' espace de travail enregistrées pour la lecture |
+| Filtre de scrubage de peau rouge pour effacer le filtre de données | Nettoie les données du navigateur dans l'espace. Notifier à l'utilisateur de sauvegarder le travail avant l'exploitation, de confirmer les espaces et les instances et de vérifier à nouveau l'état du journal après l'achèvement |
+| `</>` Contrôle du API | Afficher et maintenir les noms API, les chemins de page, les temps d'arrêt et l'état activé de l'espace. |
+| Résultats de la mise en ligne | Du côté de l'administrateur, accéder à l'environnement du navigateur, connecter le site Web de l'entreprise ou vérifier les sessions |
+| Les ordures rouges peuvent enlever les ordures. | Retirez les autorisations de Workspace et de ses groupes d'utilisateurs distincts. Les références doivent d'abord être traitées lorsqu'elles sont encore citées [Contenu de collaboration](04-collaboration.qmd) |
+
+### Remplacez les instances de navigateur
+
+Par exemple, la bande blanche devrait passer de `orders01` à `orders03`. Tout d'abord, enregistrez le navigateur original ID, confirmez que de nouvelles instances peuvent accéder au système de commande, et organiser pour un utilisateur vide pour enregistrer le travail. Modifiez l'espace vide et enregistrez-le après avoir sélectionné de nouvelles instances. Ne supposez pas que l'état de connexion de l'instance originale migrera automatiquement.
+
+La passerelle de connexion vérifie l'état d'activité de la nouvelle instance à partir de l'interface d'administrateur, puis permet à la bande blanche de réentrer, confirmant que l'environnement est affiché `Browser-orders03` et que la bande tardive est toujours utilisée `orders02`. Si [Site mis à jour à temps](https://www.sa2web.com/docs/fr/admin/sites#refresh) est possible de vérifier si l'adresse actualisée est disponible dans le nouvel environnement.
+
+### Retour à l' accès
+
+Ce n'est que lorsque l'on accède à un groupe que l'espace de travail du groupe est autorisé et enregistré. Si le site entier a été autorisé auparavant, la " Sélection de tous les espaces " est supprimée et l'espace restant est sélectionné. Ne vérifier que lorsque tous les autres membres sont appelés les relations entre les groupes d'utilisateurs de ce membre pour éviter d'affecter les autres utilisateurs.
+
+**L'autorisation de groupe d'utilisateurs ne sera pas retirée de l'espace hors utilisation.** Lorsque vous prévoyez de passer hors ligne, veuillez vérifier l'autorisation de l'ensemble du site, l'autorisations individuelles et la citation collaborative, et vérifier à nouveau avec l'utilisateur d'origine. Ne pas utiliser la suppression de données pour remplacer le recyclage des autorisations.
+
+## Enregistrement et reproduction
+
+1. Cliquez sur l'onglet TurboConfiguration dans l'espace cible et déverrouillez le paramètre de configuration avancée.
+2. Ouvrez l'onglet enregistrement et lecture, cliquez sur l'onglet sauvegarde. Allez à la page de configuration pour confirmer le statut de commutation.
+
+![Enregistrement des interrupteurs de relais dans l'espace de travail Configuration avancée activée](/images/v2/workspaces-config-en.png)
+
+3. Laissez les utilisateurs de test autorisés ouvrir un nouvel espace de travail à partir de l'avant, compléter une requête et terminer une session.
+4. Retournez à la liste de l'espace de travail, cliquez sur l'icône de lecture verte dans la balise correspondante et vérifiez les enregistrements par visiteur et heure. Pour plus de détails, voir [Enregistrement et reproduction](10-record-replay.qmd).
+
+## Questions fréquemment posées
+
+| Symptome | Contrôle recommandé |
+| --- | --- |
+| Pas de recherche pour l'espace de travail | Gérer les listes par nom de site ou par recherche d'adresse. Par exemple, recherchez `Orders` d'abord, puis recherchez la barre `Day shift` |
+| Je ne peux pas ajouter de place de travail | Vérifiez le nom, le site ID et la sélection du navigateur. Vérifiez le nombre d'espaces de travail autorisés lorsque la capacité est insuffisante [Licence](https://www.sa2web.com/docs/fr/appendix/license) |
+| Les administrateurs peuvent voir l'espace sans se connecter | Vérifiez si le rôle d'administrateur dispose d'autorisations de connexion indépendantes à l'espace de travail |
+| Aucune entrée d' utilisateur sur le front end | Confirmer la validité de la classification du site, vérifier l'état de l'espace, les membres du groupe d'utilisateurs et les dossiers d'autorisation, puis ouvrir le site correspondant |
+| L'environnement du navigateur est correct, mais l'identité de l'entreprise est incorrecte | Vérifiez l'entrée de connexion depuis l'espace pour voir si la session en cours a expiré, si le compte a été changé ou effacé, et re-enregistrer le compte d'entreprise correct |
+| D'autres groupes peuvent voir l'espace | Vérifiez si la station entière est autorisée. Si le champ d'application est limité, le changement à l'autorisation et à la vérification individuelles |
+| Affiche les ressources utilisées lors de la suppression | Trouver des projets collaboratifs qui font référence à l'espace et confirment comment migrer ou se déconnecter après les opérations |

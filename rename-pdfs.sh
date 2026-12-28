@@ -4,7 +4,7 @@
 
 #set -euo pipefail
 
-ROOT_DIR="/home/aaa/code/sa2web-quickstart-practical-guide"
+ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 # 语言代码到英文名称的映射
 declare -A LANG_MAP=(
@@ -14,6 +14,11 @@ declare -A LANG_MAP=(
     ["vi"]="Vietnamese"
     ["zh"]="Chinese"
     ["en"]="English"
+    ["es"]="Spanish"
+    ["fr"]="French"
+    ["de"]="German"
+    ["pt"]="Portuguese"
+    ["ru"]="Russian"
 )
 
 echo "开始重命名 PDF 文件..."
@@ -45,4 +50,4 @@ for lang in "${!LANG_MAP[@]}"; do
 done
 
 echo "完成！"
-ls -la "${ROOT_DIR}"/{ja,hi,ko,vi}/_book/Sa2web-Quickstart-and-Practical-Guide-*.pdf 2>/dev/null
+ls -la "${ROOT_DIR}"/{en,zh,ja,hi,ko,vi,es,fr,de,pt,ru}/_book/Sa2web-Quickstart-and-Practical-Guide-*.pdf 2>/dev/null

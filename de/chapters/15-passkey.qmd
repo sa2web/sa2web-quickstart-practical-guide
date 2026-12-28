@@ -1,0 +1,116 @@
+# Mit Passkey anmelden und Gerät wechseln
+
+Identifizieren Sie zuerst die Domain, die sich mit der Anmeldung beschäftigt. Überprüfen Sie das Konto der Plattform und das Konto der Unternehmenswebsite separat.
+
+Passkey (Pass-Schlüssel) ermöglicht es Ihnen, die Website-Authentifizierung mit Gerät-Unlock, Fingerabdruck, Gesicht oder Hardware-Sicherheitsschlüssel zu vollenden. Diese Seite beschreibt den Prozess von **Nach Eingabe des Browsersystems loggen Sie sich auf die Zielgeschäftswebsite ein**. Die Registrierung, Registrierung und Entfernung der Informationen im Text richten sich alle an Konten auf Unternehmensseiten.
+
+::: {.callout-warning}
+**Beschreibung der Vereinbarkeit**
+
+Die Funktion ist noch in der Alpha-Phase. Das Browser-System unterstützt die Übertragung von WebAuthn Registrierungs- und Anmeldeanfragen, und letztendlich hängt der Erfolg von den Authentifizierungsregeln des nativen Browsers, des Authentifiziers, des Domainnamens und der Geschäftswebsite ab. Erster Test, halten Sie bitte andere verfügbare Logins zur Verfügung.
+:::
+
+| Aktuelle Situation | Wo man anfangen kann |
+| --- | --- |
+| Konto für Passkey | [Verwenden Sie ein vorhandenes Passkey-Login](https://www.sa2web.com/docs/en/appendix/passkey#login) |
+| Ein Passschlüssel zum Geschäftskonto hinzufügen | [Erste Registrierung und Ersatz der Ausrüstung](https://www.sa2web.com/docs/en/appendix/passkey#register) |
+| Administratoren müssen ihre eigenen Geschäftswebsites überprüfen | [Zielort Passkey Lokale Tests](https://www.sa2web.com/docs/en/appendix/passkey#passkey-local-test) |
+| Keine Pop-up-Fenster, kein Schlüssel oder Verifizierung und immer noch nicht angemeldet | [Nach Ausfallstadium überprüft](https://www.sa2web.com/docs/en/appendix/passkey#troubleshooting) |
+
+## Drei Dinge, die Sie vor dem Start bestätigen müssen
+
+1. **Bestätigen Sie Konten und Geräte.** Erste Bestätigung der Bindung des Passchkeys in den Kontosicherheitseinstellungen der Geschäftswebsite. Nach dem Wechseln des Geräts überprüfen Sie, ob das aktuelle Gerät Zugang zum Zertifikatsadministrator hat, der den Schlüssel hält. Wenn Sie einen Hardware-Sicherheitsschlüssel verwenden, bereiten Sie ihn auf Ihrem eigenen Gerät vor.
+2. **Bestätigen Sie, wer das Zertifikat ausgestellt hat.** Die Authentifizierungsanfrage wird nur an Benutzer gesendet, die die Browser-Sitzung zunächst geöffnet haben. Selbst wenn der geteilte Teilnehmer die Kontrolle über die Webseite erhält, wird keine Authentifizierungsanfrage oder Ersatz für die ursprüngliche Benutzerbestätigung erhalten. Nach dem Abschalten des ursprünglichen Benutzers wird das System die Anfrage zur nächsten Verbindung nicht verlassen und sie dann nicht verarbeiten.
+3. **Bestätigen Sie die Zugangsadresse.** HTTPS Eingabe des Administrators. Wenn Sie eine Zertifikatswarnung, einen fremden Domain-Namen oder eine nicht persönliche Bestätigungsanfrage sehen, können Sie die Operation stornieren und die Zugangsadresse überprüfen.
+
+## Verwenden Sie ein vorhandenes Passkey-Login
+
+1. Loggen Sie sich an das Vorderende des Benutzers an und öffnen Sie die Zielseite von einer autorisierten Nummer [SaaS-Sites](03-saas-browser.qmd) [Arbeitsräume](05-multi-account.qmd) oder [Internere Standorte](06-inner-sites.qmd). Wenn Sie bereits eine Geschäftsseite haben, überprüfen Sie bitte das Laufkonto. Die Login-Sitzung konnte die Verwendung von Passkey nicht nachweisen.
+2. Wählen Sie auf der Business-Website-Login-Seite das Passwort mit dem Passkey-Loginpasswort aus. Einige Websites benötigen einen Benutzernamen oder einen Passwort in der anderen Registerkarte Login-Methode.
+3. Siehe Nummer **Home-Browser oder Betriebssystem** im Ausgangsüberprüfungsfenster. Überprüfen Sie die angezeigten Websites und Konten und wählen Sie dann den Gerät oder den Sicherheitsschlüssel aus, um den Schlüssel zu speichern. Halten Sie die aktuelle Seite offen und vermeiden Sie, erneut auf die Anmeldung zu klicken.
+4. Überprüfen Sie, indem Sie die Maschine anweisen. Wenn Sie auf die Geschäftsseite zurückgekehrt sind, überprüfen Sie, ob Sie Zugang zum erwarteten Konto haben und öffnen Sie eine nur-lesene Seite, auf der Sie sich einloggen müssen, um sie zu sehen.
+
+Im Folgenden ist ein Hinweis auf die englische Version von Chromium, die einen Hardware-Sicherheitsschlüssel in einer lokalen Testseite anfordert. Wenn Sie **Verwenden Sie Ihren Sicherheitsschlüssel** ansehen, geben Sie den Sicherheitsschlüssel ein und tippen Sie auf ihn wie angewiesen. Wenn Sie einen in einem Gerät errichteten Authentifizierer verwenden, können Sie das System-Unlock oder biometrische Fenster sehen.
+
+![Chromium Login Verification prompt, der Sie die Hardware-Sicherheitsschlüssel einfügen und berühren muss](/images/v2/passkey-get-en.png)
+
+Die Grafik `localhost` wird nur für selbstgefertigte Präsentationen verwendet. Der von der Unternehmenswebsite verwendete authentifizierte Domainname sollte bei der Anmeldung überprüft werden. Wenn die Website nicht wie erwartet ist, klicken Sie auf **- Absagen** und versuchen Sie nicht, sie mit anderen Konten erneut zu bestätigen.
+
+## Erste Registrierung und Ersatz der Ausrüstung
+
+### Hinzufügen eines Passchips zum Geschäftskonto
+
+1. Loggen Sie sich auf bestehende Methoden an, die auf der Unternehmenswebsite erlaubt sind, überprüfen Sie den Kontonamen, die Organisation und den aktuellen Arbeitsplatz.
+2. Öffnen Sie eine Geschäftswebsite mit einem sicheren Account oder einer Login-Methode, suchen Sie nach **Passschlüssel**, **Fügen Sie einen Passkey hinzu** oder fügen Sie einen Passwort hinzu. Die Anforderungen an die Eingabe und die sekundäre Überprüfung können für verschiedene Websites unterschiedlich sein.
+3. Wählen Sie den Zertifikatsmanager oder den Hardware-Sicherheitsschlüssel aus, um den Schlüssel zu speichern, und die Bestätigung wird durch Anforderung der Maschine abgeschlossen. Wenn dies erlaubt ist, können Sie leicht erkennbare Namen ausfüllen, wie z. B. den Namen eines Computers.
+4. Gehen Sie zurück zur Liste der Passkey-Schlüssel auf der Website und bestätigen Sie, dass neue Aufzeichnungen veröffentlicht wurden. Halten Sie aktuelle Logins zur Verfügung und überprüfen Sie sie in einer unabhängigen Testsitzung bis [Eingangsschritte](https://www.sa2web.com/docs/en/appendix/passkey#login).
+
+![Wenn Chromium einen Hardware-Sicherheitsschlüssel registriert, wird der Anruf die Aufzeichnungen der Website im Schlüssel behalten.](/images/v2/passkey-create-en.png)
+
+Für die Registrierung und die Registrierung muss möglicherweise ein Sicherheitsschlüssel eingedrungen werden. Das obige Diagramm zeigt den Registrierungsprozess, der Sie dazu veranlasst, die Website-Daten im Schlüssel zu speichern. Bitte sehen Sie die Ergebnisse der Bindung, die endlich auf der Unternehmenswebsite angezeigt werden.
+
+### Ersetzen Sie das Gerät oder entfernen Sie den alten Schlüssel
+
+Bevor Sie die Maschine wechseln, bestätigen Sie, dass das neue Gerät auf einen vorhandenen Passschlüssel zugreifen kann oder fügen Sie dem neuen Gerät einen separaten Schlüssel hinzu. Überprüfen Sie, ob sich das neue Gerät unabhängig anmelden kann und entfernen Sie den alten, nicht verwendeten Schlüssel aus den Sicherheitsanpassungen der Geschäftswebsite. Wenn Ihr altes Gerät verloren geht und es keine andere Möglichkeit gibt, sich anzumelden, nutzen Sie den Account-Rückherstellungsprozess auf der Geschäftswebsite.
+
+**Das Entfernen von Domainnamen-Registren von SA2WEB entfernt nicht den Passkey des Geschäftskontos.** Versuchen Sie nicht, die Daten der Leerbrowserinstance durch die Leere zu entbinden, die gleichzeitig den Login-Status anderer Websites löschen können.
+
+## Zielort Passkey Lokale Tests
+
+Die folgenden Schritte werden von Administratoren verwendet, die selbst-testende Domain-Namen und Geschäftswebsites verwalten. Die einzige Möglichkeit, auf eine Website zuzugreifen, ist eine konfigurierte Website. Bestätigen Sie für Websites von Drittanbietern, dass der Dienst aktuelle Zugangsmethoden unterstützt.
+
+### Überprüfung von Geschäftsdomainnamen und Zertifizierungsquellen
+
+Zum Beispiel unterscheiden Sie bei selbst-testenden Websites `login.example.com` folgende drei Werte: Ändern Sie Ihren Domainnamen, wenn Sie ihn tatsächlich einrichten.
+
+| Artikel | Beispiel | Überprüfen Sie den Standort |
+| --- | --- | --- |
+| Geschäftsanmeldungseite | `https://login.example.com/sign-in` | Unternehmen starten endlich zertifizierte Seiten, insbesondere mit einem einzigen Login-Sprung |
+| Ursprung | `https://login.example.com` | Protokolle in der Adressleiste, Hostname und Port. Nicht-Standard-Ports sind auch Quelle |
+| RP ID | `login.example.com` oder die für die Anforderungen `example.com` geeigneten Mutterdomains | Bezeichnet durch Geschäftswebsites, ohne Protokolle, Ports oder Pfade |
+
+Das Browser-System überträgt die Registrierung oder die Anmeldanfrage für die Geschäftsseite auf den lokalen Browser. Benutzen Sie den Hostnamen der Geschäftsseite, wenn die RP ID nicht angegeben ist. Der Webbrowser wird den Kontext und RP IDs weiterhin sicher überprüfen, und der Business-Server wird auch die Quelle der Rückgabe überprüfen. Die spezifischen Regeln sind [RP ID der Spezifikation MDN](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialCreationOptions#rp) und [Spezifikation WebAuthn](https://www.w3.org/TR/webauthn-3/).
+
+Zum Beispiel ist eine Geschäftsseite `login.example.com` und die native Adressleiste befindet sich unter einer anderen Domäne `browser.example.net` und sieht nur das Login-Feld der Geschäftsseite innerhalb der Seite und kann nicht den Anforderungen an den Domainnamen entsprechen. Die aktuelle Version unterstützt den Authentifizierungsprozess nicht, der auf Quellberechtigung zwischen Domains (Related Origin Requests) beruht.
+
+### Überprüfen Sie den Domainnamen in der Admin-Schnittstelle
+
+Öffnen Sie **Einstellungen → Management von Domänennamen** (Domain Management) mit einem Administratorkonto mit "Domain Management" Berechtigungen. Geben Sie den vollständigen Hostnamen im Suchfeld ein, geben Sie oder klicken Sie auf den vergrößerten Spiegel. Wenn Sie bereits eine entsprechende Aufzeichnung haben, müssen Sie sie nicht erneut hinzufügen.
+
+![Seiten für die Verwaltung von Domänennamen in englischer Sprache, suchen Sie nach login.example.com und überprüfen Sie die vorhandenen Aufzeichnungen und das Datum der Erstellung](/images/v2/passkey-list-en.png)
+
+Wenn Sie einen neuen Domain-Namen hinzufügen möchten, klicken Sie in der oberen rechten Ecke **Hinzufügen** (Zugeben), füllen Sie **Domäne** `login.example.com` aus und klicken Sie auf **- Ich habe es nicht getan.** (Speichern). Zurück auf die Liste, suchen Sie noch einmal, überprüfen Sie die Rechtschreibung und Subdomain-Namen.
+
+![Fügen Sie ein Domain-Namen-Fenster hinzu, und das Domain-Feld wird nur den Hostname login.example.com füllen](/images/v2/passkey-add-en.png)
+
+Diese Liste wird verwendet, um die Domain-Namen-Zertifikate der Plattform zu überprüfen. Das Hinzufügen von Aufzeichnungen ändert nicht die DNS, Installationszertifikate oder RP ID oder die glaubwürdige Quelle der Geschäftswebsites des Kunden. Die Admin-Schnittstelle aktualisiert auf Anfrage den Cache des Domainnamens, und wenn der Check nach dem Speichern noch nicht ausgeführt wurde, können Sie etwa 15 Sekunden lang erneut versuchen.
+
+### Überprüfen Sie HTTPS und den Zugang zur Website
+
+1. Die korrekte Eingabekonfiguration von DNS und HTTPS für selbst-testende Domänennamen. Wenn die Prüfvorrichtung eine unabhängige interne DNS verwendet, überprüfen Sie die Ergebnisse der Analyse mit der tatsächlichen Zugangsvorrichtung. Zeigen Sie keine Domainnamen von Drittanbietern auf den Testserver.
+2. Das Authentifizierungszertifikat enthält den vollständigen Namen des Hostes und ist auf dem Computer oder Mobiltelefon vertrauenswürdig, der die Authentifizierung tatsächlich durchführt. Bei internen Caddy-Zertifikaten überprüfen Sie bitte die Quelle des Zertifikats und konfigurieren Sie das Vertrauen nach [Installation interner Zertifikate](https://www.sa2web.com/docs/en/appendix/internalcert).
+3. Die Prüfstelle wird über eine vom Benutzer erzeugte Eingabe in der Check-Startadresse [Webseitenkonfiguration](12-sites-inner-sites-config.qmd) geöffnet. Überprüfen Sie die Login-Seite, die lokale Adressleiste und den in dem Browser-Verifizierungsfenster angezeigten Domain-Namen nach dem Sprung. Die Abfrageparameter ändern die Quelle des Browsers nicht.
+
+### Annahme mit Prüfkonten
+
+| Prüfungen | Erwartetes Ergebnis |
+| --- | --- |
+| Ein neuer Testschlüssel hinzugefügt | Anmeldung auf der Website, Konto-Sicherheitsseite der Unternehmensseite hinzugefügt ein neues Rekord |
+| Loggen Sie sich ohne vollständig eingeloggenen Status in eine Sitzung ein | Die Stelle wurde überprüft und das korrekte Prüfkonto eingegeben. |
+| Klicken Sie auf Absagen im Überprüfungsfenster | Der Überprüfungsprozess war abgeschlossen und die Geschäftswebsite war aufgrund der Stornierung nicht vollständig eingeloggt. Klicken Sie erneut auf eine neue Anfrage |
+| Überprüfung durch den ursprünglichen Benutzer in einer Teilungssitzung | Die Teilnehmer gaben die gleichen Informationen, als sie eine Überprüfungsanfrage des ursprünglichen Benutzers erhalten hatten. |
+
+## Nach Ausfallstadium überprüft
+
+| Symptome | Erst überprüfen. |
+| --- | --- |
+| Login-Seite ohne Passkey-Eingabe | Überprüfen Sie, ob die Website für das Konto geöffnet ist und ob ein Benutzername erforderlich ist. Direkter Zugriff auf Unternehmenswebsites mit demselben Gerät |
+| Kein Pop-up-Fenster nach Klicken | Überprüfen Sie, ob der ursprüngliche Benutzer noch online ist, ob der Browser WebAuthn, HTTPS unterstützt und vertraut. Zurück auf die Login-Seite durch erneuten Klicken des ursprünglichen Benutzers |
+| Auftreten `NotSupportedError` | Überprüfen Sie, ob der native Browser öffentliche Kennzeichnungen bereitstellt und ob die aktuelle Seite im Kontext sicher ist |
+| Anforderung nach fehlenden Passkey-Spielen | Überprüfen Sie laufende Konten, Schlüsselspeicherstandorte und Login-Domainnamen. Bestätigen Sie, dass der Geräte- oder Hardware-Schlüssel nicht falsch ausgewählt wurde |
+| Auftreten `NotAllowedError` | Überprüfen Sie, ob der Benutzer gelöscht wurde, auf die Frist gewartet wurde oder der ursprüngliche Benutzer getrennt wurde. Der Fehler könnte aus einer Reihe von Gründen sein und kann nicht nach der Tatsache beurteilt werden, dass der Schlüssel ungültig ist |
+| Auftreten `AbortError` | Die Anfrage kann während des Authentifizierungsprozesses durch Erfrischung, Übersprung oder Wiederaufbau der Seite storniert werden. Eine neue Verifizierung wird gestartet, nachdem die Seite stabilisiert ist. |
+| Auftreten `SecurityError` oder Rückkehr zur Login-Seite nach Abschluss der automatisierten Überprüfung | Überprüfen Sie bitte die tatsächliche Quelle, RP ID und die Ergebnisse der Überprüfung am Ende des Dienstes. Wenn das Browser-System keinen direkten Zugriff hat, vergleichen Sie die beiden Eingabequellen |
+| Nur einige Fälle scheitern nach Upgrades | Bestätigen Sie, dass das Web-End des Browser-Systems und der Motor aktualisiert wurden, der Motor neu gestartet wurde und neue Versionen hochgeladen wurden |
+
+Bei der Übermittlung der Suchinformationen werden die Fehlerzeit, das Gerätssystem, die Browserversion, der Login-Domainnamen, die Stufe und der Fehlernamen aufgezeichnet. Der Vorbildschirm blockiert den Benutzernamen, den 2D-Code, die Sitzungsparameter und die interne Adresse. Die Angabe des Geräts PIN, des Wiederherstellungscodes oder des vollständigen Authentifizierungsberichts ist nicht zu beachten.

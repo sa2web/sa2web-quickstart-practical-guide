@@ -1,135 +1,329 @@
-# Bật Truy cập Sa2web MCP
+# Kết nối tác nhân bên ngoài qua MCP
 
-## Mục tiêu
+Chương này cho phép khách hàng bên ngoài đọc một lệnh thử nghiệm qua MCP. Chuẩn bị tài khoản Agent với chỉ quyền truy cập vào trang thử nghiệm đơn đặt hàng và hoàn thành bài tập sau trên máy cài đặt MCP: Nếu bạn muốn khởi động một nhiệm vụ trực tiếp từ toolbar của hệ thống trình duyệt, hãy chuyển đến [Chương 20](20-agent.qmd). Nếu bạn muốn thêm các công cụ doanh nghiệp cho AI Agent được xây dựng, hãy xem [Nhập vào dịch vụ MCP bên ngoài](https://www.sa2web.com/docs/vi/ai/extensions#mcp).
 
-Cho phép AI client có khả năng MCP như Codex, Claude Code và Cursor đọc và vận hành trình duyệt từ xa Sa2web.
+Đầu tiên, chỉ cần làm ba điều: cho phép kiểm tra truy cập vào liên kết, chọn một cấu hình khách hàng, và hoàn thành kết quả xác minh ba bước về bối cảnh.
 
-## Chuẩn bị
+MCP đã được mở nguồn đến [sa2web/sa2web-mcp](https://github.com/sa2web/sa2web-mcp) và được phát hành đến npm với [`@sa2web/mcp`](https://www.npmjs.com/package/@sa2web/mcp). Npm được cài đặt khi sử dụng thường; chỉ cần code nguồn clone khi phát triển hoặc điều chỉnh.
 
-- Node.js 20+.
-- Cài đặt `@sa2web/mcp`.
-- Chuẩn bị URL đăng nhập agent.
-- Tài khoản agent có quyền SaaS, workspace, trang nội bộ và proxy cần thiết.
+Để thao tác từ cửa sổ dòng lệnh, xem [CLI của hệ thống trình duyệt](https://www.sa2web.com/docs/vi/appendix/cli).
 
-`clientId` và `clientSecret` trong URL đăng nhập agent phải được coi là bí mật.
+Các client bên ngoài được khởi động thông qua các đầu vào và đầu ra tiêu chuẩn (stdio) `sa2-mcp`. Dịch vụ khởi động trình duyệt Playwright trên máy tính, đăng nhập hệ thống trình duyệt, sau đó sử dụng các công cụ trong web `iframe#rbi-frame` và các trang mục tiêu được cung cấp bởi hệ thống trình diễn viên. MCP cần phải có quyền truy cập vào địa chỉ đăng nhập. Các trang web kinh doanh được truy cập bởi các ví dụ trình duyệt.
+
+## Sẵn sàng sử dụng
+
+### Tạo tài khoản và cấp phép
+
+Ví dụ: để được một đại lý AI bên ngoài truy vấn các đơn đặt hàng. Người quản lý trước tiên chuẩn bị một tài khoản kinh doanh chỉ có quyền truy vấn, sau đó cấu hình theo các bước sau đây:
+
+1. Mở **Người dùng quản lý → Danh sách Agent → Thêm Agent** và điền vào các tên gọi dễ nhận ra, ví dụ như đặt hàng của khách hàng, đặt hàng, bật và lưu lại. Hệ thống tạo ra tên người dùng, ID khách hàng và khóa.
+2. Nhập vào **Quản lý nhóm người dùng → Danh sách nhóm người dùng → Người dùng** , được chọn theo loại Agent, tên người dùng được tạo sẽ được thêm vào nhóm tương ứng. [Xây dựng người dùng AI Agent](https://www.sa2web.com/docs/vi/admin/users#agent) .
+3. Nhấp vào bảng này trong danh sách Agent **Sao chép địa chỉ đăng nhập**. Các biến được gọi là `SA2_LOGIN_URL`: Địa chỉ đăng nhập được sử dụng để xác định Agent. Khi bạn vào Workspace, bạn vẫn cần kiểm tra tài khoản kinh doanh trên trang.
+4. Các thông tin nội bộ hoặc hỗ trợ nhân tạo cần được cấu hình lại [Trao đổi cộng tác](https://www.sa2web.com/docs/vi/appendix/mcp#communication). Chỉ cần đọc bài kiểm tra truy cập trang web mới có thể vượt qua bước này.
+
+::: {.callout-warning}
+**Bảo vệ địa chỉ đăng nhập**
+
+Các liên kết đăng nhập `clientId` và `clientSecret` có thể được sử dụng để đăng nhập. Không nên đặt các lời khuyên, chia sẻ cấu hình, chụp ảnh hoặc bảng làm việc. Đặt lại chìa khóa trong danh sách của Agent sau khi bị rò rỉ, sao chép lại địa chỉ, cập nhật tất cả các dịch vụ sử dụng tài khoản này và khởi động lại. Đặt lại sẽ hủy bỏ thẻ hiện tại.
+:::
 
 ## Cài đặt
 
+Đặt sẵn Node.js 18 hoặc phiên bản cao hơn và npm trên máy tính thực sự khởi động MCP. Các trình duyệt mặc định là Chromium. Sau khi cài đặt `sa2`, `sa2-browser` và `sa2-mcp` sẽ xuất hiện trong PATH:
+
 ```bash
 npm install @sa2web/mcp -g
+npx playwright install --with-deps chromium
+sa2 help
+```
+
+`sa2-mcp` là cửa hàng của máy chủ stdio được sử dụng bởi khách hàng MCP. `sa2` và `sa2-browser` là các đầu vào CLI được sử dụng để điều chỉnh và tự động hóa trên thiết bị kết thúc.
+
+Sử dụng kho mở nguồn khi phát triển nguồn:
+
+```bash
+git clone https://github.com/sa2web/sa2web-mcp.git
+cd sa2web-mcp
+npm install
 npx playwright install --with-deps
+npm run build
 ```
 
-Sau cài đặt, các lệnh sau có sẵn:
+Các cấu trúc mã nguồn sẽ được tạo ra `dist/server.js`. Có thể chạy `npm start` kiểm tra xem máy chủ có thể khởi động không. MCP sử dụng stdio, do đó không có giao diện tương tác.
 
-```text
-sa2
-sa2-browser
-sa2-mcp
+## Configure MCP Client
+
+Các ví dụ sau đây đều sử dụng các studio địa phương. Người dùng xác nhận trước khi chạy tài khoản khách hàng có thể tìm thấy `sa2-mcp`: Nó được sử dụng trên Linux hoặc macOS `command -v sa2-mcp` và sử dụng trên Windows PowerShell `Get-Command sa2-mcp`. Các biến môi trường của máy tính để bàn có thể khác nhau với các thiết bị cuối.
+
+### Codex
+
+Trong [MCP Configuration of Codex](https://developers.openai.com/codex/mcp/) thêm TOML sau đây: Trước khi khởi động, cài đặt trong môi trường của Codex `SA2_LOGIN_URL`  `env_vars` sẽ chuyển biến này sang các bộ phận.
+
+```toml
+[mcp_servers.sa2]
+command = "sa2-mcp"
+env_vars = ["SA2_LOGIN_URL"]
+
+[mcp_servers.sa2.env]
+SA2_HEADLESS = "true"
+SA2_IGNORE_HTTPS_ERRORS = "false"
 ```
 
-## Tạo User Agent
+### OpenCode
 
-Đi đến:
-
-```text
-Quản lý User > Danh sách Agent
-```
-
-Thêm user Agent mới, ví dụ `mcp-agent`, và lưu, như hình @fig-add-agent.
-
-![Sa2web add Agent user](/images/add-agent.png){#fig-add-agent}
-
-Mật khẩu mặc định ở đây dùng cho đăng nhập frontend thủ công tại `https://<APP_DOMAIN>/app/login`. Bạn có thể đổi mật khẩu này bằng cách tìm user Agent trong danh sách user, hoặc bằng cách đăng nhập frontend và đổi ở đó. Tên user Agent mặc định bắt đầu bằng `a`.
-
-Sau khi thêm user, bạn có thể thấy nó trong danh sách user Agent, như hình @fig-agent-list.
-
-![Sa2web Agent user list](/images/agent-list.png){#fig-agent-list}
-
-Sau đó copy `clientId` và `clientSecret` của user Agent để cấu hình MCP client. Bạn cũng có thể nhấn nút "![](/images/copy-agent-url.png){width=90px}" để copy URL đăng nhập. URL trông như sau:
-
-```text
-https://192.168.1.105/agent/login?clientId=6d0593b03fa748aa8dee7452ef6221c8&clientSecret=d985786d946e4826aadd07d579c59b06bf41a32aff4a415f8981070915d940a9
-```
-
-Nó đã chứa `clientId` và `clientSecret`, nên có thể dùng trực tiếp trong cấu hình MCP client.
-
-## Cấp quyền User Agent
-
-Đi đến:
-
-```text
-Quản lý User > Danh sách nhóm
-```
-
-Trên trang danh sách nhóm, tạo nhóm mới, ví dụ `agent`, như hình @fig-agent-group. Nhấn **User**, thêm user Agent như `mcp-agent` vào nhóm và lưu. Sau đó cấp quyền SaaS, workspace, trang nội bộ, proxy và các quyền khác cần thiết cho nhóm.
-
-![Sa2web Agent group](/images/agent-group.png){#fig-agent-group}
-
-Mở URL đăng nhập Agent trong trình duyệt mới, ví dụ `https://192.168.1.105/agent/login?clientId=6d0593b03fa748aa8dee7452ef6221c8&clientSecret=d985786d946e4826aadd07d579c59b06bf41a32aff4a415f8981070915d940a9`. Nó chuyển hướng đến trang chủ Sa2web, như hình @fig-agent-auto-login. Xác nhận nội dung được cấp quyền của Agent chính xác.
-
-![Sa2web Agent auto-login page](/images/agent-auto-login.png){#fig-agent-auto-login}
-
-## Cấu hình MCP Client
-
-Viết cấu hình theo định dạng yêu cầu bởi AI agent client bạn dùng. Ví dụ:
+Thêm vào các mục `sa2` sau đây vào các mục hiện có `mcp`. Ví dụ về địa chỉ đăng nhập là giá trị vị trí, hãy thay thế địa chỉ đầy đủ được sao chép trong giao diện quản lý trong cấu hình địa phương được bảo vệ.
 
 ```json
 {
-  "mcpServers": {
-    "sa2-remote-browser": {
-      "command": "sa2-mcp",
-      "env": {
-        "SA2_LOGIN_URL": "https://<APP_DOMAIN>/agent/login?clientId=...&clientSecret=...",
-        "SA2_LOGIN_REDIRECT_PATH": "/app/login",
-        "SA2_HEADLESS": "false",
-        "SA2_IGNORE_HTTPS_ERRORS": "true"
+  "mcp": {
+    "sa2": {
+      "type": "local",
+      "command": ["sa2-mcp"],
+      "enabled": true,
+      "environment": {
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_HEADLESS": "true",
+        "SA2_IGNORE_HTTPS_ERRORS": "false"
       }
     }
   }
 }
 ```
 
-Ví dụ sau dùng Codex desktop để demo cách thêm Sa2web MCP. Nhấn menu `settings` trong Codex, mở màn hình cài đặt, như hình @fig-codex-add-mcp, tìm `Plugins`, mở trang Plugins và nhấn **Add MCP Server**.
+### Khách hàng stdio chung
 
-![Add Sa2web MCP in Codex](/images/codex-add-mcp.png){#fig-codex-add-mcp}
+Trong các khách hàng cung cấp các biểu mẫu dịch vụ địa phương như Muse, chọn stdio, lệnh điền `sa2-mcp`, để các tham số trống, và vào vùng biến môi trường để điền vào địa chỉ đăng nhập và cài đặt trình duyệt. Các khách hàng hỗ trợ `mcpServers` có thể tham khảo JSON dưới đây.
 
-Tiếp theo, thử MCP này. Nhập prompt sau để dùng Sa2web MCP duyệt trang workspace và thu thập nội dung:
-
-```text
-Open the workspace 'demo2' using sa2-remote-browser, collect the main content of the page, and summarize it.
+```json
+{
+  "mcpServers": {
+    "sa2": {
+      "command": "sa2-mcp",
+      "env": {
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_HEADLESS": "true",
+        "SA2_IGNORE_HTTPS_ERRORS": "false"
+      }
+    }
+  }
+}
 ```
 
-Sau khi gửi tin nhắn, Codex dùng `sa2-remote-browser` truy cập trang mục tiêu Sa2web và thu thập nội dung, như hình @fig-mcp-demo.
+Ví dụ cho phép kiểm tra các mẫu không có đầu và chứng chỉ HTTPS. Khi điều chỉnh, có môi trường desktop, bạn có thể đặt `SA2_HEADLESS=false` để xem quá trình đăng nhập. Định hướng nội bộ trên thiết bị đang chạy dịch vụ [Cài đặt và xác minh chứng chỉ root](https://www.sa2web.com/docs/vi/appendix/internalcert):
 
-![Sa2web MCP demo result in Codex](/images/mcp-demo.png){#fig-mcp-demo}
+Nếu khách hàng không thể phân tích lệnh toàn cầu, hãy sử dụng đường đầy đủ `sa2-mcp` hoặc chỉ ra sản phẩm xây dựng nguồn:
 
-::: {.callout-warning}
-Đừng commit giá trị `clientSecret` thật vào kho Git công khai, ảnh chụp màn hình hoặc ticket công khai.
+```json
+{
+  "mcpServers": {
+    "sa2-remote-browser": {
+      "command": "node",
+      "args": ["/absolute/path/to/sa2web-mcp/dist/server.js"],
+      "env": {
+        "SA2_LOGIN_URL": "https://<APP_DOMAIN>/agent/login?clientId=...&clientSecret=...",
+        "SA2_LOGIN_REDIRECT_PATH": "/app/login",
+        "SA2_HEADLESS": "false",
+        "SA2_IGNORE_HTTPS_ERRORS": "false"
+      }
+    }
+  }
+}
+```
+
+Windows nên sử dụng đường tròn tuyệt đối và chuyển đổi ngược tròn trong JSON, ví dụ như `E:\\sa2web-mcp\\dist\\server.js`.
+
+| Client | Configuration |
+| --- | --- |
+| Claude Code, Claude Desktop, Cursor, Windsurf, Cline, Roo Code | Sử dụng `mcpServers` |
+| VS Code Copilot | Root field là `servers` |
+| opencode | Root field là `mcp` |
+| Zed | Root field là `context_servers` |
+| Gemini CLI | Động vật này được thêm vào Gemini CLI `settings.json` |
+| Hermes Agent | Thêm vào `~/.hermes/config.yaml` của `mcp_servers` |
+| OpenClaw | Kết hợp với Gateway `mcp.servers`; MCP tools được bật khi bật sandbox |
+
+## Thử kết nối lần đầu
+
+**MCP không cần từ khóa kích hoạt cố định.** Trong ví dụ này, `sa2` là tên dịch vụ trong cấu hình máy khách. Theo [hướng dẫn chính thức](https://www.sa2web.com/docs/vi/appendix/mcp), nêu tên dịch vụ giúp tác nhân chọn công cụ. Tên trang và không gian làm việc giúp phân biệt các tài khoản nghiệp vụ trên cùng một trang.
+
+Lưu cấu hình và khởi động lại dịch vụ MCP. Nếu có cả bản npm và bản tự biên dịch, kiểm tra tệp máy khách thực sự chạy.
+
+Thử tác vụ chỉ đọc với Orders và Day shift trong [Chương 5](05-multi-account.qmd). Thay tên dịch vụ bằng tên đã cấu hình, dùng đúng tên trang và không gian làm việc mà tài khoản Agent được phép truy cập. Không nhập liên kết đăng nhập hay khóa bí mật vào cuộc trò chuyện.
+
+```text
+Dùng dịch vụ MCP sa2 để liệt kê các trang và không gian làm việc tôi có quyền truy cập.
+Tìm không gian làm việc “Day shift” trên trang “Orders”.
+Chỉ mở khi có đúng một kết quả. Nếu không có hoặc có nhiều kết quả, hãy dừng và hỏi tôi.
+Chỉ báo tiêu đề trang và tài khoản nghiệp vụ đang đăng nhập. Nếu không thấy tài khoản, hãy nói rõ là chưa thể xác minh.
+```
+
+Nếu chưa biết tên, chỉ gửi dòng đầu và kiểm tra danh sách. Trang thực hành không có chức năng đăng nhập, hãy kiểm tra tiêu đề và ô mã đơn hàng.
+
+### Kiểm tra ba bước
+
+Xem lịch sử gọi công cụ và kết quả trong máy khách. Riêng câu trả lời trong cuộc trò chuyện chưa đủ để xác nhận tác nhân đã mở trang.
+
+| Kiểm tra | Cách gọi | Kết quả mong đợi |
+|---|---|---|
+| Kết nối | `sa2_help` với `{}` | Có hướng dẫn dùng công cụ. Chưa xác minh tài khoản. |
+| Quyền | `sa2_list_available_targets` với `{}` | Đối chiếu tài nguyên được cấp và kiểm tra quyền thừa. |
+| Trang | Truyền `targetId` nhận được cho `sa2_open_target`, sau đó gọi `page_overview` | Kiểm tra tiêu đề, tài khoản hoặc ô tìm kiếm. Nếu thấy trang đăng nhập, kiểm tra phiên nghiệp vụ. |
+
+Khi kết nối kết nối hoạt động [`sa2 targets`](https://www.sa2web.com/docs/vi/appendix/cli) và khi khách hàng không hoạt động, bạn nên so sánh giữa các kết nối của người dùng, đường lệnh, danh mục cài đặt của trình duyệt và nguồn địa chỉ đăng nhập.
+
+## Tra cứu một đơn hàng
+
+Nếu chỉ cấp quyền cho trang SaaS theo [Chương 3](03-saas-browser.qmd), thay dòng đầu bằng “Dùng dịch vụ MCP sa2 mở trang SaaS Orders đã được cấp quyền.”
+
+```text
+Dùng dịch vụ MCP sa2 mở không gian làm việc “Day shift” trên trang “Orders”.
+Nếu không xác định được duy nhất một mục tiêu, hãy dừng và hỏi tôi.
+Nhập B200 vào “Mã đơn hàng”, nhấn “Tra cứu” và chờ kết quả cập nhật.
+Chỉ trả về mã đơn, tiêu đề và trạng thái trong vùng kết quả. Nếu không có kết quả, chép nguyên văn thông báo.
+Không điền bản nháp, không gửi tin nhắn. Dừng lại nếu cần đăng nhập.
+```
+
+B200 phải hiện “Đang vận chuyển”. Thử lại với Z999 để thấy “Không tìm thấy đơn hàng”. Nếu vẫn thấy B200, kiểm tra máy khách đã chờ cập nhật và đọc vùng kết quả thay vì ô nhập hay chưa.
+
+## Đề xuất dòng công việc
+
+### Chọn mục tiêu
+
+JSON dưới đây là đối tượng tham số của công cụ. Gọi trước khi mở hệ thống kinh doanh được ủy quyền `sa2_list_available_targets`. Các website có tên giống nhau đặc biệt cần được xác minh khi chọn danh tính doanh nghiệp theo ID trả lại.
+
+| Tình huống | `sa2_open_target` Các tham số ví dụ | Cách chọn |
+| --- | --- | --- |
+| Trang SaaS | `{"targetId":"saas:12"}` | Chọn trang web được cấp phép |
+| Không gian làm việc | `{"targetId":"workspace:123"}` | ID tương ứng với tài khoản trong Workspace, các tài khoản khác nhau trên trang web sẽ được xác minh riêng biệt |
+| Trang nội bộ | `{"targetId":"inner:56"}` | Chọn từ danh sách trang web nội bộ |
+| Duyệt web trên đám mây | `{"type":"cloud","url":"https://example.com"}` | Sử dụng địa chỉ web đầy đủ để xác nhận quyền duyệt trên đám mây |
+
+Tải duyệt trên đám mây có thể `surf` chọn máy chủ đại diện. Có thể sử dụng liên kết trực tiếp khi không được xác định hoặc tên không hiệu lực. Nếu doanh nghiệp yêu cầu xuất khẩu cố định, hãy kiểm tra các tùy chọn máy chủ đại diện và kết quả mở thực tế trước. Khi mục tiêu được mở, bạn sẽ truy cập vào địa chỉ khác trong cửa sổ hiện tại bằng cách sử dụng `go_url`.
+
+### Ví dụ: Tìm kiếm một đơn đặt hàng
+
+Ví dụ sau đây giả định tài khoản thử nghiệm đã được đặt hàng. Các dòng liên tục được gọi, đọc kết quả trước và quyết định bước tiếp theo. `e3`, `e4` chỉ là ví dụ tham khảo, giá trị thực tế phải được lấy từ trang hiện tại.
+
+| Bước | Công cụ | Tham số | Kết quả cần kiểm tra |
+| --- | --- | --- | --- |
+| 1 | `page_overview` | `{}` | Tên trang, tài khoản kinh doanh hiện tại, khu vực truy vấn |
+| 2 | `page_find` | `{"query":"Mã đơn hàng"}` | Xác nhận tên hộp nhập và `ref` |
+| 3 | `input` | `{"ref":"e3","expectedName":"Mã đơn hàng","text":"A100","replace":true}` | Content field đã được thay thế thành A100 |
+| 4 | `page_find` | `{"query":"Tra cứu","role":"button"}` | Bấm xác nhận thuộc bảng truy vấn đơn đặt hàng |
+| 5 | `click` | `{"ref":"e4","expectedName":"Tra cứu"}` | Chờ danh sách cập nhật, xem lại trang |
+| 6 | `page_find` | `{"query":"A100"}` | Sự khác biệt giữa các từ khóa trong hộp tìm kiếm và các dòng kết quả thực tế |
+| 7 | `page_read` | `{"scopeSelector":"#order-results"}` | Chỉ sử dụng khi đã xác nhận sự tồn tại của bộ chọn, kiểm tra số và trạng thái trong dòng kết quả |
+
+Nếu chỉ thấy một lời nhắc tải, bạn có thể chờ một thời gian ngắn và đọc lại. Kết quả không có nên được dựa trên danh sách không có trên trang. Khi danh sách chưa tải lên, đừng dùng các loại thuốc không tìm thấy thuốc như là kết quả của câu hỏi.
+
+::: {.callout-tip}
+**Có hai tập hợp trích dẫn trên cùng một trang**
+
+`page_overview`  `page_find`, `snapshot` Các tài liệu được chuyển đến `click`, `input` và các công cụ Web Agent. Các tài liệu có tính tương thích `browser_snapshot` chỉ được tham khảo với các tài liệu tương ứng `browser_*`. Hai tập hợp trích dẫn không thể lẫn lộn, ngay cả khi chúng trông giống nhau. `tN` Là chữ ký. Trang được điều hướng, bản vẽ lại hoặc trả lại tự do sau khi đọc lại.
 :::
 
-## Quyền hạn AI
+## Các biến môi trường chính
 
-Tài khoản AI vẫn được kiểm soát bởi hệ thống quyền hạn Sa2web. Chỉ cấp những gì cần thiết:
+| Biến | Giá trị mặc định | Mục đích |
+| --- | --- | --- |
+| `SA2_LOGIN_URL` | Không | Đang vào URL của một nhân viên AI; nguồn của hệ thống trình duyệt sẽ được chuyển hướng từ đó |
+| `SA2_LOGIN_REDIRECT_PATH` | `/app/login` | Path dự kiến sau khi đăng nhập |
+| `SA2_AUTO_LOGIN_BEFORE_NAVIGATE` | `true` | Tự động đăng nhập trước khi mở mục tiêu |
+| `SA2_HEADLESS` | `false` | Do bạn đang chạy trình duyệt Playwright địa phương trong chế độ headless |
+| `SA2_BROWSER` | `chromium` | `chromium`, `firefox` hoặc `webkit` |
+| `SA2_IGNORE_HTTPS_ERRORS` | `true` | HTTPS Certificate Error: Có phải đã bỏ qua HTTPS certificate error; yêu cầu chứng chỉ là hiệu quả khi đặt `false` |
+| `SA2_LOGIN_REDIRECT_WAIT_MS` | `8000` | Số millisecond chờ đăng nhập nhảy |
+| `SA2_LOGIN_SETTLE_MS` | `1500` | Thời gian chờ ổn định sau khi đăng nhập, đơn vị là millisecond |
+| `SA2_VIEWPORT_WIDTH` / `SA2_VIEWPORT_HEIGHT` | `1440` / `1000` | Trình duyệt bản địa nhìn ban đầu rộng lớn |
+| `SA2_RBI_FRAME_WAIT_MS` | `5000` | Số millisecond chờ khung mục tiêu xuất hiện |
+| `SA2_RBI_FRAME_SELECTOR` | `#rbi-frame` | Chọn iframe cho trang đích |
+| `SA2_RBI_FRAME_CONTENT_WAIT_MS` | `15000` | Thời gian chờ nội dung iframe mục tiêu |
+| `SA2_NAVIGATION_TIMEOUT_MS` | `45000` | Timeout điều hướng |
+| `SA2_ACTION_TIMEOUT_MS` | `15000` | Hoạt động và yếu tố vượt quá thời gian |
+| `SA2_LOG_LEVEL` | `info` | `trace`, `debug`, `info`, `warn`, `error`, `fatal` hoặc `off` |
+| `SA2_LOG_STDERR` | `true` | Đăng nhật ký vào stderr và để lại stdout cho MCP stdio |
+| `SA2_LOG_FILE` | Không có | Các tệp nhật ký bổ sung có thể chọn |
 
-- Trang SaaS.
-- Workspace.
-- Trang nội bộ.
-- Truy cập mạng/proxy.
-- Quyền hạn cần thiết khác.
+Không nên định cấu hình các loại đã bị bỏ hoang `SA2_REMOTE_BROWSER_PREFIX` hoặc `SA2_REMOTE_BROWSER_BASE_URL`. Diary tự động loại bỏ các khóa, mật khẩu, Cookie, Token và Authorization.
 
-Tài liệu chính thức nói trang mục tiêu nằm trong `iframe#rbi-frame`; MCP Server điều khiển iframe đó qua Playwright và agent không truy cập trực tiếp trang web mục tiêu.
+## Nhóm công cụ
 
-::: {.callout-warning}
-Để giảm rủi ro AI lộ bí mật thương mại hoặc dữ liệu riêng tư, hãy bật bảo vệ URL đích cho trang ở backend trước, và ẩn hoặc chặn thông tin tài khoản SaaS, URL bí mật công ty và từ khóa nhạy cảm.
-:::
+| Phân loại | Công cụ |
+| --- | --- |
+| Đăng nhập được đề xuất | `sa2_help`, `sa2_list_available_targets`, `sa2_open_target` |
+| Web Agent đọc và hoạt động | Ưu tiên sử dụng chính thức [Công cụ trang](https://www.sa2web.com/docs/vi/appendix/mcp#web-tools), bắt đầu từ `page_overview` |
+| Hợp tác | [Thông điệp và hỗ trợ nhân tạo](https://www.sa2web.com/docs/vi/appendix/mcp#communication) |
+| Read and Interact tương thích | `browser_snapshot`, `browser_extract_text`, `browser_click`, `browser_type`, `browser_press`, `browser_wait`, `browser_scroll` |
+| Biểu mẫu và chỉ dẫn | `browser_fill_form`, `browser_select_option`, `browser_check`, `browser_uncheck`, `browser_hover`, `browser_drag` |
+| File và clipboard | `browser_file_upload`, `browser_paste` |
+| Điều khiển trình duyệt | `browser_navigate_back`, `browser_navigate_forward`, `browser_reload`, `browser_resize`, `browser_list_devices`, `browser_toggle_device`, `browser_handle_dialog` |
+| Đầu ra và điều chỉnh | `browser_screenshot`, `browser_take_screenshot`, `browser_evaluate`, `browser_run_code`, `browser_close` |
+| Cao độ tương thích | `browser_open_login`, `browser_navigate`, `browser_list_proxies`, `browser_list_*`, `browser_enter_*` |
 
-## Danh sách Kiểm tra Chấp nhận
+### Trao đổi cộng tác
 
-- [ ] `sa2-mcp` có trong `PATH`.
-- [ ] MCP client có thể khởi động nó.
-- [ ] AI chỉ thấy tài nguyên được cấp quyền, và bí mật công ty hoặc thông tin phải ẩn được ẩn.
+Trong **User Management → Danh sách Agent** tìm Agent mục tiêu, mở trước bằng chat bubble [Trò chuyện nội bộ](https://www.sa2web.com/docs/vi/chat/admin#permissions) và mở sau đó **Trao đổi cộng tác**.
 
-Tham khảo:
+1. Tìm kiếm và thêm người dùng hoặc nhóm cho phép liên lạc, tổng cộng tối đa 200 người. Danh sách không được gửi trong thời gian rảnh. Các cuộc trò chuyện cũng yêu cầu Agent được nhóm và được phép nói chuyện.
+2. Theo yêu cầu của doanh nghiệp, chọn máy tính thông báo mặc định và chấp thuận máy tính mặc định để hỗ trợ máy tính và lưu trữ. Mục tiêu mặc định phải từ danh sách cho phép. Đường dẫn mặc định chỉ quyết định ai được gửi, không cấp phép chấp thuận hoặc quyền truy cập trình duyệt.
+3. Đổi `sa2_list_communication_targets`, tham số là `{}`, xác minh mục tiêu có sẵn và đường dẫn mặc định. Người dùng hoặc nhóm ID ở đây khác với website `targetId` sử dụng.
 
-- https://www.sa2web.com/docs/en/appendix/mcp
+**Gửi thông điệp thông thường.** Được nhận được giấy phép gửi và được gọi `sa2_chat_send_message`. Ví dụ sau đây sử dụng mục tiêu thông báo mặc định.
+
+```json
+{
+  "content": "Đơn đặt hàng A100 Được xác minh, hãy xem Controller để quản lý đơn đặt hàng.",
+  "clientMessageId": "order-A100-check-001",
+  "purpose": "notification"
+}
+```
+
+Bạn cũng có thể thêm `"target":{"type":"GROUP","id":456}` vào các đối số để chỉ cho nhóm được phép, dùng `USER` trong cuộc trò chuyện riêng tư. `purpose` Có thể chọn `notification`, `approval`, `assistance`. 3 mục đích chỉ dùng văn bản thông thường. Khi bạn cần phải truy cập vào trình duyệt hiện tại, hãy tạo ra các yêu cầu trợ giúp sau đây:
+
+### Giúp nhân tạo và phục hồi
+
+Ví dụ, truy vấn các trang web kinh doanh trung bình đòi hỏi phải xác nhận đăng nhập nhân tạo. Để giữ cho cửa sổ gốc và quá trình MCP hoạt động, dừng hoạt động trên trang trước và gọi lại `sa2_request_handoff`.
+
+```json
+{
+  "requestKey": "order-A100-login-001",
+  "reason": "Hãy đăng nhập vào trang hiện tại và xác nhận đã được đặt hàng.",
+  "timeoutSeconds": 600
+}
+```
+
+Không cần `target` sử dụng mục tiêu hỗ trợ nhân tạo mặc định, cũng có thể rõ ràng xác định người dùng hoặc nhóm được cho phép. Nếu bạn yêu cầu thời gian trôi qua 600 giây, bạn có thể đặt 30 x 86400 giây. Không bao gồm mật khẩu hoặc mã xác minh trong hướng dẫn hỗ trợ.
+
+| Bước | Làm thế nào |
+| --- | --- |
+| Lưu yêu cầu | Ghi lại trở lại `requestId`. Chuyển lại UUID này, không sử dụng thay thế `requestKey` khi tạo |
+| Xử lý nhân tạo | Người nhận truy cập vào cùng một cửa sổ trong chat card, và sau khi hoàn thành, click đã xử lý và tiếp tục click. Chat Reply không kết thúc yêu cầu |
+| Truy vấn hoặc chờ | `sa2_request_get` Truyền `requestId`. `sa2_request_wait` Có thể truyền `seconds`, mặc định 20, phạm vi 1×25. Chờ đợi một lần kết thúc vẫn có thể là `pending` |
+| Tiếp tục thực hiện | Chỉ có `completed` cho thấy người được xác nhận. Cần `page_overview` kiểm tra lại trang, tài khoản và tiến trình nhiệm vụ, sử dụng các tài liệu tham khảo mới. Xác nhận nhân tạo không có nghĩa là chấp thuận việc phát hành, thanh toán và các hoạt động khác |
+| Dừng thực hiện | Người tạo có thể sử dụng `sa2_request_cancel` truyền `requestId` để hủy bỏ yêu cầu xử lý. `expired` hoặc `cancelled` dừng nhiệm vụ gốc và không tự động tiếp tục |
+
+`clientMessageId` và `requestKey` đều có 8 và 64 bit chữ cái, số, đường thẳng hoặc chữ liên kết. Thông tin chính xác và hỗ trợ cho phép tối đa 2000 ký tự. Sau khi bị gián đoạn mạng, thử lại cùng một yêu cầu, lặp lại các khóa gốc, mục tiêu và nội dung. Các nhiệm vụ mới sử dụng các phím mới. Không có khóa hoạt động độc quyền trong thời gian hỗ trợ, tránh cho các nhân viên AI hoạt động cùng lúc với nhân vật.
+
+## Chỉ định công cụ trong lời nhắc
+
+```text
+Dùng dịch vụ MCP sa2 gọi sa2_list_available_targets.
+Tìm “Day shift” trên “Orders”. Nếu không có đúng một mục tiêu, dừng và hỏi tôi.
+Truyền targetId tương ứng cho sa2_open_target.
+Dùng page_overview kiểm tra trang, page_find định vị phần tử và page_read đọc kết quả.
+Chỉ tra cứu A100, trả về trạng thái và căn cứ. Không sửa đơn hay gửi tin nhắn.
+Nếu cần người đăng nhập, tạm dừng và yêu cầu trợ giúp. Sau đó kiểm tra lại trang và tài khoản.
+```
+
+## Xử lý sự cố
+
+
+| Hiện tượng | Giải pháp |
+| --- | --- |
+| Có công cụ nhưng tác nhân không gọi | Nêu đúng tên dịch vụ và yêu cầu gọi `sa2_list_available_targets`. Kiểm tra lịch sử gọi, yêu cầu đang chờ duyệt và mục tiêu trả về. |
+| Không thấy công cụ MCP | Xây dựng dự án; kiểm tra đường hoàn toàn `node` và `dist/server.js`; khởi động lại khách hàng |
+| Login không thành công | Kiểm tra `SA2_LOGIN_URL`, chứng chỉ và trạng thái tài khoản; gọi một lần khi cần thiết `browser_open_login` |
+| Chỉ nhìn thấy toolbar | gọi `browser_wait` hoặc tăng `SA2_RBI_FRAME_CONTENT_WAIT_MS` và `SA2_LOGIN_SETTLE_MS` |
+| Không tìm được mục tiêu đã lưu | Kiểm tra nhóm người dùng, trang web, không gian làm việc, trang web nội bộ và quyền proxy của tài khoản AI agent |
+| Không tìm thấy các yếu tố | Tái lấy lại snapshot và sử dụng update `ref=eN`; không đưa `tN` khi selector |
+| stdio lỗi kết nối | stdout được lưu lại cho MCP; ghi nhật ký viết cho stderr hoặc `SA2_LOG_FILE` |

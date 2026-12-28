@@ -1,78 +1,133 @@
-# Enable Multi-Workspace Browsing
+# Switch business accounts with workspaces
 
-## Goal
+If one support agent needs to switch between two stores, create a test workspace for each. Record the store name, account and browser instance in each workspace. Switch back and forth twice, checking the store shown on the site each time.
 
-Use workspaces to manage fixed business accounts, fixed browser environments, and multi-user collaborative access.
+A workspace opens a specific browser environment. On the **Orders** site, create **Day shift** and **Night shift** and bind each to its own browser instance.
 
-When the same site needs multiple accounts or identities, create multiple workspaces for that site. When frontend users enter different workspaces, they are effectively using different remote browser environments and accounts.
+Create Workspace first [Registered site](03-saas-browser.qmd) and no SaaS account classification is required. For the purposes of systematically allocating business accounts to users, see [SaaS sites](03-saas-browser.qmd):
 
-## Plan Workspaces
+## Pre-configured
 
-You can divide workspaces by region, business line, store, or customer, for example:
+This page provides an example of two classes of ordering systems. In the day and evening classes, each user uses a browser instance. Administrators log into the business website in the corresponding browser and then open access to the two groups respectively. The following English screenshot uses the following example data.
 
-```text
-E-Commerce US A
-E-Commerce US B
-E-Commerce EU C
-```
+| Workspaces | Browser ID | Group | Verification goals |
+| --- | --- | --- | --- |
+| Day shift | `orders01` | Day team | Only Day shift is visible under Orders. Verify the day shift account after opening it. |
+| Night shift | `orders02` | Night team | Only Night shift is visible under Orders. Verify the night shift account after opening it. |
 
-This lets different workspaces log in to the same site with different accounts and avoids account conflicts.
+- In [Categories and sites](03-saas-browser.qmd) it was confirmed that the order system has been configured under the category of client service codes, and that the address can be accessed from the target browser environment.
+- Prepare an example in [Machine and browser management](02-cloud-browser.qmd) and note the machine address and browser ID. Select the corresponding instances when different classes require an independent login environment.
+- Administrators need to remove the Workspace listing permissions. Business websites are also required to open from the admin interface with a block of Workspace login permissions, and user group management permissions for admin members and authorization requirements. Verifiable in the middle of [List of permissions](https://www.sa2web.com/docs/en/admin/users#admins-and-roles).
 
-## Create a Workspace
+## Create and enable Workspace
 
-Prerequisites: the site has been created and you have the **Workspace Management** permission.
+### Find the relevant website
 
-Go to:
+Enter **Site management → Workspace list** and search by website name or address. In `Orders` for example, find `https://orders.example.com/` the row and click green column + column in the Workspace column.
 
-```text
-Workspace Management > Workspace List
-```
+![Orders in the workspace lists of the website's white space and evening space, green plus for adding space](/images/v2/workspaces-list-en.png)
 
-The workspace list is displayed, as shown in @fig-workspace-list.
+The chart shows a list of created ones. The blue tag stands for "enabled" and the gray tag stands for "off". The same row can have multiple spaces, with its own operating button next to each name.
 
-![Sa2web workspace list](/images/workspace-list.png){#fig-workspace-list}
+### Fill in the name and bind the browser
 
-After selecting a site, click the "![](/images/add-workspace.png){width=40px}" button to open the add workspace dialog, as shown in @fig-add-workspace-dialog.
+![Create Day shift for website 12, select the order01 browser that is running and enable it](/images/v2/workspaces-add-en.png)
 
-![Sa2web add workspace](/images/add-workspace-dialog.png){#fig-add-workspace-dialog}
+| Field | Example value | How to fill in |
+| --- | --- | --- |
+| Site ID | `12` | The website is automatically entered by the user from the previous page and can be read only. If you select the wrong site, return the list and choose again |
+| Workspace Name | `Day shift` | Required, the user front end will display this name. It is recommended to use a name that distinguishes between classes, projects or stores |
+| Navigator | `192.0.2.10:9000 (orders01) - running` | It's up to you. Verify addresses, ports, browser IDs and operating status, especially by paying attention to multiple instances on the same machine |
+| This is the first time that I've seen this. | Activated | The default default is "Inactive" when newly created. |
 
-Enter the workspace name, choose a browser instance, and save.
+Click on the button to return to the list after saving the button, and check the name and status of the space. When adding late shifts, still click on the order system's line of "A" + "A", fill in `Night shift` and select `orders02`.
 
-After saving, click the "![](/images/login.png){width=20px}" button to enter the login and access page for that workspace, then log in to the target site, as shown in @fig-workspace-list2.
+::: {.callout-warning}
+**Check the entire station's authorization before adding space**
 
-![Sa2web workspace list after adding workspace](/images/workspace-list2.png){#fig-workspace-list2}
+The newly created space is also within the scope of the authorization when the entire site has been licensed to a user group. If you want to complete business registration and checking, please change the relevant user group to existing authorized-only designated space. Do not rely solely on the use of a hose to isolate unopened space.
+:::
 
-## Group Authorization
+### Log in to the business website
 
-Authorize the workspace to business users in a group.
+1. Find the Yellow-Bell-Bell tag and click on the green arrow in the tag to log in. The address link in the list will open the address directly, and use the Workspace login button to verify the binding environment.
+2. Complete business registration and necessary verification in an open browser. Open the business website profile, verify the user name, organization or store and confirm that you can see the content needed for the class.
+3. Close the page and enter the same workspace to check that the session is still valid. The same steps are followed to verify the late shift space, confirming the two spaces using their respective expected identities.
 
-Go to:
+Workspace names are used only to identify entries. Changing the name to read only the code will not change the operating permissions in the order system. When you need to read only visits, please use the business website for an account with read-only permissions.
 
-```text
-Group Management > Workspaces
-```
+## User group authorization and verification
 
-This opens the workspace authorization page, as shown in @fig-workspace-group.
+Enter **Group management → Group list** and find the group tab, click the user tab to add and save members. Return to the user group list, click on the Workspace tab of the same group, and find the order system by website name or address.
 
-![Sa2web workspace authorization](/images/workspace-group.png){#fig-workspace-group}
+### Open only specified spaces
 
-If you choose **Select all workspaces** in the upper-right corner of a site, both existing and future workspaces under that site are authorized to the current group. If you only want to expose some workspaces, select them individually.
+The white group only needs `Day shift`. If it was originally a full site authorization, first delete the "All Selected Spaces" in the upper right corner of the site, then select `Day shift` separately, leaving `Night shift` unselected, and click "Save" below the page.
 
-When users enter the Sa2web home page, the workspaces appear, as shown in @fig-workspace-access. Expand the site and click **Access** to open the corresponding workspace.
+![White group only selected Day shift, Night shift not selected, upper right corner not open full station authorization](/images/v2/workspaces-group-en.png)
 
-![Sa2web workspace access](/images/workspace-access.png){#fig-workspace-access}
+In the same way, the evening group selects only `Night shift`. When a group needs to use multiple specified spaces, it can be selected individually. When modifying the results of multiple pages, save the current page before switching to the page code or searching for other websites, and then re-enter the check.
 
-## Network Isolation
+### Open the entire station Workspace
 
-When different accounts need different network environments, combine:
+If a group needs to access **All existing and subsequent additions** under the order system, select All Workspaces in the upper right corner of the site and save it. The following table shows a different authorization method in the same group. Please keep the settings in the previous section for a blank class visit.
 
-- Cloud Browser proxy.
-- Cloud Browser isolated network.
-- Different browser instances and configurations.
+![Select All Workspaces in the upper right hand corner of Orders, and the checkbox for each space will be clear.](/images/v2/workspaces-all-en.png)
 
-## Acceptance Checklist
+**How do you distinguish between the two authorizations?** After clicking "All Space Select", the selection of the individual spaces below will be cleared and the system will save an entire station authorization. The upper right corner of each option may also show that all existing spaces have been selected, but each space remains in the option and the system retains the individual permissions. The two will have different access scope when new space is added.
 
-- [ ] Each workspace maps to the correct account.
-- [ ] Users only see authorized workspaces.
-- [ ] Browser and network configuration match expectations.
-- [ ] Login state can be used persistently.
+### Verification from the user front end
+
+1. Log in to the white group [Regular user](07-users-permissions.qmd)  `https://<APP_DOMAIN>/app/login` and find the customer service server ((Workspace).
+2. Click on the order system card to open the list. Confirmation is only shown `Day shift` and the surrounding environment is shown `Browser-orders01`. Click the right-hand side of the line to access the arrow.
+3. Verify the actual login identity and operational availability of business websites. The group's accounts are then logged in independently, confirming that the shows `Night shift` and `Browser-orders02`.
+
+![The user's homepage opens Orders and displays Day shift and Browser-orders01, with the right-hand side for access arrows.](/images/v2/workspaces-home-en.png)
+
+If the same user sees two entries, check that the user is added. **All user groups**. One group only chose a blank class, while the other group assigned a full station or a late shift, and users could still see two spaces. After adjustment re-log verification, see [Group management](07-users-permissions.qmd).
+
+## Configuration and daily maintenance
+
+| Action | Use cases |
+| --- | --- |
+| Pencil and pencil edit | Change the space name, bind a browser or enable the status. Save the name of the space being edited before verification |
+| Turbocharging configuration | Adjust the proxy server, time zone, sensitive words, address interception and Script settings in the space. Recommended to adjust only one item per time and verify from the corresponding input |
+| Green play icons | See Workspace sessions that have been recorded for playback |
+| Red skin scrubbing filter to clear data filter | Clean up browser data in the space. Notify the user to save work before operation, confirm spaces and instances, and recheck log status after completion |
+| `</>` Control of the API | View and maintain the API names, page paths, timeout and enabled status of the space. |
+| Green Arrow Login | From the administrator's side, access the browser environment, log into the business website or check sessions |
+| Red garbage can remove the garbage | Remove the permissions of Workspace and its separate user groups. References must be processed first when still cited [Collaborative content](04-collaboration.qmd) |
+
+### Replace browser instances
+
+For example, the white band should switch from `orders01` to `orders03`. First, record the original browser ID, confirm that new instances can access the order system, and arrange for a blank user to save work. Edit the blank space and save it after selecting new instances. Do not assume that the login status of the original instance will automatically migrate.
+
+The login gateway verifies the business status of the new instance from the admin interface, and then allows the white band to re-enter, confirming the environment is displayed `Browser-orders03` and the late band is still used `orders02`. If [Site set to update in time](https://www.sa2web.com/docs/en/admin/sites#refresh) it is possible to check whether the refreshed address is available in the new environment.
+
+### Restore access
+
+Only when one group is accessed is the group's workspace authorized and saved. If the entire site has been authorized before, the "All Space Selection" is deleted and the remaining space is selected. Only when all other members are called, verify the user group relationships of that member to avoid affecting other users.
+
+**The user group authorization will not be removed from the off-use space.** When planning to go offline, please verify the entire site's authorization, individual authorization and collaborative citation, and re-verify with the original user. Do not use data removal to replace permissions recycling.
+
+## Recording and replay
+
+1. Click on the TurboConfiguration tab in the target space, and unlock the Advanced Config.
+2. Open the recording and replay tab, click on the save tab. Go to the configuration page to confirm switching status.
+
+![Recording relay switches in Workspace Advanced configuration turned on](/images/v2/workspaces-config-en.png)
+
+3. Let authorized test users open a new Workspace from the front end, complete a query and end a session.
+4. Return to the Workspace list, click on the green play icon in the corresponding tag, and check records by visitor and time. For details see [Recording and replay](10-record-replay.qmd).
+
+## Frequently asked questions
+
+| Symptom | Recommended checking |
+| --- | --- |
+| Not searching for Workspace | Manage lists by website name or address search. For example, search `Orders` first, and then search the bar `Day shift` |
+| Can't add workspace | Check the name, website ID and browser selection. Check the number of workspaces allowed when the capacity is insufficient [License](https://www.sa2web.com/docs/en/appendix/license) |
+| Administrators can see space without logging in | Check whether the administrator role has independent workspace login permissions |
+| No user input on the front end | Confirm the validity of the site's classification, verify the status of the space, user group members and authorization records, and then open the corresponding site |
+| The browser environment is correct, but the business identity is incorrect | Check the login entry from the space to see if the current session has expired, the account has been switched or cleared, and re-log in the correct business account |
+| Other groups can see the new space | Check whether the entire station is authorized. If the scope is limited, change to individual authorization and verification |
+| Displays resources being used when deleted | Find collaborative projects that reference the space and confirm how to migrate or disconnect after operations |

@@ -1,0 +1,900 @@
+# Referenz der Skript-API {#sec-script-api}
+
+Dieses Kapitel wird von API organisiert. Wenn Sie neu sind, um Seiten-Scripts, versuchen Sie die Übung unten in der Testumgebung von [Kapitel 13](13-site-customization.qmd). Verwenden Sie die Tabelle, um auf die Benutzeroberfläche zu springen.
+
+| Abschlussvorhaben | Erfahren Sie in diesem Kapitel |
+|---|---|
+| Suchen Sie nach Abfragen, warten Sie auf Ergebnisse, fügen Sie Vorschläge zur Seite hinzu | `api.dom`, `api.utils` |
+| Lesen Sie die Konfiguration oder speichern Sie Daten für aktuelle Benutzer | `api.config`, `api.user` |
+| Anfrage-Geschäftsinterface, Überprüfung des Anforderungshauptes, das aufgezeichnet wurde | `api.http`, `api.header` |
+| Suche nach Wissensbasis, Übersetzung oder Identifizierung von Bildern | Wissensbasis, Fragen und Antworten und Webinhalte, Browser AI |
+| Mitteilung des angegebenen Kontos oder Nachrichten an die Gruppe | In-Site-Benachrichtigungen, Seiten-Scripts Chat API |
+
+## Übung: Lesen Sie nur die Bestellüberschriften, die Sie gerade gesehen haben
+
+Suchen Sie auf der Übungsseite manuell nach A100. Führen Sie den Code dann in der Skriptumgebung der Seite aus. Er liest nur das vorhandene Ergebnis. Wenn Sie die HTML-Datei direkt im lokalen Browser öffnen, steht `window.api` nicht zur Verfügung.
+
+```js
+const heading = window.api.dom.querySelector(document, '.result-title')
+console.log(heading ? heading.textContent.trim() : 'No readable order title')
+```
+
+Die Konsole sollte „A100 Rückgabeanfrage“ anzeigen. Suchen Sie nach Z999 und führen Sie den Code erneut aus. Nun sollte „No readable order title“ erscheinen. Fehlt das Element, prüfen Sie das Ergebnis, den Selektor und den Frame. Ist `api` nicht definiert, prüfen Sie die Ausführungsumgebung.
+
+## Die Umgebung an der Schnittstelle
+
+PageScript kann verwendet werden, um Konfigurationen zu lesen, HTTP Anfragen zu senden, benutzerdefinierte Anrufe API zu richten, Benutzerdaten zu verwalten, DOM zu bedienen, allgemeine Tools zu rufen und aufgezeichnete Anfragen- und Antworte-Heads über `window.api` zu lesen, wobei AI verwendet wird, Wissensbanken, In-Site-Benachrichtigungen und -Chats.
+
+PageScript und Common Interface InterceptionScript können verwendet werden `window.api`. SSE Script garantiert nur die Eingabe `data` und ist in der Regel nicht abhängig von `window.api`.
+
+```ts
+interface Window {
+  api: {
+    ai: AiApi;
+    notifications: NotificationApi;
+    user: UserApi;
+    chat: ChatApi;
+    http: HttpApi;
+    config: Record<string, unknown> | undefined;
+    dom: DomApi;
+    utils: UtilsApi;
+    header(headerName: string, isRequestHeader: boolean): Promise<string | string[] | null>;
+  };
+}
+```
+
+## `api.config`
+
+Lesen Sie die benutzerdefinierte Konfiguration in der Script-Umgebung der Website.
+
+```ts
+config: Record<string, unknown> | undefined
+```
+
+Beispiel:
+
+```js
+const apiBase = api.config?.apiBase;
+```
+
+## `api.http`
+
+`api.http` Bereitstellung von HTTP Anfragewerkzeugen für das Benutzerschrift. `api.http.ajax` Die tatsächliche Anfrage wird im Hauptprozess des Browsers ausgeführt und ist daher nicht durch die CORS-Strategie der Seite beschränkt.
+
+### `api.http.ajax(options)`
+
+Senden Sie HTTP Anfragen.
+
+```ts
+ajax(options: {
+  url: string;
+  method?: string;
+  data?: any;
+  headers?: Record<string, string>;
+  timeout?: number;
+  dataType?: 'json' | 'text' | 'html' | 'arrayBuffer';
+  contentType?: string;
+  processData?: boolean;
+}): Promise<{
+  ok: boolean;
+  status: number;
+  statusText: string;
+  data?: any;
+  error?: string;
+  timeout?: boolean;
+}>
+```
+
+| Option | Typ | Vorgegeben | Beschreibung |
+| --- | --- | --- | --- |
+| `url` | String | - | - Ich bitte Sie um URL. |
+| `method` | String | `GET` | - HTTP Methode. |
+| `data` | alle | - | Anforderung von Daten. `GET` und `HEAD` Die Anfrage wird in Reihenfolge in die Abfragefolge angeordnet; andere Methoden werden in den Anfragekörper eingetragen. |
+| `headers` | `Record<string, string>` | `{}` | Bitte Kopf. |
+| `timeout` | Nummer | - | Auszeit, Einheit Millisekunden. Es ist nur größer als `0`. |
+| `dataType` | `'json' \| 'text' \| 'html' \| 'arrayBuffer'` | `json` | Wie man auf die Analyse reagiert. |
+| `contentType` | String | `application/x-www-form-urlencoded; charset=UTF-8` | Inhalt der angeforderten Stelle. |
+| `processData` | Boolische | `true` | Ob sie automatisch sequenziert wird oder nicht `data` - Wenn auf `false`, Eingabe `data` direkt als Anfrage. |
+
+Rückkehrwert:
+
+| Feld | Typ | Beschreibung |
+| --- | --- | --- |
+| `ok` | Boolische | HTTP 2xx reagiert auf `true`; Analysefehler, HTTP Fehler, Timeout, Suspension oder Netzwerkarrör sind `false`. |
+| `status` | Nummer | Statuscode HTTP: `0` zeigt die Auszeit, die Aussetzung oder den Ausfall der Netzwerkklasse an. |
+| `statusText` | String | HTTP Statustext; wenn nicht HTTP fehlschlägt, wird er als `timeout`, `abort` oder `error` gekennzeichnet. |
+| `data` | alle | Reaktionsdaten nach erfolgreicher Analyse. |
+| `error` | String | Fehlermeldungen bei der Lösung eines Fehlers oder eines Fehlers ohne HTTP. |
+| `timeout` | Boolische | Die Zeitvoranschrift war `true`, als die Zeitvoranschlagung aufgrund der Konfiguration ausgesetzt wurde. |
+
+Beispiel:
+
+```js
+const ret = await api.http.ajax({
+  url: 'https://example.com/api/profile',
+  method: 'GET',
+  dataType: 'json',
+  timeout: 10000
+});
+
+if (ret.ok) {
+  console.log(ret.data);
+}
+```
+
+```js
+const ret = await api.http.ajax({
+  url: 'https://example.com/api/items',
+  method: 'POST',
+  contentType: 'application/json',
+  data: { name: 'demo' }
+});
+```
+
+### `api.http.invokeApi(apiName, postData)`
+
+Name: Anrufe-Administrator in der benutzerdefinierten API-Konfiguration der Admin-Schnittstelle (bekannt als benutzerdefinierte API API in der Schnittstelle). Es ist geeignet, eine bestimmte Seite während einer bereits eingeloggenen Sitzung zu öffnen, auf die Seite zu warten, um sie zu erstellen, und dann die erforderlichen Daten in das Anrufsschrift zurückzusenden. Die bekannte Adresse HTTP, mit der eine Anfrage direkt gesendet werden kann, ist `api.http.ajax`.
+
+```ts
+invokeApi(apiName: string, postData?: unknown): Promise<unknown>
+```
+
+| Parameter | Beschreibung |
+| --- | --- |
+| `apiName` | Der einzige universelle Name, den die Admin-Schnittstelle speichert, um zwischen großen und kleinen Schriftformen zu unterscheiden, e.g `help_ticket_count` |
+| `postData` | - Das ist optional. Das Objekt, das Array, die Zeichenfolge, die Zahl, der Bul-Wert oder `null`. Eingabe beim Auslassen von `null`. Direkt Objekt Weiterleiten, Voranrufen `JSON.stringify` ermöglicht es dem Ziel-Skript, Strings zu empfangen |
+
+Bei einem Anruf öffnet das System in einer Instanz eines bereits ausgeführten Browsers ein temporäres Fenster, lädt die konfigurierte Seite und führt dann die von dem Administrator geschriebene `execute(params)` aus. In diesem Fall übermittelt der Empfänger `params` `postData` diese Parameter nicht automatisch als Formulare an den Zielort. Das System schließt das temporäre Fenster nach der Ausführung und behält die ursprüngliche dauerhafte Sitzung bei. Wir rufen Script an, um den Wert durch `await` zurückzugeben, ohne ihn wieder `.data` lesen zu müssen.
+
+#### Wählen Sie das Konto oder die Website aus, um die API zu laufen
+
+Der Administrator führt **Webseitenmanagement** ein und klickt auf `</>` auf das Symbol auf der Ziellinie und verwaltet Custom API ). Wenn Sie mehrere Konten auf derselben Website haben, bestätigen Sie den Login-Status, welches Geschäftskonto Sie verwenden möchten.
+
+| Wo soll man es verwalten? | Browserumgebung, die von API verwendet wird |
+| --- | --- |
+| [Liste der SaaS-Websites](03-saas-browser.qmd) | Ausgewählte Webbrowser-Konten und damit verbundene Browser-Instanzen |
+| [Liste der Arbeitsplätze](05-multi-account.qmd) | Wählen Sie die Browser-Instanz an den Workspace und die Sitzung in diesem Raum |
+| [Liste der internen Standorte](06-inner-sites.qmd) | Verwenden Sie die interne Website-Sitzung dieses Benutzers, um eine normale Netzwerk-Instanz zu rufen, in der Benutzer wiederholt oder verteilt sind |
+
+Bestätigen Sie die Instanz, bevor Sie [Liste der Browser](02-cloud-browser.qmd) als `running` anrufen, und die Verifizierungs-Geschäftsseite kann in der entsprechenden Sitzung geöffnet werden. Der Anruf API startet keine Instanzen automatisch oder vervollständigt keine Geschäftslogins für Benutzer.
+
+::: {.callout-warning}
+**Aktivieren Sie den Datenbereich vor der Überprüfung**
+
+Die aktuelle Version ermöglicht es authentifizierten Benutzern, alle aktivierten benutzerdefinierten API über vertrauenswürdiges Script zu rufen. Die Benutzergruppenberechtigungen und die Zugriffe für die Verwaltung der Eingabe können nicht verwendet werden, um zu beschränken, wer die API anrufen kann. Die Anruferidentität ist aus dem Anrufsfenster, das `userId` eingegeben ist und nicht geändert werden kann. Überprüfen Sie die Parameter, Operationen und Rückgabefelder, die Script zulässig ist, insbesondere bei der Nutzung eines geteilten Geschäftskontos, um zu vermeiden, dass Anmeldeinformationen, Vollseiteninhalte oder nicht verwandte Kundeninformationen zurückgegeben werden.
+:::
+
+Das folgende Beispiel zeigt, wie man eine API nur für Lesen auf einer internen Website `Help Desk` erstellt, um die Zahl der Werke, die derzeit auf einer Seite angegeben sind, statistisch zu messen. Englischer Bildschirm mit Beispieldaten. Um die Website zu finden, klicken Sie auf das blaue Symbol `</>` rechts.
+
+![Verwalten Sie benutzerdefinierte API Symbole in der Hilfe-Desk-Reihe in der Liste interner Websites](/images/v2/invoke-api-entry-en.png)
+
+Bestätigen Sie, dass das Pop-up-Fenster **Verwalten Sie benutzerdefinierte APIs · Help Desk** bezeichnet ist und klicken Sie auf die Taste, um benutzerdefinierte API hinzuzufügen. Hier ist eine Liste der aktuellen Webseiten APIs, Namen, die im gesamten System wiederholt überprüft werden.
+
+![Öffnen Sie die Liste von Custom API zum ersten Mal, indem Sie auf Add Custom API klicken](/images/v2/invoke-api-empty-en.png)
+
+#### Füllen Sie den Namen, den Weg der Seite und die Zeit
+
+| Feld | Füllen Sie dieses Beispiel aus | Konfiguration |
+| --- | --- | --- |
+| Anpassung der Bezeichnung API | `help_ticket_count` | Ab Beginn mit Alphabet kann es nur Buchstaben, Zahlen und Kleinbuchstaben enthalten, bis zu 128 Zeichen lang |
+| Seitenspiel | `/tickets` | Die Länge der Seite beträgt 2048 Zeichen. Eine einzige Öffnung `/` kann die vollständige Adresse nicht ausfüllen, `//` eine Öffnungsadresse oder eine Umkehrung der Abhängigkeit |
+| Zeitzeit | `30000` | Geben Sie einen Wert von 1 bis 600000 Millisekunden ein. Der Standard ist 30000. Einschließlich Erstellung von Fenstern, Lade von Seiten, Ausführung von Skripten und Übertragung von Ergebnissen |
+| Aktiviert | Ausgewählt | Nachdem du es gerettet hast, kannst du es nach dem Namen nennen. In der Vorbereitungsphase können Sie die Auswahl stornieren und das Skript nach der Überprüfung aktivieren. |
+| JavaScript | Vollständige Funktion im folgenden Abschnitt | Das muss sein, bis zu einer Million Zeichen. Reservefunktion Name `execute`, Unterstützung asynchrone Warten |
+
+Zum Beispiel, wenn der Eintrag auf der Website `https://help.intra.example/portal/home`, die Erfüllung `/tickets` wird geöffnet `https://help.intra.example/tickets` Wenn sich das Arbeitsblatt tatsächlich an `/portal/tickets` Bitte füllen Sie den vollständigen Weg aus, der `/portal`.
+
+![Fügen Sie help_ticket_count hinzu, füllen Sie Seitenpfade, Zeitunterbrechung, aktivierten Status und JavaScript aus](/images/v2/invoke-api-form-en.png)
+
+#### Das Skript ausführen, um die Zielseite zu schreiben
+
+Die Struktur HTML des Arbeitsblattes und der Logs wird zunächst auf dem Zielort identifiziert. Beispiele für regelmäßige Listebelastungen sind `data-ready="true"`, wenn sie vollständig sind, wobei jede Zeile eine einzige ID und einen Status hat. Wenn sie tatsächlich verwendet werden, ändern Sie bitte die Werte des Selektors und des Status nach der Geschäftsseite.
+
+```html
+<section id="tickets" data-ready="true">
+  <div data-ticket-id="1" data-state="open"></div>
+  <div data-ticket-id="2" data-state="closed"></div>
+  <div data-ticket-id="3" data-state="open"></div>
+</section>
+```
+
+Die folgende Funktion wird in das Eingabefeld der Admin-Schnittstelle **JavaScript** eingefügt und das Standardbeispiel `return params` ersetzt. Hier `document` bezieht sich auf das Arbeitsblatt im temporären Fenster. Der Code wird in einer abgetrennten Umgebung ausgeführt, die von Seite zu Seite DOM gelesen wird, und kann sich nicht auf Node.js verlassen, die globale Variable oder das Anrufende der Hauptumgebung der Seite. `window.api`.
+
+```js
+async function execute(params) {
+  const state = params?.state ?? 'open'
+  if (!['open', 'closed'].includes(state)) return { error: 'INVALID_STATE' }
+  for (let i = 0; i < 50; i++) {
+    const list = document.querySelector('#tickets[data-ready="true"]')
+    if (list) {
+      return { state, count: list.querySelectorAll(`[data-ticket-id][data-state="${state}"]`).length }
+    }
+    await new Promise(resolve => setTimeout(resolve, 100))
+  }
+  return { error: 'LIST_NOT_READY' }
+}
+```
+
+Die maximale Abfrage des Skripts beträgt etwa 5 Sekunden. Die Liste wird zurückgegeben, wenn der Arbeitsvertrag geladen wurde, aber nicht qualifiziert ist. `count: 0`. Wenn Sie nicht immer ein fertiges Tag finden können, geben Sie `LIST_NOT_READY` zurück, um zwischen leeren Listen, Sprunglogs und langsamen Seitebelastungen zu unterscheiden. Eine Split-page oder virtuelle Rollliste enthält nur Statistiken über die Aufzeichnungen im aktuellen DOM.
+
+Klicken Sie auf "Speichern" und kehren Sie zur Liste zurück, um den Namen, den Weg, den Ausfall und **Einfällt** zu überprüfen. Wenn Sie den Anruf pausieren müssen, stornieren Sie direkt das Aktivierungsfeld für das Tab. Klicken Sie auf "Bearbeiten", um das Skript zu ändern und alle Synchronisierten Anrufe nach der Namensänderung zu aktualisieren.
+
+![Speichern Sie die Linie help_ticket_count zum Anzeigen des Pfades, 30.000 Millisekunden Zeit-Ausfall, aktivieren Sie das Feld und bearbeiten Sie den Lösch-Button](/images/v2/invoke-api-saved-en.png)
+
+#### Anrufen und überprüfen im Seite-Skript
+
+Führen Sie den folgenden Code in der Script-Umgebung auf Seite [Schrift und Plugin](https://www.sa2web.com/docs/en/admin/scripts-plugins#debug) aus. Die Hauptumgebung der normalen Webseite wird nicht in SA2WEB `window.api` eingegeben. Der Anrufcode wird mit der Management-Schnittstelle oben ausgefüllt.
+
+```js
+async function showTicketCount() {
+  try {
+    const result = await window.api.http.invokeApi('help_ticket_count', {
+      state: 'closed'
+    })
+    if (result.error) {
+      console.warn('Unfinished work statistics', result.error)
+      return
+    }
+    console.log(result.state, result.count)
+  } catch (error) {
+    console.error('Customized API Calling for failure', error.code, error.message)
+  }
+}
+
+showTicketCount()
+```
+
+Mit den drei Beispielvorlagen oben kann man die Parameter und die Rückgabewerte einzeln überprüfen.
+
+| Anrufsmodus | Erwarteter Renditewert |
+| --- | --- |
+| `await api.http.invokeApi('help_ticket_count')` | `{"state":"open","count":2}` |
+| `await api.http.invokeApi('help_ticket_count', { state: 'closed' })` | `{"state":"closed","count":1}` |
+| `await api.http.invokeApi('help_ticket_count', { state: 'bad' })` | `{"error":"INVALID_STATE"}` |
+
+`INVALID_STATE` und `LIST_NOT_READY` sind die Betriebsergebnisse der aktiv zurückkehrenden Beispielfunktionen, die durch das Anrufend `result.error` überprüft werden. Wenn die Funktion eine Ausnahme auswirkt, die Seite nicht öffnet oder eine Auszeit ruft, wird Versprechen abgelehnt und `catch` eingegeben.
+
+#### Überprüfen Sie Fehlercodes
+
+| `error.code` | Überprüfungsmethode |
+| --- | --- |
+| `API_NOT_FOUND` | Kopieren Sie Namen aus der Liste, überprüfen Sie Größe, Zeichenformat und ob Sie sie umbenennen oder löschen sollten |
+| `API_DISABLED` | Wählen Sie das Aktivierungsfeld in der benutzerdefinierten Liste API für das Konto oder die Website |
+| `UNAUTHORIZED` | Bestätigen Sie, dass der aktuelle Benutzer angemeldet ist und rufen Sie von einem gültigen Browser-Systemfenster aus |
+| `API_UNAVAILABLE` | Überprüfen Sie den Status der laufenden Instanzen, der Kontobindung und der Serviceverbindung. Interne Websites benötigen auch gemeinsame Netzwerkinstantien |
+| `API_WINDOW_FAILED` | Überprüfen Sie, ob die Zielinstance ein Fenster erstellen und das Browser-Engine-Log für die entsprechende Zeit anzeigen kann |
+| `API_NAVIGATION_FAILED` | Öffnen Sie die Zieladresse in derselben Geschäftsumgebung, überprüfen Sie Webseitenadressen, Wege, Netzwerke und Proxy-Server |
+| `API_TIMEOUT` | Überprüfen Sie die Ladezeiten und Wartebedingungen. Setzen Sie eine begrenzte Anzahl von Wartezeiten für Script und reservieren Sie Zeit für Navigations- und Rückgabeergebnisse |
+| `API_EXECUTION_FAILED` | Ausnahmen aus Funktionsnamen, Syntax und Funktion. Der erste Schritt ist, die Eingabe mit `async function execute(params) { return params }` zu validieren und dann schrittweise die Seite wiederherzustellen |
+| `API_RESULT_INVALID` | Der Wert der Sequenz JSON wird klar zurückgegeben. Konvertieren Sie den Knoten DOM in den erforderlichen Text oder Eigenschaft, um `undefined`, `BigInt` oder Lückenreferenzen zu vermeiden |
+
+## `api.user`
+
+`api.user` verwendet, um benutzerbezogene Daten während des Schreibens zu lesen und zu schreiben.
+
+Allgemeine Parameter:
+
+| Parameter | Typ | Vorgegeben | Beschreibung |
+| --- | --- | --- | --- |
+| `site` | Boolische | `false` | Ob die Website separat gespeichert ist. |
+| `account` | Boolische | `false` | Ob das Konto aufgeteilt ist. |
+| `did` | Boolische | `false` | Ob das Gerät separat gelagert wird. |
+
+### `api.user.put(name, value, site, account, did)`
+
+Speichern Sie den angegebenen Schlüsselwert.
+
+```ts
+put(
+  name: string,
+  value: string,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<{ status: boolean }>
+```
+
+Beispiel:
+
+```js
+await api.user.put('token', 'abc123');
+```
+
+### `api.user.get(name, site, account, did)`
+
+Lesen Sie die angegebenen Schlüsselwerte.
+
+```ts
+get(
+  name: string,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<{ value: string | null, status: boolean }>
+```
+
+Beispiel:
+
+```js
+const ret = await api.user.get('token');
+console.log(ret.value);
+```
+
+### `api.user.remove(name, site, account, did)`
+
+Löschen Sie den angegebenen Schlüsselwert.
+
+```ts
+remove(
+  name: string,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<{ status: boolean }>
+```
+
+Beispiel:
+
+```js
+await api.user.remove('token');
+```
+
+### `api.user.incr(name, step, site, account, did)`
+
+Fügen Sie den numerischen Wert des angegebenen Schlüssels nach Schrittlänge hinzu. Der Schlüssel wird erstellt, wenn der Schlüssel nicht vorhanden ist, und wird als `step` angegeben.
+
+```ts
+incr(
+  name: string,
+  step?: number,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<{ status: boolean, value: number | string }>
+```
+
+Beispiel:
+
+```js
+const ret = await api.user.incr('count', 1);
+console.log(ret.value);
+```
+
+### `api.user.decr(name, step, site, account, did)`
+
+Schritt für Schritt verringert die Anzahl der angegebenen Schlüssel. Der Schlüssel wird erstellt, wenn der Schlüssel nicht vorhanden ist, und wird als `step * -1` angegeben.
+
+```ts
+decr(
+  name: string,
+  step?: number,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<{ status: boolean, value: number | string }>
+```
+
+Beispiel:
+
+```js
+const ret = await api.user.decr('count', 1);
+console.log(ret.value);
+```
+
+### `api.user.startsWith(prefix, site, account, did)`
+
+Finden Sie alle Schlüsselnamen, um die Daten anzugeben, die den Weitergang starten.
+
+```ts
+startsWith(
+  prefix: string,
+  site?: boolean,
+  account?: boolean,
+  did?: boolean
+): Promise<Array<{ name: string, value: string }>>
+```
+
+Beispiel:
+
+```js
+const items = await api.user.startsWith('cache:');
+```
+
+### `api.user.countAll(name, site, account)`
+
+Statistische Anzahl der Aufzeichnungen zur Bestimmung von Schlüsselnamen.
+
+```ts
+countAll(
+  name: string,
+  site?: boolean,
+  account?: boolean
+): Promise<{ value: number, status: boolean }>
+```
+
+Beispiel:
+
+```js
+const ret = await api.user.countAll('token');
+console.log(ret.value);
+```
+
+### `api.user.sumAll(name, site, account)`
+
+Die statistische Summe der numerischen Werte des entsprechenden Schlüsselnamen.
+
+```ts
+sumAll(
+  name: string,
+  site?: boolean,
+  account?: boolean
+): Promise<{ value: number, status: boolean }>
+```
+
+Beispiel:
+
+```js
+const ret = await api.user.sumAll('score');
+console.log(ret.value);
+```
+
+## `api.dom`
+
+`api.dom` Es bietet DOM Abfragen, Sichtbarkeitsurteile, Konnektivitäts-Hören, Größenhören und Umfangsschicht-Erstellungskapazitäten.
+
+Unterstützt:
+
+| Schreibcode | Beschreibung |
+| --- | --- |
+| `.button.primary` | - CSS Auswählger. |
+| `xpath://div[@id="app"]` | - XPath Auswählger. |
+| `.dialog:p` | Erhält die Elternteile wieder, um die Elemente zu entsprechen. |
+| `.dialog:p2` | Rückgabe des Parent-Elements zu den oberen beiden Ebenen. |
+| `.header:bottom` | In der Schichtgrenzmethode entfernen Sie das Zielelement unterhalb der Grenze. |
+| `.sidebar:right` | In der Methode der Schichtgrenze nehmen Sie die rechte Grenze des Zielelementes. |
+
+### `api.dom.createMutationObserver`
+
+`MutationObserver` erstellen und cachen. Wenn `ele[bindStr]` bereits existiert, wird es direkt an einen bereits bestehenden Beobachter zurückkehren.
+
+```ts
+createMutationObserver(
+  ele: Element,
+  bindStr: string,
+  childList: boolean,
+  subtree: boolean,
+  attributes: boolean,
+  characterData: boolean,
+  fn: (mutations: MutationRecord[]) => void
+): MutationObserver
+```
+
+Beispiel:
+
+```js
+api.dom.createMutationObserver(
+  document.body,
+  '__bodyObserver__',
+  true,
+  true,
+  false,
+  false,
+  (mutations) => console.log(mutations)
+);
+```
+
+### `api.dom.querySelector`
+
+Frag das erste Elemente.
+
+```ts
+querySelector(doc: Document, cssOrXPathSelector: string): HTMLElement | null
+```
+
+Beispiel:
+
+```js
+const el = api.dom.querySelector(document, 'xpath://button[contains(.,"Submitted")]');
+```
+
+### `api.dom.querySelectorAll`
+
+Alle Elemente befragen sich.
+
+```ts
+querySelectorAll(doc: Document, cssOrXPathSelector: string): HTMLElement[]
+```
+
+Beispiel:
+
+```js
+const buttons = api.dom.querySelectorAll(document, 'button.primary');
+```
+
+### `api.dom.isVisible`
+
+Beurteilen, ob sich die Elemente im sichtbaren Querschnittsbereich befinden.
+
+```ts
+isVisible(ele: HTMLElement): Promise<boolean>
+```
+
+Beispiel:
+
+```js
+if (await api.dom.isVisible(el)) {
+  console.log('visible');
+}
+```
+
+### `api.dom.getVisibleRect`
+
+Erhalten Sie das aktuelle Rechteck des Elements sichtbar.
+
+```ts
+getVisibleRect(ele: HTMLElement): Promise<DOMRectReadOnly>
+```
+
+Beispiel:
+
+```js
+const rect = await api.dom.getVisibleRect(el);
+console.log(rect.left, rect.top, rect.width, rect.height);
+```
+
+### `api.dom.getConnectListeners`
+
+Zugriff auf die Liste der aktuell angeschlossenen Monitore.
+
+```ts
+getConnectListeners(): Array<{
+  querySelector: string;
+  callback: (isConnected: boolean) => void;
+  isConnected?: boolean;
+}> | undefined
+```
+
+Beispiel:
+
+```js
+api.dom.addConnectListener('.modal', () => {});
+console.log(api.dom.getConnectListeners());
+```
+
+### `api.dom.addConnectListener`
+
+Überwachung, ob das Zielelement im Dokument erscheint oder aus dem Dokument verschwindet.
+
+```ts
+addConnectListener(
+  cssOrXPathSelector: string,
+  callback: (isConnected: boolean) => void
+): void
+```
+
+Beispiel:
+
+```js
+api.dom.addConnectListener('.dialog', (isConnected) => {
+  console.log('dialog:', isConnected);
+});
+```
+
+### `api.dom.removeConnectListener`
+
+Entfernen Sie den angeschlossenen Monitor, der dem ausgewählten Auswählger entspricht.
+
+```ts
+removeConnectListener(cssOrXPathSelectors: string[]): void
+```
+
+Beispiel:
+
+```js
+api.dom.removeConnectListener(['.dialog', '.toast']);
+```
+
+### `api.dom.addResizeListener`
+
+Diese Methode und die beiden Abdeckungsschichtmethoden unter `createObserver` sind standardmäßig `true` und `delayTime` sind standardmäßig 500 Millisekunden. Für jede einzelne Bindung werden verschiedene Methoden verwendet. `bindWindowStr`.
+
+Hören Sie auf Veränderungen in der Größe und Position der Ziel-Elemente. Wenn das Element nicht vorhanden ist, wird Feedback empfangen. `new DOMRect(0, 0, 0, 0)`.
+
+```ts
+addResizeListener(
+  cssOrXPathSelector: string,
+  bindWindowStr: string,
+  callback: (rect: DOMRect) => void,
+  createObserver?: boolean,
+  delayTime?: number
+): ResizeObserver | (() => void)
+```
+
+Beispiel:
+
+```js
+api.dom.addResizeListener('.target', '__targetResize__', (rect) => {
+  console.log(rect.width, rect.height);
+});
+```
+
+### `api.dom.createOverlayBy`
+
+Erstellen Sie eine feste Positionierungsdeckungsschicht, die dem Zielelement in einem sichtbaren Bereich folgt.
+
+```ts
+createOverlayBy(
+  cssOrXPathSelector: string,
+  bindWindowStr: string,
+  createObserver?: boolean,
+  delayTime?: number,
+  fn?: (rect: DOMRectReadOnly) => void
+): HTMLElement
+```
+
+Beispiel:
+
+```js
+const overlay = api.dom.createOverlayBy('.target', '__overlay__');
+overlay.style.border = '2px solid #f00';
+overlay.style.pointerEvents = 'none';
+overlay.style.zIndex = '999999';
+```
+
+### `api.dom.createOverlayByBorder`
+
+Erstellen Sie eine feste Positionierungsschicht durch vier Ränder. Jede Seite kann ein digitaler Pixelwert oder ein Selektor sein. Die Auswahlgrenze kann mit `:top`, `:right`, `:bottom`, `:left` gekoppelt werden, wobei angegeben wird, welche Seite zu verwenden ist.
+
+```ts
+createOverlayByBorder(
+  bindWindowStr: string,
+  top: string | number,
+  right: string | number,
+  bottom: string | number,
+  left: string | number,
+  createObserver?: boolean,
+  delayTime?: number
+): HTMLElement
+```
+
+Beispiel:
+
+```js
+const panel = api.dom.createOverlayByBorder(
+  '__centerPanel__',
+  'header:bottom',
+  20,
+  'footer:top',
+  '.sidebar:right'
+);
+panel.style.background = 'rgba(0,0,0,.08)';
+```
+
+## `api.utils`
+
+### `api.utils.wait(fn, timeoutMs, intervalMs)`
+
+Die synchronisierte Zustandsfunktion wird sofort ausgeführt und wird dann standardmäßig alle 100 Millisekunden überprüft, bis der wahre Wert zurückgegeben wird. Wenn die Bedingungsfunktion eine Anomalie auslöst, wird Promise sie ablehnen.
+
+```ts
+wait(
+  fn: () => boolean,
+  timeoutMs: number,
+  intervalMs?: number
+): Promise<void>
+```
+
+Nach einer Super-Zeit `Error("Timeout: function did not return true in time.")` geworfen.
+
+Beispiel:
+
+```js
+await api.utils.wait(
+  () => !!api.dom.querySelector(document, '.ready'),
+  10000,
+  200
+);
+```
+
+### `api.utils.runScript(code, callback)`
+
+Die aktuelle Seite synchronisiert den authentifizierten JavaScript-Code als funktionelles Objekt. Bitte schreiben Sie bei der Abwertung von `return` ausdrücklich: Wenn dies gelingt, rufen Sie `callback(result, null)` an und geben Sie das Ausführungsresultat zurück. Wenn eine synchrone Anomalie auftritt, wird der Anruf `callback(null, error)` abgegeben und die Anomalie zum Objekt zurückkehrt.
+
+```ts
+runScript(
+  code: string,
+  callback?: (result: any, error: Error | null) => void
+): any
+```
+
+```js
+const title = api.utils.runScript('return document.title');
+console.log(title);
+```
+
+## `api.header(headerName, isRequestHeader)`
+
+Lesen Sie den Anfrage- oder Antwort-Header des Browser-System-Registers.
+
+```ts
+header(
+  headerName: string,
+  isRequestHeader: boolean
+): Promise<string | string[] | null>
+```
+
+| Parameter | Typ | Beschreibung |
+| --- | --- | --- |
+| `headerName` | String | Verwenden Sie einen Anforderungshede oder einen Antwortheader, der der Aufzeichnung in Größe identisch ist. |
+| `isRequestHeader` | Boolische | `true` Lesen Sie den Anfrage-Haupt, `false` Lesen Sie den Antwort-Haupt. |
+
+Hinweis:
+
+- Nur Anfrage- oder Antwortkopfen, die der Website-Konfiguration hinzugefügt wurden, werden aufgezeichnet.
+- Der Kopf der Anfrage kommt beim Versenden der Anfrage aus dem Browsersystem.
+- Der Header der Antwort ist der Header, den das Browsersystem empfängt, wenn es reagiert.
+- Der Antwortkopf kann das String-Array zurückgeben.
+
+Beispiel:
+
+```js
+const cookie = await api.header('cookie', true);
+const setCookie = await api.header('set-cookie', false);
+```
+
+## Wissensbasis von Anfragen und Webseiten
+
+PageScript Verwendungszwecke `window.api` Die folgenden Methoden, kurz in dem Beispiel genannt, werden als `api` : Bestätigen Sie bitte, dass der Leistungsbilanz eingegangen ist [Browserberechtigungen AI](20-agent.qmd) und hat entsprechende Lese- und Schreibberechtigungen für das Ziel [Wissensbasis](21-knowledge.qmd) vor der Verwendung. `knowledgeBase` Füllen Sie die Wissensbasis aus ID.
+
+| Methode | Zweck |
+| --- | --- |
+| `api.ai.ask({ knowledgeBase, question, context })` | Fragen Sie die angegebene Bibliothek. `question` ist das Problem, `context` ist die Option des zusätzlichen Kontexts. Auch geschrieben `api.ai.ask(knowledgeBase, question, context)` |
+| `api.ai.askStream({ knowledgeBase, question, context }, options)` | Erhalt Antworten und Referenzen von der Quelle. Verlassen `context` und `options` |
+| `api.ai.reply({ text, knowledgeBase })` | Der Entwurf der Antwort wurde nach dem eingegangenen `text` erstellt. Umgehen `knowledgeBase` oder eine leere Zeichenfolge überschreiten, um die lesbare Wissensbasis des laufenden Kontos abzurufen |
+| `api.ai.writableKnowledgeBases()` | Gibt `bases` Arrays zurück, die jeweils `id` und `name` enthalten, für die der Benutzer wählt, Ziele zu sammeln |
+| `api.ai.capturePage({ knowledgeBase, text, title, url })` | Zugriff auf den offiziellen Text, den Titel und die von Script bereitgestellten Quelladresse HTTP (S) in der schreibbaren Bibliothek. Lesen Sie die zurückgegebenen Bestätigungsergebnisse von `text`. Die gleiche Bibliothek wird zurückgegeben, wenn das gleiche Original verfügbar ist `duplicate: true` |
+
+Die folgende Funktion zeigt die Antwort in Absätzen an und stellt den vollständigen Text und die Referenzen nach Abschluss zurück. Das erste, was man tun muss, ist, `const controller = new AbortController()` zu erstellen und `controller.signal` einzugeben und `controller.abort()` anzurufen, wenn der Benutzer keine Fragen mehr stellt.
+
+```js
+async function askWithSources(knowledgeBase, question, output, signal) {
+  output.textContent = ''
+  const result = await api.ai.askStream(
+    { knowledgeBase, question },
+    {
+      signal,
+      onDelta(text) { output.append(text) },
+      onSources(sources) {
+        console.log(sources.map(s => [s.citation, s.filename]))
+      }
+    }
+  )
+  return result
+}
+```
+
+Jede der Referenzquellen `sources` enthält eine Referenznummer `citation`, Dokument ID `documentId`, Ausschnitt ID `chunkId`, Dateinamen `filename` und Originalschnitt `text`. Wenn die Abrufung von `degraded` bis `true` abgeschwächt ist, überprüfen Sie bitte die Quelle, bevor Sie antworten.
+
+Vor der Sammlung können Benutzer die Zielbibliothek und den richtigen Text bestätigen. `capturePage` Für das Schreiben in eine Wissensbasis ist Script erforderlich, um den zu speichernden Text zu extrahieren.
+
+```js
+async function saveSelection(knowledgeBase) {
+  const text = window.getSelection()?.toString().trim()
+  if (!text) return
+  const { bases } = await api.ai.writableKnowledgeBases()
+  if (!bases.some(base => base.id === knowledgeBase)) return
+  return api.ai.capturePage({
+    knowledgeBase, text, title: document.title, url: location.href
+  })
+}
+```
+
+## Browser AI
+
+Die Generation, die Übersetzung, die Anerkennung und die Methoden der Frage und Antwort geben ein Versprechen zurück. Nach erfolgreichem Lesen der offiziellen Sprache von `result.text`, `model` und `provider` kann sie auslassen werden. Der Ausfallruf wird verwendet, um Anomalien `try/catch` zu erfassen und kann nach `error.code` unterschieden werden, die nicht genehmigt sind, begrenzt fließen usw.
+
+### Text- und Flow-Ausgabe
+
+| Methode | Zweck |
+| --- | --- |
+| `api.ai.generate({ prompt, context })` | Erzeugen Sie Text bis `prompt`. Verfügbar `context` Original zur Verarbeitung |
+| `api.ai.translate(text, target)` | Übersetzen Sie Text in die Zielsprache. Auch übertragbar `{ text, target }` wie z.B. `{ text: 'Ready', target: 'zh' }` |
+| `api.ai.generateStream`, `api.ai.translateStream`, `api.ai.replyStream` | Der erste Gegenstand des Antrags auf die übermittelten Gegenmaßnahmen, der zweite die übermittelten Stromoptionen |
+
+`api.ai.askStream` Der obige Textstrom und der Bilderkennungsstrom im Kontext teilen drei Optionen. `onDelta(text)` In dieser neuen Ergänzung wird nur Text eingegangen, `onSources(sources)` eine Referenzliste, `signal` und eine Anfrage verwendet, um die Anfrage zu stornieren. Wenn die Zusage abgeschlossen ist, wird der vollständige Text `result.text` eingeschlossen und direkt in die Vorschau hinzugefügt.
+
+Jeder Seitenrahmen kann bis zu 4 gleichzeitige Streaming-Anfragen behandeln. Das obige Limit wird `AI_RATE_LIMITED` empfangen, die über 140 Sekunden werden `AI_MODEL_TIMEOUT` und die aktiv abgesagt werden, werden `AI_CANCELLED` empfangen. Wenn die Seite `pagehide` ausgelöst wird, werden unvollendete Streams gelöscht.
+
+### Bilderkennung und -generierung
+
+`api.ai.ocr({ image, prompt })` Auszugtext, `api.ai.analyze({ image, prompt })` Beschreibung oder Analyse von Bildern. `prompt` Ausgesehen. `image` Unterstützung von Adressen HTTP (S), Bilddaten URLs oder `Blob` und Verwendung von PNG, JPEG oder WebP-Formaten, nicht größer als 8 MiB. Die Nutzung von optimierten Anrufen `api.ai.ocrStream(request, options)` oder `api.ai.analyzeStream(request, options)`. Input `ocrLayout: true` kann Layout-Informationen anfordern, aber dennoch Modell-Ausgabe von `result.text` lesen.
+
+Um den ausgewählten Text auf dem Original anzuzeigen, rufen Sie `api.ai.showOcr(element)` an, um auf die Seite zu klicken. Das aktuelle Dokument enthält `img` oder `canvas` Elemente, die geladen und noch verbunden sind, mit insgesamt 16 Millionen Pixel. Die erste ist, dass das Telefon immer wieder identifiziert wird. Die zurückgegebenen `text` sind in alphabetischer Reihenfolge, wobei `blocks` jeweils `text` und `box` Elemente enthält. Die Koordinaten sind in `[left, top, right, bottom]` angeordnet, wobei die oberste linke Ecke des Originals als Ausgangspunkt dient, und die Längsachse in 0×1000 vereint ist.
+
+```js
+const image = document.querySelector('img.receipt')
+if (image?.naturalWidth) {
+  const { text, blocks } = await api.ai.showOcr(image)
+  console.log(text, blocks.length)
+}
+```
+
+`api.ai.generateImage({ prompt, context, size, n, quality, outputFormat })` Es erfordert die Fähigkeit, Bilder zu erzeugen. Nur `prompt` erforderlich. Das Modell ist in einer Vielzahl von Größen und Materialien erhältlich, darunter: `n` 1×4, `outputFormat` `png` `jpeg` oder `webp` je nach Modell. Das resultierende Array `images` enthält `base64`, `contentType` und optional `revisedPrompt`. Das erste verfügbare Bild `'data:' + image.contentType + ';base64,' + image.base64` zeigt `image`, davon `result.images[0]`.
+
+### Spracherkennung und Audioschreiben
+
+| Methode | Ein- und Ausgang |
+| --- | --- |
+| `api.ai.recognize({ audio, language })` | `audio` Das Video ist zum Download mit 20 MiB erhältlich. Zurück zu Texterkennung `text` |
+| `api.ai.recognizeRecorded(audio, language)` | `audio` Die ursprüngliche Base64-String ist eine Aufzeichnung der Daten und das Präfix URL wird entfernt. Beide Methoden der Identifizierung können entweder die automatische Erkennung von `language` umgehen oder einen 2×3-Bit-Sprachcode in kleines Maß eingeben, wie z. B. `zh`. |
+| `api.ai.dictation(request)` | Verwalten Sie die Sitzungen in Echtzeit, indem Sie die Reihenfolge befolgen |
+
+1. Ruf `api.ai.dictation({ type: 'start', language: 'zh' })` und Sitzung IDs aus dem Ergebnis `dictation.sessionId`.
+2. Sendung per Block `{ type: 'audio', sessionId, audio }`, `audio` Es ist eine 24 kHz Einkanal PCM16LE Audio Base64 String. Der aktuelle vorläufige Text wird durch `dictation.partial?.text` ersetzt.
+3. Senden Sie `{ type: 'commit', sessionId }` und lesen Sie die letzten `text` und `dictation.itemId` des Absatzes. Das Ende der Sitzung wird verwendet `finish` und das Ende der Sitzung verwendet `cancel` und beide werden übertragen `sessionId`.
+
+## In-App-Meldungen
+
+`api.notifications.send(request)` Der Benutzer kann eine Benachrichtigung an das angegebene Konto senden und der Empfänger muss den Chat nicht öffnen. `{ ok: true, id, recipientCount }` auf Erfolg. Das Versprechen wird abgelehnt und kann überprüft werden, wenn die Lieferung fehlschlägt. `error.code`.
+
+| Parameter | Beschreibung |
+| --- | --- |
+| `usernames` | Der Benutzer muss 1 ton100 gültige Benutzernamen eingeben. Wiederholte Konten, die nur einmal geliefert werden. Wenn ein Konto nicht existiert, deaktiviert ist oder nur übereinstimmt, versagt der gesamte Versand |
+| `title`, `content` | Der Titel muss in 160 Zeichen ausgefüllt werden. Der offizielle Text beträgt nicht mehr als 10.000 Zeichen |
+| `type`, `targetPath` | Tippen Sie standardmäßig `BUSINESS`. Erlaubte In-App-Wege können angegeben werden, z. B. `/app/index`. Anzeigen Sie die Benachrichtigungsdetails nur, wenn Sie Wege überspringen |
+| `expiresAtMs`, `requestId` | Ausgewählte Unix-Millisekunden der Ablaufzeit und Anfrage zur Identifizierung. Wiederuntersuchen derselben Benachrichtigung mit demselben Kennzeichen und dem angeforderten Inhalt sowie neuer Ereignisse mit einem neuen Kennzeichen |
+
+```js
+async function notifyOwner(username, eventId) {
+  return api.notifications.send({
+    usernames: [username],
+    title: 'Report generated',
+    content: 'Please visit the workspace to see it.',
+    targetPath: '/app/index',
+    requestId: eventId
+  })
+}
+```
+
+## PageScript Chat API
+
+PageScript wird verwendet `window.api.chat` und WinConfig pageScript wird verwendet `api.chat`. Der Absender wird durch das Konto des Browser-Systemfensters bestimmt, und Script kann andere Absender nicht angeben. Bevor Sie die App verwenden, bestätigen Sie bitte, dass die Engine und das Management-Backend die Chat-Schnittstelle unterstützen und als Fensterkonto verwendet wurden. [Öffnen Sie den Chat](https://www.sa2web.com/docs/en/chat/admin#permissions).
+
+| Methode | Wie man sie verwendet |
+| --- | --- |
+| `isEnabled()` | Fragen Sie, ob das Laufkonto für den Chat geöffnet ist. Der Antrag auf Nichterfüllung ist ungewöhnlich und kann nicht als uneröffnet beurteilt werden. |
+| `listConversations({ before, limit })` | Lesen Sie Ihre eigene Sitzung, nicht die markierte Lesung. Jede Seite hat 50 Standardpunkte, mit 1 bis 100 Punkten, und die nächste Seite `before` überwindet den letzten Punkt auf dieser Seite `id` |
+| `send({ username, content, clientMessageId })` | Privat chatten Sie mit dem einzigartigen Benutzernamen und organisieren Sie bei Bedarf ein Treffen |
+| `send({ groupName, content, clientMessageId })` | Schicken Sie an die Gruppe, die nach [Sechs einzigartige Gruppennamen](https://www.sa2web.com/docs/en/chat/groups#identity) hinzugefügt wurde |
+
+Das Thema des Gesprächs `type` ist `PRIVATE` oder `GROUP`. Der Anzeigenname `name` kann ein Spitznamen sein. Nur eine der Nummern `username` und `groupName` wird beim Versenden ausgewählt, und `id` oder `groupId` kann nicht als Versandadresse angerufen werden. `memberCount` `unreadCount` und `muted` geben die Anzahl der nicht gelesenen Mitglieder an und ob ihnen das Sprechen verboten ist.
+
+Das folgende Beispiel definiert eine Absendfunktion. Die einzige Nummer des geprüften Gruppennamen und des geschäftlichen Ereignisses wird beim Aufruf eingegeben. Die erste Sitzung bestätigt das Ziel, und die Gruppe oder die Person wurde vom Versenden verboten.
+
+```js
+async function notifyGroup(groupName, eventId) {
+  const chat = window.api.chat
+  if (!(await chat.isEnabled())) throw new Error('Current account not open for chat')
+
+  const limit = 50
+  let before
+  while (true) {
+    const page = await chat.listConversations({ before, limit })
+    const group = page.find(item => item.type === 'GROUP' && item.groupName === groupName)
+    if (group) {
+      if (group.muted) throw new Error('Current accounts in the group have been banned')
+      return chat.send({
+        groupName: group.groupName,
+        content: 'The inspection is complete.',
+        clientMessageId: eventId
+      })
+    }
+    if (page.length < limit) throw new Error('The group chat that is not accessible')
+    before = page[page.length - 1].id
+  }
+}
+```
+
+Der offizielle Text ist nicht leer, mit maximal 2.000 Zeichen. Die erste davon war die erfolgreiche Rückkehr von `id`, `conversationId` und `clientMessageId`. Der Anrufer muss die Abnormalitäten erfassen, die Berechtigungen für Konten, die Mitgliedschaft, die verbotene Rede und die Reichweite der Kommunikation des Agenten überprüfen.
+
+`clientMessageId` Ausgeschieden, automatisch generat. Wenn das Unternehmen eine 8×64-Bit-Briefe, Ziffer, Ableitung oder Zeichenzeichen-Identifikator vor der ersten Übermittlung neu testen, erstellen und speichern muss. Nach der Superzeit werden dieselbe Kennung, Ziel und korrekte Rechtschreibung verwendet, um eine Wiederholung des Versandes zu vermeiden. Verschiedene Ereignisse verwenden verschiedene Identifikatoren.

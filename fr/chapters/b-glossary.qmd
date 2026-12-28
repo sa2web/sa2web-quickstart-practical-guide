@@ -1,0 +1,28 @@
+# Glossaire
+
+## Login et ressources
+
+| Nom | Signes dans le manuel |
+| --- | --- |
+| Comptes de plateforme | L'identité de l'utilisateur de connexion. Les administrateurs obtiennent des autorisations de menu par rôle dans l'interface d'administration |
+| Compte de navigateur Web | Enregistrements des comptes d'entreprise pour les sites Web connexes, les classifications des comptes et les instances de navigateur |
+| Classification des sites Web / Classification des comptes | Le premier organise le site Web, tandis que le second distingue les comptes d'entreprise qui peuvent être affectés sur le même site Web. Classifier les comptes en utilisant le nom de domaine le long de l'interface |
+| Exemple de navigateur / fenêtre | Une instance fournit un environnement d'exécution, et une instance peut avoir plusieurs fenêtres. Fermer des fenêtres a des effets différents de supprimer des instances |
+| Espaces de travail | Les entrées d'entreprise obligatoires dans un environnement de navigateur spécifié, voir [Gestion des espaces de travail](05-multi-account.qmd) |
+| Contenu collaboratif / Liens collaboratifs | Le contenu détermine quels projets sont accessibles, les liens fournissent un accès et un contrôle d'accès aux visiteurs |
+
+## Réseau et accès
+
+| Nom | Où choisir |
+| --- | --- |
+| Système de navigateur | L'utilisateur exploite Sa2web via un navigateur natif, qui exécute des instances de navigateur dans un environnement contrôlé et accède aux sites Web d'entreprise. " Menu système de navigateur " fait référence au menu dans la barre d'outils au-dessus de la page d'entreprise. |
+| Navigation dans le cloud | Entrez l'adresse ou l'entrée de mot clé sur la page d'accueil |
+| Serveurs proxy de navigation dans le cloud | Nodes serveurs d'agent communs sélectionnés par les utilisateurs sur la page d'accueil |
+| Serveur de site | L'administrateur a accédé à la méthode désignée par [Configuration du site](12-sites-inner-sites-config.qmd) |
+| Isolement du réseau / commutation au serveur proxy | Le premier utilise des environnements réseau indépendants d'instance, le second pour connecter les exportations cibles, voir plus [Voie réseau](16-network.qmd) |
+
+## Contenu et tâches
+
+- [Les préférés](https://www.sa2web.com/docs/fr/user/favorites) Enregistrer des liens ou du contenu. [Bibliothèques de documents et de médias](https://www.sa2web.com/docs/fr/user/library) Distingué par source et réutilisation des fichiers. [Base de connaissances](21-knowledge.qmd) Créer un indice pour les informations, pour la récupération et les questions.
+- [Flux de travail](19-workflow.qmd) Enregistrer et modifier les étapes de l'opération. [Automatisation](19-workflow.qmd) Sélectionner l'ordre d'exécution, l'entrée et le calendrier.
+- [AI est un agent AI](20-agent.qmd) Accepter les tâches des utilisateurs. [WebAgents](22-webagents.qmd) Coordonne plusieurs agents AI autour d'une seule cible. [AI utilisateurs d'agents](https://www.sa2web.com/docs/fr/admin/users#agent) est le type de compte utilisé par les agents externes AI pour connecter des plateformes.

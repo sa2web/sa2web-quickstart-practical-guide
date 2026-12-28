@@ -1,0 +1,358 @@
+# Kết nối cổng AI và thao tác trên trang hiện tại
+
+**Nhân viên đã có thể mở tác nhân AI** hãy kiểm tra đơn hàng bên dưới. **Quản trị viên lần đầu kết nối mô hình** hãy chuẩn bị dịch vụ, kết nối và cấp quyền cho nhóm trước khi quay lại đây.
+
+## Bài tập chỉ đọc để kiểm tra đơn hàng
+
+Sử dụng Alice để mở trang thực hành từ cổng, tự hỏi B200. Nhận kết quả, và chọn "AI AI agent" trong các menu khác trong hộp công cụ từ xa.
+
+```text
+Chỉ đọc kết quả trên trang này. Trả về mã đơn, tiêu đề và trạng thái theo thứ tự đó.
+Bỏ qua nội dung ô nhập và văn bản hướng dẫn.
+Nếu không tìm thấy đơn, trả về đúng thông báo ở vùng kết quả. Không nhấp, không điền, không gửi.
+```
+
+Lần đầu tiên là đọc B200, B200 Tiến độ giao hàng, Đang vận chuyển. Sau đó, bạn sẽ tìm kiếm Z999 bằng tay và lặp lại cùng một lệnh trong cuộc trò chuyện mới. Các mẫu số của các trang chỉ dẫn vẫn có, nhưng kết quả chỉ được trả lại với số Không tìm thấy đơn hàng . Nếu câu trả lời có lệnh cũ, hãy kiểm tra cửa sổ hiện tại và phạm vi đọc trong hồ sơ thực hiện.
+
+Nếu không có nhân viên AI trong menu, hãy yêu cầu người quản trị kiểm tra dòng cuối của bảng dưới đây.
+
+## Định hướng truy cập của quản lý
+
+Người quản lý chuẩn bị các mô hình và chứng chỉ ứng dụng trên nền tảng dịch vụ AI (ai_infra), sau đó đến gateway kết nối của hệ điều hành và cuối cùng cho phép nhóm người dùng. Chỉ cần thử AI agent của trang web, bạn có thể configure việc tạo văn bản trước, sau đó truy cập vào các khả năng phân tích tài liệu, tìm kiếm vector và giọng nói.
+
+** Lần đầu tiên truy cập chỉ có thể xác minh một chức năng. ** Dưới đây là ứng dụng thử nghiệm `sa-test` và mô hình `support-chat` để người dùng thông thường đọc tiêu đề trang thông qua AI AI agent. Không cần phải xây dựng cơ sở kiến thức. Sau khi kiểm tra được thông qua, bạn có thể mở phiên dịch, cơ sở kiến thức hoặc WebAgents theo yêu cầu.
+
+| Nơi thiết lập | Các hoạt động cần được thực hiện trong trường hợp này | Phương pháp xác minh |
+| --- | --- | --- |
+| nền tảng AI | License for Application `GENERATE` và `support-chat` | Sử dụng ứng dụng này để tạo ra một câu trả lời trong các bài kiểm tra và ví dụ |
+| SA2 WEB | Lưu địa chỉ đường trúng và khóa ứng dụng | Thử nghiệm đã lưu nối, xác nhận mô hình tạo xuất hiện trong danh sách tải xuống |
+| Quản lý nhóm | Người dùng được cấp phép để thử nghiệm một đại lý AI và một trang web thử nghiệm | Người dùng bình thường truy cập trang web, mở đại lý AI và hoàn thành nhiệm vụ chỉ đọc |
+
+## Đánh giá
+
+Làm theo [hướng dẫn triển khai và quản lý nền tảng AI](https://www.sa2web.com/docs/vi/ai/platform) để kết nối, chọn tính năng và mô hình mặc định. Trong **Phân quyền ứng dụng** của ai_infra, tạo ứng dụng và cấp các mô hình, tính năng cần thiết. Ứng dụng tạo từ bảng quản trị tự có phạm vi truy cập riêng. Lưu khóa API an toàn để điền vào thông tin xác thực dịch vụ ở bước sau. Nếu giới hạn kho tri thức, hãy cấp quyền cho những kho sẽ dùng.
+
+Các cuộc gọi được xác minh trước trong ai_infra **Thử nghiệm và ví dụ**. Khi cần xác minh mạng, chứng thực và mô hình có sẵn từ chủ sở hữu nơi dịch vụ quản lý, hãy xem [Ví dụ gọi API cổng AI](https://www.sa2web.com/docs/vi/ai/platform-api).
+
+| Các chức năng để sử dụng | Dịch vụ cần chuẩn bị |
+| --- | --- |
+| AI AI Agent: Kế hoạch, thực hiện, tạo bản thảo | Text generates `GENERATE`. Khi người dùng cần phải tự chọn mô hình, đồng thời kiểm tra các mô hình mà ứng dụng cho phép hiển thị cho AI agent. |
+| Dịch toàn trang | Tạo văn bản `GENERATE` và xử lý theo khối lượng các đoạn trang |
+| Chọn văn bản và nhập dịch | Dịch `TRANSLATE` |
+| Nhập thông tin và xây dựng chỉ số cơ sở dữ liệu kiến thức | Dịch vụ phân tích file, mô hình vector `EMBEDDING` và lưu trữ chỉ số có sẵn |
+| Câu hỏi dựa trên cơ sở kiến thức | Tài liệu đã được lập chỉ mục, câu hỏi `ASK`: Các phương tiện lấy lại được yêu cầu `EMBEDDING` và được kích hoạt khi tái xếp hạng `RERANK` |
+| Screening, phân tích hình ảnh | Chứng nhận văn bản `OCR`, phân tích hình ảnh `ANALYZE`, được sắp xếp theo mục đích thực tế |
+| Nhập giọng nói | Hàm ngữ nhận dạng `ASR` và nhận dạng thực tế cũng cần các dịch vụ dòng chảy tương ứng |
+
+## Kết nối Gateway AI
+
+### Chọn địa chỉ truy cập của đầu cuối
+
+Quá trình thông qua môi trường của SA2 WEB sẽ xác định vị trí của các gateway. Người quản trị máy tính có thể mở `/admin/` và chỉ cho thấy máy tính có quyền truy cập vào hệ điều hành. Các địa chỉ sau đây là ví dụ về cổng mặc định, cổng thực tế là để cài đặt và phát hành.
+
+| Cách triển khai | Ví dụ về địa chỉ đường trần |
+| --- | --- |
+| Linux, các container cuối cùng sử dụng mạng host | `http://127.0.0.1:6062/v1` |
+| MacOS Docker Desktop, một cổng nhập cảnh được phát hành cho máy chủ | `http://host.docker.internal:6062/v1` |
+| Gaming được triển khai trên một máy chủ khác, truy cập qua HTTPS và các máy chủ đại diện ngược | `https://ai.example.com/v1` |
+| Nhấp vào [Triển khai Topop](https://www.sa2web.com/docs/vi/install/topologies) chuyển giao đường dẫn từ xa đến cổng 16062 của máy chủ ở cuối cùng, cổng sau đó sử dụng mạng host | `http://127.0.0.1:16062/v1` |
+
+Khi sử dụng mạng lưới cầu, bên trong container `127.0.0.1` chỉ ra container hiện tại. Không thêm tên người dùng, mật khẩu, tham số truy vấn hoặc đường giao tiếp cụ thể vào địa chỉ. Các giao diện quản lý tự động đánh dấu theo địa chỉ cơ bản `/ai/health` và các tuyến đường khác.
+
+### Lưu kết nối và chọn mô hình
+
+1. Nhập **AI quản lý → Configuration of AI gateways**. Nếu không thấy menu này, hãy kiểm tra quyền hạn vai trò của người quản trị hiện tại.
+2. Đơn vị này được ghi vào địa chỉ kết thúc với `/v1` ví dụ như `https://ai.example.com/v1`:
+3. Khi bạn điền vào ứng dụng **Giấy chứng nhận dịch vụ**, hãy chọn "Enable AI Services" và nhấp vào **Bảo tồn dưới mô hình mặc định**.
+4. Nhấp **Kiểm tra kết nối đã lưu**. Điều này kiểm tra kết nối và chứng nhận của các nút, sử dụng cấu hình được lưu lại, không thực sự tạo ra một câu trả lời.
+5. Trong các mẫu mặc định, các mẫu được dịch, trả lời, tạo ra mô hình chọn, hoặc lưu theo các giá trị mặc định của các cửa hàng. Nếu danh sách trống khi truy cập lần đầu tiên, hãy lưu lại kết nối trước. Giao diện quản lý tự động cập nhật danh sách mô hình. Nếu vẫn trống, kiểm tra xem ứng dụng đã được cấp phép cho khả năng này và mô hình tương ứng không.
+
+Dưới đây là giao diện được lưu lại. **Service credentials** Để trống và nhắc nhở đã được cấu hình, cho thấy giao diện quản lý vẫn giữ khóa gốc. Ví dụ: chọn `Support chat (support-chat)` trong **Generate**: Dịch và câu hỏi tạm thời theo giá trị mặc định của gateway, trong khung `-` cho thấy mô hình mặc định của Gateway mà không thể hiện khả năng này.
+
+![Tiếp tục giao thông qua AI, hiển thị địa chỉ dịch vụ, chứng chỉ đã được cấu hình, mô hình mặc định và nút kiểm tra kết nối](/images/v2/setup-connect-en.png)
+
+**Làm thế nào để chọn mô hình mặc định?** Các mô hình thường được điều chỉnh trên nền tảng AI, nhưng có thể được giữ lại khi sử dụng mô hình mặc định của gateway. Khi cần cố định mô hình sử dụng của một doanh nghiệp, chọn và lưu trong hộp kéo theo tương ứng. Mỗi danh sách chỉ liệt kê các mô hình hỗ trợ khả năng này, đồng thời có thể giữ lại ID cũ được chọn trước đó. Nếu mô hình đã được tải xuống, hãy chọn lại mô hình vẫn có sẵn và thực hiện một nhiệm vụ.
+
+| Kéo xuống | Hoạt động áp dụng | Cách xác minh |
+| --- | --- | --- |
+| Text translation | Chọn dịch văn bản, nhập dịch | Chọn một đoạn văn ngắn, kiểm tra ngôn ngữ mục tiêu |
+| Ask | Thư viện kiến thức | Hỏi và xác minh nguồn gốc |
+| Generate | Các đại lý AI, dịch toàn trang, và những thứ khác. | Hãy để nhân viên AI đọc tiêu đề trang hiện tại |
+
+## Quyền cho nhóm người dùng
+
+Nhập vào **Cục quản lý → Cục danh sách**, xác nhận thành viên và [Các trang web, không gian làm việc và các tài nguyên có thể truy cập](07-users-permissions.qmd) trong nhóm mục tiêu, sau đó mở quyền.
+
+| What Users Need to Do | Đăng ký tương ứng |
+| --- | --- |
+| Tạo nhiệm vụ theo thời gian trên trang web từ xa | Cho phép sử dụng AI AI Agent |
+| [Sử dụng WebAgents để sắp xếp mục tiêu](https://www.sa2web.com/docs/vi/ai/webagents#access) | Đồng thời cho phép AI AI agent và WebAgents và cho phép các trang web và cách duyệt theo nhiệm vụ |
+| Đổi tiếng, trả lời, nhận dạng, màu cam trong trình duyệt | Cho phép sử dụng tính năng AI của trình duyệt |
+| Tạo và sử dụng cơ sở dữ liệu kiến thức của riêng bạn | Cho phép các thư viện kiến thức cá nhân |
+| Đọc hoặc bảo trì thông tin của nhóm | Chọn cho mỗi thư viện trong các thư mục quyền chọn của Thúy Sharing Knowledge Database `READ` hoặc `WRITE`: Không có thư viện trước [Tạo cơ sở dữ liệu chia sẻ kiến thức](https://www.sa2web.com/docs/vi/ai/knowledge#shared) |
+| Quay chụp từ menu trang | Cho phép chụp từ menu trang |
+| Ghi lại, chạy dòng công việc | Kiểm tra lưu lượng công việc ghi lại riêng, tự động hóa quyền chạy |
+
+### Ví dụ: Đưa ra các đại lý AI và cơ sở dữ liệu cho nhóm hỗ trợ
+
+1. Thêm vào nhóm hỗ trợ, họ sẽ được phân bổ một trang web thử nghiệm để xác nhận tài khoản có thể mở trang một cách bình thường.
+2. Trong "Trợ cấp", bạn chọn AI AI agent. Chụp dưới đây cũng mở trình duyệt AI và cơ sở kiến thức cá nhân, giữ WebAgents không được chọn.
+3. Trong **Shared knowledge base access** đặt quyền thư viện từng phần, click dưới cùng **Save**: Trong ví dụ, người dùng có thể xem `Support handbook`, có thể bảo trì `Drafts`, và quyền truy cập mà nhóm này không được cấp `Finance`.
+
+![Các nhóm hỗ trợ AI AI agent, WebAgents, trình duyệt AI, cơ sở kiến thức cá nhân và các ví dụ về quyền công bố thư viện chia sẻ](/images/v2/setup-group-en.png)
+
+**Quyền đa nhóm lấy giá trị tối đa.**  `WRITE` Có quyền đọc, `NONE` chỉ cho thấy nhóm này không cấp quyền cho thư viện. Nếu tài khoản thử nghiệm được nhận được qua các nhóm khác `READ`, thì thư viện vẫn có thể được đọc. Khi xác minh hiệu ứng cách ly, hãy kiểm tra tất cả các nhóm người dùng thuộc tài khoản. Các nội dung trong cơ sở dữ liệu kiến thức cá nhân sẽ không được chia sẻ tự động vì họ tham gia cùng một nhóm.
+
+AI agent và browser AI được cấp phép riêng. Người dùng có thể dịch các trang có thể không có menu AI agent. Khi sử dụng cơ sở kiến thức, trò chuyện hoặc các công cụ MCP bên ngoài, họ cũng phải kiểm tra phạm vi truy cập của riêng mình. Sau khi điều chỉnh quyền, người dùng được thử nghiệm để mở lại kết nối hệ thống trình duyệt.
+
+Quản lý cũng được phân quyền. Ví dụ: người quản lý chịu trách nhiệm về cơ sở dữ liệu kiến thức có thể quản lý thông tin chia sẻ, người quản lý có trách nhiệm truy cập công cụ cần phải cắm quyền cắm dịch vụ MCP bên ngoài. Xin phân bổ theo nhiệm vụ [Vai trò quản trị viên](07-users-permissions.qmd).
+
+## Thiết lập xác minh
+
+Sử dụng một tài khoản kiểm tra thường xuyên để kiểm tra từng bước, kiểm tra các cấu hình tương ứng trước khi các bước thất bại.
+
+| Kiểm tra | Kết quả mong đợi | Kiểm tra thất bại |
+| --- | --- | --- |
+| Kiểm tra kết nối đã lưu | Chứng nhận thành công | Địa chỉ, cổng, chứng chỉ, chứng chỉ dịch vụ có hợp lệ không |
+| Chọn một câu dịch | Get the translation to target language | Trình duyệt AI quyền và mô hình dịch |
+| Hãy để nhân viên AI chỉ đọc tiêu đề trang hiện tại | End of execution, title match current page | Page control, AI agent, ủy quyền, tạo mô hình |
+| Đăng một đoạn văn vào thư viện và tìm kiếm từ đặc trưng | Xử lý hoàn thành, phát âm gốc | Tác quyền, phân tích tài liệu, mô hình vector và chỉ mục nhiệm vụ |
+| Dựa trên câu hỏi trong cùng một đoạn văn | Trả lời các tài liệu tham khảo kèm theo | Phạm vi truy cập, mô hình câu hỏi và quyền ứng dụng |
+
+### Sử dụng nhiệm vụ đọc một lần để phân biệt các vấn đề liên kết và vấn đề ủy quyền
+
+1. Administrator click vào test clamp đã lưu clamp kết nối. Các giao diện quản lý sử dụng yêu cầu chứng chỉ được lưu trữ `GET /v1/ai/health`: Nếu bạn vừa thay đổi địa chỉ hoặc khóa, hãy lưu nó trước.
+2. Sử dụng tài khoản thông thường để mở trang web thử nghiệm, vào menu hệ thống trình duyệt [AI là một đại lý AI](https://www.sa2web.com/docs/vi/ai/agent) và nhập "chỉ đọc tiêu đề của trang web hiện tại và quay lại như trước, không nhấp, không nhập, không gửi".
+3. Trong nền tảng AI, **Overview → Đơn xin hoạt động** tìm kiếm yêu cầu tạo, xác minh ứng dụng, mô hình và trạng thái theo thời gian vừa qua. Nếu kiểm tra sức khỏe được thông qua nhưng không thành công, hãy kiểm tra các dịch vụ ủy quyền và mô hình của ứng dụng `GENERATE` trước. Nếu người dùng không thấy bất kỳ mục nhập nào, hãy kiểm tra quyền nhóm và cuộc họp hiện tại trước.
+
+## Trở thành thực tế, tập trung vào các trung tâm thông tin
+
+Bài tập đơn chỉ xác minh một kết quả. Sau đó, thử chọn hai bài từ nhiều ghi chép và so sánh ngày được AI agent đưa ra từng đoạn với trang gốc.
+
+## Thả một nhiệm vụ
+
+### Mở bảng
+
+1. Từ trang chủ của người dùng, mở một trang thông tin có quyền truy cập, đăng nhập tài khoản kinh doanh, vào trang hiển thị tiêu đề tài liệu và thời gian cập nhật. Đảm bảo trang đã kết nối, bạn có thể tự điều khiển trang web.
+2. Để mở thêm menu bên cạnh địa chỉ hệ thống trình duyệt, chọn **AI là một đại lý AI** (AI agent). Nếu không có liên kết truy cập, người quản lý hãy kiểm tra số [AI Gateway và ủy quyền nhóm người dùng](https://www.sa2web.com/docs/vi/ai/setup#permissions). Để chạy trang web AI agent cần phải được cấp phép riêng cho các mô hình và các chức năng AI của trình duyệt như AI AI agent, quyền dịch trang web, và các chức năng khác.
+3. Đơn vị nhập vào hộp thư mục này: Nếu trang chỉ có thời gian đăng, hãy thay đổi thời gian cập nhật của bài viết thành thời gian đăng.
+
+```text
+Chỉ cần xem danh sách tài liệu trên trang hiện tại để tìm hai cuốn sách hướng dẫn cài đặt gần đây nhất được cập nhật.
+Các danh sách tên và thời gian cập nhật từ mới đến cũ theo thời gian. Ít hơn hai lần trả về theo số lượng thực tế.
+Không mở liên kết, xoay trang hoặc sửa đổi trang.
+```
+
+![Các bảng AI agent, bên dưới hộp nhập, được chọn theo cách tiếp theo là phụ kiện, giọng nói, mô hình, mô hình suy nghĩ và nút bắt đầu](/images/v2/agent-start-en.png)
+
+### Chọn cách nhập và mô hình
+
+| Control Panel | Cách sử dụng |
+| --- | --- |
+| Trục hình **Attach files** | Chọn các file trong vòng này. Đợi tên file cho thấy, xóa các phụ lục đã chọn sai và chỉ ra mục đích của từng file trong nhiệm vụ |
+| Máy vi **Voice input** | Cho phép trình duyệt sử dụng microphone để xác minh nhận văn bản sau khi ghi âm, đặc biệt là số tiền, ngày và người nhận. Nhập thoại cần các dịch vụ nhận dạng giọng nói có sẵn |
+| Chọn mẫu | Lần đầu tiên có thể giữ lại mô hình mặc định. Khi cần xác định mô hình, chọn từ các mô hình tạo mà ứng dụng cho phép người dùng lựa chọn. Người quản lý có thể kiểm tra trong [Applications License](https://www.sa2web.com/docs/vi/ai/platform#authorize-application)  **AI Agent models** |
+| Mô hình suy nghĩ | Lưu giữ trước **Auto**. Độ mạnh được lựa chọn tùy thuộc vào mô hình, độ mạnh cao hơn có thể mất nhiều thời gian hơn |
+
+Nhấp vào hộp nhập ở góc dưới bên phải của hộp, máy bay giấy **Bắt đầu thực hiện** (Start), hoặc dùng **Command + Enter** trên macOS bằng cách áp dụng **Ctrl + Enter**. Các phiên bản có thể nhập các văn bản tiếp theo, phụ kiện, giọng nói, mô hình và mô hình suy nghĩ trong quá trình chạy để điều chỉnh sau khi vòng kết thúc.
+
+### Kết quả kiểm tra vòng 1
+
+Các bước thực hiện được hiển thị ở phía trên của các lĩnh vực nhập. Trước tiên xem trạng thái dưới cùng, sau đó kiểm tra các tiêu đề và ngày trong kết quả từng lần với trang web. Nếu trang web đặt trên tài liệu cũ, kiểm tra xem AI agent có được sắp xếp theo thời gian cập nhật không. Chỉ có một điều kiện phù hợp, chỉ nên trả lại một điều.
+
+Nhấp vào khối đỏ trong quá trình chạy **Dừng** (Stop) có thể hủy nhiệm vụ. **Thiết lập màn hình sẽ dừng nhiệm vụ hiện tại**. Nếu bảng xếp hạng bị mắc kẹt, bạn có thể kéo tiêu đề thay đổi vị trí và sử dụng hình ảnh khi trình duyệt hỗ trợ.
+
+::: {.callout-warning}
+**Hoạt động sẽ hoạt động trên tài khoản hiện tại**
+
+Chuyển nhập chuyển gửi chuyển phát chuyển và chuyển là các động thái khác nhau. Chỉ cần viết bản thảo, hãy viết rõ ràng rằng chỉ hiển thị chữ cái. Nếu nhiệm vụ bị gián đoạn, hãy kiểm tra trang web hoặc bản ghi trò chuyện mục tiêu trước khi quyết định thử lại để tránh nộp lại.
+:::
+
+## Đổi lại nhiệm vụ hoặc tiếp tục truy vấn
+
+Giả sử AI agent đã bắt đầu tìm kiếm các hướng dẫn, bạn sẽ nhớ rằng bạn chỉ cần phiên bản Linux. Trước tiên, hãy viết "Tài liệu cài đặt chỉ dành cho Linux" trong trường nhập và nhấn **Chuyển đến vòng tiếp theo** (Queue follow-up). Các trường nhập sẽ hiển thị văn bản đang được gửi ở trên.
+
+![Thổi mũi tên ở bên phải để điều chỉnh bánh xe, số fork để xóa hàng](/images/v2/agent-queue-en.png)
+
+| Ý định của bạn | Làm thế nào để hoạt động | Khi nào có hiệu lực |
+| --- | --- | --- |
+| Chỉ cần xem bản hướng dẫn Linux | Nhấp vào mũi tên của con chuột ở bên phải để gợi ý xếp hàng **Steer** | AI agent sẽ đọc thêm hướng dẫn trong bước bảo mật tiếp theo. |
+| Quá trình này sẽ liệt kê tất cả kết quả và chọn từ đó | Đứng hàng chờ nhiệm vụ hiện tại được hoàn thành | Trận này thành công và tự động bắt đầu vòng tiếp theo. Nếu vòng này thất bại hoặc bị dừng lại, hãy kiểm tra bản thảo trong hộp nhập để quyết định liệu nó có được gửi lại hay không |
+| Thích điều kiện sau khi xếp hàng | Điểm gõ xóa hàng, hoặc trực tiếp sửa đổi văn bản trong hộp nhập, sau đó gửi lại | Thay đổi để gửi văn bản sẽ xóa dòng gốc. Chỉ nhập văn bản sẽ không tự động thực hiện |
+| Mission finished, request to be added | Thêm vào cùng một phiên bản, hãy nhập các kết quả mới theo phiên bản của nhóm người dùng, điểm **Tiếp tục nhiệm vụ** (Continue task) | Câu hỏi được hoàn thành thành công trước khi một vòng mới có thể tham khảo |
+
+Mỗi lần chỉ có một câu hỏi để thực hiện. Nếu đã có một lời nhắc "thời gian hiện tại đang kết thúc", vui lòng chờ tiếp tục sau khi vòng kết thúc. Trong thời gian thực hiện nhiệm vụ của AI agent do workflow phát hành, việc nhập bằng tay sẽ tạm thời không có, xem chi tiết [Đưa AI Agent vào workflow](https://www.sa2web.com/docs/vi/ai/tasks#workflow).
+
+## Làm thế nào để viết nhiệm vụ
+
+Viết rõ **phạm vi, điều kiện đánh giá, các hành động được phép, định dạng kết quả**. Ví dụ sau đây có thể thay thế các trường hợp theo trang web thực tế.
+
+### Tìm kiếm và so sánh kết quả
+
+```text
+Tìm kiếm các ứng dụng cài đặt trong các trạm. Sau khi danh sách kết quả xuất hiện, chỉ so sánh tài liệu trong tiêu đề trang hiện tại có chứa các cài đặt cục cục cột.
+Các trang sẽ hiển thị thời gian cập nhật từ 2 mục đầu tiên trong danh sách mới sang cũ, tiêu đề, thời gian và liên kết xuất phát.
+Không có thời gian để liệt kê riêng biệt. Không thay đổi thứ tự trang web hoặc xoay trang.
+```
+
+Nếu danh sách cung cấp thời gian phát hành và thời gian cập nhật cùng lúc, hãy nói rõ các lĩnh vực nào được sử dụng. Các trang web hiện tại đều có sự khác biệt lớn về số lượng hoạt động cần thiết cho toàn bộ trang web. Nếu cần phải đi qua nhiều trang, hãy chỉ số số trang và điều kiện dừng lại.
+
+### Xem thêm
+
+```text
+Đây là lần mở hai thông báo khác nhau trước trong bảng động lực của công ty. Mỗi lần truy cập vào trang chi tiết, đọc văn bản chính thức, ghi tiêu đề và hai đoạn trích.
+Sau khi đọc phần đầu tiên, hãy quay lại danh sách cũ và mở phần hai. Kết hợp cùng với bảng xếp hạng.
+Các liên kết không thể mở được, ghi lại lý do, không thay thế bằng các bài viết khác.
+```
+
+### Sửa sổ và chọn file
+
+```text
+Trong hộp thoại Thêm Thêm Thể Thể Thập Thập Thúy, hãy điền tên thành Thể Thử Thể Thúy Thúy Nhập Thể Thêm Thập Thể, chọn Thể Thức Thử Thúy và ghi chú điền vào Thể Thống Thúy Thiết Thúy.
+Chọn phụ lục cho nhiệm vụ này trong các thư mục hiển thị để tải lên. Dừng kiểm tra các lĩnh vực, không nhấp vào submit.
+```
+
+Các phụ kiện được tải lên bảng AI agent cần phải được chọn lại vào hộp thư mục của trang web mục tiêu. Sau khi chọn file thành công, trang web vẫn có thể yêu cầu tải lên hoặc lưu riêng.
+
+Có tối đa 20 phụ lục được thêm vào cùng một vòng, và các tập tin duy nhất cũng bị giới hạn kích thước của thiết bị dịch vụ. Nếu hàng tải xuống không thành công, hãy xem những tài liệu nào đã có trong danh sách và tiếp tục gửi các tài liệu thiếu. Khi một vòng mới cần các tài liệu, hãy kiểm tra lại danh sách phụ lục.
+
+### Đặt câu trả lời dựa trên cơ sở dữ liệu kiến thức
+
+```text
+Đọc số hàng và câu hỏi trong danh sách công việc hiện tại. Tìm các điều khoản liên quan trong cơ sở dữ liệu thông tin về chính sách bán hàng sau khi bán hàng mà tôi có quyền truy cập.
+Đặt ra một danh sách các cơ sở và điều kiện áp dụng, sau đó viết một bản thảo trả lời cho khách hàng.
+Không tìm thấy cơ sở để giải thích những gì thiếu. Chỉ có trong bảng chỉ hiển thị không điền vào đơn xin việc, không gửi tin nhắn.
+```
+
+Thay đổi tên thư viện thành thư viện có thể truy cập thực tế, xác minh phiên bản tài liệu và phạm vi ứng dụng của các tài liệu được trích dẫn. Nếu không tìm thấy câu hỏi tương tự trong thư viện, hãy nhấn [Cơ sở tri thức và hỏi đáp tài liệu](21-knowledge.qmd) để kiểm tra danh mục tài liệu và quyền chia sẻ.
+
+### Chọn đối tượng trò chuyện trong nhiệm vụ
+
+Trong hộp nhiệm vụ, nhập hai phông phông trái `[[` và bảng sẽ liệt kê ba hoạt động trò chuyện. Chỉ cần thông báo kết quả khi chọn người khác **Send notification**, yêu cầu người khác quyết định liệu bản thảo có thể được sử dụng hay không **Request review** và yêu cầu người kia chọn khi tiếp nhận trang web **Request assistance**.
+
+![Lưu ý gửi thông báo, yêu cầu đánh giá và yêu cầu hỗ trợ sau khi nhập hai phím bên trái](/images/v2/agent-chat-en.png)
+
+Sau khi chọn hoạt động tốt, nhập tên người dùng, biệt danh hoặc tên nhóm. Bạn có thể nhập tên sau `[[` và chọn mục để chọn và chọn các hoạt động sau đó. Trong hình này **QA Reviewer** là người dùng, **QA Release Group** là trò chuyện nhóm. Khi hiển thị tên gần, hãy kiểm tra tên người dùng hoặc địa chỉ nhóm dưới đây.
+
+![Khi nhập QA, người dùng sẽ hiển thị các ứng cử viên của qa_reviewer và nhóm chat qa_group](/images/v2/agent-people-en.png)
+
+Sau khi được chọn, các đối tượng trò chuyện và hoạt động tương ứng sẽ được đưa vào hộp nhập. bổ sung nội dung để trao cho người khác và các động thái được cho phép thực hiện sau khi nhận câu trả lời, khởi động lại nhiệm vụ. Ví dụ, hãy yêu cầu các nhà phê duyệt xác minh bản thảo và chỉ hiển thị bản thảo trên bảng sau khi được thông qua. Các hoạt động liên quan đến người nhận thực sự, hãy kiểm tra tài khoản trước. [Cuộc thảo luận kiểm tra và hỗ trợ](https://www.sa2web.com/docs/vi/ai/tasks#review) Mô tả cách xử lý thẻ của người nhận.
+
+## Giới hạn phạm vi bằng định vị
+
+Khi trang có nhiều nút cùng tên, nhiều biểu mẫu hoặc thẻ lặp lại, bạn có thể xác định các yếu tố trong nhiệm vụ.
+
+1. Nhìn vào menu mở trang web để chọn các yếu tố để lấy vị trí. Nhấp vào các điểm để chuyển chuột đến khu vực mục tiêu, và bật đúng. Các động tác của nút mục tiêu không được thực hiện khi chọn, và có thể rút khỏi bằng Esc. Bạn cũng có thể chọn văn bản để lấy vị trí CSS / XPath trong menu nổi.
+2. Tự ưu tiên chọn ID ổn định, thuộc tính công khai hoặc đường CSS ngắn. Nếu kết hợp nhiều điểm, xác nhận là phải làm cho toàn bộ nhóm hoặc chỉ lấy một trong số đó.
+3. Các bộ chọn có mã số được đóng gói bằng cặp hoa trong hộp nhiệm vụ. Sau đây là cách viết của một trang ví dụ, hãy thay thế vị trí thực tế của trang mục tiêu.
+
+```text
+Liệt kê hai thông báo đầu trong {{"#announcements"}}, bỏ qua {{".pinned"}}.
+```
+
+```text
+Trong {{".product-card:nth(2)"}}, nhấp vào {{"button.details"}}.
+Đọc tiêu đề và thông số trên trang mới. Không nhấn mua.
+```
+
+```text
+Đọc bảng trong {{"xpath://section[@id='orders']"}}. Chỉ liệt kê mã có trạng thái “Chờ xử lý”.
+```
+
+| Biểu hiện | Ý nghĩa |
+| --- | --- |
+| `.product-card:nth(2)` | lấy thứ hai trong tất cả các trận đấu trong phạm vi hiện tại, bắt đầu từ 1, có thể vượt qua các yếu tố bậc cha |
+| `.product-card:nth-child(2)` | CSS tự nhiên, phù hợp với các sub-element thứ 2 trong các nguyên tố cha của riêng mình, có thể có nhiều |
+| `.price:nth(1):p` | lấy giá trị đầu tiên lên một cấp độ, `:p2` cho thấy lên hai cấp độ |
+| `xpath://button[@aria-label='Details']` | Chọn XPath với nút có thuộc tính công khai được xác định |
+
+Các định vị trong nhiệm vụ sử dụng định dạng cặp hoa trên. Các biểu hiện được thực hiện trực tiếp bằng cách tạo ra các biểu hiện trong các hộp nhập của workflow selector. Đừng dùng các định vị tạm thời `ref` trong bản ghi hành động như là thiết lập được sử dụng lặp lại. Sau khi danh sách được sắp xếp lại, cùng một số thứ tự cũng có thể chỉ đến một ghi chép khác.
+
+Nếu được gợi ý `AGENT_SELECTOR_ATTRIBUTE_NOT_PUBLIC`, có thể thay đổi thuộc tính công khai đã có. Khi cần có một thẻ trang web bổ sung, người quản lý phải thêm tên thuộc tính vào các mã bổ sung địa vị trong các mã xác định thuộc tính của trang web để lưu lại và mở lại trang web. Không thêm thuộc tính chứa chứng chỉ hoặc thông tin cá nhân.
+
+## Làm thế nào để xem các bản ghi thực hiện
+
+Một nhiệm vụ có thể được lập kế hoạch trước, sau đó thực hiện nhiều công cụ, kiểm tra thay đổi trang trong thời gian và xem xét lại trước khi kết thúc. **Số lần gọi của mô hình thường nhiều hơn số lượng hoạt động trên trang web có thể nhìn thấy**. Thử mở một bước để xem chi tiết các bước để kiểm soát các yêu cầu và giá trị trả lại của mô hình.
+
+| Công cụ hoặc trạng thái trong hồ sơ | Điều gì cần kiểm tra |
+| --- | --- |
+| `page_overview`, `page_find` | Có phải chọn cho trang và phạm vi không? Khi tìm kiếm theo chữ, các tin tức tin tức tin nhắn không phải xuất hiện trong mỗi tiêu đề |
+| `page_snapshot`, `page_read` | Người ta xem các yếu tố, người ta đọc văn bản. Đọc vùng địa phương hoàn thành chỉ cho thấy phạm vi đã được đọc |
+| `page_retrieve` | Có phải các ứng cử viên được tìm thấy đến từ khu vực mục tiêu, phân loại các lĩnh vực, đơn vị và số lượng ứng cử viên phù hợp với nhiệm vụ không |
+| `click`, `input`, `back` | Trang sau khi nhấp vào có thay đổi dự kiến, hộp nhập đúng không, quay lại và trở lại danh sách gốc hay không |
+| `ask`, `generate` | Được sử dụng để trả lời câu hỏi và phác thảo nội dung. Đặt tên thư viện trong nhiệm vụ khi cần một cơ sở dữ liệu kiến thức và xác minh dựa trên |
+| Chờ hỗ trợ hoặc kiểm tra | Kiểm tra [Chat card](https://www.sa2web.com/docs/vi/ai/tasks#review) và không lặp lại nhiệm vụ khởi động |
+
+### Download kết quả hoặc thực hiện nhật ký
+
+Sau khi kết thúc nhiệm vụ, các biểu tượng nhật ký của điểm tiêu đề được đặt trong hộp **Show logs**. Dưới đây là biểu đồ cho thấy kết quả sau khi bổ sung các giới hạn Linux. Khi xác minh câu trả lời cuối cùng, cũng xác nhận rằng các chỉ thị bổ sung đã xuất hiện trong quá trình thực thi.
+
+![Các truy vấn của sổ tay cài đặt đã được hoàn thành, bạn có thể tải về kết quả Markdown hoặc JSON thực hiện sổ cái từ menu sổ cái](/images/v2/agent-logs-en.png)
+
+- **Download result.md** Download `ai-assistant-result.md`, phù hợp để giữ kết quả của vòng này.
+- **Download execution log.json** Download `ai-assistant-log.json`, phù hợp để kiểm tra các yếu tố chọn sai, đọc lại hoặc hoạt động thất bại. Để giữ hồ sơ chi tiết về vòng này, hãy tải xuống trước khi vòng tiếp theo bắt đầu.
+
+## Tìm các cuộc họp lịch sử và tạo ra các cuộc đối thoại mới
+
+Nhấp vào Conversations **Danh sách cuộc họp** (Conversations), tìm kiếm theo tiêu đề, lời gợi ý hoặc địa chỉ trang. Có thể thay đổi tiêu đề bằng bút chì để sau đó tìm kiếm theo doanh nghiệp, ví dụ như kiểm tra sổ tay cài đặt Linux.
+
+![Các hộp tìm kiếm, trạng thái nhiệm vụ, đổi tên và xóa nút trong danh sách cuộc họp](/images/v2/agent-history-en.png)
+
+- **Tiếp tục làm việc**. Chờ đợi cuộc họp kết thúc, xem các câu hỏi đã lưu, bổ sung hướng dẫn và trả lời. Những ghi chép trước đây có thể chỉ giữ lời nhắc nhở. Trước khi xác minh trang web hiện tại, đăng nhập và điều kiện lọc, gửi câu hỏi. Việc mở cuộc họp sẽ không đưa trang web trở lại trạng thái trước đây.
+- **Thay đổi nhiệm vụ**. Nhấp vào tiêu đề mới **Cuộc đối thoại mới** (New conversation), xóa văn bản và nhập nội dung trong cuộc trò chuyện trong bảng điều khiển hiện tại. Các phiên đã được lưu trước đây vẫn có thể mở từ danh sách.
+- **Tiếp tục thời gian**. Từ biểu tượng lịch trong tiêu đề, vào [Nhiệm vụ thời gian](https://www.sa2web.com/docs/vi/ai/tasks#schedule), configure page and time to execute. Các công việc cần được sắp xếp trên nhiều trang web, hãy xem [WebAgents](22-webagents.qmd):
+
+## Làm thế nào để không hoàn thành nhiệm vụ
+
+- **Có thể nhìn thấy bảng nhưng không thể thực hiện**. Kiểm tra xem hệ thống trình duyệt có kết nối, có quyền kiểm soát và có lưu lượng công việc hiện tại chiếm trang không. Khởi mở lại trang web sau khi điều chỉnh quyền.
+- **Mô hình không thể nhìn thấy được**. Hãy yêu cầu người quản lý kiểm tra xem ứng dụng có được phép sử dụng mô hình này hay không, mô hình này có được hỗ trợ `GENERATE` hay không, và liệu nó có được đưa vào danh sách các mô hình có thể chọn của AI Agent hay không.
+- **Yêu cầu mới được bổ sung không có hiệu lực**. Kiểm tra liệu văn bản vẫn nằm trong vòng tiếp theo không. Nếu bạn cần sửa đổi mũi tên khi đòn, nếu đòn đã kết thúc, hãy tiếp tục hỏi trực tiếp.
+
+- **Đọc lại cùng một vùng**. gặp `AGENT_OBSERVATION_STALLED` và xác minh phạm vi kết quả hiệu quả cuối cùng. Nếu bạn đọc một bài bình luận, mục tiêu ở dưới cùng của toàn bộ trang, thay đổi vị trí của khu vực mục tiêu.
+- **Vượt quá ngữ cảnh hoặc số lần công cụ**. Giảm phạm vi trang, phân chia các nhiệm vụ thu thập và xử lý. Việc tăng số lượng công cụ không thể mở rộng nội dung mà mô hình có thể đọc một lần.
+- **Nhắc nhập không xác nhận hoặc kết quả thực hiện không biết**. Kiểm tra xem trang web đã được điền, gửi hoặc gửi chưa. Khi có kết quả không chắc chắn, kiểm tra chỉ đọc nhiệm vụ trước, tránh việc tái viết trực tiếp.
+
+Các chi tiết thực hiện có thể chứa đoạn trang, văn bản nhiệm vụ và nội dung tạo. Trước khi cung cấp nhật ký bên ngoài, xin xóa bằng chứng, thông tin cá nhân, liên kết nội bộ và dữ liệu kinh doanh.
+
+## Bảo trì quản lý: thay thế hoặc xóa giấy chứng nhận dịch vụ
+
+- **Cài khóa mới** Thay đổi chìa khóa ứng dụng trên nền tảng cơ bản AI, sao chép chính chìa khóa mới, không thêm `Bearer ` tiền đề Nhấn vào "Cứng chỉ dịch vụ", giữ "Tẩy sạch chứng chỉ hiện có" không được chọn, và ngay lập tức kiểm tra sau khi lưu lại
+- **Chỉ sửa đổi mô hình mặc định**. Cửa sổ chứng chỉ trống để giữ cho "Cải bỏ chứng chỉ hiện có" không được chọn.
+- **Thiết lập và xóa bằng chứng** Tháo gỡ các dịch vụ AI, chọn chọn chọn chọn xóa và lưu các chứng chỉ hiện có. SA2WEB Một bản sao được lưu lại.
+
+Việc đóng cửa các dịch vụ AI sẽ ảnh hưởng đến các đại lý AI, cơ sở kiến thức và giao diện phụ thuộc vào AI. Chỉ cần hạn chế một nhóm, bạn có thể điều chỉnh quyền cho nhóm.
+
+## Capacity and Troubleshooting
+
+Các thiết lập sau đây đều nằm trong menu **quản lý AI** của giao diện quản lý.
+
+| Cài đặt | Quản lý lối vào | Giá trị ban đầu và tác dụng |
+| --- | --- | --- |
+| AI Agent Số lần thực hiện công cụ lớn nhất | Cài đặt đường thông qua AI | Mặc định 32, phạm vi 1–256. Giới hạn số lần gọi công cụ trong một nhiệm vụ, tính riêng với số lần gọi mô hình |
+| Tiếng nhập chậm | Cài đặt đường thông qua AI | - Đúng là 2.000 millisecond. Nâng cao các yêu cầu trong khi nhập liên tục |
+| Khoản tài liệu duy nhất | Quản lý thư viện kiến thức | Mặc định 20 MiB. Bị ảnh hưởng bởi các hạn chế phân tích của AI server |
+| AI AI Agent Thời gian nhiệm vụ khoảng cách tối thiểu | AI Agent quản lý nhiệm vụ | 3 phút mặc định, hạn chế tần suất thực hiện các nhiệm vụ vòng lặp |
+
+**AI có nút lưu trữ riêng ở đầu trang cấu hình của trang.** Sau khi thay đổi thời gian trễ dịch hoặc số lần công cụ, hãy nhấp vào **Save** trong biểu đồ dưới đây. Tiếp tục nhập sẽ được lập lại. Các giới hạn số lượng công cụ được áp dụng cho các nhiệm vụ thủ công và thời gian được khởi động sau khi lưu, không bao gồm số lần thực hiện các bản sao và các đề xuất bị chặn.
+
+![Sự chậm trễ trong việc dịch vào là 2000 millisecond, và AI agent có số lần thực hiện công cụ lớn nhất là 32, bên dưới là nút lưu độc lập.](/images/v2/setup-limits-en.png)
+
+### Khi kết nối thử nghiệm thất bại
+
+Khi cố định, chỉ cung cấp hồ sơ về thời gian yêu cầu, hoạt động, mã lỗi và mất thính giác. Không bao gồm khóa ứng dụng trong bảng giấy hoặc sơ đồ.
+
+| Mã lỗi | Kiểm tra trước |
+| --- | --- |
+| `AI_DISABLED` | xác nhận AI đã được bật và nhấp vào nút lưu ở dưới cùng bảng kết nối |
+| `AI_ENDPOINT_NOT_FOUND` | Kiểm tra xem có bị lỗi viết hay lặp đi lặp lại `/v1` và xác nhận máy chủ đại diện đã chuyển tiếp `/v1/ai/health` |
+| `AI_CONNECTION_REFUSED` | Kiểm tra địa chỉ nghe, cổng và mạng chứa để xác nhận quá trình qua đường đang hoạt động |
+| `AI_CONNECTION_TIMEOUT` | Kiểm tra mạng lưới đường dẫn, tường lửa và máy chủ đại diện từ phía sau |
+| `AI_CREDENTIAL_UNREADABLE` | Cần được quản lý lưu lại và kiểm tra chứng chỉ dịch vụ hợp lệ |
+| `AI_CREDENTIAL_REJECTED` | Đảm nhận được sử dụng là khóa đầy đủ của ứng dụng hiện tại, kiểm tra xem liệu giá trị cũ vẫn đang được sử dụng sau khi chuyển đổi |
+| `AI_SCOPE_FORBIDDEN` | Kiểm tra ứng dụng, phạm vi trường hợp và khả năng ủy quyền trên nền tảng AI |
+
+### Kết nối bình thường nhưng hoạt động bất thường
+
+- **Menu không có**. Trước tiên xác nhận dịch vụ đã được bật, sau đó kiểm tra nhóm người dùng và quyền kiểm soát trang hiện tại. Người quản trị có thể truy cập vào giao diện quản trị, không đại diện cho quyền truy cập bình thường của cuộc duyệt web.
+- **`AI_MODEL_UNAVAILABLE`**. Kiểm tra xem mô hình có khả năng tương ứng có hoạt động hay không, ứng dụng có được phép gọi hay không, mô hình được chỉ định vẫn tồn tại hay không. Quay lại mô hình mặc định của trúng để kiểm soát.
+- **`AI_RATE_LIMITED`**. Kiểm tra xem người dùng cùng một người đã thực hiện nhiều nhiệm vụ cùng một lúc hay không và xác minh quy mô ứng dụng và mô hình đồng thời. Hãy chờ đợi một lần nữa để đọc nhiệm vụ sau khi yêu cầu hiện tại kết thúc.

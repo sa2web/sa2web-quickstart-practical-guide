@@ -1,10 +1,12 @@
 project:
   type: book
   output-dir: _book
+  resources:
+    - labs/orders.html
 
 book:
   title: "Sa2web 快速入门与实战指南"
-  subtitle: "从私有部署到团队协作，构建企业自己的云端浏览器环境"
+  subtitle: "第二版｜从首个订单系统到自动化与多智能体协作"
   author: "Alex Mercer"
   date: today
   cover-image: images/cover.png
@@ -14,7 +16,7 @@ book:
   page-navigation: true
   chapters:
     - index.qmd
-    - part: "Part 1｜Sa2web 入门"
+    - part: "Part 1｜部署与业务访问"
       chapters:
         - chapters/01-install-deploy.qmd
         - chapters/02-cloud-browser.qmd
@@ -23,7 +25,7 @@ book:
         - chapters/05-multi-account.qmd
         - chapters/06-inner-sites.qmd
         - chapters/07-users-permissions.qmd
-    - part: "Part 2｜Sa2web 进阶"
+    - part: "Part 2｜访问保护与站点定制"
       chapters:
         - chapters/08-target-url-protection.qmd
         - chapters/09-watermark.qmd
@@ -31,10 +33,24 @@ book:
         - chapters/11-mcp.qmd
         - chapters/12-sites-inner-sites-config.qmd
         - chapters/13-site-customization.qmd
-    - part: "Part 3｜附录"
+    - part: "Part 3｜开发参考与身份验证"
       chapters:
         - chapters/14-script-api.qmd
         - chapters/15-passkey.qmd
+    - part: "Part 4｜网络、数据保护与团队协作"
+      chapters:
+        - chapters/16-network.qmd
+        - chapters/17-dlp.qmd
+        - chapters/18-chat.qmd
+    - part: "Part 5｜自动化与智能体"
+      chapters:
+        - chapters/19-workflow.qmd
+        - chapters/20-agent.qmd
+        - chapters/21-knowledge.qmd
+        - chapters/22-webagents.qmd
+    - part: "Part 6｜运维与附录"
+      chapters:
+        - chapters/23-operations.qmd
         - chapters/a-troubleshooting.qmd
         - chapters/b-glossary.qmd
 
@@ -52,6 +68,8 @@ format:
   pdf:
     documentclass: scrbook
     pdf-engine: xelatex
+    filters:
+      - filters/pdf-code.lua
     include-in-header: styles/preamble.tex
     toc: true
     number-sections: true
