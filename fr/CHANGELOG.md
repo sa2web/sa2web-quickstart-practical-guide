@@ -1,5 +1,10 @@
 # Historique de la révision
 
+## Autorisations de connexion des comptes Agent
+
+- [Chapitre 7](chapters/07-users-permissions.qmd) Exemples avec ChatGPT Dot et Muse et captures d’écran pour créer, vérifier et révoquer les liens à usage unique, les liens temporaires et les liaisons à long terme.
+- [Chapitre 11](chapters/11-mcp.qmd) Configuration de l’URL complète dans `SA2_LOGIN_URL`, conservation du répertoire de l’appareil et diagnostic des erreurs de connexion.
+
 ## 2.0.0
 
 - La [revue pédagogique](REVIEW.md) a conduit à la révision de 14 chapitres. Un exercice autonome de recherche de commandes et trois captures de ses résultats ont été ajoutés.

@@ -2,30 +2,29 @@
 
 Utilice un cliente externo MCP para leer una orden de prueba. Prepara una cuenta de agente con acceso solo a la página de prueba. Trabajar en la máquina donde está instalado el MCP. Para iniciar tareas desde la barra de herramientas del navegador, vea [Capítulo 20](20-agent.qmd). Para añadir herramientas empresariales al agente incorporado, ver [Conectar un servicio externo MCP](https://www.sa2web.com/docs/es/ai/extensions#mcp).
 
-La primera consiste en hacer sólo tres cosas: autorizar una prueba para acceder al enlace, seleccionar una configuración de cliente y completar los resultados de verificación en tres pasos del contexto. Con éxito, puede ajustar las variables ambientales o activar la asistencia artificial según sea necesario.
+Autorice solo un espacio de trabajo de prueba. Configure un cliente y compruebe la conexión, los destinos permitidos y el acceso a la página. El chat es opcional.
 
 MCP proyectos han sido de código abierto para [Sa2web/sa2web-mcp](https://github.com/sa2web/sa2web-mcp) y se han publicado a npm en [`@sa2web/mcp`](https://www.npmjs.com/package/@sa2web/mcp). Instale paquetes npm cuando se utilizan regularmente; solo cuando se desarrolla o se descompone el código fuente es necesario clonar.
 
 Para operar el sistema del navegador desde una terminal, véase el [sistema de exploración CLI](https://www.sa2web.com/docs/es/appendix/cli).
 
-El cliente externo se inicia a través de entrada y salida estándar (studio) `sa2-mcp`. El servicio inicia el navegador Playwright en el servidor, se registra en el sistema del navegador y luego opera la página de destino a través de la página web `iframe#rbi-frame` y la herramienta proporcionada por el sistema del navegador. El anfitrión para ejecutar el MCP necesita acceso a una dirección de inicio de sesión. Los sitios web de negocios se acceden a través de instantes de navegador.
+El cliente MCP inicia `sa2-mcp` por stdio. El servicio abre un navegador Playwright local para iniciar sesión y usa las herramientas de `iframe#rbi-frame`. El equipo que ejecuta MCP debe tener acceso a la URL de inicio de sesión. La instancia del navegador se conecta al sitio de negocio.
 
 ## Listo para usar
 
-### Creación y autorización de cuentas
+### Configurar el acceso en Muse y otros clientes MCP {#grant-config}
 
-Por ejemplo, para tener un agente externo AI consulta una orden. Los administradores preparan una cuenta de negocio con permisos de consulta y luego la configuran en los siguientes pasos:
+Compruebe que la plataforma, el motor y `@sa2web/mcp` admitan las autorizaciones. Cree un Agent de solo lectura según el [capítulo 7](07-users-permissions.qmd#agent-access) y use la llave para emitir un enlace temporal de 60 minutos. Si ChatGPT Dot controla el navegador directamente, puede omitir MCP.
 
-1. Abrir **Gestión de usuarios → Lista de agentes → Agentes agregados** y rellenar apodos fácilmente reconocibles, como la consulta, habilitar y guardar pedidos de servicio al cliente. El sistema genera nombres de usuarios, cliente IDs y claves.
-2. Introduzca el número **Gestión de grupos de usuarios → Lista de grupos de usuarios** y seleccione el tipo de agente para agregar el nombre de usuario generado al grupo de usuarios. Verifique los sitios web autorizados, el espacio de trabajo y los permisos de navegación en la nube del grupo de usuarios. Para operaciones específicas, véase [Creando un usuario de agente AI](https://www.sa2web.com/docs/es/admin/users#agent).
-3. Haga clic en la pestaña de la lista de agentes **Copie la dirección de inicio de sesión**. El entorno en el que se ejecuta el servicio recibe la dirección completa, una variable llamada `SA2_LOGIN_URL`. Las direcciones de inicio de sesión usadas para identificar al agente. Una vez que haya entrado en el espacio de trabajo, aún debe verificar las cuentas de negocio en la página.
-4. Cuando se necesiten mensajes en la aplicación o asistencia artificial, reconfigurar [Comunicación de colaboración](https://www.sa2web.com/docs/es/appendix/mcp#communication). El primer paso es saltar la prueba de acceso leyendo la página web.
+En Muse, añada el servicio stdio local `sa2` con el comando `sa2-mcp` y sin argumentos. Las tres modalidades usan `SA2_LOGIN_URL`. Sustituya toda la URL de ejemplo. En un archivo `.env` protegido, use comillas dobles para conservar `#grant=` y su valor. No añada el secreto.
 
-::: {.callout-warning}
-**Proteja la dirección de inicio de sesión**
+```dotenv
+SA2_LOGIN_URL="https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT"
+```
 
-Los enlaces de inicio de sesión `clientId` y `clientSecret` están disponibles para iniciar sesión. No incluya instrucciones, configuraciones de intercambio, capturas de pantalla o hojas de trabajo. Después de la filtración, reinstalar la llave en la lista de agentes, replicar la dirección, actualizar todos los servicios utilizando esta cuenta y reiniciar. El reinicio cancelará el token actual.
-:::
+`sa2_help` comprueba la conexión. `sa2_list_available_targets` inicia sesión. Con un enlace de un solo uso, hágalo en 15 minutos y mantenga abiertos el proceso y el navegador. Reiniciar no prolonga un enlace temporal.
+
+Para vincular el dispositivo, entre en 15 minutos. Conserve el usuario del sistema, el tipo de navegador, la URL y el directorio `~/.sa2-mcp/devices`. Puede definir `SA2_DEVICE_DIR` antes del primer acceso. Conserve el directorio al recrear el contenedor. En Linux, asigne al usuario del servicio la propiedad y permisos `0700`. No lo comparta.
 
 ## Instalación
 
@@ -81,7 +80,7 @@ Las siguientes entradas `sa2` se fusionarán con las `mcp` existentes. La direcc
       "command": ["sa2-mcp"],
       "enabled": true,
       "environment": {
-        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT",
         "SA2_HEADLESS": "true",
         "SA2_IGNORE_HTTPS_ERRORS": "false"
       }
@@ -92,7 +91,7 @@ Las siguientes entradas `sa2` se fusionarán con las `mcp` existentes. La direcc
 
 ### Cliente general de estudio
 
-En los clientes que proporcionan formularios de servicio local, como Muse, seleccione stdio, complete los comandos `sa2-mcp`, deje los parámetros en blanco y complete la dirección de inicio de sesión y las configuraciones del navegador en el área de variables de entorno. El cliente que apoya a `mcpServers` puede encontrarse en el JSON de abajo.
+En Muse, use el formulario anterior. Para clientes compatibles con `mcpServers`, adapte este JSON.
 
 ```json
 {
@@ -100,7 +99,7 @@ En los clientes que proporcionan formularios de servicio local, como Muse, selec
     "sa2": {
       "command": "sa2-mcp",
       "env": {
-        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT",
         "SA2_HEADLESS": "true",
         "SA2_IGNORE_HTTPS_ERRORS": "false"
       }
@@ -120,7 +119,7 @@ Si el cliente no puede resolver los comandos, utilice el camino completo `sa2-mc
       "command": "node",
       "args": ["/absolute/path/to/sa2web-mcp/dist/server.js"],
       "env": {
-        "SA2_LOGIN_URL": "https://<APP_DOMAIN>/agent/login?clientId=...&clientSecret=...",
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT",
         "SA2_LOGIN_REDIRECT_PATH": "/app/login",
         "SA2_HEADLESS": "false",
         "SA2_IGNORE_HTTPS_ERRORS": "false"
@@ -169,7 +168,7 @@ Revise las llamadas y sus resultados en el historial de herramientas del cliente
 | Permisos | `sa2_list_available_targets` con `{}` | Compruebe que tiene los recursos previstos y que no hay permisos adicionales. |
 | Página | Pase el `targetId` obtenido a `sa2_open_target` y llame a `page_overview` | Compruebe el título, la cuenta o el campo de búsqueda. Si se solicita iniciar sesión, revise la sesión de la cuenta. |
 
-El terminal puede ejecutar [`sa2 targets`](https://www.sa2web.com/docs/es/appendix/cli) y cuando el cliente falla, comparar los dos con el usuario en ejecución, el camino de comando, el directorio de instalación del navegador y la fuente de dirección de inicio de sesión.
+`sa2 targets` inicia sesión y sale. Con un enlace de un solo uso, ejecute `targets` y `open` en la misma sesión de `sa2 shell`.
 
 ## Consultar un pedido
 
@@ -226,7 +225,8 @@ Si sólo ves una solicitud cargada, puedes esperar un poco y leerla de nuevo. El
 
 | Variables | Default | Propósito |
 | --- | --- | --- |
-| `SA2_LOGIN_URL` | No, no lo sé. | Un registro obligatorio de agente AI URL; el origen del sistema de navegador se derivará de él |
+| `SA2_LOGIN_URL` | — | Obligatoria. URL completa de acceso del Agent con el valor de autorización. |
+| `SA2_DEVICE_DIR` | `~/.sa2-mcp/devices` | Directorio local de vinculación. Consérvelo al reiniciar. |
 | `SA2_LOGIN_REDIRECT_PATH` | `/app/login` | Camino esperado después de iniciar sesión |
 | `SA2_AUTO_LOGIN_BEFORE_NAVIGATE` | `true` | Ingrese automáticamente antes de abrir el objetivo |
 | `SA2_HEADLESS` | `false` | ¿Tiene un modo sin cabeza para el navegador local de Playwright? |
@@ -322,7 +322,10 @@ Si se requiere iniciar sesión manualmente, solicite ayuda y espere. Después vu
 | --- | --- |
 | Las herramientas aparecen, pero el agente no las usa | Indique el nombre del servicio configurado y solicite `sa2_list_available_targets`. Revise la llamada, las aprobaciones pendientes y los destinos devueltos. |
 | MCP herramientas no visibles | Construir proyectos; comprobar los caminos absolutos `node` y `dist/server.js`; reiniciar el cliente |
-| Fallido inicio de sesión | Verifique las credenciales y el estado de la cuenta del `SA2_LOGIN_URL`; llame una vez si es necesario al `browser_open_login` |
+| `SA2_LOGIN_INVALID` | Revise la URL, las comillas dobles de `.env` y el valor que sigue a `#grant=`. |
+| `SA2_GRANT_REJECTED` | Compruebe el estado, el vencimiento y la vinculación en el [historial](07-users-permissions.qmd#grant-history). En el primer acceso, revise también el cupo de dispositivos. |
+| `SA2_DEVICE_STATE` | Revise el propietario y los permisos de `SA2_DEVICE_DIR`. Si se perdió la vinculación, revóquela y emita otra. |
+| `SA2_LOGIN_REJECTED` | Compruebe que el Agent esté activo y que la URL antigua incluya el ID y el secreto actuales del cliente. |
 | Sólo ver barras de herramientas | Llamando al `browser_wait` o amplificando el `SA2_RBI_FRAME_CONTENT_WAIT_MS` y el `SA2_LOGIN_SETTLE_MS` |
 | No puedo encontrar el objetivo salvado | Compruebe los grupos de usuarios, sitios web, espacios de trabajo, sitios internos y permisos de proxy de la cuenta de agente AI |
 | La operación no puede encontrar elementos | Recuperar la instantánea y utilizar el último `ref=eN`; no poner el `tN` como el selector |

@@ -1,5 +1,10 @@
 # Lịch sử sửa đổi
 
+## Quyền đăng nhập của Agent
+
+- [Chương 7](chapters/07-users-permissions.qmd) Minh họa cách cấp, kiểm tra và thu hồi liên kết một lần, liên kết có thời hạn và liên kết thiết bị dài hạn cho ChatGPT Dot và Muse.
+- [Chương 11](chapters/11-mcp.qmd) Cấu hình `SA2_LOGIN_URL` bằng liên kết đầy đủ, giữ thư mục thiết bị và xử lý lỗi đăng nhập.
+
 ## 2.0.0
 
 - Chỉnh sửa 14 chương theo [đánh giá trải nghiệm học tập](REVIEW.md). Thêm trang thực hành tra cứu đơn hàng độc lập và ba ảnh chụp kết quả.

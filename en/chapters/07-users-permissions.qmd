@@ -49,7 +49,7 @@ The following is a list of specific steps by operation object. The first exercis
 | --- | --- | --- |
 | Employees log in to the front end of the user, using the website and Workspace | Regular user | User management → List of users |
 | Visitors access the designated project via a link | Collaborators | [Collaborative content and collaborative links](04-collaboration.qmd) |
-| External AI agents such as Codex, OpenCode, and Muse operate web pages through `@sa2web/mcp`. | This is the first time I've seen this. | User management → List of agents |
+| External agents and AI assistants such as Codex, OpenCode and Muse access business pages directly in a browser or via `@sa2web/mcp` | Agent | User Management → Agent List |
 | Management system configuration, users and resources | Administrator | User management → List of administrators |
 
 After logging in `https://<APP_DOMAIN>/admin/login`, select the corresponding entry according to the task. If you can't find a menu, check if the administrator role has permission to do so.
@@ -63,6 +63,7 @@ For example, the customer service team requires employees Alice to view orders, 
 | Which websites and workspace accounts can be opened by Alice or an AI agent? | [Group management → Group list](https://www.sa2web.com/docs/en/admin/groups) | Open the user frontend or query the target list of Agent to access the website to verify business identity |
 | Alex can open which admin interface menus and add users | [Role list, authorization list and administrator list](https://www.sa2web.com/docs/en/admin/users#admins-and-roles) | Re-log in to the admin interface, verify menus and real operations with Alex's account |
 | Who can use the site to chat, who can search for contacts | [Chat settings for lists of accounts](https://www.sa2web.com/docs/en/admin/users#chat-permissions) | Verify search and chat with test accounts |
+| Which login grant should you choose? | [Agent List → Login grants](#login-grants) | Grant history → Reload |
 | External AI agents can send messages or ask for assistance to anyone | [List of agents → Collaborative communication](https://www.sa2web.com/docs/en/admin/users#agent-chat) | Verify the list of permits and default recipients |
 
 Below is a screenshot using English interfaces and sample data. The account, role and user group name can be set according to business needs.
@@ -215,31 +216,46 @@ Administrators can select multiple roles. **Selected results saved when editing 
 
 Re-login the admin interface with Alex to confirm that users can see lists and to test the environment to verify the user's actions. As configured in the diagram above, Alex has not yet been granted permission to manage user groups. If the user name and target user group are provided when the resource is allocated by another administrator after opening, the user name can be provided when the user is contacted.
 
-## Creating an AI agent user
+## Give an AI assistant access with an Agent account {#agent-access}
 
-An AI agent user is an account used by an external client to log into a browser system. For example, a dedicated agent can be created to allow Codex to query orders through `@sa2web/mcp` and only allocate the order query workspace to it. Employees use [Built-in AI agent](20-agent.qmd) in their browsers using the current user identity without the need to re-create an Agent.
+ChatGPT Dot needs to look up one order. Muse needs access for a whole shift. Give each assistant its own login grant on the same read-only Agent account so you can revoke either one separately. The [built-in agent](20-agent.qmd) uses the current user's identity.
 
-1. **Create an account.** Enter **User management → List of agents** and click on the button to add Agent button. Recommended for use with the label "Signal", e.g. to query customer service orders. Please fill in the mailbox and select the option to enable and save the box. The system automatically generates user names, client IDs `clientId` and client keys `clientSecret`.
-   ![Added the Order lookup, mailbox and enabled status in the Agent form](/images/v2/users-agent-en.png)
+1. In **User Management → Agent List → Add Agent**, enter a nickname such as Order lookup. Email is optional. Enable the account, save it and note the generated username.
+   ![Add Agent · Order lookup](/images/v2/users-agent-en.png)
 
-2. ** Distribution of resources. ** The entrance ** User Group Management → User Group List**, click "User" in the target group, filter the type to "Agent", select the generated user name and save it. Check out the group's existing [Resources and Powers](https://www.sa2web.com/docs/en/admin/groups). It is recommended to use a separate group, authorise only workspace designation, and use only read business accounts if only orders are allowed.
-3. ** Copy the address of the login. ** Go back to "Agent List" and click on the copy icon in the operation column for the row. The full log-in address is given as `SA2_LOGIN_URL` to the process running `sa2-mcp`. For specific installation and client configuration see [MCP AI agent accessed](11-mcp.qmd).
-4. Authorisation to verify  Have an external AI agent call `sa2_list_available_targets`, or run [`sa2 targets`](https://www.sa2web.com/docs/en/appendix/cli) on a terminal with the same login address configured. Confirm the list containing the expected targets and no additional authorization, and open the target verification business identity.
+2. In **Group Management → Group List → Users**, filter by Agent and add that username to a dedicated group. Grant access only to **Orders → Day shift**. The group determines which workspaces are visible. The business account in the workspace must have read-only access.
+3. In **Agent List**, click the **key** under Actions to open **Login grants**. The two-page icon copies the legacy URL containing the client secret. The clipboard next to the secret copies just the secret.
 
-![Client ID, key, chat status and operation column in the Agent list](/images/v2/users-agentlist-en.png)
+![Agent List · agent_101 · Actions → Login grants](/images/v2/users-agentlist-en.png)
 
-Pay attention to distinguish between the two copy buttons. **Client key** The sidebar only copies the key. **Action** Duplicate the full login address of the double-page icon near the deleted button in the column. The latter used when configuring `SA2_LOGIN_URL`.
+### Which login grant should you choose? {#login-grants}
 
-::: {.callout-warning}
-**Addresses containing key**
+| Grant | When to use it |
+| :------------------- | :---------------------------------------------------- |
+| One-time link | **One lookup.** Sign in once within 15 minutes of issue. The session lasts up to 1 hour. The link cannot start a second session. |
+| Timed link | **A shift or repeated tests.** Set 1–10080 minutes from issue, 60 by default. All sign-ins share the same deadline. |
+| Long-term device | **Daily use.** Sign in within 15 minutes to bind the first browser profile. Only that profile can reuse the link until revocation. |
 
-Full addresses are available for logging in. Please enter protected environment variables through the key storage or environment variables of the client and avoid writing them into a prompt, screenshot, code repository or log.
-:::
+A 60-minute link issued at 14:00 expires at 15:00 even if the first sign-in is at 14:40. By then, an unused one-time or device link would have expired.
 
-### Maintaining the ID of an AI agent
+![Login grants · Timed link · Afternoon shift · 60 min](/images/v2/users-login-grants-en.png){width=75%}
 
-- **When changing or leaking keys** The user can access the account by clicking on the user's account, re-placing the key in the Agent list box, replicating the login address, updating the client using the account and restarting the MCP service. Old addresses can no longer be used for new logins.
-- **When renewal certificates are required** Click on the button to undo the token. The operation will cancel the refresh tokens, and the client will still be able to log in again using a valid login address. Please disable your account to block new logins.
+### Issue and deliver the link
+
+Label each grant with the assistant and task. Select **Generate link** and copy the full URL before closing the dialog. It appears only once. Use a secure channel and let the intended assistant sign in first. Previewing the link could consume it or bind your own profile. Keep URLs out of prompts, screenshots and logs.
+
+- **ChatGPT Dot** — If the assistant controls a browser that can reach the platform, open the HTTPS link in that profile. MCP is optional. Keep cookies and site data for a device grant.
+- **Muse** — For a [local MCP service](11-mcp.qmd#grant-config), put the complete URL, including `#grant=` and everything after it, in `SA2_LOGIN_URL`.
+
+### Verify access and revoke a test grant {#grant-history}
+
+Check the visible workspaces and the signed-in business account. With MCP, call `sa2_list_available_targets` first. On the practice page, ask for the status of order B200 without changing any data. Expect **In transit**.
+
+Select **Grant history → Reload**. Find the label and check the status after login. One-time links show **Used**, timed links **Active** and device grants **Bound**.
+
+Select **Revoke** on the test row, even if it says Used. Linked windows close within about 15 seconds. Other grants, completed actions and the site's saved login remain intact. If you lose the link or change profiles, revoke it and issue another. Clearing cookies will not free a device slot. The trash icon in Agent List deletes the entire account.
+
+If a legacy `clientId` and `clientSecret` URL leaks, reset the secret. Revoking a single grant cannot block that URL. Resetting the secret, disabling the account or revoking tokens cancels all its grants. Revoking tokens alone still allows sign-in with a valid secret.
 
 ### Configure Agent collaboration communication
 
@@ -294,7 +310,7 @@ The maximum permissions are when users access the same shared library from multi
 | Open user lists and notify users of insufficient permissions when added | Check the role selected by the current administrator and confirm in the authorization list that the role has saved "Add Users" permissions |
 | Old menus can still be seen after changing roles | Re-login and check whether the administrator has assigned other roles that contain this permission |
 | Agent can search the web but can't send messages | Verify the chat open status, allow lists, and default recipients and group membership. Confirm the available target with `sa2_list_communication_targets` |
-| External clients cannot log in after repositioning the key | Re-copy the full login address, update the environmental variables that actually start the MCP process, restart the service and verify the target list |
+| Sign-in fails after a secret reset | Check that the Agent is enabled. Reissue grants and update any legacy URLs with the current client ID and secret. |
 
 ## The wrong group
 

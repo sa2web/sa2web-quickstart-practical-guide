@@ -2,30 +2,29 @@
 
 Chương này cho phép khách hàng bên ngoài đọc một lệnh thử nghiệm qua MCP. Chuẩn bị tài khoản Agent với chỉ quyền truy cập vào trang thử nghiệm đơn đặt hàng và hoàn thành bài tập sau trên máy cài đặt MCP: Nếu bạn muốn khởi động một nhiệm vụ trực tiếp từ toolbar của hệ thống trình duyệt, hãy chuyển đến [Chương 20](20-agent.qmd). Nếu bạn muốn thêm các công cụ doanh nghiệp cho AI Agent được xây dựng, hãy xem [Nhập vào dịch vụ MCP bên ngoài](https://www.sa2web.com/docs/vi/ai/extensions#mcp).
 
-Đầu tiên, chỉ cần làm ba điều: cho phép kiểm tra truy cập vào liên kết, chọn một cấu hình khách hàng, và hoàn thành kết quả xác minh ba bước về bối cảnh.
+Chỉ cấp quyền cho một không gian làm việc thử nghiệm. Cấu hình một ứng dụng rồi kiểm tra kết nối, danh sách đích được phép và trang thực tế. Không cần bật trò chuyện.
 
 MCP đã được mở nguồn đến [sa2web/sa2web-mcp](https://github.com/sa2web/sa2web-mcp) và được phát hành đến npm với [`@sa2web/mcp`](https://www.npmjs.com/package/@sa2web/mcp). Npm được cài đặt khi sử dụng thường; chỉ cần code nguồn clone khi phát triển hoặc điều chỉnh.
 
 Để thao tác từ cửa sổ dòng lệnh, xem [CLI của hệ thống trình duyệt](https://www.sa2web.com/docs/vi/appendix/cli).
 
-Các client bên ngoài được khởi động thông qua các đầu vào và đầu ra tiêu chuẩn (stdio) `sa2-mcp`. Dịch vụ khởi động trình duyệt Playwright trên máy tính, đăng nhập hệ thống trình duyệt, sau đó sử dụng các công cụ trong web `iframe#rbi-frame` và các trang mục tiêu được cung cấp bởi hệ thống trình diễn viên. MCP cần phải có quyền truy cập vào địa chỉ đăng nhập. Các trang web kinh doanh được truy cập bởi các ví dụ trình duyệt.
+Ứng dụng MCP khởi chạy `sa2-mcp` qua stdio. Dịch vụ mở trình duyệt Playwright cục bộ để đăng nhập và dùng các công cụ trong `iframe#rbi-frame`. Máy chạy MCP phải truy cập được URL đăng nhập. Phiên bản trình duyệt sẽ kết nối với trang nghiệp vụ.
 
 ## Sẵn sàng sử dụng
 
-### Tạo tài khoản và cấp phép
+### Cấu hình đăng nhập trong Muse và các ứng dụng MCP {#grant-config}
 
-Ví dụ: để được một đại lý AI bên ngoài truy vấn các đơn đặt hàng. Người quản lý trước tiên chuẩn bị một tài khoản kinh doanh chỉ có quyền truy vấn, sau đó cấu hình theo các bước sau đây:
+Kiểm tra nền tảng, bộ máy trình duyệt và `@sa2web/mcp` có hỗ trợ cấp quyền. Theo [Chương 7](07-users-permissions.qmd#agent-access), tạo Agent chỉ đọc và dùng biểu tượng chìa khóa để cấp liên kết 60 phút. Nếu ChatGPT Dot điều khiển trình duyệt trực tiếp thì có thể bỏ qua MCP.
 
-1. Mở **Người dùng quản lý → Danh sách Agent → Thêm Agent** và điền vào các tên gọi dễ nhận ra, ví dụ như đặt hàng của khách hàng, đặt hàng, bật và lưu lại. Hệ thống tạo ra tên người dùng, ID khách hàng và khóa.
-2. Nhập vào **Quản lý nhóm người dùng → Danh sách nhóm người dùng → Người dùng** , được chọn theo loại Agent, tên người dùng được tạo sẽ được thêm vào nhóm tương ứng. [Xây dựng người dùng AI Agent](https://www.sa2web.com/docs/vi/admin/users#agent) .
-3. Nhấp vào bảng này trong danh sách Agent **Sao chép địa chỉ đăng nhập**. Các biến được gọi là `SA2_LOGIN_URL`: Địa chỉ đăng nhập được sử dụng để xác định Agent. Khi bạn vào Workspace, bạn vẫn cần kiểm tra tài khoản kinh doanh trên trang.
-4. Các thông tin nội bộ hoặc hỗ trợ nhân tạo cần được cấu hình lại [Trao đổi cộng tác](https://www.sa2web.com/docs/vi/appendix/mcp#communication). Chỉ cần đọc bài kiểm tra truy cập trang web mới có thể vượt qua bước này.
+Trong Muse, thêm dịch vụ stdio cục bộ tên `sa2`, nhập lệnh `sa2-mcp` và để trống đối số. Cả ba cách đều dùng `SA2_LOGIN_URL`. Thay toàn bộ URL mẫu. Trong tệp `.env` được bảo vệ, dùng dấu nháy kép để giữ phần từ `#grant=` trở đi. Không nối thêm khóa bí mật.
 
-::: {.callout-warning}
-**Bảo vệ địa chỉ đăng nhập**
+```dotenv
+SA2_LOGIN_URL="https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT"
+```
 
-Các liên kết đăng nhập `clientId` và `clientSecret` có thể được sử dụng để đăng nhập. Không nên đặt các lời khuyên, chia sẻ cấu hình, chụp ảnh hoặc bảng làm việc. Đặt lại chìa khóa trong danh sách của Agent sau khi bị rò rỉ, sao chép lại địa chỉ, cập nhật tất cả các dịch vụ sử dụng tài khoản này và khởi động lại. Đặt lại sẽ hủy bỏ thẻ hiện tại.
-:::
+`sa2_help` kiểm tra kết nối. `sa2_list_available_targets` thực hiện đăng nhập. Với liên kết một lần, hãy đăng nhập trong 15 phút và giữ tiến trình cùng trình duyệt đang chạy. Khởi động lại không gia hạn liên kết có thời hạn.
+
+Để liên kết thiết bị, đăng nhập trong 15 phút. Giữ nguyên người dùng hệ điều hành, loại trình duyệt, URL và thư mục `~/.sa2-mcp/devices`. Có thể đặt `SA2_DEVICE_DIR` trước lần đăng nhập đầu. Giữ thư mục khi tạo lại container. Trên Linux, đặt chủ sở hữu là người dùng chạy dịch vụ với quyền `0700`. Không chia sẻ thư mục.
 
 ## Cài đặt
 
@@ -81,7 +80,7 @@ Thêm vào các mục `sa2` sau đây vào các mục hiện có `mcp`. Ví dụ
       "command": ["sa2-mcp"],
       "enabled": true,
       "environment": {
-        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT",
         "SA2_HEADLESS": "true",
         "SA2_IGNORE_HTTPS_ERRORS": "false"
       }
@@ -92,7 +91,7 @@ Thêm vào các mục `sa2` sau đây vào các mục hiện có `mcp`. Ví dụ
 
 ### Khách hàng stdio chung
 
-Trong các khách hàng cung cấp các biểu mẫu dịch vụ địa phương như Muse, chọn stdio, lệnh điền `sa2-mcp`, để các tham số trống, và vào vùng biến môi trường để điền vào địa chỉ đăng nhập và cài đặt trình duyệt. Các khách hàng hỗ trợ `mcpServers` có thể tham khảo JSON dưới đây.
+Dùng biểu mẫu Muse ở trên hoặc điều chỉnh JSON sau cho ứng dụng hỗ trợ `mcpServers`.
 
 ```json
 {
@@ -100,7 +99,7 @@ Trong các khách hàng cung cấp các biểu mẫu dịch vụ địa phương
     "sa2": {
       "command": "sa2-mcp",
       "env": {
-        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT",
         "SA2_HEADLESS": "true",
         "SA2_IGNORE_HTTPS_ERRORS": "false"
       }
@@ -120,7 +119,7 @@ Nếu khách hàng không thể phân tích lệnh toàn cầu, hãy sử dụng
       "command": "node",
       "args": ["/absolute/path/to/sa2web-mcp/dist/server.js"],
       "env": {
-        "SA2_LOGIN_URL": "https://<APP_DOMAIN>/agent/login?clientId=...&clientSecret=...",
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT",
         "SA2_LOGIN_REDIRECT_PATH": "/app/login",
         "SA2_HEADLESS": "false",
         "SA2_IGNORE_HTTPS_ERRORS": "false"
@@ -169,7 +168,7 @@ Xem lịch sử gọi công cụ và kết quả trong máy khách. Riêng câu 
 | Quyền | `sa2_list_available_targets` với `{}` | Đối chiếu tài nguyên được cấp và kiểm tra quyền thừa. |
 | Trang | Truyền `targetId` nhận được cho `sa2_open_target`, sau đó gọi `page_overview` | Kiểm tra tiêu đề, tài khoản hoặc ô tìm kiếm. Nếu thấy trang đăng nhập, kiểm tra phiên nghiệp vụ. |
 
-Khi kết nối kết nối hoạt động [`sa2 targets`](https://www.sa2web.com/docs/vi/appendix/cli) và khi khách hàng không hoạt động, bạn nên so sánh giữa các kết nối của người dùng, đường lệnh, danh mục cài đặt của trình duyệt và nguồn địa chỉ đăng nhập.
+`sa2 targets` đăng nhập rồi thoát. Với liên kết một lần, chạy `targets` và `open` trong cùng phiên `sa2 shell`.
 
 ## Tra cứu một đơn hàng
 
@@ -226,7 +225,8 @@ Nếu chỉ thấy một lời nhắc tải, bạn có thể chờ một thời 
 
 | Biến | Giá trị mặc định | Mục đích |
 | --- | --- | --- |
-| `SA2_LOGIN_URL` | Không | Đang vào URL của một nhân viên AI; nguồn của hệ thống trình duyệt sẽ được chuyển hướng từ đó |
+| `SA2_LOGIN_URL` | — | Bắt buộc. Dùng URL đăng nhập Agent đầy đủ, gồm cả giá trị cấp quyền. |
+| `SA2_DEVICE_DIR` | `~/.sa2-mcp/devices` | Thư mục cục bộ lưu liên kết thiết bị. Giữ lại khi khởi động lại. |
 | `SA2_LOGIN_REDIRECT_PATH` | `/app/login` | Path dự kiến sau khi đăng nhập |
 | `SA2_AUTO_LOGIN_BEFORE_NAVIGATE` | `true` | Tự động đăng nhập trước khi mở mục tiêu |
 | `SA2_HEADLESS` | `false` | Do bạn đang chạy trình duyệt Playwright địa phương trong chế độ headless |
@@ -322,7 +322,10 @@ Nếu cần người đăng nhập, tạm dừng và yêu cầu trợ giúp. Sau
 | --- | --- |
 | Có công cụ nhưng tác nhân không gọi | Nêu đúng tên dịch vụ và yêu cầu gọi `sa2_list_available_targets`. Kiểm tra lịch sử gọi, yêu cầu đang chờ duyệt và mục tiêu trả về. |
 | Không thấy công cụ MCP | Xây dựng dự án; kiểm tra đường hoàn toàn `node` và `dist/server.js`; khởi động lại khách hàng |
-| Login không thành công | Kiểm tra `SA2_LOGIN_URL`, chứng chỉ và trạng thái tài khoản; gọi một lần khi cần thiết `browser_open_login` |
+| `SA2_LOGIN_INVALID` | Kiểm tra URL đầy đủ, dấu nháy kép trong `.env` và giá trị sau `#grant=`. |
+| `SA2_GRANT_REJECTED` | Trong [lịch sử](07-users-permissions.qmd#grant-history), kiểm tra trạng thái, hạn dùng và thiết bị. Lần đầu đăng nhập cần kiểm tra cả hạn mức thiết bị còn lại. |
+| `SA2_DEVICE_STATE` | Kiểm tra chủ sở hữu và quyền của `SA2_DEVICE_DIR`. Nếu mất dữ liệu liên kết, hãy thu hồi rồi cấp lại. |
+| `SA2_LOGIN_REJECTED` | Kiểm tra Agent đã bật và URL cũ chứa đúng ID cùng khóa bí mật hiện tại của ứng dụng. |
 | Chỉ nhìn thấy toolbar | gọi `browser_wait` hoặc tăng `SA2_RBI_FRAME_CONTENT_WAIT_MS` và `SA2_LOGIN_SETTLE_MS` |
 | Không tìm được mục tiêu đã lưu | Kiểm tra nhóm người dùng, trang web, không gian làm việc, trang web nội bộ và quyền proxy của tài khoản AI agent |
 | Không tìm thấy các yếu tố | Tái lấy lại snapshot và sử dụng update `ref=eN`; không đưa `tN` khi selector |

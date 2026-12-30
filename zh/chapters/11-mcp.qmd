@@ -12,20 +12,23 @@ MCP 项目已开源到 [sa2web/sa2web-mcp](https://github.com/sa2web/sa2web-mcp)
 
 ## 使用前准备
 
-### 创建账号并授权
+### 为 Muse 等客户端配置登录授权 {#grant-config}
 
-以让外部智能体查询订单为例。管理员先准备一个只有查询权限的业务账号，再按以下步骤配置。
+按[第 7 章的步骤](07-users-permissions.qmd#agent-access)创建并启用专用 Agent，将它加入只读测试组。先确认管理平台、浏览器引擎和 `@sa2web/mcp` 都支持登录授权。准备好客户端后，再从 **用户管理 → Agent列表 → 钥匙图标** 为该助手[生成一条链接](07-users-permissions.qmd#login-grants)。只读测试不需要开通聊天。
 
-1. 打开**用户管理 → Agent列表 → 添加Agent**，填写便于辨认的昵称，例如“客服订单查询”，启用并保存。系统生成用户名、客户端 ID 和密钥。
-2. 进入**分组管理 → 分组列表 → 用户**，按 Agent 类型筛选，将生成的用户名加入对应分组。核对分组授权的站点、工作空间和云浏览权限。具体操作见[创建智能体用户](https://www.sa2web.com/docs/zh/admin/users#agent)。
-3. 在 Agent 列表点击该行的**复制登录地址**。将完整地址交给运行服务的环境，变量名为 `SA2_LOGIN_URL`。登录地址用于识别 Agent。进入工作空间后，仍应核对页面中的业务账号。
-4. 需要站内消息或人工协助时，再配置[协作通信](https://www.sa2web.com/docs/zh/appendix/mcp#communication)。只读网页的接入测试可以先跳过这一步。
+首次练习建议选 **60 分钟的限时链接**，方便修改配置后重启服务。三种授权都使用 `SA2_LOGIN_URL`，无需另设模式。以 Muse 为例，添加本地 stdio 服务，名称填 `sa2`，命令填 `sa2-mcp`，使用受保护的 `.env` 文件，参数留空。在环境变量栏中填入变量名和完整链接。若用双引号包住整条地址，避免 `#grant=` 后的内容被当成注释。
 
-::: {.callout-warning}
-**保护登录地址**
+```dotenv
+SA2_LOGIN_URL="https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT"
+```
 
-登录链接中的 `clientId` 和 `clientSecret` 可以用于登录。不要放入提示词、共享配置、截图或工单。泄露后在 Agent 列表重置密钥，重新复制地址，更新所有使用此账号的服务并重启。重置会撤销当前令牌。
-:::
+上面只展示格式，请替换整条示例地址。不要追加 `clientSecret`，也不要把真实地址写进提示词、共享配置、截图或日志。
+
+- **一次性链接**要在签发后 15 分钟内让目标 MCP 进程登录。`sa2_help` 只检查工具连接，`sa2_list_available_targets` 会触发登录。登录后保持进程和浏览器开启，会话最长 1 小时。
+- **限时链接**可以反复登录。重启服务不会推迟从签发时算起的截止时间。
+- **长期设备授权**要在 15 分钟内由目标环境首次登录。重启时沿用同一操作系统用户、浏览器类型、授权链接和设备目录。默认目录为 `~/.sa2-mcp/devices`，可在首次登录前用 `SA2_DEVICE_DIR` 指定。重建容器时保留目录，Linux 下由运行用户持有并设为 `0700`。不要将目录复制给其他助手。
+
+如果 ChatGPT Dot 等助手直接操作浏览器，可在目标浏览器中[完成登录和验证](07-users-permissions.qmd#login-grants)，无需配置本章的 MCP 服务。
 
 ## 安装
 
@@ -81,7 +84,7 @@ SA2_IGNORE_HTTPS_ERRORS = "false"
       "command": ["sa2-mcp"],
       "enabled": true,
       "environment": {
-        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT",
         "SA2_HEADLESS": "true",
         "SA2_IGNORE_HTTPS_ERRORS": "false"
       }
@@ -92,7 +95,7 @@ SA2_IGNORE_HTTPS_ERRORS = "false"
 
 ### 通用 stdio 客户端
 
-在 Muse 等提供本地服务表单的客户端中，选择 stdio，命令填 `sa2-mcp`，参数留空，在环境变量区域填写登录地址和浏览器设置。支持 `mcpServers` 的客户端可参考下面的 JSON。
+Muse 等客户端可以按本章开头的步骤填写表单。支持 `mcpServers` 的客户端可参考下面的 JSON。
 
 ```json
 {
@@ -100,7 +103,7 @@ SA2_IGNORE_HTTPS_ERRORS = "false"
     "sa2": {
       "command": "sa2-mcp",
       "env": {
-        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT",
         "SA2_HEADLESS": "true",
         "SA2_IGNORE_HTTPS_ERRORS": "false"
       }
@@ -120,7 +123,7 @@ SA2_IGNORE_HTTPS_ERRORS = "false"
       "command": "node",
       "args": ["/absolute/path/to/sa2web-mcp/dist/server.js"],
       "env": {
-        "SA2_LOGIN_URL": "https://<APP_DOMAIN>/agent/login?clientId=...&clientSecret=...",
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT",
         "SA2_LOGIN_REDIRECT_PATH": "/app/login",
         "SA2_HEADLESS": "false",
         "SA2_IGNORE_HTTPS_ERRORS": "false"
@@ -169,7 +172,7 @@ Windows 应使用绝对路径，并在 JSON 中转义反斜杠，例如 `E:\\sa2
 | 登录和授权 | `sa2_list_available_targets`，参数 `{}` | 返回该 Agent 可用的资源。与管理员核对目标及多余授权 |
 | 页面访问 | 用返回的 `targetId` 调用 `sa2_open_target`，再调用 `page_overview` | 能读到预期的业务标题、账号或查询框。若停在业务登录页，检查目标账号会话 |
 
-终端能运行 [`sa2 targets`](https://www.sa2web.com/docs/zh/appendix/cli) 而客户端失败时，比较两者的运行用户、命令路径、浏览器安装目录与登录地址来源。
+排查终端和客户端的差异时，比较运行用户、命令路径、浏览器安装目录和登录地址来源。单独运行 [`sa2 targets`](https://www.sa2web.com/docs/zh/appendix/cli) 会登录并在结束时关闭服务。CLI 使用一次性链接时，请启动 `sa2 shell`，在同一会话内依次执行 `targets` 和 `open`。
 
 ## 让客户端查询一笔订单
 
@@ -227,6 +230,7 @@ Windows 应使用绝对路径，并在 JSON 中转义反斜杠，例如 `E:\\sa2
 | 变量 | 默认值 | 用途 |
 | --- | --- | --- |
 | `SA2_LOGIN_URL` | 无 | 必填的智能体登录 URL；浏览器系统 origin 会从它推导 |
+| `SA2_DEVICE_DIR` | `~/.sa2-mcp/devices` | 长期设备授权的本地绑定目录，重启后需保留 |
 | `SA2_LOGIN_REDIRECT_PATH` | `/app/login` | 登录后的预期路径 |
 | `SA2_AUTO_LOGIN_BEFORE_NAVIGATE` | `true` | 打开目标前自动登录 |
 | `SA2_HEADLESS` | `false` | 是否以 headless 模式运行本地 Playwright 浏览器 |
@@ -321,7 +325,10 @@ Windows 应使用绝对路径，并在 JSON 中转义反斜杠，例如 `E:\\sa2
 | --- | --- |
 | 能看到工具，但智能体没有调用 | 在提示词中写明实际服务名，并要求调用 `sa2_list_available_targets`。查看客户端是否发起调用、是否在等待批准，以及返回了哪些授权目标 |
 | 看不到 MCP 工具 | 构建项目；检查 `node` 和 `dist/server.js` 的绝对路径；重启客户端 |
-| 登录失败 | 检查 `SA2_LOGIN_URL`、凭据和账号状态；必要时调用一次 `browser_open_login` |
+| `SA2_LOGIN_INVALID` | 检查完整地址和 `#grant=` 后的内容，确认 `.env` 中的值已用双引号包住 |
+| `SA2_GRANT_REJECTED` | 查看[授权记录](07-users-permissions.qmd#grant-history)中的状态、截止时间和绑定。首次绑定失败时核对该 Agent 的长期设备名额 |
+| `SA2_DEVICE_STATE` | 检查 `SA2_DEVICE_DIR` 的路径、所有者和权限。绑定丢失时撤销旧记录，重新签发 |
+| `SA2_LOGIN_REJECTED` | 检查账号是否已启用，以及旧版地址中的客户端 ID 和密钥是否有效 |
 | 只看到工具栏 | 调用 `browser_wait`，或增大 `SA2_RBI_FRAME_CONTENT_WAIT_MS` 和 `SA2_LOGIN_SETTLE_MS` |
 | 找不到已保存目标 | 检查智能体账号的分组、站点、工作空间、内部站点和代理权限 |
 | 操作找不到元素 | 重新获取 snapshot 并使用最新 `ref=eN`；不要把 `tN` 当 selector |

@@ -49,7 +49,7 @@ Voici une liste des étapes spécifiques par objet d'opération. Le premier exer
 | --- | --- | --- |
 | Les employés se connectent à l'extrémité avant de l'utilisateur, en utilisant le site Web et l'espace de travail | Utilisateur régulier | Gestion des utilisateurs → Liste des utilisateurs |
 | Les visiteurs accèdent au projet désigné via un lien | Les collaborateurs | [Contenu collaboratif et liens collaboratifs](04-collaboration.qmd) |
-| Des agents externes AI tels que Codex, OpenCode et Muse gèrent des pages Web par le biais de `@sa2web/mcp`. | C'est la première fois que je vois ça. | Gestion des utilisateurs → Liste des agents |
+| Les agents externes et les assistants IA comme Codex, OpenCode et Muse accèdent aux pages métier directement dans le navigateur ou via `@sa2web/mcp` | Agent | User Management → Agent List |
 | Configuration du système de gestion, utilisateurs et ressources | Administrateur | Gestion des utilisateurs → Liste des administrateurs |
 
 Après avoir enregistré `https://<APP_DOMAIN>/admin/login`, sélectionnez l'entrée correspondante en fonction de la tâche. Si vous ne trouvez pas de menu, vérifiez si le rôle d'administrateur a la permission de le faire.
@@ -63,6 +63,7 @@ Par exemple, l'équipe de service à la clientèle exige que les employés Alice
 | Quels sites Web et comptes de l'espace de travail peuvent être ouverts par Alice ou un agent AI ? | [Gestion du groupe → Liste du groupe](https://www.sa2web.com/docs/fr/admin/groups) | Ouvrez l' utilisateur avant ou consultez la liste cible de l' Agent pour accéder au site Web pour vérifier l' identité de l' entreprise |
 | Alex peut ouvrir les menus d'interface d'administrateur et ajouter des utilisateurs | [Liste des rôles, liste des autorisations et liste des administrateurs](https://www.sa2web.com/docs/fr/admin/users#admins-and-roles) | Rencontre avec l'interface de l'administrateur, vérifie les menus et les opérations réelles avec le compte d'Alex |
 | Qui peut utiliser le site pour discuter, qui peut rechercher des contacts | [Paramètres de chat pour les listes de comptes](https://www.sa2web.com/docs/fr/admin/users#chat-permissions) | Vérifiez la recherche et le chat avec les comptes de test |
+| Choisir parmi les trois autorisations | [Agent List → Login grants](#login-grants) | Grant history → Reload |
 | Les agents externes AI peuvent envoyer des messages ou demander de l'aide à n'importe qui | [Liste des agents → Communication collaborative](https://www.sa2web.com/docs/fr/admin/users#agent-chat) | Vérifiez la liste des autorisations et des destinataires par défaut |
 
 Vous trouverez ci-dessous une capture d'écran utilisant des interfaces en anglais et des données d'échantillon. Le nom du compte, du rôle et du groupe d'utilisateurs peuvent être définis en fonction des besoins de l'entreprise.
@@ -215,31 +216,46 @@ Les administrateurs peuvent choisir plusieurs rôles. **Les résultats sélectio
 
 Rencontre l'interface d'administrateur avec Alex pour confirmer que les utilisateurs peuvent voir les listes et pour tester l'environnement pour vérifier les actions de l'utilisateur. Comme configuré dans le diagramme ci-dessus, Alex n'a pas encore obtenu l'autorisation de gérer les groupes d'utilisateurs. Si le nom d'utilisateur et le groupe d'utilisateurs cibles sont fournis lorsque la ressource est attribuée par un autre administrateur après l'ouverture, le nom d'utilisation peut être fourni lorsque l'utilisateur est contacté.
 
-## Créer un utilisateur d' agent AI
+## Autoriser un assistant IA avec un compte Agent {#agent-access}
 
-Un utilisateur agent AI est un compte utilisé par un client externe pour se connecter à un système de navigateur. Par exemple, un agent dédié peut être créé pour permettre au Codex de consulter les commandes par `@sa2web/mcp` et de lui attribuer uniquement l'espace de travail de la requête d'ordre. Les employés utilisent le [Agent intégré AI](20-agent.qmd) dans leurs navigateurs en utilisant l'identité utilisateur actuelle sans avoir besoin de recréer un agent.
+ChatGPT Dot doit consulter une commande et Muse doit en vérifier plusieurs pendant le service. Sur le même compte Agent en lecture seule, créez une autorisation par assistant pour pouvoir les révoquer séparément. L’[agent intégré](20-agent.qmd) utilise l’identité de l’utilisateur connecté.
 
-1. **Créez un compte.** Entrez **Gestion des utilisateurs → Liste des agents** et cliquez sur le bouton pour ajouter le bouton Agent. Recommandé pour une utilisation avec l'étiquette "Signal", e.g. pour la requête de commandes de service client. Veuillez remplir la boîte aux lettres et sélectionner l'option pour activer et enregistrer la boîte. Le système génère automatiquement les noms d'utilisateur, le client IDs `clientId` et les clés du client `clientSecret`.
-   ![J'ai ajouté la recherche de la commande, la boîte aux lettres et l'état activé dans le formulaire de l'agent](/images/v2/users-agent-en.png)
+1. Dans **Gestion des utilisateurs → Liste des agents → Add Agent**, saisissez « Suivi des commandes ». L’adresse e-mail est facultative. Activez le compte, enregistrez et notez le nom d’utilisateur généré.
+   ![Add Agent · Order lookup](/images/v2/users-agent-en.png)
 
-2. ** Distribution des ressources. ** L'entrée ** Gestion des groupes d'utilisateurs → Liste des groupes d' utilisateurs** cliquez sur "Utilisateur" dans le groupe cible, filtrez le type à "Agent", sélectionnez le nom d'utilisateur généré et enregistrez-le. Vérifiez le [Les ressources et les pouvoirs](https://www.sa2web.com/docs/fr/admin/groups) existant du groupe. Il est recommandé d'utiliser un groupe distinct, d'autoriser uniquement la désignation des espaces de travail et d'utiliser uniquement les comptes d'entreprise à lire si seules les commandes sont autorisées.
-3. ** Copiez l'adresse de connexion. ** Retournez à " Liste des agents " et cliquez sur l'icône copie dans la colonne d'opération pour la rangée. L' adresse de connexion complète est donnée comme `SA2_LOGIN_URL` pour le processus en cours de fonctionnement `sa2-mcp`. Pour les installations spécifiques et la configuration du client, voir [MCP AI agent accédé](11-mcp.qmd).
-4. Autorisation de vérification Avoir un agent externe AI appeler `sa2_list_available_targets`, ou exécuter [`sa2 targets`](https://www.sa2web.com/docs/fr/appendix/cli) sur un terminal avec la même adresse de connexion configurée. Confirmer la liste contenant les objectifs attendus et aucune autorisation supplémentaire, et ouvrir l'identité de l'entreprise de vérification cible.
+2. Dans **Gestion des groupes → Liste des groupes → Utilisateurs**, filtrez sur Agent et ajoutez ce nom à un groupe dédié. Limitez le groupe à **Orders → Day shift** et vérifiez que le compte métier permet uniquement la consultation.
+3. Dans la liste des agents, cliquez sur la **clé** sous Actions pour ouvrir **Login grants**. L’icône à deux feuilles copie l’ancienne URL contenant le secret. Le presse-papiers situé à côté du secret copie uniquement sa valeur.
 
-![Client ID, clé, état de chat et fonctionnement dans la colonne de la liste des agents](/images/v2/users-agentlist-en.png)
+![Agent List · agent_101 · Actions → Login grants](/images/v2/users-agentlist-en.png)
 
-Faites attention à distinguer les deux boutons de copie. **clé du client** La barre latérale ne copie que la clé. **Action** Répétez l'adresse de connexion complète de l'icône double page près du bouton supprimé dans la colonne. Cette dernière a été utilisée lors de la configuration de `SA2_LOGIN_URL`.
+### Choisir parmi les trois autorisations {#login-grants}
 
-::: {.callout-warning}
-**Adresses contenant la clé**
+| Mode | Usage et durée |
+| :------------------- | :---------------------------------------------------- |
+| Lien à usage unique | **Consultation ponctuelle.** Une seule connexion dans les 15 minutes suivant la création. La session dure au maximum 1 heure. |
+| Lien à durée limitée | **Permanence ou essais.** De 1 à 10080 minutes à partir de la création, 60 par défaut. Toutes les connexions ont la même échéance. |
+| Appareil lié à long terme | **Usage quotidien.** La première connexion doit avoir lieu dans les 15 minutes. Seul le profil de navigateur ainsi lié peut réutiliser le lien jusqu’à révocation. |
 
-Les adresses complètes sont disponibles pour vous connecter. Veuillez saisir les variables de l'environnement protégé dans les variables de stockage ou d'environnement clés du client et évitez de les écrire dans un prompt, une capture d'écran, un référentiel de code ou un journal.
-:::
+Un lien de 60 minutes créé à 14 h expire à 15 h même si la première connexion a lieu à 14 h 40. À cette heure, le délai d’activation des deux autres modes est déjà dépassé.
 
-### Maintenir le ID d'un agent AI
+![Login grants · Timed link · Afternoon shift · 60 min](/images/v2/users-login-grants-en.png){width=75%}
 
-- **Lors du changement ou de la fuite de clés** L'utilisateur peut accéder au compte en cliquant sur son compte, en plaçant la clé dans la zone de liste des agents, en reproduisant l'adresse de connexion, en mettant à jour le client utilisant le compte et en redémarrant le service MCP. Les anciennes adresses ne peuvent plus être utilisées pour les nouveaux logins.
-- **Lorsque des certificats de renouvellement sont requis** Cliquez sur le bouton pour annuler le jeton. L'opération annulera les jetons de rafraîchissement, et le client pourra toujours se connecter à nouveau à l'aide d'une adresse de connexion valide. Veuillez désactiver votre compte pour bloquer les nouveaux connexions.
+### Créer et transmettre le lien
+
+Indiquez l’assistant et la tâche dans le libellé. Cliquez sur **Generate link** et copiez l’URL complète avant de fermer. Elle ne s’affiche qu’une fois. Transmettez-la par un canal sécurisé. Si vous l’ouvrez en premier, vous risquez de consommer le lien ou de lier votre propre profil. Évitez les conversations, captures et journaux.
+
+- **ChatGPT Dot** — Si l’assistant contrôle un navigateur ayant accès à la plateforme, ouvrez le lien HTTPS dans ce profil. MCP est facultatif. Conservez les cookies et les données du site pour maintenir la liaison.
+- **Muse** — Pour le [service MCP local](11-mcp.qmd#grant-config), placez dans `SA2_LOGIN_URL` l’adresse complète avec `#grant=` et toute la suite.
+
+### Vérifier l’accès et révoquer l’autorisation de test {#grant-history}
+
+Vérifiez les espaces de travail et le compte métier. Avec MCP, appelez d’abord `sa2_list_available_targets`. Sur la page d’exercice, demandez le statut de B200 sans modifier les données. Le résultat attendu est **En transit**.
+
+Dans **Grant history → Reload**, retrouvez le libellé. Après connexion, le lien à usage unique affiche **Used**, le lien temporaire **Active** et l’appareil lié **Bound**.
+
+Cliquez sur **Revoke** sur la ligne de test, même si elle indique Used. Les fenêtres associées se ferment sous environ 15 secondes. Les autres autorisations, les opérations effectuées et la connexion enregistrée sur le site sont préservées. En cas de perte du lien ou de changement de profil, révoquez puis renouvelez l’autorisation. Effacer les cookies ne libère aucune place. La corbeille de la liste des agents supprime tout le compte.
+
+Si l’ancienne URL contenant `clientId` et `clientSecret` est divulguée, réinitialisez le secret. Révoquer un seul lien ne bloque pas cette URL. La réinitialisation du secret, la désactivation du compte ou la révocation des jetons annulent toutes ses autorisations. Un secret valide permet toujours une connexion après la seule révocation des jetons.
 
 ### Configurer la communication de collaboration avec l'agent
 
@@ -294,7 +310,7 @@ Les autorisations maximales sont lorsque les utilisateurs accèdent à la même 
 | Ouvrez des listes d'utilisateurs et notez les utilisateurs des autorisations insuffisantes lorsqu'elles sont ajoutées | Vérifiez le rôle sélectionné par l'administrateur actuel et confirmez dans la liste d'autorisation que le rôle a enregistré les autorisations " Ajouter des utilisateurs " |
 | Les anciens menus sont toujours visibles après avoir changé de rôle. | Rencontre et vérifier si l'administrateur a attribué d'autres rôles qui contiennent cette autorisation |
 | L'agent peut chercher sur le web mais ne peut pas envoyer de messages | Vérifiez l'état d'ouverture du chat, autorisez les listes et les destinataires par défaut et l'adhésion au groupe. Confirmer l'objectif disponible avec `sa2_list_communication_targets` |
-| Les clients externes ne peuvent pas se connecter après avoir reposié la clé | Re-copiez l'adresse de connexion complète, mettez à jour les variables environnementales qui démarrent réellement le processus MCP, redémarrez le service et vérifiez la liste cible |
+| Échec après réinitialisation | Vérifiez que le compte Agent est actif. Renouvelez les autorisations et actualisez l’identifiant et le secret des anciennes URL. |
 
 ## Le mauvais groupe
 

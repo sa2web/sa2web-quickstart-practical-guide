@@ -1,5 +1,10 @@
 # Revisionsgeschichte
 
+## Anmeldeberechtigungen für Agent-Konten
+
+- [Kapitel 7](chapters/07-users-permissions.qmd) Anhand von ChatGPT Dot und Muse zeigen die Abbildungen, wie Sie Einmallinks, befristete Links und Gerätebindungen einrichten, prüfen und widerrufen.
+- [Kapitel 11](chapters/11-mcp.qmd) Vollständige URL in `SA2_LOGIN_URL` eintragen, Geräteverzeichnis beibehalten und Anmeldefehler beheben.
+
 ## 2.0.0
 
 - Die [didaktische Prüfung](REVIEW.md) führte zur Überarbeitung von 14 Kapiteln. Eine eigenständige Bestellsuche mit drei Bildschirmaufnahmen ergänzt die Übungen.

@@ -2,30 +2,29 @@
 
 この章では,外部クライアントがMCPを通じてテスト注文を読み取ることを許可します.注文テストページにアクセスする許可のみのAgentアカウントを準備し,MCPをインストールするマシンで以下の練習を完了します.ブラウザシステムから直接ツールキーを起動したい場合は, [図書 20](20-agent.qmd) に移動してください.[外部MCPサービスへのアクセス](https://www.sa2web.com/docs/ja/ai/extensions#mcp) を参照してください. AI エージェントにエンタープライズツールを追加したい場合は,
 
-最初のステップは3つのことを行うこと:リンクにアクセスするテストを許可し,クライアント配置を選択し,文脈の3段階の検証結果を完了します.
+最初はテスト用ワークスペースだけを許可します。クライアントを 1 つ設定し、接続、許可された対象、ページの順で確認します。チャットの有効化は不要です。
 
 MCPはオープンソースで[sa2web/sa2web-mcp](https://github.com/sa2web/sa2web-mcp)に公開され、[`@sa2web/mcp`](https://www.npmjs.com/package/@sa2web/mcp)に npm に公開された。通常の使用時に npm パッケージをインストールしてください。 開発またはデバッグ時にのみクローンソースが必要です。
 
 端末からブラウザーシステムを操作するには、[ブラウザーシステム CLI](https://www.sa2web.com/docs/ja/appendix/cli) を参照してください。
 
-外部のクライアントは標準入力輸出 (stdio) を介して起動する`sa2-mcp`.サービスでは Playwrightブラウザを本機で起動し、ブラウザシステムにログインし、ウェブページから`iframe#rbi-frame`、ブラウザシステムによって提供されたツールで目標ページを操作します.MCPを実行するホストは、ログインアドレスにアクセスする必要があります。ビジネスウェブサイトはブラウザ例でアクセスできます。
+MCP クライアントは stdio で `sa2-mcp` を起動します。サービスはローカルの Playwright ブラウザでログインし、`iframe#rbi-frame` 内のツールを使います。MCP の実行端末からログイン URL に到達できる必要があります。業務サイトへの接続はブラウザインスタンスが行います。
 
 ## 使用前準備
 
-### アカウントを作成し、授権
+### Muse などの MCP クライアントを設定する {#grant-config}
 
-例えば,外部AIエージェントが查询命令を出すようにします.管理者は最初に查询権限のみのビジネスアカウントを準備し,次の手順で配置します.
+管理画面、ブラウザエンジン、`@sa2web/mcp` が対応していることを確認し、[第 7 章](07-users-permissions.qmd#agent-access) に従って読み取り専用の Agent を作成します。最初は鍵アイコンから 60 分の期限付きリンクを発行します。ChatGPT Dot で直接ブラウザを操作する場合は MCP は不要です。
 
-1. 開く**ユーザー管理 → エージェントリスト → エージェントを追加**、識別可能な 名を記入する、例えば 客服注文を查询、有効化、保存する。システムではユーザー名、クライアントID、キーが生成されます。
-2. **ユーザーグループ管理 → ユーザーグループリスト → ユーザー** にアクセスし,Agent タイプを選択し,生成されたユーザー名をアプリケーションユーザーグループに追加します. ユーザーグループが授权したウェブサイト,ワークスペース,クラウド閲覧権限をチェックします.具体操作については[AI エージェントのユーザーを作成](https://www.sa2web.com/docs/ja/admin/users#agent)を参照してください.
-3. Agent のリストでこの行をクリックしてください**ログインアドレスをコピー**.完全なアドレスをサービス運営環境に与え、変数は`SA2_LOGIN_URL`.アゲントを識別するためにログインアドレス。ワークスペースに入ると、ページ内のビジネスアカウントを確認する必要があります。
-4. ステーション内メッセージや人工支援が必要な場合、再配置[連携メッセージ](https://www.sa2web.com/docs/ja/appendix/mcp#communication).ウェブページの読み込みテストは、このステップを跳ね出すことができます。
+Muse でローカル stdio サービス `sa2` を追加し、コマンドを `sa2-mcp`、引数を空欄にします。3 種類とも `SA2_LOGIN_URL` に URL 全体を設定します。保護された `.env` では `#grant=` 以降を残すため二重引用符で囲みます。シークレットは追加しません。
 
-::: {.callout-warning}
-**アドレスを保護する**
+```dotenv
+SA2_LOGIN_URL="https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT"
+```
 
-登入リンクの`clientId`と`clientSecret`は登入用となります。提示文字、配置、スクリープ、作業表などを共有しないでください。漏洩後、Agentリストに鍵を書き込み、アドレスを再複製し、このアカウントを使用するすべてのサービスを更新し、再起動します。転置により現在の令子が撤回されます。
-:::
+`sa2_help` は接続だけを確認し、`sa2_list_available_targets` はログインを伴います。使い切りの場合は 15 分以内にログインし、プロセスとブラウザを開いたままにします。再起動しても期限付きリンクの期限は延びません。
+
+長期の場合は 15 分以内に初回ログインし、同じ OS ユーザー、ブラウザの種類、URL と `~/.sa2-mcp/devices` を使い続けます。保存先は初回利用前に `SA2_DEVICE_DIR` で変更できます。コンテナ再作成時も維持し、Linux では実行ユーザー所有の `0700` とし、他のアシスタントと共有しません。
 
 ## インストール
 
@@ -81,7 +80,7 @@ SA2_IGNORE_HTTPS_ERRORS = "false"
       "command": ["sa2-mcp"],
       "enabled": true,
       "environment": {
-        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT",
         "SA2_HEADLESS": "true",
         "SA2_IGNORE_HTTPS_ERRORS": "false"
       }
@@ -92,7 +91,7 @@ SA2_IGNORE_HTTPS_ERRORS = "false"
 
 ### 通用 stdio クライアント
 
-Museなどの本地サービスフォームを提供するクライアントでは、 stdioを選択し、コマンドを記入`sa2-mcp`参数を空にして、環境変数領域でログインアドレスとブラウザ設定を記入します。サポートするクライアントは`mcpServers`を参照してください。
+Muse は上の手順で設定します。`mcpServers` 対応のクライアントでは次の JSON を使えます。
 
 ```json
 {
@@ -100,7 +99,7 @@ Museなどの本地サービスフォームを提供するクライアントで�
     "sa2": {
       "command": "sa2-mcp",
       "env": {
-        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT",
         "SA2_HEADLESS": "true",
         "SA2_IGNORE_HTTPS_ERRORS": "false"
       }
@@ -120,7 +119,7 @@ Museなどの本地サービスフォームを提供するクライアントで�
       "command": "node",
       "args": ["/absolute/path/to/sa2web-mcp/dist/server.js"],
       "env": {
-        "SA2_LOGIN_URL": "https://<APP_DOMAIN>/agent/login?clientId=...&clientSecret=...",
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT",
         "SA2_LOGIN_REDIRECT_PATH": "/app/login",
         "SA2_HEADLESS": "false",
         "SA2_IGNORE_HTTPS_ERRORS": "false"
@@ -169,7 +168,7 @@ sa2 MCP サービスを使い、アクセスできるサイトとワークスペ
 | 権限 | `sa2_list_available_targets` に `{}` を渡す | 許可されたリソースを確認し、過剰な権限がないか調べる |
 | ページ | 取得した `targetId` で `sa2_open_target` を呼び、続いて `page_overview` を実行 | タイトル、アカウント、検索欄を確認する。ログイン画面なら業務アカウントのセッションを確認 |
 
-端末が動作できる[`sa2 targets`](https://www.sa2web.com/docs/ja/appendix/cli)とクライアントが失敗する場合は、両者の実行ユーザ、命令経路、ブラウザのインストールカタログとログインアドレス源を比較します。
+`sa2 targets` は単独で実行するとログイン後に終了します。使い切りリンクでは `sa2 shell` 内で `targets` と `open` を続けて実行します。
 
 ## 注文を1件検索する
 
@@ -226,7 +225,8 @@ B200 は「配送中」、Z999 は「注文が見つかりません」と表示�
 
 | 変数 | 既定値 | 用途 |
 | --- | --- | --- |
-| `SA2_LOGIN_URL` | "ない" | 必須のAIエージェントのログイン URL;ブラウザシステム orig がそこから導かれる |
+| `SA2_LOGIN_URL` | — | 必須。権限情報を含む Agent のログイン URL 全体を指定します。 |
+| `SA2_DEVICE_DIR` | `~/.sa2-mcp/devices` | デバイスの紐づけを保存するディレクトリ。再起動後も保持します。 |
 | `SA2_LOGIN_REDIRECT_PATH` | `/app/login` | ログイン後予期された経路 |
 | `SA2_AUTO_LOGIN_BEFORE_NAVIGATE` | `true` | 目標開く前に自動ログイン |
 | `SA2_HEADLESS` | `false` | ローカルPlaywrightブラウザは、ヘッドレスモードで動作するかどうか |
@@ -322,7 +322,10 @@ A100 の状態と根拠だけを報告してください。注文の変更やメ
 | --- | --- |
 | ツールが表示されるのに呼び出されない | 実際のサービス名を明記し、`sa2_list_available_targets` の実行を依頼します。呼び出し履歴、承認待ち、返された対象を確認します。 |
 | MCPツールが見えない | プロジェクトを構築する;チェックする`node`と`dist/server.js`の絶対経路;クライアントを再起動する |
-| ログイン失敗 | 確認`SA2_LOGIN_URL`、証明書およびアカウントの状態;必要に応じて呼び出し`browser_open_login` |
+| `SA2_LOGIN_INVALID` | URL 全体、`.env` の二重引用符、`#grant=` 以降の値を確認します。 |
+| `SA2_GRANT_REJECTED` | [履歴](07-users-permissions.qmd#grant-history) で状態、期限、紐づけを確認します。初回はデバイスの空き枠も確認します。 |
+| `SA2_DEVICE_STATE` | `SA2_DEVICE_DIR` の所有者と権限を確認します。紐づけを失った場合は取り消して再発行します。 |
+| `SA2_LOGIN_REJECTED` | Agent が有効か、旧形式の URL に現在のクライアント ID とシークレットが含まれているか確認します。 |
 | ツールのみ表示 | 呼び出し`browser_wait`、または拡大`SA2_RBI_FRAME_CONTENT_WAIT_MS`、`SA2_LOGIN_SETTLE_MS` |
 | 保存された目標が見つかりませんでした | AI エージェントのアカウントのユーザーグループ,サイト,ワークスペース,内部サイト,プロキシ権限をチェックします |
 | 操作は要素が見つからない | 更新された snapshot を再取得し、最新`ref=eN`を使用する;選択器として`tN`を入れない |

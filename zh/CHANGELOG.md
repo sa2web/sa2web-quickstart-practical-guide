@@ -1,5 +1,11 @@
 # 中文版修订记录
 
+## Agent 登录授权
+
+- [第 7 章](chapters/07-users-permissions.qmd) 以 ChatGPT Dot 直接操作浏览器和 Muse 通过 MCP 查单为例，说明如何签发、验证和撤销一次性链接、限时链接与长期设备授权。更新 Agent 列表截图，新增登录授权弹窗截图。
+- [第 11 章](chapters/11-mcp.qmd) 将 `SA2_LOGIN_URL` 示例改为完整授权链接，补充首次登录、设备目录和授权错误排查。
+- 核对本地官方文档 `admin/users.md`、`appendix/mcp.md` 和 `appendix/cli.md`，以及 `sa_admin` 的 AgentLoginGrants、AgentGrantService 和 `redom` 的 AgentWindowGrant。
+
 ## 2.0.0
 
 - 根据[学习体验评审](REVIEW.md)重写或调整 14 章，新增独立的订单查询练习页和三张浏览器实测截图。

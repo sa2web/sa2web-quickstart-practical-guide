@@ -1,5 +1,10 @@
 # Historial de revisión
 
+## Autorizaciones de acceso de Agent
+
+- [Capítulo 7](chapters/07-users-permissions.qmd) Ejemplos con ChatGPT Dot y Muse y capturas para emitir, comprobar y revocar enlaces de un solo uso, enlaces temporales y autorizaciones de dispositivo a largo plazo.
+- [Capítulo 11](chapters/11-mcp.qmd) Configuración de la URL completa en `SA2_LOGIN_URL`, conservación del directorio del dispositivo y solución de errores de acceso.
+
 ## 2.0.0
 
 - Se revisaron 14 capítulos a partir de la [evaluación didáctica](REVIEW.md). Se añadió una página de consulta de pedidos con tres capturas de resultados.

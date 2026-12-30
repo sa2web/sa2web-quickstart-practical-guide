@@ -1,5 +1,10 @@
 # Revision history
 
+## Agent login grants
+
+- [Chapter 7](chapters/07-users-permissions.qmd) Issue, check and revoke one-time links, timed links and long-term device grants for assistants such as ChatGPT Dot and Muse. Both screenshots show the new controls.
+- [Chapter 11](chapters/11-mcp.qmd) Configure `SA2_LOGIN_URL` with a full grant link, preserve the device directory and troubleshoot sign-in.
+
 ## 2.0.0
 
 - Revised 14 chapters after the [learning review](REVIEW.md). Added a standalone order lookup exercise with three screenshots of its results.

@@ -1,5 +1,10 @@
 # História de revisão
 
+## Autorizações de início de sessão do Agent
+
+- [Capítulo 7](chapters/07-users-permissions.qmd) Exemplos com o ChatGPT Dot e o Muse e capturas de ecrã para emitir, verificar e revogar ligações de utilização única, ligações temporárias e associações duradouras a dispositivos.
+- [Capítulo 11](chapters/11-mcp.qmd) Como definir o URL completo em `SA2_LOGIN_URL`, conservar a pasta do dispositivo e resolver erros de início de sessão.
+
 ## 2.0.0
 
 - Foram revistos 14 capítulos com base na [avaliação pedagógica](REVIEW.md). Foi acrescentada uma página de consulta de encomendas com três capturas de ecrã.

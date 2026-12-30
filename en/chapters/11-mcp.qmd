@@ -2,30 +2,29 @@
 
 Use an external MCP client to read one test order. Prepare an Agent account with access only to the test page. Work on the machine where MCP is installed. To start tasks from the browser toolbar, see [Chapter 20](20-agent.qmd). To add enterprise tools to the built-in agent, see [Connect an external MCP service](https://www.sa2web.com/docs/en/ai/extensions#mcp).
 
-The first is to do only three things: authorise a test to access the link, select a client configuration, and complete the three-step verification results of the context. Successfully, you can adjust the environmental variables or activate artificial assistance as needed.
+First, give the Agent access to one test workspace. Configure one client, then verify the connection, the list of authorized targets and the page itself. Chat is optional for this exercise.
 
 MCP projects have been open source to [sa2web/sa2web-mcp](https://github.com/sa2web/sa2web-mcp) and released to npm in [`@sa2web/mcp`](https://www.npmjs.com/package/@sa2web/mcp). Install npm packages when in regular use; only when developing or debugging do you need to clone the source code.
 
 To operate the browser system from a terminal, see the [browser system CLI](https://www.sa2web.com/docs/en/appendix/cli).
 
-The external client is started via standard input and output (stdio) `sa2-mcp`. The service starts the Playwright browser on the server, logs into the browser system, and then operates the target page through the web page `iframe#rbi-frame` and the tool provided by the browser system. The host to run the MCP needs access to a login address. Business websites are accessed by browser instances.
+The MCP client starts `sa2-mcp` over stdio. The service launches a local Playwright browser to sign in and uses the platform tools inside `iframe#rbi-frame`. The MCP host must be able to reach the login URL. The browser instance connects to the business site.
 
 ## Ready to use
 
-### Create and authorise accounts
+### Configure a login grant in Muse or another MCP client {#grant-config}
 
-For example, to have an external AI agent query an order. Administrators prepare a business account with only query permissions and then configure it in the following steps:
+Check that the platform, browser engine and `@sa2web/mcp` support grants. Follow [Chapter 7](07-users-permissions.qmd#agent-access) to set up a read-only Agent. Use the key in Agent List to issue a 60-minute timed link for the first test. Direct browser access in ChatGPT Dot can skip MCP.
 
-1. Open **User management → List of agents → Added agents** and fill in easily recognizable nicknames, such as the query, enabling and saving of customer service orders. The system generates user names, client IDs and keys.
-2. Enter **User group management → List of user groups → Users** and select the Agent type to add the generated username to the user group. Check the authorized websites, workspace and cloud browsing permissions of the user group. For specific operations, see [Creating an AI agent user](https://www.sa2web.com/docs/en/admin/users#agent).
-3. Click on the tab in the Agent list **Copy the login address**. The environment in which the service runs is given the full address, a variable named `SA2_LOGIN_URL`. Login addresses used to identify the Agent. Once you have entered Workspace, you should still verify the business accounts on the page.
-4. When in-app messages or artificial assistance are needed, reconfigure [Collaboration messaging](https://www.sa2web.com/docs/en/appendix/mcp#communication). The first step is to skip the access test by reading the web page.
+In Muse, add a local stdio service named `sa2`, set the command to `sa2-mcp` and leave arguments blank. All three grants use `SA2_LOGIN_URL`. Replace the entire sample URL. In a protected `.env` file, use double quotes to preserve `#grant=`. Never append a client secret.
 
-::: {.callout-warning}
-**Protect the login address**
+```dotenv
+SA2_LOGIN_URL="https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT"
+```
 
-The log-in links `clientId` and `clientSecret` are available for logging in. Do not include prompts, sharing configurations, screenshots or worksheets. After the leak, re-install the key in the Agent list, replicate the address, update all services using this account and restart. Reset will cancel the current token.
-:::
+`sa2_help` checks the connection. Listing targets with `sa2_list_available_targets` signs in. For a one-time link, do this within 15 minutes and keep the process and browser open. Restarting with a timed link never extends its deadline.
+
+For a device grant, sign in within 15 minutes. Keep the same OS user, browser type, URL and directory (`~/.sa2-mcp/devices`). Set `SA2_DEVICE_DIR` before first use to change the path. Persist it across container rebuilds. On Linux, the service user should own it with mode `0700`. Never share it.
 
 ## Installation
 
@@ -81,7 +80,7 @@ The following `sa2` entries are merged into the existing `mcp`. The login addres
       "command": ["sa2-mcp"],
       "enabled": true,
       "environment": {
-        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT",
         "SA2_HEADLESS": "true",
         "SA2_IGNORE_HTTPS_ERRORS": "false"
       }
@@ -92,7 +91,7 @@ The following `sa2` entries are merged into the existing `mcp`. The login addres
 
 ### General stdio client
 
-In clients that provide local service forms, such as Muse, select stdio, fill in the commands `sa2-mcp`, leave the parameters blank, and fill in the login address and browser settings in the environment variable area. The client supporting `mcpServers` can be found in JSON below.
+Use the Muse form described above or adapt this JSON for clients that support `mcpServers`.
 
 ```json
 {
@@ -100,7 +99,7 @@ In clients that provide local service forms, such as Muse, select stdio, fill in
     "sa2": {
       "command": "sa2-mcp",
       "env": {
-        "SA2_LOGIN_URL": "https://portal.example.com/agent/login?clientId=REPLACE_ID&clientSecret=REPLACE_SECRET",
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT",
         "SA2_HEADLESS": "true",
         "SA2_IGNORE_HTTPS_ERRORS": "false"
       }
@@ -120,7 +119,7 @@ If the client cannot resolve the commands, use the full path `sa2-mcp` or point 
       "command": "node",
       "args": ["/absolute/path/to/sa2web-mcp/dist/server.js"],
       "env": {
-        "SA2_LOGIN_URL": "https://<APP_DOMAIN>/agent/login?clientId=...&clientSecret=...",
+        "SA2_LOGIN_URL": "https://portal.example.com/agent/login#grant=REPLACE_WITH_GRANT",
         "SA2_LOGIN_REDIRECT_PATH": "/app/login",
         "SA2_HEADLESS": "false",
         "SA2_IGNORE_HTTPS_ERRORS": "false"
@@ -169,7 +168,7 @@ Check the actual calls and their results in the client’s tool history. A chat 
 | Authorization | `sa2_list_available_targets` with `{}` | Compare the returned resources with the intended permissions. Check for extra access too. |
 | Page | Pass the returned `targetId` to `sa2_open_target`, then call `page_overview` | Check the title, account or search field. If a sign-in page appears, check the business session. |
 
-The terminal can run [`sa2 targets`](https://www.sa2web.com/docs/en/appendix/cli) and when the client fails, compare the two to the user running, command path, browser installation directory and login address source.
+A standalone `sa2 targets` signs in and exits. For a one-time CLI session, run `sa2 shell` and use `targets` and `open` in that session.
 
 ## Look up a test order
 
@@ -226,7 +225,8 @@ If you see only a loaded prompt, you can wait a short time and read it again. Th
 
 | Variables | Default | Purpose |
 | --- | --- | --- |
-| `SA2_LOGIN_URL` | No, not yet. | A mandatory AI agent login URL; the browser system origin will be derived from it |
+| `SA2_LOGIN_URL` | — | Required. Use the complete Agent login URL, including the grant value. |
+| `SA2_DEVICE_DIR` | `~/.sa2-mcp/devices` | Local device binding directory. Keep it across restarts. |
 | `SA2_LOGIN_REDIRECT_PATH` | `/app/login` | Expected path after logging in |
 | `SA2_AUTO_LOGIN_BEFORE_NAVIGATE` | `true` | Automatically log in before opening the target |
 | `SA2_HEADLESS` | `false` | Do you have a headless mode for the local Playwright browser? |
@@ -322,7 +322,10 @@ If a person must sign in, pause and ask for help. Check the page and account aga
 | --- | --- |
 | Tools are visible but unused | Name the configured service and request `sa2_list_available_targets`. Check for a call, pending approval and returned targets. |
 | MCP tools not visible | Build projects; check absolute paths `node` and `dist/server.js`; restart the client |
-| Login failed | Check `SA2_LOGIN_URL` credentials and account status; call once if necessary `browser_open_login` |
+| `SA2_LOGIN_INVALID` | Check the full URL, double quotes in `.env` and everything after `#grant=`. |
+| `SA2_GRANT_REJECTED` | Check [Grant history](07-users-permissions.qmd#grant-history) for status, expiration and binding. On first use, check the Agent's free device slots. |
+| `SA2_DEVICE_STATE` | Check the ownership and permissions of `SA2_DEVICE_DIR`. If the binding is lost, revoke it and issue a new grant. |
+| `SA2_LOGIN_REJECTED` | Check that the Agent is enabled and that the legacy URL contains the current client ID and secret. |
 | Only see toolbars | Calling `browser_wait`, or amplifying `SA2_RBI_FRAME_CONTENT_WAIT_MS` and `SA2_LOGIN_SETTLE_MS` |
 | Can't find the saved target | Check user groups, websites, workspaces, internal sites and proxy permissions of the AI agent account |
 | Operation cannot find elements | Re-acquire the snapshot and use the latest `ref=eN`; do not put `tN` as the selector |
