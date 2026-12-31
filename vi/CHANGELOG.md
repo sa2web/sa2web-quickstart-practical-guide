@@ -1,5 +1,10 @@
 # Lịch sử sửa đổi
 
+## Quyền truy cập tài nguyên của nhóm
+
+- [Chương 7](chapters/07-users-permissions.qmd) cập nhật ảnh danh sách nhóm và trình bày các biểu tượng theo thứ tự mới gồm trang nội bộ, trang SaaS và không gian làm việc.
+- [Chương 3](chapters/03-saas-browser.qmd), [Chương 5](chapters/05-multi-account.qmd), [Chương 6](chapters/06-inner-sites.qmd) và [phụ lục khắc phục sự cố](chapters/a-troubleshooting.qmd) dùng tên nút hiện tại trong các bước cấp, kiểm tra và thu hồi quyền.
+
 ## Quyền đăng nhập của Agent
 
 - [Chương 7](chapters/07-users-permissions.qmd) Minh họa cách cấp, kiểm tra và thu hồi liên kết một lần, liên kết có thời hạn và liên kết thiết bị dài hạn cho ChatGPT Dot và Muse.

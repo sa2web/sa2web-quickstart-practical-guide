@@ -1,5 +1,10 @@
 # 改訂履歴
 
+## グループへのアクセス権の付与
+
+- [第 7 章](chapters/07-users-permissions.qmd) のグループ一覧の画像を差し替え、内部サイト、SaaS サイト、ワークスペースの順にアイコンとボタン名を掲載しました。
+- [第 3 章](chapters/03-saas-browser.qmd)、[第 5 章](chapters/05-multi-account.qmd)、[第 6 章](chapters/06-inner-sites.qmd) と [トラブルシューティングの付録](chapters/a-troubleshooting.qmd) で、アクセス権を付与、確認、取り消す手順を更新しました。
+
 ## Agent のログイン権限
 
 - [第 7 章](chapters/07-users-permissions.qmd) ChatGPT Dot と Muse を例に、使い切りリンク、期限付きリンク、長期デバイス認証の発行、確認、取り消しを画面付きで説明します。

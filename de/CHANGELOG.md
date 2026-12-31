@@ -1,5 +1,10 @@
 # Revisionsgeschichte
 
+## Zugriff auf Ressourcen über Gruppen
+
+- [Kapitel 7](chapters/07-users-permissions.qmd) zeigt die aktualisierte Gruppenliste und die Symbole für interne Websites, SaaS-Websites und Arbeitsbereiche in der neuen Reihenfolge.
+- [Kapitel 3](chapters/03-saas-browser.qmd), [Kapitel 5](chapters/05-multi-account.qmd), [Kapitel 6](chapters/06-inner-sites.qmd) und der [Anhang zur Fehlerbehebung](chapters/a-troubleshooting.qmd) nennen die aktuellen Schaltflächen zum Erteilen, Prüfen und Entziehen von Zugriffsrechten.
+
 ## Anmeldeberechtigungen für Agent-Konten
 
 - [Kapitel 7](chapters/07-users-permissions.qmd) Anhand von ChatGPT Dot und Muse zeigen die Abbildungen, wie Sie Einmallinks, befristete Links und Gerätebindungen einrichten, prüfen und widerrufen.

@@ -132,9 +132,9 @@ Modificar o menu de login ou de saída só atualiza as etiquetas de interface de
 
 ### Autorizado por classificação de conta
 
-1. O número de utilizadores que entraram em **Classificação da lista → Classificação das listas** foi apenas de `alice` entre os "utilizadores" de `Support`.
-2. Clique no "website SaaS" do grupo. São apresentadas as diferentes filiais de classificação de contas do mesmo sítio web. Verificar o nome do site, endereço e classificação da conta selecionando a linha "Serviço ao Cliente" no sistema de pedidos e guardando-a.
-3. Usando a parte frontal do login `alice`, abra o "Sistema de Encomendas" da categoria "Serviço ao Cliente" para verificar o status de login real. Quando precisar abrir a entrada somente para leitura ao mesmo tempo, prepare a conta para a categoria "somente para leitura" e depois autorize a conta correspondente.
+1. Abra **Gerenciamento de Grupos → Lista de Grupos**. Na linha de `Support`, clique em **Editar Usuários do Grupo** e confirme que apenas `alice` pertence ao grupo.
+2. Volte à lista. Na linha de `Support`, clique na nuvem verde com um visto (**Editar Sites SaaS do Grupo (Edit Group Saas)**). Cada categoria de conta ocupa uma linha. Confirme o nome do site, o URL e a categoria. Em `Orders`, selecione apenas `Support` e guarde.
+3. Inicie sessão no portal como `alice`, abra `Orders` em Apoio ao cliente e confirme a conta em uso. Para disponibilizar também o acesso só de leitura, prepare uma conta da categoria `Read only` antes de selecionar essa linha.
 
 ![A equipa de atendimento ao cliente seleciona a linha de suporte apenas para pedidos e a linha de leitura apenas permanece não selecionada](/images/v2/saas-group-en.png)
 
@@ -198,12 +198,12 @@ Por exemplo, a instância original `orders01` está prestes a ser descontinuada 
 
 ![Ao associar support01 a orders02, um aviso indica que a sessão não transita para o novo navegador](/images/v2/saas-edit-en.png)
 
-### Excluir, excluir dados e restaurar permissões
+### Eliminar contas, limpar dados ou retirar o acesso
 
 | Propósito | Operações a realizar |
 | --- | --- |
-| Um trabalhador está em coma. | Verificar as permissões necessárias para verificar as relações de associação ao grupo de utilizadors e as novas posições para evitar afetar outros membros das contas compartilhadas |
-| Um grupo não precisa mais de informações de atendimento ao cliente | Eliminar a seleção de categorias correspondentes e salvá-las no grupo "Site web SaaS" para verificar se os membros são autorizados por outros grupos |
+| Um colaborador muda de função | Reveja os grupos e as permissões necessárias para a nova função, sem afetar os restantes utilizadores da conta partilhada. |
+| Um grupo já não precisa do acesso de apoio ao cliente | Abra **Editar Sites SaaS do Grupo**, desmarque a categoria e guarde. Verifique se os membros ainda têm acesso através de outros grupos. |
 | Descargar dados do navegador de contas especificadas | Utilização de borracha vermelha. Reverificar a sessão após a limpeza, fazer login conforme necessário. Não o use para cancelar permissões |
 | Remover registos de contas não utilizados | Uso de latas de lixo vermelhas. Em primeiro lugar, confirme se existem contas disponíveis sob esta categoria e que status de negócio o utilizador afectado pode inserir em seguida. |
 

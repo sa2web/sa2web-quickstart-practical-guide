@@ -132,9 +132,9 @@ Das eingeloggene oder ausgeloggene Menü zu ändern aktualisiert nur die Managem
 
 ### Berechtigt durch Konto-Klassifizierung
 
-1. Die Zahl der Nutzer, die **Klassifizierung der Liste → Klassifizierung von Listen** eingegeben wurden, betrug nur `alice` unter den "Nutzern" von `Support`.
-2. Klicken Sie auf die SaaS-Website der Gruppe. Die verschiedenen Konto-Klassifizierungszweige derselben Website werden angezeigt. Überprüfen Sie den Namen, die Adresse und die Konto-Klassifizierung der Website, indem Sie die Zeile "Kundenservice" im Bestellsystem auswählen und sie speichern.
-3. Mit dem Vorderende des Logins `alice` öffnen Sie das "Bestellsystem" aus der Kategorie "Kundenservice", um den tatsächlichen Loginsstatus zu überprüfen. Wenn Sie gleichzeitig den nur zu lesen-Eintrag öffnen müssen, bereiten Sie das Konto für die Kategorie "nur zu lesen" vor und autorisieren Sie dann das entsprechende Konto.
+1. Öffnen Sie **Gruppenverwaltung → Gruppenliste**. Klicken Sie bei `Support` auf **Benutzer der Gruppe bearbeiten** und prüfen Sie, ob nur `alice` Mitglied ist.
+2. Klicken Sie in der Gruppenliste bei `Support` auf die grüne Wolke mit Häkchen (**SaaS-Websites der Gruppe bearbeiten (Edit Group Saas)**). Jede Kontokategorie hat eine eigene Zeile. Prüfen Sie Name, URL und Kategorie der Website. Wählen Sie für `Orders` nur `Support` aus und speichern Sie die Auswahl.
+3. Melden Sie sich als `alice` im Portal an. Öffnen Sie `Orders` unter „Kundenservice“ und prüfen Sie das angemeldete Konto. Für einen zusätzlichen Lesezugriff richten Sie zunächst ein Konto für `Read only` ein und wählen dann die entsprechende Zeile aus.
 
 ![Das Kundendienstteam wählt nur die Support-Linie für Bestellungen aus, und die nur Lesen-Linie bleibt nicht ausgewählt.](/images/v2/saas-group-en.png)
 
@@ -198,12 +198,12 @@ Zum Beispiel ist die ursprüngliche Instanz `orders01` kurz davor, abgebrochen z
 
 ![Beim Wechsel von support01 zu orders02 weist das System darauf hin, dass die Sitzung nicht übertragen wird](/images/v2/saas-edit-en.png)
 
-### Löschen, löschen und wiederherstellen von Berechtigungen
+### Konten löschen, Daten bereinigen oder Zugriff entziehen
 
 | Zweck | Auszuführen sind |
 | --- | --- |
-| Ein Arbeiter ist im Koma. | Überprüfen Sie die benötigten Berechtigungen, um die Mitgliedschaftsbeziehungen und die neuen Positionen der Benutzergruppe zu überprüfen, um zu vermeiden, dass andere Mitglieder der geteilten Konten beeinträchtigt werden |
-| Eine Gruppe braucht keine Kundenservice mehr | Löschen Sie die Auswahl der entsprechenden Kategorien und speichern Sie sie in der Gruppe "SaaS-Websites", um zu überprüfen, ob Mitglieder von anderen Gruppen autorisiert sind |
+| Eine Person wechselt die Stelle | Prüfen Sie ihre Gruppenmitgliedschaften und die benötigten Rechte, damit andere Personen mit demselben Konto ihren Zugriff behalten. |
+| Eine Gruppe benötigt den Zugang zum Kundenservice nicht mehr | Öffnen Sie **SaaS-Websites der Gruppe bearbeiten**, entfernen Sie das Häkchen bei der Kategorie und speichern Sie die Änderung. Prüfen Sie den Zugriff über andere Gruppen. |
 | Daten des Browsers aus angegebenen Konten zu löschen | Verwendung von rotem Gummi. Überprüfen Sie die Sitzung nach der Reinigung, melden Sie sich nach Bedarf an. Verwenden Sie es nicht, um Berechtigungen zu stornieren |
 | Entfernen Sie nicht genutzte Konto-Aufzeichnungen | Verwendung von roten Müllflaschen. Erstens bestätigen Sie, ob es unter dieser Kategorie verfügbare Konten gibt und welchen Geschäftsstatus der betroffene Benutzer als nächstes eingeben kann. |
 

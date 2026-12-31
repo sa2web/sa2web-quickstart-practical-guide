@@ -6,7 +6,7 @@ Alice is leaving the support group, but Bob still needs to handle orders. Revoki
 
 Complete the initial setup in [Chapter 3](03-saas-browser.qmd). If you do not yet have two regular users, read the sections on creating users and groups below.
 
-1. Note that the current members of the `Support` group, as well as the websites and accounts selected in the "SaaS Websites" category, were classified.
+1. Note the current members of `Support`. Click **Edit Group Saas** and record the selected sites and account categories. In separate sessions, confirm that Alice can open `Orders` and Bob cannot see it.
 2. Go to Group Management → Group List → Support → Users. Select `bob` and clear `alice`. Save and reopen the member list to verify the change. Leave the group’s SaaS permissions unchanged.
 3. Close the test window and re-log in respectively. Bob should be able to query A100 and Alice should not be able to see the customer service entrance. If Alice is still visible, click the tab to check her other groupings.
 4. According to previously recorded recovery team members, Alice can be accessed again, Bob can't see the entrance. Subsequent chapters still use Alice.
@@ -87,9 +87,9 @@ The entrance **User management → List of users** Click on the "Add User" butto
 ### Allocating resources and verifying
 
 1. Click Save the button to go back to user list search `alice`. Confirm account type, mailbox and status. The list supports search by username, mailbox or nickname, and can be sorted by regular users and co-operators.
-2. Open **Classification of the list → Classification of lists** and find the customer service group. First, check the group's existing websites, workspaces, functionality permissions and cloud browsing range, then click "User", select `alice` and save.
-3. If only orders are allowed to be viewed, the group's Workspace tab verifies the business accounts allocated and their actual permissions. See [Group management](https://www.sa2web.com/docs/en/admin/groups) for configuration details.
-4. Open the session in an independent browser `https://<APP_DOMAIN>/app/login` and log in with Alice. Confirm that orders can be entered into the Workspace; the page shows the expected business identity and checks for unallocated resources.
+2. Open **Group Management → Group List**. Review the sites, workspaces, feature permissions and cloud browsing settings for `Support`. Click **Edit Group Users**, select `alice` and save.
+3. For order lookup only, click **Edit Group Workspaces** and check that only the required workspaces are selected. See [Chapter 5](05-multi-account.qmd).
+4. Sign in as Alice at `https://<APP_DOMAIN>/app/login` in a separate browser session. Open the order workspace, check the business account and its permissions, and look for any unexpected resources.
 
 ### Query, edit and manage equipment
 
@@ -119,9 +119,9 @@ Following is the support of the customer service group. Readers who have complet
 
 ![Create a user group called Support](/images/v2/groups-add-en.png)
 
-Go back to the list and find `Support` row. Stop the mouse on the icon to see the operation name. The following operations are from left to right for editing names, users, SaaS sites, workspace, internal sites, permissions, cloud browsing proxy servers, cloud browse isolation networks and deletions respectively.
+Find `Support` in the group list. Hover over an icon in **Actions** to see its name. From left to right, the buttons let you edit the group name, manage users, **internal sites, SaaS sites and workspaces**, configure permissions, cloud browsing proxies and isolated networks, and delete the group.
 
-![Operational input of customer service and financial groups from the user group list](/images/v2/groups-list-en.png)
+![The three buttons between users and permissions manage internal sites, SaaS sites and workspaces, in that order](/images/v2/groups-list-en.png)
 
 If a user group is already used, verify the resources and functionality that are already open. New members will also receive these permissions after joining.
 
@@ -141,27 +141,35 @@ In the diagram, `alex` and `jamie` have been selected. To allow [AI agent users]
 The user, SaaS website and internal website page headings checkbox only changes the current page. Save the current page selection and unselected records when they are submitted. Save the changes to this page before turning the page, changing the filtering conditions or searching for other content.
 :::
 
-## Allocating business resources
+## Grant access to resources
 
-### SaaS sites
+Count from the left in the **Actions** column of the group you want to edit.
 
-Open SaaS Sites and search by name or URL. **A URL can appear in several rows. The last column identifies the account category.** Select only `Support` for `CRM`, leave `Billing` unchecked and save.
-
-![Authorized by CRM for customer service and financial account categories respectively](/images/v2/groups-sites-en.png)
-
-A business account is selected here. If you see the entry but cannot open it, check whether there are any available web browser accounts, login status and instance running status under [SaaS sites](https://www.sa2web.com/docs/en/admin/saas#access) for this category.
-
-### Workspaces
-
-Click on workspace to find the target site. To allow customer service to use the designated business identity, select `Support Desk` and save it. Only when you really need all the space under the site, select "All Workspaces" on the right.
-
-![CRM only authorizes Support Desk Workspace](/images/v2/groups-workspace-en.png)
-
-Access to the workspace functionality of the workflow within the check group and [List of workspaces](05-multi-account.qmd) Confirm that the space is enabled, bind the correct browser instance. After opening a member account, verify the login identity of the business website.
+| Position and icon | Tooltip |
+| ------------------------------ | ---------------------------------------- |
+| 3 · Office building | Edit Group Inner Sites |
+| 4 · Cloud with a check mark | Edit Group Saas |
+| 5 · Stacked windows | Edit Group Workspaces |
 
 ### Internal sites
 
-Click on "Internal site" and search `Help Desk` The user can access the "internal system" from the front end. For specific examples see WEB [Internal site user group authorization](https://www.sa2web.com/docs/en/admin/inner-sites#access) .
+Click **Edit Group Inner Sites** and search for `Help Desk`. Check the site name, origin and full URL, select the site and save. Members can open it from Internal Systems in the portal. See [Chapter 6](06-inner-sites.qmd).
+
+### SaaS sites
+
+Click **Edit Group Saas** and search by name or URL. **A URL can appear in several rows. The last column identifies the account category.** Select only `Support` for `CRM`, leave `Billing` unchecked and save.
+
+![CRM access for Support only, with Billing unchecked](/images/v2/groups-sites-en.png)
+
+This grants access to an account category. If the site is visible but will not open, check [SaaS sites](https://www.sa2web.com/docs/en/admin/saas#access) for an available browser account in that category, its sign-in status and the running browser instance.
+
+### Workspaces
+
+Click **Edit Group Workspaces** and find `CRM`. Select only `Support Desk` and save. Use **Select All Workspaces** only if the group needs every workspace on the site.
+
+![Only the Support Desk workspace is selected for CRM](/images/v2/groups-workspace-en.png)
+
+Check the group’s workspace feature permission. In the [workspace list](05-multi-account.qmd), check that the workspace is enabled and linked to the correct browser instance. Open it as a member and verify the signed-in account.
 
 ## Configuration permissions
 
@@ -223,7 +231,7 @@ ChatGPT Dot needs to look up one order. Muse needs access for a whole shift. Giv
 1. In **User Management → Agent List → Add Agent**, enter a nickname such as Order lookup. Email is optional. Enable the account, save it and note the generated username.
    ![Add Agent · Order lookup](/images/v2/users-agent-en.png)
 
-2. In **Group Management → Group List → Users**, filter by Agent and add that username to a dedicated group. Grant access only to **Orders → Day shift**. The group determines which workspaces are visible. The business account in the workspace must have read-only access.
+2. In **Group Management → Group List**, click **Edit Group Users** for a dedicated group. Filter by Agent, add the username and save. Return to the group, click **Edit Group Workspaces**, select only **Orders → Day shift** and save. The business account must have read-only access.
 3. In **Agent List**, click the **key** under Actions to open **Login grants**. The two-page icon copies the legacy URL containing the client secret. The clipboard next to the secret copies just the secret.
 
 ![Agent List · agent_101 · Actions → Login grants](/images/v2/users-agentlist-en.png)

@@ -1,5 +1,10 @@
 # História de revisão
 
+## Acesso dos grupos aos recursos
+
+- O [capítulo 7](chapters/07-users-permissions.qmd) apresenta a lista de grupos atualizada e a nova ordem dos ícones de sites internos, sites SaaS e espaços de trabalho.
+- O [capítulo 3](chapters/03-saas-browser.qmd), o [capítulo 5](chapters/05-multi-account.qmd), o [capítulo 6](chapters/06-inner-sites.qmd) e o [apêndice de resolução de problemas](chapters/a-troubleshooting.qmd) indicam os botões atuais para conceder, verificar e retirar o acesso.
+
 ## Autorizações de início de sessão do Agent
 
 - [Capítulo 7](chapters/07-users-permissions.qmd) Exemplos com o ChatGPT Dot e o Muse e capturas de ecrã para emitir, verificar e revogar ligações de utilização única, ligações temporárias e associações duradouras a dispositivos.

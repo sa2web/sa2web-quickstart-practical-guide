@@ -56,35 +56,35 @@ O espaço recém-criado também está no âmbito da autorização quando todo o 
 
 Os nomes dos espaços de trabalho são utilizados apenas para identificar as entradas. A alteração do nome para ler apenas o código não alterará as permissões de operação no sistema de ordens. Quando precisar ler apenas visitas, use o site da empresa para uma conta com permissões de leitura apenas.
 
-## Autorização e verificação de grupos de utilizadores
+## Conceder e verificar o acesso do grupo
 
-Digite **Gestão do grupo → Lista do grupo** e encontre a guia grupo, clique na guia utilizador para adicionar e guardar membros. Volte para a lista de grupos de utilizadors, clique na guia Espaço de Trabalho do mesmo grupo e encontre o sistema de encomendas por nome ou endereço do site.
+Abra **Gerenciamento de Grupos → Lista de Grupos**. Na linha de `Day team`, clique em **Editar Usuários do Grupo**, adicione os membros e guarde. Volte à mesma linha e clique nas janelas sobrepostas (**Editar Espaços de Trabalho do Grupo (Edit Group Workspaces)**). Procure `Orders` pelo nome ou URL.
 
-### Abre apenas espaços especificados
+### Autorizar espaços de trabalho específicos
 
-O grupo branco só precisa de `Day shift`. Se originalmente era uma autorização completa do site, primeiro excluir o "Todos os Espaços Selecionados" no canto superior direito do site, depois selecionar `Day shift` separadamente, deixando `Night shift` não selecionado, e clique em "Guardar" abaixo da página.
+Se `Day team` tiver acesso a todo o site, desmarque **Selecionar Todos os Espaços de Trabalho** no canto superior direito. Selecione apenas `Day shift`, deixe `Night shift` por selecionar e guarde.
 
-![Grupo branco apenas selecionado turno de dia, turno de noite não selecionado, canto superior direito não aberto autorização de estação completa](/images/v2/workspaces-group-en.png)
+![O grupo Day team só tem acesso a Day shift](/images/v2/workspaces-group-en.png)
 
-Da mesma forma, o grupo da noite seleciona apenas `Night shift`. Quando um grupo precisa utilizar vários espaços especificados, pode ser selecionado individualmente. Ao modificar os resultados de várias páginas, salve a página atual antes de mudar para o código da página ou procurar outros sites, e, em seguida, reinserir o check.
+Em `Night team`, selecione apenas `Night shift`. Pode selecionar vários espaços individualmente. Guarde as alterações antes de mudar de página ou iniciar outra pesquisa e volte a verificar a seleção.
 
-### Abre todo o espaço de trabalho da estação
+### Autorizar todos os espaços de trabalho de um site
 
-Se um grupo precisa acessar **Todas as adições existentes e subsequentes** sob o sistema de pedidos, selecione Todos os espaços de trabalho no canto superior direito do site e salve-o. O quadro seguinte mostra um método de autorização diferente no mesmo grupo. Por favor, mantenha as definições na seção anterior para uma visita em branco.
+Para conceder acesso a **todos os espaços atuais e futuros** de `Orders`, selecione **Selecionar Todos os Espaços de Trabalho** e guarde. A imagem mostra esta alternativa para o mesmo grupo. Para restringir o acesso ao turno diurno, mantenha a configuração anterior.
 
 ![Selecione Todos os espaços de trabalho no canto superior direito da ordem e a caixa de seleção para cada espaço será limpa.](/images/v2/workspaces-all-en.png)
 
-**Como distinguem as duas autorizações?** Após clicar em "Selecionar todos os espaços", a selecção dos espaços individuais abaixo será limpa e o sistema salvará toda a autorização da estação. O canto superior direito de cada opção também pode mostrar que todos os espaços existentes foram selecionados, mas cada espaço permanece na opção e o sistema mantém as permissões individuais. Os dois terão um escopo de acesso diferente quando um novo espaço for adicionado.
+**Como distinguir os dois tipos de acesso?** Ao selecionar **Selecionar Todos os Espaços de Trabalho**, as caixas individuais ficam desmarcadas. Se selecionar todos os espaços um a um, a caixa superior também pode aparecer marcada, mas as caixas individuais mantêm a seleção. Só o acesso a todo o site inclui automaticamente os novos espaços.
 
-### Verificação do front end do utilizador
+### Verificar o acesso no portal
 
-1. Faça login no grupo branco [Utilizador regular](07-users-permissions.qmd) `https://<APP_DOMAIN>/app/login` e encontre o servidor de atendimento ao cliente ((Workspace).
-2. Clique no cartão do sistema de encomenda para abrir a lista. A confirmação é mostrada apenas `Day shift` e o ambiente circundante é mostrado `Browser-orders01`. Clique no lado direito da linha para acessar a seta.
-3. Verificar a identidade de login real e a disponibilidade operacional dos sites comerciais. As contas do grupo são então registadas de forma independente, confirmando que as indicações `Night shift` e `Browser-orders02`.
+1. Inicie sessão em `https://<APP_DOMAIN>/app/login` como [utilizador comum](07-users-permissions.qmd) de `Day team` e localize **Customer Service (Workspaces)**.
+2. Expanda `Orders`. Deverá aparecer apenas `Day shift` com o ambiente `Browser-orders01`. Clique na seta à direita.
+3. Confirme a conta ativa e as operações permitidas. Numa sessão separada, entre como membro de `Night team` e confirme que aparecem `Night shift` e `Browser-orders02`.
 
 ![No portal, Orders mostra Day shift e Browser-orders01 com a seta de acesso à direita](/images/v2/workspaces-home-en.png)
 
-Se o mesmo utilizador ver duas entradas, verifique se o utilizador é adicionado. **Todos os grupos de utilizadors**. Um grupo escolheu apenas uma classe em branco, enquanto o outro grupo atribuiu uma estação completa ou um turno tardío, e os utilizadors ainda podiam ver dois espaços. Após a verificação do registo de ajustes, ver [Gestão de grupo](07-users-permissions.qmd).
+Se aparecerem ambos os turnos, verifique [todos os grupos do utilizador](07-users-permissions.qmd). Outro grupo pode dar acesso a todo o site ou ao outro turno. Volte a iniciar sessão após as alterações.
 
 ## Configuração e manutenção diária
 
@@ -104,11 +104,11 @@ Por exemplo, a faixa branca deve mudar de `orders01` para `orders03`. Primeiro, 
 
 O gateway de login verifica o status de negócios da nova instância a partir da interface do administrador e, em seguida, permite que a faixa branca reinserir, confirmando que o ambiente é exibido `Browser-orders03` e a faixa tardia ainda é usada `orders02`. Se [Situação de atualização no tempo](https://www.sa2web.com/docs/en/admin/sites#refresh) é possível verificar se o endereço atualizado está disponível no novo ambiente.
 
-### Restaurar o acesso
+### Retirar o acesso
 
-Só quando um grupo é acessado é autorizado e guardado o espaço de trabalho do grupo. Se o site inteiro tiver sido autorizado antes, a "Selecção de todos os espaços" é excluída e o espaço restante é selecionado. Só quando todos os outros membros forem chamados, verifique as relações de grupo de utilizadors desse membro para evitar afetar outros utilizadors.
+Para retirar o acesso a um grupo, abra **Editar Espaços de Trabalho do Grupo**, desmarque os espaços em causa e guarde. Se o acesso abranger todo o site, desmarque primeiro **Selecionar Todos os Espaços de Trabalho** e selecione os espaços a manter. Se a alteração afetar apenas uma pessoa, verifique primeiro os seus grupos.
 
-**A autorização do grupo de utilizadores não será removida do espaço de utilização exclusiva.** Quando planejar sair do site, verifique a autorização de todo o site, autorização individual e citação colaborativa, e verifique novamente com o utilizador original. Não utilizar a remoção de dados para substituir a reciclagem de permissões.
+**Desativar um espaço mantém as permissões dos grupos.** Antes de o retirar de serviço, reveja as permissões do site e de cada espaço e as ligações de colaboração. Repita o teste com o utilizador original. Limpar os dados do navegador não retira o acesso.
 
 ## Gravação e reprodução
 

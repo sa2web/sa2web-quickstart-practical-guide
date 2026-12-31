@@ -1,5 +1,10 @@
 # 中文版修订记录
 
+## 分组资源授权
+
+- [第 7 章](chapters/07-users-permissions.qmd)更新分组列表截图，按内部站点、SaaS 站点、工作空间的顺序说明三个授权按钮，并列出图标和中英文提示。
+- 同步修订[第 3 章](chapters/03-saas-browser.qmd)、[第 5 章](chapters/05-multi-account.qmd)、[第 6 章](chapters/06-inner-sites.qmd)的授权与撤权步骤，以及[排错附录](chapters/a-troubleshooting.qmd)的入口说明。
+
 ## Agent 登录授权
 
 - [第 7 章](chapters/07-users-permissions.qmd) 以 ChatGPT Dot 直接操作浏览器和 Muse 通过 MCP 查单为例，说明如何签发、验证和撤销一次性链接、限时链接与长期设备授权。更新 Agent 列表截图，新增登录授权弹窗截图。

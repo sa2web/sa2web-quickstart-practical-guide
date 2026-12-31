@@ -132,9 +132,9 @@ Modificar el menú de inicio de sesión o salida de sesión solo actualiza las e
 
 ### Autorizado por clasificación de cuentas
 
-1. El número de usuarios que ingresaron **Clasificación de la lista → Clasificación de las listas** fue de sólo `alice` entre los "usuarios" de `Support`.
-2. Haga clic en el sitio web de SaaS del grupo. Se muestran las diferentes ramas de clasificación de cuentas del mismo sitio web. Verifique el nombre del sitio web, la dirección y la clasificación de la cuenta seleccionando la línea "Servicio al cliente" en el sistema de pedidos y guardándola.
-3. Usando el extremo delantero del inicio de sesión `alice`, abra el "Sistema de pedidos" de la categoría "Servicio al cliente" para verificar el estado de inicio de sesión real. Cuando necesite abrir la entrada de sólo lectura al mismo tiempo, prepare la cuenta para la categoría "sólo lectura" y luego autorice la cuenta correspondiente.
+1. Abra **Gestión de grupos → Lista de grupos**. En la fila de `Support`, pulse **Editar usuarios del grupo** y compruebe que solo figura `alice`.
+2. Vuelva a la lista y pulse la nube verde con una marca de verificación (**Editar sitios SaaS del grupo (Edit Group Saas)**) en la fila de `Support`. Cada categoría de cuenta ocupa una fila. Compruebe el nombre del sitio, la URL y la categoría. Para `Orders`, marque solo `Support` y guarde los cambios.
+3. Inicie sesión en el portal como `alice`, abra `Orders` en Atención al cliente y compruebe qué cuenta está activa. Para ofrecer también acceso de solo lectura, prepare una cuenta para `Read only` antes de marcar esa fila.
 
 ![El equipo de atención al cliente selecciona la línea de soporte para pedidos solamente, y la línea de lectura solo no se selecciona](/images/v2/saas-group-en.png)
 
@@ -198,12 +198,12 @@ Por ejemplo, la instancia original `orders01` está a punto de ser descontinuada
 
 ![Al asociar support01 a orders02, un aviso indica que la sesión no se transfiere al nuevo navegador](/images/v2/saas-edit-en.png)
 
-### Eliminar, borrar datos y restaurar permisos
+### Eliminar cuentas, borrar datos o retirar el acceso
 
 | Propósito | Operaciones que se realizarán |
 | --- | --- |
-| Un trabajador está en coma. | Verificar los permisos necesarios para verificar las relaciones de membresía de sus grupos de usuarios y las nuevas posiciones para evitar afectar a otros miembros de las cuentas compartidas |
-| Un grupo ya no necesita información de servicio al cliente | Eliminar la selección de las categorías correspondientes y guardarlas en el grupo "Sitio web de SaaS" para verificar si los miembros están autorizados por otros grupos |
+| Un empleado cambia de puesto | Revise sus grupos y los permisos del nuevo puesto para evitar cambios que afecten a otras personas que usan la misma cuenta. |
+| Un grupo ya no necesita acceso a Atención al cliente | Abra **Editar sitios SaaS del grupo**, desmarque la categoría y guarde los cambios. Compruebe si otros grupos siguen dando acceso a los miembros. |
 | Despejar los datos del navegador de las cuentas especificadas | Uso de caucho de goma roja. Reverifique la sesión después de la limpieza, ingrese según sea necesario. No lo utilice para cancelar permisos |
 | Eliminar los registros de cuentas no utilizados | El uso de la lata de basura roja. En primer lugar, confirme si existen cuentas disponibles en esta categoría y qué estado de negocio puede introducir el usuario afectado a continuación. |
 

@@ -68,19 +68,19 @@ Wenn Sie nur den Zugriff einer bestimmten Gruppe aufnehmen möchten, können Sie
 
 ## Benutzergruppenberechtigung und Benutzerzugriff
 
-1. Geben Sie **Gruppenführung → Gruppeliste** ein und finden Sie die Kundendienstgruppe `Support` und klicken Sie auf die Benutzerknopf, um zu bestätigen, dass der Benutzer in der Gruppe ist.
-2. Kehren Sie zur Benutzergruppe-Liste zurück und klicken Sie auf die interne Website der Gruppe. Suchen Sie nach Namen oder Adressen, überprüfen Sie den Ursprung und vollständigen Zugangspfad.
-3. Wählen Sie nur `Help Desk` aus und speichern Sie es. Das Portal für Arbeitnehmer `Employee Portal` im Diagramm wird nicht ausgewählt und dieser Gruppe wird nicht die Erlaubnis erteilt, über diese Bestimmung auf das Portal für Arbeitnehmer zuzugreifen.
+1. Öffnen Sie **Gruppenverwaltung → Gruppenliste**. Klicken Sie bei `Support` auf **Benutzer der Gruppe bearbeiten** und prüfen Sie die Mitgliedschaft des Testbenutzers.
+2. Klicken Sie in der Gruppenliste bei `Support` auf das gelbe Bürogebäude (**Interne Websites der Gruppe bearbeiten (Edit Group Inner Sites)**). Suchen Sie nach Name oder URL und prüfen Sie den Ursprung (Origin) und den vollständigen Zugriffspfad.
+3. Markieren Sie nur `Help Desk` und speichern Sie die Auswahl. Lassen Sie `Employee Portal` frei, damit diese Gruppe keinen Zugriff darauf gewährt.
 
 ![Unterstützungsgruppen wählen nur die interne Website des Helpdesks aus](/images/v2/inner-sites-group-en.png)
 
-4. Um die autorisierten Benutzer das Frontend zu aktualisieren oder sich erneut anzumelden, finden Sie den Standardbereich des Systems im Plugin `Help Desk` und klicken Sie auf das Plugin, um das Plugin einzugeben. Wenn das Geschäftssystem eine Registrierung erfordert, muss die Zertifizierung mit dem entsprechenden Geschäftskonto ausgefüllt werden.
+4. Bitten Sie ein Mitglied, das Portal neu zu laden oder sich erneut anzumelden. Öffnen Sie unter den internen Systemen `Help Desk` und melden Sie sich bei Bedarf in der Anwendung an.
 
 ## Überprüfen Sie das Ergebnis
 
 - Der Benutzer in der Gruppe öffnet ein Arbeitsformular, das zu sehen ist, überprüft das Login und das Jump-in, Detailsseite und Anhänge sind normal.
 - Bitte bestätigen Sie, dass Sie den Eintrag nicht mit einem Konto gesehen haben, das von keiner Gruppe zugelassen wurde.
-- Wenn Sie den gesamten Zugriff der Gruppe widerrufen müssen, löschen Sie die Auswahl und speichern Sie sie in der "internen Website" der Gruppe. Wenn nur einzelne Benutzer abgestimmt sind, überprüfen Sie [Beziehungen zur Benutzergruppe](07-users-permissions.qmd), um andere Mitglieder nicht zu beeinflussen.
+- Um den Zugriff für die gesamte Gruppe aufzuheben, öffnen Sie **Interne Websites der Gruppe bearbeiten**, entfernen das Häkchen bei der Website und speichern die Änderung. Wechselt nur eine Person die Stelle, prüfen Sie zuerst deren [Gruppenmitgliedschaften](07-users-permissions.qmd).
 
 ## Häufig gestellte Fragen
 

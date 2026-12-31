@@ -132,9 +132,9 @@ Thay đổi các plugin đã đăng nhập hoặc đã đăng nhập sẽ chỉ 
 
 ### Quyền theo phân loại tài khoản
 
-1. Nhập vào **Cục quản lý → Cục danh sách** - Tôi đã nói. `Support` Người dùng xác nhận rằng `alice` .
-2. Nhấp vào các trang web SaaS của nhóm. Các phân loại tài khoản khác nhau trên cùng một trang web được hiển thị. Chỉ cần kiểm tra danh sách trang web, địa chỉ và phân loại tài khoản, chọn "Customer Service" của Order System và lưu lại.
-3. Sử dụng `alice` vào đầu đầu đăng nhập, mở "hệ thống đặt hàng" từ phân loại "customer service" để xác minh danh tính đăng nhập thực tế.
+1. Mở **Quản lý nhóm → Danh sách nhóm**. Tại dòng `Support`, nhấp vào **Sửa người dùng nhóm** và xác nhận nhóm chỉ có `alice`.
+2. Quay lại danh sách. Tại dòng `Support`, nhấp vào đám mây màu xanh lá có dấu tích (**Sửa trang web SaaS của nhóm (Edit Group Saas)**). Mỗi loại tài khoản của cùng một trang có một dòng riêng. Kiểm tra tên trang, URL và loại tài khoản. Với `Orders`, chỉ chọn `Support` rồi lưu.
+3. Đăng nhập cổng người dùng bằng `alice`, mở `Orders` trong mục Dịch vụ khách hàng và kiểm tra tài khoản đang đăng nhập. Nếu cần thêm quyền chỉ đọc, hãy chuẩn bị tài khoản cho `Read only` rồi mới chọn dòng đó.
 
 ![Nhóm dịch vụ khách hàng chỉ chọn dòng Support của Orders, và dòng Read only vẫn không được chọn](/images/v2/saas-group-en.png)
 
@@ -198,12 +198,12 @@ Ví dụ, ví dụ nguyên bản `orders01` sắp bị ngừng sử dụng, cầ
 
 ![chỉnh sửa support01 và thay đổi lệnh 02, giao diện cho thấy cuộc họp đăng nhập sẽ không di chuyển theo trình duyệt](/images/v2/saas-edit-en.png)
 
-### Xóa, xóa dữ liệu và quyền thu hồi
+### Xóa tài khoản, xóa dữ liệu hoặc thu hồi quyền
 
 | Mục đích | Các hoạt động cần thực hiện |
 | --- | --- |
-| Một nhân viên làm việc | Kiểm tra quyền hạn cần thiết cho mối quan hệ thành viên nhóm người dùng và vị trí mới của họ để tránh ảnh hưởng đến các thành viên khác trong tài khoản chung |
-| Nhóm không cần thêm lối vào dịch vụ khách hàng | Tháo bỏ và lưu các lựa chọn phân loại tương ứng trong nhóm SaaS Website để kiểm tra xem các thành viên có được cấp phép từ các nhóm khác hay không |
+| Nhân viên chuyển vị trí | Kiểm tra các nhóm và quyền cần cho vị trí mới để tránh ảnh hưởng đến người khác dùng chung tài khoản. |
+| Nhóm không còn cần lối vào dành cho bộ phận hỗ trợ | Mở **Sửa trang web SaaS của nhóm**, bỏ chọn loại tài khoản tương ứng và lưu. Kiểm tra xem thành viên có còn quyền qua nhóm khác hay không. |
 | Xóa dữ liệu trình duyệt của tài khoản được chỉ định | Sử dụng trơn da đỏ. Kiểm tra lại cuộc họp sau khi thanh toán, đăng nhập theo yêu cầu. Không sử dụng nó để thay thế quyền hủy bỏ |
 | Xóa tài khoản không còn sử dụng | Sử dụng rác đỏ. Đảm bảo xem có tài khoản nào còn sẵn sàng trong phân loại này và người dùng bị ảnh hưởng có thể tiếp tục nhập vào danh tính kinh doanh nào |
 

@@ -1,5 +1,10 @@
 # Revision history
 
+## Group access to resources
+
+- [Chapter 7](chapters/07-users-permissions.qmd) shows the updated group list and identifies the buttons for internal sites, SaaS sites and workspaces in their new order.
+- [Chapter 3](chapters/03-saas-browser.qmd), [Chapter 5](chapters/05-multi-account.qmd), [Chapter 6](chapters/06-inner-sites.qmd) and the [troubleshooting appendix](chapters/a-troubleshooting.qmd) use the current button names for granting, revoking and checking access.
+
 ## Agent login grants
 
 - [Chapter 7](chapters/07-users-permissions.qmd) Issue, check and revoke one-time links, timed links and long-term device grants for assistants such as ChatGPT Dot and Muse. Both screenshots show the new controls.

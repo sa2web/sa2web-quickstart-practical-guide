@@ -6,7 +6,7 @@ Alice verlässt die Supportgruppe, aber Bob muss noch Bestellungen abwickeln. Di
 
 Die erste Einrichtung in [Kapitel 3](03-saas-browser.qmd) abgeschlossen. Wenn Sie noch nicht zwei regelmäßige Benutzer haben, lesen Sie die folgenden Abschnitte zur Erstellung von Benutzern und Gruppen.
 
-1. Es ist zu beachten, dass die derzeitigen Mitglieder der Gruppe `Support` sowie die in der Kategorie "SaaS-Websites" ausgewählten Websites und Konten eingestuft wurden.
+1. Notieren Sie die Mitglieder von `Support`. Öffnen Sie **SaaS-Websites der Gruppe bearbeiten** und notieren Sie die markierten Websites und Kontokategorien. Prüfen Sie in getrennten Sitzungen, ob Alice `Orders` öffnen kann und Bob den Eintrag nicht sieht.
 2. Gehen Sie zu Gruppenmanagement → Gruppenliste → Support → Benutzer. Wählen Sie `bob` aus und löschen Sie `alice` aus. Speichern und wieder öffnen Sie die Mitgliederliste, um die Änderung zu überprüfen. Lassen Sie die SaaS-Zulassungen der Gruppe unverändert.
 3. Schließen Sie das Prüffenster und loggen Sie sich jeweils erneut ein. Bob sollte in der Lage sein, A100 zu befragen und Alice sollte nicht in der Lage sein den Eingang des Kundendienstes zu sehen. Wenn Alice noch sichtbar ist, klicken Sie auf den Tab, um ihre anderen Gruppen zu überprüfen.
 4. Laut früher aufgezeichneten Wiederherstellungsmitgliedern, kann Alice wieder zugegriffen werden, Bob kann den Eingang nicht sehen. In den nachfolgenden Kapiteln wird Alice immer noch benutzt.
@@ -87,9 +87,9 @@ Der Eingang **Benutzerverwaltung → Benutzerliste** Klicken Sie auf den Button 
 ### Verteilung von Ressourcen und Überprüfung
 
 1. Klicken Sie auf die Schaltfläche Speichern, um zur Benutzerliste Suche `alice` zurückzukehren. Bestätigen Sie den Kontotyp, den Postfach und den Status. Die Liste unterstützt die Suche nach Benutzernamen, Briefkasten oder Spitznamen und kann von regelmäßigen Benutzern und Kooperatoren sortiert werden.
-2. Öffnen Sie **Klassifizierung der Liste → Klassifizierung von Listen** und finden Sie die Kundendienstgruppe. Überprüfen Sie zunächst die vorhandenen Websites, Arbeitsplätze, Funktionalitätsberechtigungen und das Cloud-Browser-Range der Gruppe, klicken Sie dann auf "Benutzer", wählen Sie `alice` und speichern.
-3. Wenn nur Bestellungen angezeigt werden dürfen, überprüft die Registerkarte Arbeitsplatz der Gruppe die zugeteilten Geschäftskonten und ihre tatsächlichen Berechtigungen. Siehe [Gruppenmanagement](https://www.sa2web.com/docs/en/admin/groups) für Konfigurationsdetails.
-4. Öffnen Sie die Sitzung in einem unabhängigen Browser `https://<APP_DOMAIN>/app/login` und loggen Sie sich mit Alice an. Bestätigen Sie, dass Bestellungen in den Arbeitsplatz eingegeben werden können; auf der Seite wird die erwartete Geschäftsidentität angezeigt und nach nicht zugewiesenen Ressourcen geprüft.
+2. Öffnen Sie **Gruppenverwaltung → Gruppenliste**. Prüfen Sie für `Support` die Websites, Arbeitsbereiche, Funktionsrechte und Einstellungen zum Cloud-Browsing. Klicken Sie auf **Benutzer der Gruppe bearbeiten**, wählen Sie `alice` aus und speichern Sie die Änderung.
+3. Klicken Sie auf **Arbeitsbereiche der Gruppe bearbeiten**. Für die reine Bestellabfrage dürfen nur die dafür benötigten Arbeitsbereiche ausgewählt sein. Siehe [Kapitel 5](05-multi-account.qmd).
+4. Melden Sie sich in einer eigenen Browsersitzung unter `https://<APP_DOMAIN>/app/login` als Alice an. Öffnen Sie den Arbeitsbereich für Bestellungen, prüfen Sie Konto und Rechte in der Anwendung und achten Sie auf unerwartete Ressourcen.
 
 ### Abfrage, Bearbeitung und Verwaltung von Geräten
 
@@ -119,9 +119,9 @@ Im Folgenden wird die Unterstützung der Kundendienstgruppe eingeholt. Leser, di
 
 ![Erstellen Sie eine Benutzergruppe namens Support](/images/v2/groups-add-en.png)
 
-Geh zurück zur Liste und finde die Zeile `Support`. Haltet die Maus auf dem Symbol auf, um den Betriebsnamen zu sehen. Die folgenden Operationen sind von links nach rechts für die Bearbeitung von Namen, Benutzern, SaaS-Sites, Arbeitsraum, internen Websites, Berechtigungen, Cloud-Browser-Proxy-Server, Cloud-Brawser-Isolation-Netzwerke und Löschungen.
+Suchen Sie `Support` in der Gruppenliste. Zeigen Sie unter **Aktionen** auf ein Symbol, um den Hinweis zu lesen. Von links nach rechts sehen Sie Gruppenname, Benutzer, **interne Websites, SaaS-Websites, Arbeitsbereiche**, Berechtigungen, Proxys und isolierte Netzwerke für das Cloud-Browsing sowie die Löschfunktion.
 
-![Betriebsbezug von Kundendienst- und Finanzgruppen aus der Benutzergruppe-Liste](/images/v2/groups-list-en.png)
+![Zwischen Benutzern und Berechtigungen stehen interne Websites, SaaS-Websites und Arbeitsbereiche](/images/v2/groups-list-en.png)
 
 Wenn eine Benutzergruppe bereits verwendet wird, überprüfen Sie die bereits offenen Ressourcen und Funktionen. Neue Mitglieder erhalten diese Genehmigungen auch nach dem Beitritt.
 
@@ -141,27 +141,35 @@ In dem Diagramm wurden `alex` und `jamie` ausgewählt. Um [AI Nutzer von Agenten
 Der Benutzer, die SaaS-Website und das Kontrollkästchen für die Inhalte der Webseiten ändern nur die aktuelle Seite. Speichern Sie die aktuelle Seite-Auswahl und die nicht ausgewählten Aufzeichnungen, wenn sie eingereicht werden. Speichern Sie die Änderungen auf dieser Seite, bevor Sie die Seite drehen, die Filterbedingungen ändern oder nach anderen Inhalten suchen.
 :::
 
-## Zuordnung von Geschäftsmitteln
+## Zugriff auf Ressourcen erteilen
 
-### SaaS-Sites
+Zählen Sie die Schaltflächen in der Spalte **Aktionen** der gewünschten Gruppe von links.
 
-Öffnen Sie SaaS-Sites und suchen Sie nach Namen oder URL. **Eine URL kann in mehreren Reihen erscheinen. In der letzten Spalte wird die Kategorie des Kontos angegeben.** Wählen Sie nur `Support` für `CRM` aus, lassen Sie `Billing` unkontrolliert und speichern.
+| Position und Symbol | Deutscher Hinweis | Englischer Hinweis |
+| -------------------- | ----------------------------------- | ------------------------- |
+| 3 · Bürogebäude | Interne Websites der Gruppe bearbeiten | Edit Group Inner Sites |
+| 4 · Wolke mit Häkchen | SaaS-Websites der Gruppe bearbeiten | Edit Group Saas |
+| 5 · Überlappende Fenster | Arbeitsbereiche der Gruppe bearbeiten | Edit Group Workspaces |
 
-![Berechtigte von CRM für die Kategorien Kundendienst bzw. Finanzkonten](/images/v2/groups-sites-en.png)
+### Interne Websites
 
-Hier wird ein Geschäftskonto ausgewählt. Wenn Sie den Eintrag sehen, aber ihn nicht öffnen können, überprüfen Sie, ob für diese Kategorie verfügbare Webbrowser-Konten, Login-Status und Instance-Running-Status unter [SaaS-Sites](https://www.sa2web.com/docs/en/admin/saas#access) vorhanden sind.
+Klicken Sie auf **Interne Websites der Gruppe bearbeiten** und suchen Sie `Help Desk`. Prüfen Sie Name, Ursprung und vollständige URL der Website, markieren Sie den Eintrag und speichern Sie die Auswahl. Mitglieder erreichen die Website über die internen Systeme im Portal. Siehe [Kapitel 6](06-inner-sites.qmd).
 
-### Arbeitsräume
+### SaaS-Websites
 
-Klicken Sie auf den Arbeitsplatz, um die Zielstelle zu finden. Um dem Kundendienst die Benutzung der benannten Geschäftsidentität zu ermöglichen, wählen Sie `Support Desk` aus und speichern Sie diese. Nur wenn Sie wirklich den gesamten Platz unter der Seite benötigen, wählen Sie "Alle Arbeitsplätze" rechts aus.
+Klicken Sie auf **SaaS-Websites der Gruppe bearbeiten** und suchen Sie nach Name oder URL. **Eine URL kann in mehreren Zeilen stehen. Die letzte Spalte zeigt die Kontokategorie.** Markieren Sie für `CRM` nur `Support`, lassen Sie `Billing` frei und speichern Sie die Auswahl.
 
-![CRM autorisiert nur Support Desk Workspace](/images/v2/groups-workspace-en.png)
+![Für CRM ist nur die Kategorie Support freigegeben](/images/v2/groups-sites-en.png)
 
-Zugriff auf die Arbeitsplatzfunktion des Workflows innerhalb der Kontrollgruppe und [Liste der Arbeitsplätze](05-multi-account.qmd) Bestätigen Sie, dass der Arbeitsplatz aktiviert ist, binden Sie die richtige Browserinstance. Nach Eröffnung eines Mitgliedskontos überprüfen Sie die Login-Identität der Geschäftswebsite.
+Die Freigabe gilt für eine Kontokategorie. Ist der Eintrag sichtbar, lässt sich aber nicht öffnen, prüfen Sie unter [SaaS-Websites](https://www.sa2web.com/docs/en/admin/saas#access) das verfügbare Browserkonto der Kategorie, den Anmeldestatus und die laufende Instanz.
 
-### Internere Standorte
+### Arbeitsbereiche
 
-Klicken Sie auf "Internal site" und suchen Sie nach `Help Desk`. Der Benutzer kann vom Frontend auf das "Internal system" zugreifen. Für konkrete Beispiele siehe WEB [Interne Benutzergruppenberechtigung](https://www.sa2web.com/docs/en/admin/inner-sites#access).
+Öffnen Sie **Arbeitsbereiche der Gruppe bearbeiten** und suchen Sie `CRM`. Markieren Sie nur `Support Desk` und speichern Sie die Auswahl. Aktivieren Sie **Alle Arbeitsbereiche auswählen** nur, wenn die Gruppe alle Arbeitsbereiche der Website benötigt.
+
+![Für CRM ist nur der Arbeitsbereich Support Desk ausgewählt](/images/v2/groups-workspace-en.png)
+
+Prüfen Sie die Funktionsberechtigung der Gruppe für Arbeitsbereiche. Prüfen Sie in der [Liste der Arbeitsbereiche](05-multi-account.qmd), ob der Arbeitsbereich aktiv und mit der richtigen Browserinstanz verbunden ist. Öffnen Sie ihn als Mitglied und prüfen Sie das angemeldete Konto.
 
 ## Konfigurationsberechtigungen
 
@@ -223,7 +231,7 @@ ChatGPT Dot soll eine Bestellung prüfen, Muse während der gesamten Schicht Bes
 1. Öffnen Sie **Benutzerverwaltung → Agentenliste → Add Agent**. Geben Sie „Bestellabfrage“ als Anzeigenamen ein. Die E-Mail-Adresse ist optional. Aktivieren und speichern Sie das Konto. Notieren Sie den erzeugten Benutzernamen.
    ![Add Agent · Order lookup](/images/v2/users-agent-en.png)
 
-2. Filtern Sie unter **Gruppenverwaltung → Gruppenliste → Benutzer** nach Agent und fügen Sie den Benutzer einer eigenen Gruppe hinzu. Geben Sie nur **Orders → Day shift** frei. Das Konto in der Fachanwendung darf nur Leserechte haben.
+2. Klicken Sie unter **Gruppenverwaltung → Gruppenliste** bei der dafür vorgesehenen Gruppe auf **Benutzer der Gruppe bearbeiten**. Filtern Sie nach Agent, fügen Sie den Benutzer hinzu und speichern Sie die Änderung. Öffnen Sie dann **Arbeitsbereiche der Gruppe bearbeiten**, wählen Sie nur **Orders → Day shift** aus und speichern Sie die Auswahl. Das Konto in der Anwendung darf nur Leserechte haben.
 3. Klicken Sie in der Agentenliste unter Actions auf den **Schlüssel**, um **Login grants** zu öffnen. Das Symbol mit zwei Blättern kopiert die alte URL samt Client-Secret. Die Zwischenablage neben dem Secret kopiert nur das Secret.
 
 ![Agent List · agent_101 · Actions → Login grants](/images/v2/users-agentlist-en.png)

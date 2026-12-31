@@ -56,35 +56,35 @@ The newly created space is also within the scope of the authorization when the e
 
 Workspace names are used only to identify entries. Changing the name to read only the code will not change the operating permissions in the order system. When you need to read only visits, please use the business website for an account with read-only permissions.
 
-## User group authorization and verification
+## Grant and verify group access
 
-Enter **Group management → Group list** and find the group tab, click the user tab to add and save members. Return to the user group list, click on the Workspace tab of the same group, and find the order system by website name or address.
+Go to **Group Management → Group List**. In the `Day team` row, click **Edit Group Users**, add the members and save. Return to the same row and click the stacked windows (**Edit Group Workspaces**). Find `Orders` by site name or URL.
 
-### Open only specified spaces
+### Grant access to selected workspaces
 
-The white group only needs `Day shift`. If it was originally a full site authorization, first delete the "All Selected Spaces" in the upper right corner of the site, then select `Day shift` separately, leaving `Night shift` unselected, and click "Save" below the page.
+If `Day team` has access to the entire site, clear **Select All Workspaces** in the upper right. Select only `Day shift`, leave `Night shift` unchecked and save.
 
-![White group only selected Day shift, Night shift not selected, upper right corner not open full station authorization](/images/v2/workspaces-group-en.png)
+![Day team has access only to Day shift](/images/v2/workspaces-group-en.png)
 
-In the same way, the evening group selects only `Night shift`. When a group needs to use multiple specified spaces, it can be selected individually. When modifying the results of multiple pages, save the current page before switching to the page code or searching for other websites, and then re-enter the check.
+For `Night team`, select only `Night shift`. To grant several individual workspaces, select each one. Save each page before changing pages or searching again, then reopen it to check the selection.
 
-### Open the entire station Workspace
+### Grant access to all workspaces on a site
 
-If a group needs to access **All existing and subsequent additions** under the order system, select All Workspaces in the upper right corner of the site and save it. The following table shows a different authorization method in the same group. Please keep the settings in the previous section for a blank class visit.
+To grant access to **all current and future workspaces** under `Orders`, select **Select All Workspaces** and save. The screenshot shows this alternative for the same group. Keep the previous settings for day shifts only.
 
 ![Select All Workspaces in the upper right hand corner of Orders, and the checkbox for each space will be clear.](/images/v2/workspaces-all-en.png)
 
-**How do you distinguish between the two authorizations?** After clicking "All Space Select", the selection of the individual spaces below will be cleared and the system will save an entire station authorization. The upper right corner of each option may also show that all existing spaces have been selected, but each space remains in the option and the system retains the individual permissions. The two will have different access scope when new space is added.
+**How can you tell which access the group has?** With **Select All Workspaces**, the individual boxes are cleared. If you select every workspace separately, the top box may also appear checked, but the individual boxes stay checked. Only site-wide access includes new workspaces automatically.
 
-### Verification from the user front end
+### Verify access in the portal
 
-1. Log in to the white group [Regular user](07-users-permissions.qmd)  `https://<APP_DOMAIN>/app/login` and find the customer service server ((Workspace).
-2. Click on the order system card to open the list. Confirmation is only shown `Day shift` and the surrounding environment is shown `Browser-orders01`. Click the right-hand side of the line to access the arrow.
-3. Verify the actual login identity and operational availability of business websites. The group's accounts are then logged in independently, confirming that the shows `Night shift` and `Browser-orders02`.
+1. Sign in at `https://<APP_DOMAIN>/app/login` as a [regular user](07-users-permissions.qmd) in `Day team`. Find **Customer Service (Workspaces)**.
+2. Expand `Orders`. Only `Day shift` should appear, with `Browser-orders01` as its environment. Click the arrow on the right.
+3. Check the signed-in account and allowed actions. In a separate session, sign in as a member of `Night team` and check for `Night shift` and `Browser-orders02`.
 
 ![The user's homepage opens Orders and displays Day shift and Browser-orders01, with the right-hand side for access arrows.](/images/v2/workspaces-home-en.png)
 
-If the same user sees two entries, check that the user is added. **All user groups**. One group only chose a blank class, while the other group assigned a full station or a late shift, and users could still see two spaces. After adjustment re-log verification, see [Group management](07-users-permissions.qmd).
+If both shifts appear, check [all the user’s groups](07-users-permissions.qmd). Another group may grant access to the entire site or to the other shift. Sign in again after making changes.
 
 ## Configuration and daily maintenance
 
@@ -104,11 +104,11 @@ For example, the white band should switch from `orders01` to `orders03`. First, 
 
 The login gateway verifies the business status of the new instance from the admin interface, and then allows the white band to re-enter, confirming the environment is displayed `Browser-orders03` and the late band is still used `orders02`. If [Site set to update in time](https://www.sa2web.com/docs/en/admin/sites#refresh) it is possible to check whether the refreshed address is available in the new environment.
 
-### Restore access
+### Revoke access
 
-Only when one group is accessed is the group's workspace authorized and saved. If the entire site has been authorized before, the "All Space Selection" is deleted and the remaining space is selected. Only when all other members are called, verify the user group relationships of that member to avoid affecting other users.
+To revoke access for one group, open **Edit Group Workspaces**, clear the relevant workspaces and save. For a site-wide grant, clear **Select All Workspaces** first, then select the workspaces to keep. For a single member, check their group memberships first.
 
-**The user group authorization will not be removed from the off-use space.** When planning to go offline, please verify the entire site's authorization, individual authorization and collaborative citation, and re-verify with the original user. Do not use data removal to replace permissions recycling.
+**Disabling a workspace leaves group permissions in place.** Before retiring it, review site-wide and individual grants and collaboration links, then test again as the original user. Clearing browser data does not revoke access.
 
 ## Recording and replay
 

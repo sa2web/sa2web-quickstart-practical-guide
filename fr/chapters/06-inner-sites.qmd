@@ -68,19 +68,19 @@ Si vous voulez enregistrer l'accès d'un groupe spécifique, vous pouvez régler
 
 ## Autorisation de groupe d'utilisateurs et accès des utilisateurs
 
-1. Entrez **Gestion du groupe → Liste du groupe** et trouvez le groupe de service à la clientèle `Support` et cliquez sur le bouton utilisateur pour confirmer que l'utilisateur fait partie du groupe.
-2. Retournez à la liste des groupes d'utilisateurs et cliquez sur le site Web interne du groupe. Rechercher par nom ou adresse, vérifier l'origine et compléter les chemins d'accès.
-3. Sélectionnez seulement `Help Desk` et gardez-le. Le portail `Employee Portal` des employés figurant dans le diagramme n'est pas sélectionné et ce groupe ne sera pas autorisé à accéder au portail des employés par l'intermédiaire de cette disposition.
+1. Ouvrez **Gestion des groupes → Liste des groupes**. Sur la ligne `Support`, cliquez sur **Modifier les utilisateurs du groupe** et vérifiez que le compte de test fait partie du groupe.
+2. Revenez à la liste. Sur la ligne `Support`, cliquez sur l’immeuble jaune (**Modifier les sites internes du groupe (Edit Group Inner Sites)**). Recherchez le site par nom ou par URL, puis vérifiez l’origine (Origin) et le chemin d’accès complet.
+3. Cochez uniquement `Help Desk` et enregistrez. Laissez `Employee Portal` décoché pour que le groupe ne donne pas accès à ce portail.
 
 ![Les groupes de soutien ne sélectionnent que le site Web interne du bureau d'aide](/images/v2/inner-sites-group-en.png)
 
-4. Pour que les utilisateurs autorisés reflètent la partie avant ou se connectent à nouveau, trouvez la zone par défaut du système dans le plugin `Help Desk` et cliquez sur le plugin pour entrer le plugin. Si le système d'entreprise exige une inscription, la certification doit être complétée à l'aide du compte d'entreprise correspondant.
+4. Demandez à un membre d’actualiser le portail ou de se reconnecter. Ouvrez `Help Desk` dans les systèmes internes et connectez-vous à l’application si elle le demande.
 
 ## Vérifiez le résultat
 
 - L'utilisateur du groupe ouvre un formulaire de travail qui est autorisé à être consulté, vérifie la connexion et le saut-in, la page de détails et les pièces jointes sont normales.
 - Veuillez confirmer que vous n'avez pas vu l'entrée à l'aide d'un compte qui n'a pas été autorisé par aucun groupe.
-- Lorsque vous devez révoquer l'ensemble de l'accès du groupe, supprimez la sélection et enregistrez-la dans le " site Web interne " du groupe. Si seuls les utilisateurs individuels sont réglés, vérifiez [Relations d'adhésion au groupe d'utilisateurs](07-users-permissions.qmd) pour éviter d'affecter les autres membres.
+- Pour retirer l’accès à tout le groupe, ouvrez **Modifier les sites internes du groupe**, décochez le site et enregistrez. Si une seule personne change de poste, vérifiez d’abord ses [appartenances aux groupes](07-users-permissions.qmd).
 
 ## Questions fréquemment posées
 

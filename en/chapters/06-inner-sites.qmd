@@ -68,19 +68,19 @@ If you only want to record a specific group's access, you can set the recording 
 
 ## User group authorization and user access
 
-1. Enter **Group management → Group list** and find the customer service group `Support` and click on the user button to confirm that the user is in the group.
-2. Return to the user group list and click on the group's internal website. Search by name or address, verify Origin and complete access paths.
-3. Select only `Help Desk` and save it. Employee portal `Employee Portal` in the diagram is not selected and this group will not be granted permission to access the employee portal through this provision.
+1. Go to **Group Management → Group List**. In the `Support` row, click **Edit Group Users** and confirm that the test user belongs to the group.
+2. Return to the list. In the `Support` row, click the yellow office building (**Edit Group Inner Sites**). Search by name or URL and check the origin and full entry path.
+3. Select only `Help Desk` and save. Leave `Employee Portal` unchecked so this group grants no access to it.
 
 ![Support groups only select the Help Desk's internal website](/images/v2/inner-sites-group-en.png)
 
-4. For authorized users to refresh the front end or log in again, find the system's default area within the plugin `Help Desk`, and click on the plugin to enter the plugin. If the business system requires registration, the certification must be completed using the corresponding business account.
+4. Ask a member to refresh the portal or sign in again. Open `Help Desk` under internal systems and sign in to the application if prompted.
 
 ## Verify the result
 
 - The user in the group opens a work form that is allowed to view, checks the log-in and jump-in, details page and attachments are normal.
 - Please confirm that you have not seen the entry using an account that has not been authorized by any group.
-- When you need to revoke the entire group access, delete the selection and save it in the group's "internal website". If only individual users are tuned, verify [User group membership relationships](07-users-permissions.qmd) to avoid affecting other members.
+- To revoke access for the whole group, open **Edit Group Inner Sites**, clear the site and save. If only one person changes roles, check their [group memberships](07-users-permissions.qmd) first.
 
 ## Frequently asked questions
 

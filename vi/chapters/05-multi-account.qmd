@@ -56,35 +56,35 @@ Các nhóm người dùng đã được cấp phép cho toàn bộ trang web, v�
 
 Tên Workspace chỉ được sử dụng để xác định các cửa hàng. Thay đổi tên chỉ đọc chữ không thay đổi quyền hoạt động trong hệ thống đặt hàng. Khi bạn chỉ cần đọc truy cập, hãy sử dụng tài khoản có quyền đọc-chỉ trên trang web của doanh nghiệp.
 
-## Nhóm người dùng cho phép và xác minh
+## Cấp và kiểm tra quyền của nhóm
 
-Nhập vào **Quản lý nhóm → Danh sách nhóm** để tìm các nhóm nhóm, click vào các nhóm người dùng để thêm thành viên và lưu. Trở lại danh sách nhóm người dùng, nhấp vào nút Workspace của cùng nhóm, tìm hệ thống đặt hàng theo tên trang web hoặc địa chỉ.
+Mở **Quản lý nhóm → Danh sách nhóm**. Tại dòng `Day team`, nhấp vào **Sửa người dùng nhóm**, thêm thành viên rồi lưu. Quay lại dòng đó và nhấp vào biểu tượng các cửa sổ xếp chồng (**Sửa không gian làm việc nhóm (Edit Group Workspaces)**). Tìm `Orders` theo tên trang hoặc URL.
 
-### Chỉ mở không gian chỉ định
+### Chỉ cấp quyền cho không gian được chọn
 
-Nhóm trắng chỉ cần `Day shift`. Nếu ban đầu là quyền toàn bộ trang web, hãy xóa "Tất cả các không gian được chọn" ở góc trên bên phải của trang web, chọn riêng `Day shift` và giữ `Night shift` không được chọn, và nhấp vào "Save" bên dưới trang.
+Nếu `Day team` có quyền truy cập toàn trang, hãy bỏ chọn **Chọn tất cả không gian làm việc** ở góc trên bên phải. Chỉ chọn `Day shift`, để trống `Night shift` rồi lưu.
 
-![Nhóm trắng chỉ chọn Day shift, Night shift không được chọn, góc trên bên phải không mở toàn bộ quyền đặt](/images/v2/workspaces-group-en.png)
+![Nhóm Day team chỉ được truy cập Day shift](/images/v2/workspaces-group-en.png)
 
-Nhóm lớp tối chỉ được chọn `Night shift` theo cách tương tự. Nhóm cần sử dụng nhiều không gian được chỉ định, có thể được chọn từng người. Khi sửa đổi kết quả nhiều trang, trước khi chuyển mã trang hoặc tìm kiếm các trang khác, hãy lưu trang hiện tại và quay lại kiểm tra.
+Với `Night team`, chỉ chọn `Night shift`. Bạn có thể chọn riêng từng không gian nếu cần cấp nhiều quyền. Hãy lưu thay đổi trước khi chuyển trang hoặc tìm kiếm lại, rồi mở lại để kiểm tra.
 
-### Open Workspace toàn bộ trạm
+### Cấp quyền cho tất cả không gian của một trang
 
-Nếu một nhóm cần truy cập **Tất cả các không gian hiện có và tiếp theo** dưới hệ thống đặt hàng, hãy chọn "Tất cả các không gian được chọn" ở góc trên bên phải của trang web và lưu lại. Dưới đây là một cách để mô tả một cách khác để cấp phép với cùng một nhóm. Nếu bạn chỉ cần truy cập vào nhóm trống, hãy giữ lại cài đặt của phần trước.
+Để cấp quyền truy cập **tất cả không gian hiện có và sẽ được thêm sau này** của `Orders`, chọn **Chọn tất cả không gian làm việc** rồi lưu. Hình dưới minh họa cách này cho cùng một nhóm. Nếu chỉ cho phép ca ngày, hãy giữ thiết lập ở phần trước.
 
 ![Select All Workspaces trong góc trên bên phải để chọn Orders](/images/v2/workspaces-all-en.png)
 
-**Làm thế nào để phân biệt hai loại ủy quyền?** Nhấp vào "Tất cả các không gian được chọn" sau đó, các lựa chọn của các không gian đơn lẻ dưới đây sẽ được xóa và hệ thống sẽ lưu giữ quyền cho một toàn bộ trạm. Khi tất cả các không gian hiện có trong từng lựa chọn, góc trên bên phải cũng có thể hiển thị đã được chọn, nhưng các không gian vẫn được giữ trong các lựa chọn, hệ thống lưu giữ các quyền từng mục. Khi tiếp theo thêm không gian, phạm vi truy cập của hai người sẽ khác nhau.
+**Phân biệt hai cách cấp quyền như thế nào?** Khi chọn **Chọn tất cả không gian làm việc**, các ô riêng lẻ sẽ được bỏ chọn. Nếu chọn từng không gian cho đến hết, ô trên cùng cũng có thể được đánh dấu nhưng các ô riêng lẻ vẫn giữ dấu tích. Chỉ quyền toàn trang mới tự động bao gồm không gian mới.
 
-### Đăng bằng từ đầu người dùng
+### Kiểm tra quyền trên cổng người dùng
 
-1. Login với nhóm trắng [Người dùng thông thường](07-users-permissions.qmd)  `https://<APP_DOMAIN>/app/login` để tìm được các dịch vụ khách hàng (Workspace).
-2. Nhấp vào order system card để mở danh sách. Đảm nhận chỉ hiển thị `Day shift` và một bộ môi trường hiển thị `Browser-orders01`. Nhấp vào mũi tên truy cập vào mũi tên bên phải của dòng.
-3. Kiểm tra danh tính đăng nhập thực tế và hoạt động có thể được thực hiện trên trang web kinh doanh. Sau đó, bạn đăng nhập riêng vào tài khoản của nhóm đêm, xác nhận hiển thị `Night shift` và `Browser-orders02`.
+1. Đăng nhập tại `https://<APP_DOMAIN>/app/login` bằng tài khoản [người dùng thông thường](07-users-permissions.qmd) thuộc `Day team` và tìm **Customer Service (Workspaces)**.
+2. Mở rộng `Orders`. Kiểm tra xem chỉ có `Day shift` với môi trường `Browser-orders01` hay không. Nhấp vào mũi tên bên phải.
+3. Kiểm tra tài khoản đang đăng nhập và các thao tác được phép. Trong phiên riêng, đăng nhập bằng tài khoản thuộc `Night team` và xác nhận có `Night shift` cùng `Browser-orders02`.
 
 ![Trang chủ của người dùng mở Orders sau khi hiển thị Day shift và Browser-orders01, bên phải là access arrows](/images/v2/workspaces-home-en.png)
 
-Nếu cùng một người dùng thấy hai lối vào, hãy kiểm tra người dùng đã tham gia **Tất cả nhóm người dùng**. Một nhóm chỉ chọn lớp trắng, một nhóm khác cho phép cả trạm hoặc giờ tối, người dùng vẫn có thể thấy hai không gian. Các thông tin về việc đăng nhập lại sau khi điều chỉnh được xác minh, xem chi tiết [Quản lý nhóm](07-users-permissions.qmd):
+Nếu thấy cả hai ca, hãy kiểm tra [tất cả nhóm của người dùng](07-users-permissions.qmd). Một nhóm khác có thể cấp quyền toàn trang hoặc quyền vào ca còn lại. Sau khi điều chỉnh, đăng nhập lại để kiểm tra.
 
 ## Cấu hình và bảo trì hàng ngày
 
@@ -104,11 +104,11 @@ Ví dụ, nhóm trắng phải chuyển từ `orders01` sang `orders03`. Trướ
 
 Trước tiên, kiểm tra danh tính doanh nghiệp của các trường hợp mới từ giao diện quản lý login và nhập vào, sau đó cho phép người dùng trong nhóm trắng tái nhập, xác nhận môi trường hiển thị `Browser-orders03` và các nhóm cuối vẫn đang sử dụng `orders02`. Nếu [Setting website update](https://www.sa2web.com/docs/vi/admin/sites#refresh), đồng thời kiểm tra xem địa chỉ cập nhật có sẵn trong môi trường mới không.
 
-### Lấy lại quyền truy cập
+### Thu hồi quyền truy cập
 
-Khi chỉ hủy truy cập một nhóm, bạn sẽ xóa và lưu các quyền tương ứng trong workspace của nhóm. Nếu trước đó là quyền toàn bộ trang, bạn phải xóa "Tất cả các không gian được chọn" và chọn không gian vẫn cần được giữ lại. Khi chỉ gọi toàn bộ thành viên khác, bạn phải xác minh mối quan hệ nhóm người dùng của thành viên đó để tránh ảnh hưởng đến người dùng khác.
+Để thu hồi quyền của một nhóm, mở **Sửa không gian làm việc nhóm**, bỏ chọn các không gian tương ứng rồi lưu. Nếu đã cấp quyền toàn trang, trước hết hãy bỏ chọn **Chọn tất cả không gian làm việc**, sau đó chọn lại các không gian cần giữ. Nếu chỉ thay đổi quyền của một người, hãy kiểm tra các nhóm của người đó trước.
 
-**Không sử dụng không gian sẽ không xóa quyền nhóm người dùng.** Khi lên kế hoạch offline, hãy kiểm tra quyền của toàn bộ trang web, quyền riêng biệt và tham khảo hợp tác, và xác minh lại với người dùng gốc. Không thay thế quyền tái chế bằng cách xóa dữ liệu.
+**Tắt không gian làm việc vẫn giữ nguyên quyền của nhóm.** Trước khi ngừng sử dụng, hãy kiểm tra quyền toàn trang, quyền từng không gian và liên kết cộng tác, rồi thử lại bằng tài khoản ban đầu. Xóa dữ liệu trình duyệt không thu hồi quyền truy cập.
 
 ## Ghi và phát lại
 

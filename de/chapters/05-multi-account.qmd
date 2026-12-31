@@ -56,35 +56,35 @@ Der neu erstellte Raum ist auch im Rahmen der Genehmigung, wenn die gesamte Webs
 
 Arbeitsräume werden nur zur Identifizierung von Einträgen verwendet. Wenn der Name geändert wird, um nur den Code zu lesen, werden die Betriebsberechtigungen im Bestellsystem nicht geändert. Wenn Sie nur Besuche lesen müssen, verwenden Sie bitte die Geschäftswebsite für ein Konto mit nur-lesen-Zulassungen.
 
-## Benutzergruppenberechtigung und -verifizierung
+## Gruppenzugriff erteilen und prüfen
 
-Geben Sie **Gruppenführung → Gruppeliste** ein und finden Sie den Gruppen-Tab, klicken Sie auf den Benutzer-Tab, um Mitglieder hinzuzufügen und zu speichern. Kehren Sie zur Benutzergruppe-Liste zurück, klicken Sie auf die Registerkarte Arbeitsplatz derselben Gruppe und finden Sie das Bestellsystem nach Website-Namen oder Adresse.
+Öffnen Sie **Gruppenverwaltung → Gruppenliste**. Klicken Sie bei `Day team` auf **Benutzer der Gruppe bearbeiten**, fügen Sie die Mitglieder hinzu und speichern Sie die Änderungen. Klicken Sie in derselben Zeile auf die überlappenden Fenster (**Arbeitsbereiche der Gruppe bearbeiten (Edit Group Workspaces)**). Suchen Sie `Orders` nach Name oder URL.
 
-### Nur bestimmte Räume öffnen
+### Einzelne Arbeitsbereiche freigeben
 
-Die weiße Gruppe braucht nur `Day shift`. Wenn es ursprünglich eine vollständige Website-Authorisation war, löschen Sie zunächst die "Alle ausgewählten Bereiche" in der oberen rechten Ecke der Website, wählen Sie dann separat `Day shift` aus und lassen Sie `Night shift` unentschlossen und klicken Sie unterhalb der Seite auf "Speichern".
+Hat `Day team` Zugriff auf die gesamte Website, deaktivieren Sie oben rechts **Alle Arbeitsbereiche auswählen**. Markieren Sie nur `Day shift`, lassen Sie `Night shift` frei und speichern Sie die Auswahl.
 
-![Weiße Gruppe nur ausgewählt Tagsschicht, Nachtsschicht nicht ausgewählt, oberrechts Ecke nicht geöffnet Vollstation Genehmigung](/images/v2/workspaces-group-en.png)
+![Für Day team ist nur Day shift ausgewählt](/images/v2/workspaces-group-en.png)
 
-Die Abendgruppe wählt ebenfalls nur `Night shift` aus. Wenn eine Gruppe mehrere spezifizierte Räume benötigt, kann sie einzeln ausgewählt werden. Bei der Änderung der Ergebnisse mehrerer Seiten speichern Sie die aktuelle Seite, bevor Sie zum Seitencode wechseln oder nach anderen Websites suchen, und geben Sie dann den Check erneut ein.
+Wählen Sie für `Night team` nur `Night shift` aus. Sie können auch mehrere Arbeitsbereiche einzeln markieren. Speichern Sie jede Seite vor dem Seitenwechsel oder einer neuen Suche und prüfen Sie danach die Auswahl.
 
-### Öffnen Sie den gesamten Arbeitsplatz der Station
+### Alle Arbeitsbereiche einer Website freigeben
 
-Wenn eine Gruppe unter dem Bestellsystem auf **Alle bestehenden und nachfolgenden Ergänzungen** zugreifen muss, wählen Sie alle Arbeitsplätze in der oberen rechten Ecke der Website aus und speichern Sie sie. In der folgenden Tabelle wird eine andere Genehmigungsmethode in derselben Gruppe dargestellt. Bitte behalten Sie die Einstellungen im vorherigen Abschnitt für einen leeren Klassenbesuch.
+Für den Zugriff auf **alle bestehenden und künftigen Arbeitsbereiche** von `Orders` aktivieren Sie **Alle Arbeitsbereiche auswählen** und speichern die Änderung. Die Abbildung zeigt diese Alternative für dieselbe Gruppe. Für die Tagschicht allein behalten Sie die vorige Einstellung bei.
 
 ![Wählen Sie alle Arbeitsplätze in der rechten oberen Ecke von Bestellungen aus, und das Kontrollkästchen für jeden Arbeitsplatz wird frei sein.](/images/v2/workspaces-all-en.png)
 
-**Wie unterscheiden Sie zwischen den beiden Genehmigungen?** Nach dem Klick auf "Alle Raum wählen" wird die Auswahl der einzelnen Bereiche unten gelöscht und das System speichert eine gesamte Stationsberechtigung. Die oberrechte Ecke jeder Option kann auch zeigen, dass alle vorhandenen Räume ausgewählt wurden, aber jeder Raum bleibt in der Option und das System behält die einzelnen Berechtigungen. Die beiden haben bei der Zugabe neuer Räume einen anderen Zugangsspielraum.
+**Woran erkennen Sie die Art der Freigabe?** Bei **Alle Arbeitsbereiche auswählen** bleiben die einzelnen Kästchen leer. Wenn Sie alle Arbeitsbereiche einzeln markieren, kann das obere Kästchen ebenfalls aktiviert sein. Die einzelnen Häkchen bleiben dann erhalten. Nur die Freigabe der gesamten Website umfasst auch künftige Arbeitsbereiche.
 
-### Überprüfung vom Benutzer-Frontend
+### Zugriff im Portal prüfen
 
-1. Loggen Sie sich in die weiße Gruppe [Regelmäßiger Benutzer](07-users-permissions.qmd) `https://<APP_DOMAIN>/app/login` ein und finden Sie den Kundenservice-Server ((Workspace).
-2. Klicken Sie auf die Bestellsystemkarte, um die Liste zu öffnen. Die Bestätigung ist nur `Day shift` und die Umgebung `Browser-orders01` angezeigt. Klicken Sie auf die rechte Linie, um auf den Pfeil zuzugreifen.
-3. Überprüfen Sie die tatsächliche Login-Identität und die operative Verfügbarkeit von Geschäftswebsites. Die Konten der Gruppe werden dann unabhängig eingeloggt und bestätigt, dass die Nummern `Night shift` und `Browser-orders02` sind.
+1. Melden Sie sich unter `https://<APP_DOMAIN>/app/login` als [normaler Benutzer](07-users-permissions.qmd) aus `Day team` an. Suchen Sie **Customer Service (Workspaces)**.
+2. Klappen Sie `Orders` auf. Nur `Day shift` mit der Umgebung `Browser-orders01` sollte erscheinen. Klicken Sie rechts auf den Pfeil.
+3. Prüfen Sie Konto und verfügbare Aktionen. Melden Sie sich in einer eigenen Sitzung als Mitglied von `Night team` an und prüfen Sie, ob `Night shift` und `Browser-orders02` angezeigt werden.
 
 ![Im Portal zeigt Orders die Einträge Day shift und Browser-orders01 mit einem Pfeil zum Öffnen rechts](/images/v2/workspaces-home-en.png)
 
-Wenn der gleiche Benutzer zwei Eintragungen sieht, überprüfen Sie, ob der Benutzer hinzugefügt wurde. **Alle Benutzergruppen**. Eine Gruppe wählte nur eine leere Klasse, während die andere Gruppe eine volle Station oder eine späte Schicht zugewiesen hatte, und Benutzer konnten immer noch zwei Räume sehen. Nach der Überprüfung des Registrierungsprotokolls der Anpassung siehe [Gruppenmanagement](07-users-permissions.qmd).
+Sind beide Schichten sichtbar, prüfen Sie [alle Gruppen des Benutzers](07-users-permissions.qmd). Eine weitere Gruppe kann die gesamte Website oder die andere Schicht freigeben. Melden Sie sich nach Änderungen erneut an.
 
 ## Konfiguration und tägliche Wartung
 
@@ -104,11 +104,11 @@ So sollte beispielsweise der weiße Band von `orders01` auf `orders03` wechseln.
 
 Das Login-Gateway überprüft den Geschäftsstatus der neuen Instanz aus der Admin-Schnittstelle und ermöglicht dann die Wiese wieder einzugeben, was bestätigt, dass die Umgebung angezeigt wird `Browser-orders03` und die späte Band immer noch verwendet wird `orders02`. Wenn [Standort, der zeitlich aktualisiert wird](https://www.sa2web.com/docs/en/admin/sites#refresh) es möglich ist zu überprüfen, ob die aktualisierte Adresse in der neuen Umgebung verfügbar ist.
 
-### Wiederherstellen des Zugriffs
+### Zugriff entziehen
 
-Nur wenn auf eine Gruppe zugegriffen wird, ist der Arbeitsplatz der Gruppe autorisiert und gespeichert. Wenn die gesamte Website zuvor autorisiert wurde, wird die "All Space Selection" gelöscht und der verbleibende Raum ausgewählt. Nur wenn alle anderen Mitglieder aufgerufen werden, überprüfen Sie die Benutzergruppenbeziehungen dieses Mitglieds, um andere Benutzer nicht zu beeinflussen.
+Um einer Gruppe den Zugriff zu entziehen, öffnen Sie **Arbeitsbereiche der Gruppe bearbeiten**, entfernen die betreffenden Häkchen und speichern die Änderung. Bei einer Freigabe der gesamten Website deaktivieren Sie zuerst **Alle Arbeitsbereiche auswählen** und markieren dann die verbleibenden Arbeitsbereiche. Betrifft die Änderung nur eine Person, prüfen Sie zunächst deren Gruppenmitgliedschaften.
 
-**Die Benutzergruppe-Autorisation wird nicht aus dem Nicht-Nutzungsplatz entfernt.** Wenn Sie planen, offline zu gehen, überprüfen Sie bitte die Autorität der gesamten Website, die individuelle Autorität und die Zusammenarbeit mit dem ursprünglichen Benutzer. Verwenden Sie die Datenentfernung nicht, um die Recyclingberechtigungen zu ersetzen.
+**Beim Deaktivieren eines Arbeitsbereichs bleiben Gruppenrechte erhalten.** Prüfen Sie vor der Stilllegung die Freigaben für die Website und einzelne Arbeitsbereiche sowie die Freigabelinks. Testen Sie erneut mit dem ursprünglichen Benutzerkonto. Das Löschen von Browserdaten entzieht keine Rechte.
 
 ## Aufnahme und Wiedergabe
 

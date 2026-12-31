@@ -56,35 +56,35 @@ L'espace nouvellement créé est également dans le champ d'application de l'aut
 
 Les noms des espaces de travail ne sont utilisés que pour identifier les entrées. Le changement de nom pour lire uniquement le code ne changera pas les autorisations d'exploitation dans le système d'ordre. Lorsque vous avez besoin de lire uniquement les visites, veuillez utiliser le site Web d'entreprise pour un compte avec des autorisations uniquement pour lecture.
 
-## Autorisation et vérification des groupes d'utilisateurs
+## Accorder et vérifier les accès du groupe
 
-Entrez **Gestion du groupe → Liste du groupe** et trouvez l'onglet groupe, cliquez sur l'onglet utilisateur pour ajouter et enregistrer des membres. Retournez à la liste des groupes d'utilisateurs, cliquez sur l'onglet Espace de travail du même groupe et trouvez le système de commande par nom ou adresse du site Web.
+Ouvrez **Gestion des groupes → Liste des groupes**. Sur la ligne `Day team`, cliquez sur **Modifier les utilisateurs du groupe**, ajoutez les membres et enregistrez. Revenez à cette ligne et cliquez sur les fenêtres superposées (**Modifier les espaces de travail du groupe (Edit Group Workspaces)**). Recherchez `Orders` par nom ou par URL.
 
-### Ouvrez uniquement les espaces spécifiés
+### Autoriser certains espaces de travail
 
-Le groupe blanc n' a besoin que de `Day shift`. Si c'était à l'origine une autorisation du site complet, supprimez d'abord le "Tout les espaces sélectionnés" dans le coin supérieur droit du site, puis sélectionnez `Day shift` séparément, laissant `Night shift` non sélectionné, et cliquez sur "Enregistrer" en bas de la page.
+Si `Day team` a accès à tout le site, décochez **Sélectionner tous les espaces de travail** en haut à droite. Cochez uniquement `Day shift`, laissez `Night shift` décoché et enregistrez.
 
-![Groupe blanc seulement sélectionné Chemin de jour, Chemin de nuit non sélectionné, coin supérieur droit non ouvert autorisation de station complète](/images/v2/workspaces-group-en.png)
+![L’équipe Day team a uniquement accès à Day shift](/images/v2/workspaces-group-en.png)
 
-De même, le groupe du soir ne choisit que `Night shift`. Lorsqu'un groupe doit utiliser plusieurs espaces spécifiés, il peut être sélectionné individuellement. Lorsque vous modifiez les résultats de plusieurs pages, enregistrez la page actuelle avant de passer au code de la page ou de rechercher d'autres sites Web, puis réenregistrez le contrôle.
+Pour `Night team`, cochez uniquement `Night shift`. Vous pouvez sélectionner plusieurs espaces un par un. Enregistrez chaque page avant de changer de page ou de lancer une nouvelle recherche, puis vérifiez la sélection.
 
-### Ouvrez l' espace de travail de la station entière
+### Autoriser tous les espaces de travail d’un site
 
-Si un groupe a besoin d'accéder à **Toutes les ajouts existants et ultérieurs** sous le système de commande, sélectionnez Tous les espaces de travail dans le coin supérieur droit du site et enregistrez-le. Le tableau suivant montre une méthode d'autorisation différente dans le même groupe. Veuillez conserver les paramètres de la section précédente pour une visite en blanc.
+Pour donner accès à **tous les espaces actuels et futurs** de `Orders`, cochez **Sélectionner tous les espaces de travail** et enregistrez. L’illustration montre cette autre possibilité pour le même groupe. Pour limiter l’accès au service de jour, conservez le réglage précédent.
 
 ![Sélectionnez Toutes les espaces de travail dans le coin supérieur droit de commandes, et la case de sélection pour chaque espace sera nette.](/images/v2/workspaces-all-en.png)
 
-**Comment distinguer les deux autorisations ?** Après avoir cliqué sur " Sélectionner tous les espaces ", la sélection des espaces individuels ci-dessous sera effacée et le système sauvegardera toute l'autorisation de la station. Le coin supérieur droit de chaque option peut également indiquer que tous les espaces existants ont été sélectionnés, mais chaque espace reste dans l'option et le système conserve les autorisations individuelles. Les deux espaces auront une portée d'accès différente lorsque de nouveaux espaces seront ajoutés.
+**Comment distinguer les deux modes d’accès ?** Avec **Sélectionner tous les espaces de travail**, les cases individuelles se vident. Si vous cochez tous les espaces un par un, la case du haut peut aussi être cochée, mais les cases individuelles restent cochées. Seul l’accès à tout le site inclut automatiquement les nouveaux espaces.
 
-### Vérification à partir de l'utilisateur avant
+### Vérifier l’accès dans le portail
 
-1. Connectez-vous au groupe blanc [Utilisateur régulier](07-users-permissions.qmd) `https://<APP_DOMAIN>/app/login` et trouvez le serveur de service client ((Workspace).
-2. Cliquez sur la carte système de commande pour ouvrir la liste. La confirmation n' est montrée que `Day shift` et l' environnement entourant `Browser-orders01`. Cliquez sur le côté droit pour accéder à la flèche.
-3. Vérifiez l'identité de connexion réelle et la disponibilité opérationnelle des sites Web d'entreprise. Les comptes du groupe sont ensuite enregistrés de manière indépendante, confirmant que les chiffres `Night shift` et `Browser-orders02` sont indiqués.
+1. Connectez-vous sur `https://<APP_DOMAIN>/app/login` avec un [compte standard](07-users-permissions.qmd) de `Day team` et repérez **Customer Service (Workspaces)**.
+2. Développez `Orders`. Seul `Day shift` doit apparaître, avec l’environnement `Browser-orders01`. Cliquez sur la flèche à droite.
+3. Vérifiez le compte actif et les opérations autorisées. Dans une session distincte, connectez-vous comme membre de `Night team` et vérifiez que `Night shift` et `Browser-orders02` s’affichent.
 
 ![Sur le portail, Orders affiche Day shift et Browser-orders01 avec une flèche d’accès à droite](/images/v2/workspaces-home-en.png)
 
-Si le même utilisateur voit deux entrées, vérifiez si l'utilisateur est ajouté. **Tous les groupes d'utilisateurs**. Un groupe a choisi une classe en blanc, tandis que l'autre groupe a attribué une station complète ou un quart tardif, et les utilisateurs pouvaient toujours voir deux espaces. Après vérification du registre de réajustement, voir [Gestion du groupe](07-users-permissions.qmd).
+Si les deux services apparaissent, vérifiez [tous les groupes du compte](07-users-permissions.qmd). Un autre groupe peut donner accès à tout le site ou à l’autre service. Reconnectez-vous après les changements.
 
 ## Configuration et entretien quotidien
 
@@ -104,11 +104,11 @@ Par exemple, la bande blanche devrait passer de `orders01` à `orders03`. Tout d
 
 La passerelle de connexion vérifie l'état d'activité de la nouvelle instance à partir de l'interface d'administrateur, puis permet à la bande blanche de réentrer, confirmant que l'environnement est affiché `Browser-orders03` et que la bande tardive est toujours utilisée `orders02`. Si [Site mis à jour à temps](https://www.sa2web.com/docs/fr/admin/sites#refresh) est possible de vérifier si l'adresse actualisée est disponible dans le nouvel environnement.
 
-### Retour à l' accès
+### Retirer un accès
 
-Ce n'est que lorsque l'on accède à un groupe que l'espace de travail du groupe est autorisé et enregistré. Si le site entier a été autorisé auparavant, la " Sélection de tous les espaces " est supprimée et l'espace restant est sélectionné. Ne vérifier que lorsque tous les autres membres sont appelés les relations entre les groupes d'utilisateurs de ce membre pour éviter d'affecter les autres utilisateurs.
+Pour retirer l’accès à un groupe, ouvrez **Modifier les espaces de travail du groupe**, décochez les espaces concernés et enregistrez. Si l’accès couvre tout le site, décochez d’abord **Sélectionner tous les espaces de travail**, puis cochez les espaces à conserver. Si une seule personne est concernée, vérifiez d’abord ses groupes.
 
-**L'autorisation de groupe d'utilisateurs ne sera pas retirée de l'espace hors utilisation.** Lorsque vous prévoyez de passer hors ligne, veuillez vérifier l'autorisation de l'ensemble du site, l'autorisations individuelles et la citation collaborative, et vérifier à nouveau avec l'utilisateur d'origine. Ne pas utiliser la suppression de données pour remplacer le recyclage des autorisations.
+**Désactiver un espace conserve les droits des groupes.** Avant de le retirer, examinez les autorisations du site, celles de chaque espace et les liens de collaboration. Refaites le test avec le compte initial. Effacer les données du navigateur ne révoque aucun accès.
 
 ## Enregistrement et reproduction
 

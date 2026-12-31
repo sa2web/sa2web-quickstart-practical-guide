@@ -68,19 +68,19 @@ Se só quiser gravar o acesso de um grupo específico, pode definir a gravação
 
 ## Autorização de grupo de utilizadors e acesso de utilizador
 
-1. Digite **Gestão do grupo → Lista do grupo** e encontre o grupo de atendimento ao cliente `Support` e clique no botão de utilizador para confirmar que o utilizador está no grupo.
-2. Regressar à lista de grupos de utilizadors e clicar no site interno do grupo. Pesquisa por nome ou endereço, verificação de origem e completos caminhos de acesso.
-3. Selecione apenas `Help Desk` e salve-o. O portal de empregados `Employee Portal` no diagrama não é selecionado e este grupo não terá permissão para acessar o portal de empregados através desta disposição.
+1. Abra **Gerenciamento de Grupos → Lista de Grupos**. Na linha de `Support`, clique em **Editar Usuários do Grupo** e confirme que o utilizador de teste pertence ao grupo.
+2. Volte à lista. Na linha de `Support`, clique no edifício amarelo (**Editar Sites Internos do Grupo (Edit Group Inner Sites)**). Pesquise por nome ou URL e confirme a origem (Origin) e o caminho de acesso completo.
+3. Selecione apenas `Help Desk` e guarde. Mantenha `Employee Portal` por selecionar para que o grupo não conceda acesso a esse portal.
 
 ![Grupos de suporte apenas selecionam o site interno do Help Desk](/images/v2/inner-sites-group-en.png)
 
-4. Para os utilizadors autorizados atualizarem a parte frontal ou entrarem novamente, encontre a área padrão do sistema dentro do plugin `Help Desk`, e clique no plugin para entrar no plugin. Se o sistema empresarial exigir o registo, a certificação deve ser preenchida utilizando a conta comercial correspondente.
+4. Peça a um membro que atualize o portal ou volte a iniciar sessão. Abra `Help Desk` nos sistemas internos e inicie sessão na aplicação, se necessário.
 
 ## Verificar o resultado
 
 - O utilizador do grupo abre um formulário de trabalho que pode ser visualizado, verifica o login e o jump-in, a página de detalhes e os anexos são normais.
 - Confirme que não viu a entrada usando uma conta que não tenha sido autorizada por nenhum grupo.
-- Quando você precisar revogar todo o acesso do grupo, excluir a seleção e salvá-la no "website interno" do grupo. Se apenas os utilizadores individuais estiverem sintonizados, verifique o [Relações de associação de grupos de utilizadores](07-users-permissions.qmd) para evitar afectar outros membros.
+- Para retirar o acesso a todo o grupo, abra **Editar Sites Internos do Grupo**, desmarque o site e guarde. Se apenas uma pessoa mudar de função, verifique primeiro os [grupos a que pertence](07-users-permissions.qmd).
 
 ## Perguntas frequentes
 

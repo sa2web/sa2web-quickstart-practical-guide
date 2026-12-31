@@ -38,8 +38,9 @@ docker compose logs --tail 200 sa-app
 | 页面打不开 | 域名未解析、端口未开放、Caddy 未启动 | 检查 DNS、80/443、防火墙和容器日志 |
 | 本地访问流畅，公网首屏慢或多个窗口同时卡顿 | frp 隧道丢包、公网出口拥塞或本地上行带宽不足 | [分段排查 frp 和公网 TCP 传输](https://www.sa2web.com/docs/zh/operations/troubleshooting#tcp-tuning) |
 | 管理员无法登录 | 密码错误、初始化未完成、浏览器缓存 | 核对当前管理员凭据，首次登录时查看安装信息，检查应用日志 |
-| 用户看不到站点 | 未授权分组、站点停用、分类无站点 | 检查分组的 SaaS 站点授权和站点状态 |
-| 用户看不到工作空间 | 分组未授权工作空间 | 在分组工作空间管理中补充授权 |
+| 用户看不到内部站点 | 分组未授权或选错入口 | 在分组列表点击「编辑分组内站」，按[第 6 章](06-inner-sites.qmd)核对站点、来源地址和完整网址 |
+| 用户看不到 SaaS 站点 | 分组未授权、站点停用、分类无站点 | 在分组列表点击「编辑分组 SaaS 站点」，按[第 3 章](03-saas-browser.qmd)核对帐户分类授权和站点状态 |
+| 用户看不到工作空间 | 分组未授权工作空间 | 在分组列表点击「编辑分组工作空间」，按[第 5 章](05-multi-account.qmd)核对整站或指定空间的授权 |
 | 云浏览中找不到隔离实例 | 缺少云浏览权限或实例授权 | 检查[分组授权与用户访问](https://www.sa2web.com/docs/zh/admin/isolated-network#access) |
 | WebAgents 入口不可用、网页步骤排队或目标暂停 | AI 网关停用、缺少权限、浏览器未就绪、名额或预算不足 | 按 [WebAgents 排查步骤](https://www.sa2web.com/docs/zh/ai/webagents#troubleshooting)核对 |
 | 隔离实例启动失败、域名无法解析或出口不符 | TUN 未就绪、DNS 不可达、代理认证失败或命中直连规则 | 按[隔离网络排错步骤](https://www.sa2web.com/docs/zh/admin/isolated-network#troubleshooting)核对网卡、路由和两级代理日志 |

@@ -132,9 +132,9 @@ Modifier le menu connecté ou désactivé ne met à jour que les balises de l'in
 
 ### Autorisé par classification des comptes
 
-1. Le nombre d'utilisateurs qui ont participé à **Classification de la liste → Classification des listes** n'était que de `alice` parmi les "utilisateurs" de `Support`.
-2. Cliquez sur le "site web SaaS" du groupe. Les différentes branches de classement des comptes du même site sont affichées. Vérifiez le nom du site, l'adresse et la classification du compte en sélectionnant la ligne "Service à la clientèle" dans le système de commande et en l'enregistrant.
-3. En utilisant la partie avant du login `alice`, ouvrez le "Système de commande" dans la catégorie "Service client" pour vérifier l'état de connexion réel. Lorsque vous devez ouvrir l'entrée "libre seulement" en même temps, préparez le compte pour la catégorie "libre seulement", puis autorisez le compte correspondant.
+1. Ouvrez **Gestion des groupes → Liste des groupes**. Sur la ligne `Support`, cliquez sur **Modifier les utilisateurs du groupe** et vérifiez que seul le compte `alice` figure dans le groupe.
+2. Revenez à la liste. Sur la ligne `Support`, cliquez sur le nuage vert avec une coche (**Modifier les sites SaaS du groupe (Edit Group Saas)**). Chaque catégorie de compte occupe une ligne. Vérifiez le nom du site, l’URL et la catégorie. Pour `Orders`, cochez uniquement `Support` et enregistrez.
+3. Connectez-vous au portail avec `alice`, ouvrez `Orders` dans la rubrique Service client et vérifiez le compte utilisé. Pour proposer aussi un accès en lecture seule, préparez un compte de la catégorie `Read only` avant de cocher cette ligne.
 
 ![L'équipe de service à la clientèle sélectionne la ligne de support pour les commandes uniquement, et la ligne de lecture uniquement reste non sélectionnée](/images/v2/saas-group-en.png)
 
@@ -198,12 +198,12 @@ Par exemple, l'instance initiale `orders01` est sur le point d'être interrompue
 
 ![Lors du rattachement de support01 à orders02, un message indique que la session ne sera pas transférée](/images/v2/saas-edit-en.png)
 
-### Supprimer, supprimer les données et restaurer les autorisations
+### Supprimer un compte, effacer les données ou retirer un accès
 
 | Le but | Les opérations à effectuer |
 | --- | --- |
-| Un travailleur est dans le coma. | Vérifiez les autorisations requises pour vérifier les relations d'adhésion à son groupe d'utilisateurs et les nouvelles positions afin d'éviter d'affecter les autres membres des comptes partagés |
-| Un groupe n'a plus besoin de services à la clientèle | Supprimer la sélection des catégories correspondantes et les enregistrer dans le groupe "Sites Web SaaS" pour vérifier si les membres sont autorisés par d'autres groupes |
+| Une personne change de poste | Vérifiez ses groupes et les droits requis pour le nouveau poste afin de préserver les accès des autres personnes qui partagent son compte. |
+| Un groupe n’a plus besoin de l’accès au service client | Ouvrez **Modifier les sites SaaS du groupe**, décochez la catégorie et enregistrez. Vérifiez si les membres conservent cet accès via un autre groupe. |
 | Nettoyer les données du navigateur provenant des comptes spécifiés | Utilisation de caoutchouc rouge. Vérifiez la séance après le nettoyage, connectez-vous au besoin. Ne l'utilisez pas pour annuler les autorisations |
 | Supprimer les enregistrements de compte non utilisés | Utilisation de poubelles rouges. Tout d'abord, confirmez s'il existe des comptes disponibles dans cette catégorie et quel statut d'entreprise l'utilisateur concerné peut entrer ensuite. |
 

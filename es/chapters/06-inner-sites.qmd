@@ -68,19 +68,19 @@ Si sólo quieres grabar el acceso de un grupo específico, puedes establecer la 
 
 ## Autorizar grupos de usuarios y acceso de usuarios
 
-1. Introduzca el número **Gestión del grupo → Lista del grupo** y encuentra el grupo de servicio al cliente `Support` y haga clic en el botón de usuario para confirmar que el usuario está en el grupo.
-2. Regresa a la lista de grupos de usuarios y haz clic en el sitio web interno del grupo. Busque por nombre o dirección, verifique el origen y complete las vías de acceso.
-3. Seleccione sólo el `Help Desk` y guardarlo. El portal de empleados `Employee Portal` en el diagrama no está seleccionado y a este grupo no se le otorgará permiso para acceder al portal de empleados a través de esta disposición.
+1. Abra **Gestión de grupos → Lista de grupos**. En la fila de `Support`, pulse **Editar usuarios del grupo** y compruebe que el usuario de prueba pertenece al grupo.
+2. Vuelva a la lista y pulse el edificio amarillo (**Editar sitios internos del grupo (Edit Group Inner Sites)**) en la fila de `Support`. Busque por nombre o URL y compruebe el origen (Origin) y la ruta de acceso completa.
+3. Marque solo `Help Desk` y guarde los cambios. Deje `Employee Portal` sin marcar para que el grupo no conceda acceso a ese portal.
 
 ![Los grupos de apoyo solo seleccionan el sitio web interno del Help Desk](/images/v2/inner-sites-group-en.png)
 
-4. Para que los usuarios autorizados actualicen el front end o vuelvan a iniciar sesión, encuentren el área predeterminada del sistema dentro del plugin `Help Desk`, y haga clic en el plugin para ingresar el plugin. Si el sistema empresarial requiere el registro, la certificación se completará utilizando la cuenta comercial correspondiente.
+4. Pida a un miembro que actualice el portal o vuelva a iniciar sesión. Abra `Help Desk` en los sistemas internos e inicie sesión en la aplicación si se le solicita.
 
 ## Verifique el resultado
 
 - El usuario en el grupo abre un formulario de trabajo que se permite ver, verifica el inicio de sesión y el salto, la página de detalles y los archivos adjuntos son normales.
 - Confirme que no ha visto la entrada utilizando una cuenta que no haya sido autorizada por ningún grupo.
-- Cuando necesite revocar todo el acceso del grupo, borre la selección y guardela en el "web interno" del grupo. Si solo se sintonizan usuarios individuales, verifique [Relaciones de membresía de grupos de usuarios](07-users-permissions.qmd) para evitar afectar a otros miembros.
+- Para retirar el acceso a todo el grupo, abra **Editar sitios internos del grupo**, desmarque el sitio y guarde los cambios. Si solo una persona cambia de puesto, revise primero su [pertenencia a los grupos](07-users-permissions.qmd).
 
 ## Preguntas frecuentes
 

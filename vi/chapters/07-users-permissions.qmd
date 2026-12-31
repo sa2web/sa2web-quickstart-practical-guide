@@ -6,7 +6,7 @@ Giả sử Alice chuyển nhóm dịch vụ khách hàng, Bob vẫn cần nhận
 
 Đặt trước [Chương 3](03-saas-browser.qmd) Nếu chưa có hai người dùng thông thường, hãy đọc các trang sau để tạo các trang của người dùng thông thường và các trang để tạo các phân nhóm.
 
-1. Nhớ các thành viên hiện tại của nhóm `Support` và các trang web và tài khoản được chọn trong "Saas Website".
+1. Ghi lại các thành viên hiện tại của `Support`. Mở **Sửa trang web SaaS của nhóm** và ghi lại các trang cùng loại tài khoản đã chọn. Dùng hai phiên riêng biệt để xác nhận Alice mở được `Orders` còn Bob không thấy mục này.
 2. Vào Quản lý nhóm → Danh sách nhóm → Support → Người dùng. Chọn `bob`, bỏ chọn `alice`, lưu rồi mở lại danh sách để xác nhận. Giữ nguyên quyền SaaS của nhóm.
 3. Bắt cửa sổ kiểm tra và đăng nhập lại. Bob nên truy vấn A100 và Alice không thể nhìn thấy lối vào khách hàng. Nếu Alice vẫn có thể nhìn thấy, hãy nhấn bảng kiểm tra các nhóm khác của cô ấy.
 4. Theo các thành viên nhóm phục hồi đã ghi lại trước đó, một lần nữa xác nhận Alice có thể truy cập, Bob không thấy lối vào.
@@ -87,9 +87,9 @@ Nhập vào **Quản lý người dùng → Danh sách người dùng** Nhấp v
 ### Phân bổ nguồn lực và xác minh
 
 1. Nhấp vào Save the button và quay lại tìm kiếm danh sách người dùng `alice`. Xác nhận loại tài khoản, hộp thư và trạng thái. Danh sách hỗ trợ tìm kiếm theo tên người dùng, hộp thư hoặc tên gọi, cũng có thể được lọc theo người dùng bình thường và người cộng tác.
-2. Mở **Cục quản lý → Cục danh sách** và tìm nhóm dịch vụ khách hàng. Trước tiên hãy kiểm tra các trang web, không gian làm việc, quyền chức năng và phạm vi duyệt đám mây của nhóm, sau đó nhấp vào "người dùng", chọn `alice` và lưu lại.
-3. Nếu chỉ cho phép xem các đơn đặt hàng, hãy kiểm tra tài khoản kinh doanh được phân bổ và quyền thực tế của nó trong bảng xếp hạng Workspace của nhóm. Các thiết lập cụ thể xem [Quản lý nhóm](https://www.sa2web.com/docs/vi/admin/groups).
-4. Tạo phiên bản trình duyệt độc lập `https://<APP_DOMAIN>/app/login` và đăng nhập bằng Alice. Xác nhận được truy cập vào Workspace của đơn đặt hàng, trang hiển thị danh tính kinh doanh dự kiến và kiểm tra xem có tài nguyên chưa được phân bổ không.
+2. Mở **Quản lý nhóm → Danh sách nhóm**. Kiểm tra các trang, không gian làm việc, quyền sử dụng tính năng và phạm vi duyệt web đám mây của `Support`. Nhấp vào **Sửa người dùng nhóm**, chọn `alice` rồi lưu.
+3. Nếu Alice chỉ cần tra cứu đơn hàng, mở **Sửa không gian làm việc nhóm** và kiểm tra xem chỉ các không gian cần thiết được chọn hay chưa. Xem [Chương 5](05-multi-account.qmd).
+4. Mở `https://<APP_DOMAIN>/app/login` trong một phiên trình duyệt riêng và đăng nhập bằng tài khoản Alice. Mở không gian đơn hàng, kiểm tra tài khoản nghiệp vụ cùng quyền thực tế và xem có tài nguyên nào chưa được cấp mà vẫn hiển thị hay không.
 
 ### Truy vấn, chỉnh sửa và quản lý thiết bị
 
@@ -119,9 +119,9 @@ Người đọc đã hoàn thành bài tập giao tiếp có thể trực tiếp
 
 ![Tạo nhóm người dùng có tên là Support](/images/v2/groups-add-en.png)
 
-Trở lại danh sách và tìm ra `Support`. Bạn có thể xem tên hoạt động khi đặt chuột trên biểu tượng. Các hoạt động dưới đây từ trái sang phải để chỉnh sửa tên người dùng, trang web SaaS, Workspace, trang web nội bộ, quyền, máy chủ đại diện duyệt đám mây, phân lập và xóa mạng duyệt đám mây.
+Tìm dòng `Support` trong danh sách. Di chuột lên từng biểu tượng ở cột **Thao tác** để xem tên nút. Từ trái sang phải là sửa tên nhóm, người dùng, **trang nội bộ, trang SaaS, không gian làm việc**, quyền, proxy và mạng cách ly cho trình duyệt đám mây, cuối cùng là xóa nhóm.
 
-![Nhập hoạt động của nhóm khách hàng và nhóm tài chính trong danh sách nhóm người dùng](/images/v2/groups-list-en.png)
+![Giữa người dùng và quyền lần lượt là các nút trang nội bộ, trang SaaS và không gian làm việc](/images/v2/groups-list-en.png)
 
 Nếu sử dụng lại nhóm người dùng, hãy kiểm tra các nguồn lực và chức năng đã mở. Các thành viên mới cũng được nhận được các quyền này sau khi gia nhập.
 
@@ -133,7 +133,7 @@ Nếu sử dụng lại nhóm người dùng, hãy kiểm tra các nguồn lực
 
 ![Nhóm hỗ trợ đã chọn Alex và Jamie, không chọn Casey](/images/v2/groups-users-en.png)
 
-`alex` và `jamie` đã được chọn trong biểu đồ. Nếu bạn muốn cho [Người dùng của AI Agent](https://www.sa2web.com/docs/vi/admin/users#agent) truy cập vào hệ thống kinh doanh thông qua một đại lý AI bên ngoài, hãy lưu trang hiện tại, sau đó thay đổi kiểu người dùng thành "Agent" và tìm kiếm và chọn tài khoản tương ứng. Nếu chỉ cần truy cập vào một workspace, AI nên xây dựng nhóm riêng để tránh có được các nguồn lực khác của nhóm dịch vụ khách hàng cùng một lúc.
+Hình trên đã chọn `alex` và `jamie`. Để thêm [tài khoản Agent](https://www.sa2web.com/docs/vi/admin/users#agent), lưu trang, lọc theo loại Agent rồi chọn tài khoản. Nếu Agent chỉ cần một không gian làm việc, hãy tạo nhóm riêng để giới hạn quyền truy cập.
 
 ::: {.callout-tip}
 **Lưu lại từng trang khi sửa đổi qua các trang**
@@ -141,27 +141,33 @@ Nếu sử dụng lại nhóm người dùng, hãy kiểm tra các nguồn lực
 Người dùng, hộp kiểm tiêu đề của trang web SaaS và trang web nội bộ chỉ thay đổi trang hiện tại. Sau khi lưu, bạn sẽ gửi các ghi chép trong và ngoài các chọn trang hiện tại.
 :::
 
-## Phân bổ nguồn lực kinh doanh
+## Cấp quyền truy cập tài nguyên
 
-### Trang SaaS
-
-Mở Trang SaaS, tìm theo tên hoặc URL. **Một URL có thể có nhiều dòng. Cột cuối là loại tài khoản.** Với `CRM`, chỉ chọn `Support`, để trống `Billing` rồi lưu.
-
-![Cấp phép phân loại tài khoản tài chính và dịch vụ khách hàng của CRM](/images/v2/groups-sites-en.png)
-
-Một loại tài khoản kinh doanh được chọn ở đây. Nếu người dùng thấy lối vào nhưng không mở, hãy kiểm tra xem có tài khoản trình duyệt trang web, trạng thái đăng nhập và trạng thái hoạt động trong trường hợp này trong phân loại này không. [Trang SaaS](https://www.sa2web.com/docs/vi/admin/saas#access).
-
-### Không gian làm việc
-
-Nhấp vào workspace để tìm trang web mục tiêu. Để cung cấp dịch vụ cho khách hàng sử dụng danh tính kinh doanh được chỉ định, chỉ chọn `Support Desk` và lưu lại. Chỉ khi bạn thực sự cần tất cả các không gian dưới trang web, bạn có thể chọn "All Workspaces" ở bên phải.
-
-![CRM chỉ cho phép Support Desk Workspace](/images/v2/groups-workspace-en.png)
-
-Quyền cho phép tính năng tính năng tính toán Workspace trong nhóm kiểm tra, và [Danh sách Workspace](05-multi-account.qmd) xác nhận rằng không gian đã được bật; kết nối các ví dụ trình duyệt chính xác. Khi mở tài khoản thành viên, xác minh danh tính đăng nhập của trang web kinh doanh.
+| Thao tác (từ trái) | Chú thích tiếng Việt | Chú thích tiếng Anh |
+| ----------------------- | -------------------------------- | ------------------------- |
+| 3 · Tòa nhà văn phòng | Sửa trang nội bộ nhóm | Edit Group Inner Sites |
+| 4 · Mây có dấu tích | Sửa trang web SaaS của nhóm | Edit Group Saas |
+| 5 · Cửa sổ xếp chồng | Sửa không gian làm việc nhóm | Edit Group Workspaces |
 
 ### Trang nội bộ
 
-Nhấp vào "trung tâm nội bộ" và tìm kiếm `Help Desk` Đánh giá tên trang, địa chỉ nguồn gốc (Origin) và địa chỉ web hoàn chỉnh, lưu lại sau khi chọn. Người dùng có thể truy cập vào "hệ thống nội bộ" ở đầu. [Nhóm người dùng website nội bộ được cấp phép](https://www.sa2web.com/docs/vi/admin/inner-sites#access) .
+Nhấp vào **Sửa trang nội bộ nhóm** và tìm `Help Desk`. Kiểm tra tên trang, nguồn và URL đầy đủ, chọn trang rồi lưu. Thành viên có thể mở trang từ mục hệ thống nội bộ trên cổng người dùng. Xem [Chương 6](06-inner-sites.qmd).
+
+### Trang SaaS
+
+Nhấp vào **Sửa trang web SaaS của nhóm** và tìm theo tên hoặc URL. **Một URL có thể xuất hiện ở nhiều dòng. Cột cuối cho biết loại tài khoản.** Với `CRM`, chỉ chọn `Support`, để trống `Billing` rồi lưu.
+
+![CRM chỉ cho phép loại tài khoản Support](/images/v2/groups-sites-en.png)
+
+Quyền này áp dụng cho một loại tài khoản. Nếu thấy trang nhưng không mở được, hãy vào [Trang SaaS](https://www.sa2web.com/docs/vi/admin/saas#access) để kiểm tra tài khoản trình duyệt khả dụng của loại đó, trạng thái đăng nhập và tình trạng hoạt động của phiên bản trình duyệt.
+
+### Không gian làm việc
+
+Nhấp vào **Sửa không gian làm việc nhóm** và tìm `CRM`. Chỉ chọn `Support Desk` rồi lưu. Chỉ dùng **Chọn tất cả không gian làm việc** khi nhóm cần mọi không gian của trang.
+
+![CRM chỉ chọn không gian Support Desk](/images/v2/groups-workspace-en.png)
+
+Kiểm tra quyền sử dụng tính năng không gian làm việc của nhóm. Trong [danh sách không gian](05-multi-account.qmd), xác nhận không gian đã bật và liên kết với đúng phiên bản trình duyệt. Mở bằng tài khoản thành viên và kiểm tra tài khoản đang đăng nhập.
 
 ## Quyền config
 
@@ -223,7 +229,7 @@ ChatGPT Dot cần tra một đơn hàng, còn Muse cần tra cứu trong cả ca
 1. Vào **Quản lý người dùng → Danh sách Agent → Add Agent**, nhập biệt danh “Tra cứu đơn hàng”. Email không bắt buộc. Bật tài khoản, lưu và ghi lại tên người dùng do hệ thống tạo.
    ![Add Agent · Order lookup](/images/v2/users-agent-en.png)
 
-2. Trong **Quản lý nhóm → Danh sách nhóm → Người dùng**, lọc theo loại Agent rồi thêm tài khoản vào nhóm riêng. Chỉ cấp cho nhóm quyền truy cập **Orders → Day shift**. Kiểm tra tài khoản nghiệp vụ chỉ có quyền tra cứu.
+2. Trong **Quản lý nhóm → Danh sách nhóm**, nhấp vào **Sửa người dùng nhóm** của nhóm riêng. Lọc theo loại Agent, thêm người dùng rồi lưu. Quay lại danh sách, mở **Sửa không gian làm việc nhóm**, chỉ chọn **Orders → Day shift** rồi lưu. Tài khoản nghiệp vụ chỉ được phép tra cứu.
 3. Trong danh sách Agent, nhấn **biểu tượng chìa khóa** ở cột Actions để mở **Login grants**. Biểu tượng hai tờ giấy sao chép URL cũ có chứa khóa bí mật. Biểu tượng bảng tạm cạnh khóa chỉ sao chép khóa.
 
 ![Agent List · agent_101 · Actions → Login grants](/images/v2/users-agentlist-en.png)

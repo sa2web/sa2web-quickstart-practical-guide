@@ -1,5 +1,10 @@
 # 개정 이력
 
+## 그룹별 리소스 접근 권한
+
+- [7장](chapters/07-users-permissions.qmd)의 그룹 목록 화면을 교체하고 내부 사이트, SaaS 사이트, 워크스페이스 순으로 아이콘과 버튼 이름을 정리했습니다.
+- [3장](chapters/03-saas-browser.qmd), [5장](chapters/05-multi-account.qmd), [6장](chapters/06-inner-sites.qmd)과 [문제 해결 부록](chapters/a-troubleshooting.qmd)의 접근 권한 부여, 확인, 회수 절차를 새 버튼 이름에 맞게 수정했습니다.
+
 ## Agent 로그인 권한
 
 - [7장](chapters/07-users-permissions.qmd) ChatGPT Dot과 Muse를 예로 들어 일회용 링크, 시간제한 링크, 장기 기기 승인의 발급과 확인, 회수 방법을 화면과 함께 설명합니다.

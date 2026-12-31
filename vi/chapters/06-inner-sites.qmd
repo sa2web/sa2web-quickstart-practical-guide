@@ -68,19 +68,19 @@ Nếu bạn chỉ muốn ghi lại truy cập của một nhóm cụ thể, bạ
 
 ## Nhóm người dùng cho phép truy cập và người dùng
 
-1. Vào **Quản lý nhóm → Danh sách nhóm**, tìm nhóm dịch vụ khách hàng `Support`, nhấp vào nút User Query để xác nhận người dùng đang thử nghiệm trong nhóm.
-2. Trở lại danh sách nhóm người dùng và nhấp vào trang web nội bộ của nhóm. Tìm kiếm theo tên hoặc địa chỉ, xác minh Origin và toàn bộ đường lối vào.
-3. Chỉ chọn `Help Desk` và lưu lại. Cổng nhân viên `Employee Portal` trong biểu đồ không được chọn và nhóm này sẽ không được quyền cổng nhân viên thông qua điều này.
+1. Mở **Quản lý nhóm → Danh sách nhóm**. Tại dòng `Support`, nhấp vào **Sửa người dùng nhóm** và xác nhận người dùng thử nghiệm thuộc nhóm.
+2. Quay lại danh sách. Tại dòng `Support`, nhấp vào tòa nhà màu vàng (**Sửa trang nội bộ nhóm (Edit Group Inner Sites)**). Tìm theo tên hoặc URL rồi kiểm tra nguồn (Origin) và đường dẫn truy cập đầy đủ.
+3. Chỉ chọn `Help Desk` rồi lưu. Để trống `Employee Portal` để nhóm này không cấp quyền vào cổng nhân viên.
 
 ![Nhóm hỗ trợ chỉ chọn các trang web trong Help Desk](/images/v2/inner-sites-group-en.png)
 
-4. Để người dùng được ủy quyền tươi mới đầu tiên hoặc đăng nhập lại, tìm trong vùng sạc hệ thống trong sạc `Help Desk` và nhấp vào sạc. Nếu hệ thống kinh doanh yêu cầu đăng ký, hãy sử dụng tài khoản kinh doanh tương ứng để hoàn thành chứng nhận.
+4. Yêu cầu thành viên tải lại cổng người dùng hoặc đăng nhập lại. Mở `Help Desk` trong mục hệ thống nội bộ và đăng nhập bằng tài khoản nghiệp vụ nếu được yêu cầu.
 
 ## Kiểm tra kết quả
 
 - Người dùng trong nhóm mở một biểu mẫu có quyền xem, kiểm tra đăng nhập và nhảy, trang chi tiết và phụ kiện có hợp lý không.
 - Nhận vào tài khoản không được phép từ bất kỳ nhóm nào trên trang web, xác nhận không thấy lối vào.
-- Khi cần hủy bỏ truy cập toàn bộ nhóm, hãy xóa và lưu trong "trang web nội bộ" của nhóm. Nếu chỉ có người dùng cá nhân điều chỉnh, hãy kiểm tra [Quan hệ giữa các thành viên user group](07-users-permissions.qmd) để tránh ảnh hưởng đến các thành viên khác.
+- Để thu hồi quyền của cả nhóm, mở **Sửa trang nội bộ nhóm**, bỏ chọn trang rồi lưu. Nếu chỉ một người chuyển vị trí công tác, hãy kiểm tra [các nhóm mà người đó tham gia](07-users-permissions.qmd) trước.
 
 ## Câu hỏi thường gặp
 

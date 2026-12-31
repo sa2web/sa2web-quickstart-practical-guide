@@ -132,9 +132,9 @@ Modify the logged-in or logged-out menu only updates the management interface ta
 
 ### Authorized by account classification
 
-1. The number of users who entered **Classification of the list → Classification of lists** was only `alice` among the "users" of `Support`.
-2. Click on the "SaaS website" of the group. The different account classification branches of the same website are shown. Verify the website name, address and account classification by selecting the "Customer Service" line in the order system and saving it.
-3. Using the front end of the `alice` login, open the "Order System" from the "Customer Service" category to verify the actual login status. When you need to open the read-only entry at the same time, prepare the account for the "read-only" category and then authorize the corresponding account.
+1. Go to **Group Management → Group List**. In the `Support` row, click **Edit Group Users** and confirm that `alice` is the only member.
+2. Return to the list. In the `Support` row, click the green cloud with a check mark (**Edit Group Saas**). Each account category has its own row. Check the site name, URL and category, select only `Support` for `Orders` and save.
+3. Sign in to the portal as `alice`, open `Orders` under Customer Service and check which account is signed in. To offer read-only access as well, prepare an account for `Read only` before selecting that row.
 
 ![The customer service team selects the Support line for Orders only, and the Read only line remains unselected](/images/v2/saas-group-en.png)
 
@@ -198,12 +198,12 @@ For example, the original instance `orders01` is about to be discontinued and re
 
 ![Edit support01 and change the order02 binding, the interface tells you to log in to the session and not move with the browser](/images/v2/saas-edit-en.png)
 
-### Delete, delete data and restore permissions
+### Delete accounts, clear data or revoke access
 
 | Purpose | Operations to be performed |
 | --- | --- |
-| A worker is in a coma | Verify the permissions required to verify its user group membership relationships and new positions to avoid affecting other members of the shared accounts |
-| A group no longer needs customer service input | Delete the selection of corresponding categories and save them in the group "SaaS websites" to check whether members are authorized by other groups |
+| An employee changes roles | Review their group memberships and new permissions before changing access for anyone else using the same account. |
+| A group no longer needs the support entry | Open **Edit Group Saas**, clear the relevant category and save. Check whether other groups still grant members access. |
 | Clear browser data from specified accounts | Use of red rubber rubber. Re-verify the session after cleaning, log on as needed. Do not use it to cancel permissions |
 | Remove unused account records | Use of red garbage can. First, confirm whether there are any available accounts under this category and which business status the affected user may enter next |
 
