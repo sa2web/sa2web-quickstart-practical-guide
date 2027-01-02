@@ -42,33 +42,8 @@ jobs:
           cp site/robots.txt publish/robots.txt
           cp site/BingSiteAuth.xml publish/BingSiteAuth.xml
 
-      - name: Generate sitemap
-        run: |
-          BASE_URL="https://quickstart.sa2web.com"
-          LASTMOD="$(date -u +%F)"
-
-          {
-            echo '<?xml version="1.0" encoding="UTF-8"?>'
-            echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-            find publish -type f -name '*.html' | sort | while read -r file; do
-              path="${file#publish}"
-              path="${path#/}"
-
-              if [ "$path" = "index.html" ]; then
-                loc="$BASE_URL/"
-              elif [ "${path##*/}" = "index.html" ]; then
-                loc="$BASE_URL/${path%index.html}"
-              else
-                loc="$BASE_URL/$path"
-              fi
-
-              echo '  <url>'
-              echo "    <loc>$loc</loc>"
-              echo "    <lastmod>$LASTMOD</lastmod>"
-              echo '  </url>'
-            done
-            echo '</urlset>'
-          } > publish/sitemap.xml
+      - name: Prepare multilingual metadata and sitemaps
+        run: python3 site/prepare.py publish
 
       # 可选：看一下最终目录
       - name: Show output

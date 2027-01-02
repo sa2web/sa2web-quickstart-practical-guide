@@ -11,7 +11,7 @@ book:
   date: today
   cover-image: images/cover.png
   favicon: images/favicon.svg
-  site-url: "https://www.sa2web.com/"
+  site-url: "https://quickstart.sa2web.com/vi/"
   search: true
   page-navigation: true
   chapters:
@@ -56,6 +56,7 @@ book:
 
 format:
   html:
+    canonical-url: true
     theme:
       light: [cosmo, styles/sa2web.scss]
     toc: true

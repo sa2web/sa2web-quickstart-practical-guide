@@ -122,6 +122,12 @@ GitHub Pages uses [.github/workflows/pages.yml](.github/workflows/pages.yml) to 
 - `publish/pt/`
 - `publish/ru/`
 
+### Multilingual search metadata
+
+Each edition’s `book.site-url` sets the base for Quarto’s canonical links. After all editions and the landing page have been copied into `publish/`, the workflow runs `python3 site/prepare.py publish` to add localized descriptions, social previews and reciprocal language links. It also generates the root and per-edition sitemaps.
+
+When adding or renaming a chapter or exercise, update its path and translations in [site/descriptions.json](site/descriptions.json). Use the same relative HTML path for all editions. The language selector is the fallback for book introductions. Other pages fall back to the matching English page.
+
 ## Keywords
 
 Sa2web, Sa2web tutorial, Sa2web guide, Sa2web quickstart, browser system, cloud browser, browser bastion, enterprise browser, SaaS access control, internal site access, workspace browser, browser audit, record and replay, watermark, target URL protection, MCP browser, AI Agent browser access, enterprise browser system, cloud browser governance, controlled browser access, browser security, Sa2web 教程, Sa2web 快速入门, 浏览器系统, 云浏览器, 浏览器堡垒, Sa2web मार्गदर्शिका, Sa2web त्वरित आरंभ, Sa2web hướng dẫn, Sa2web khởi đầu nhanh, Sa2web 가이드, Sa2web 빠른 시작, Sa2web ガイド, Sa2web クイックスタート.

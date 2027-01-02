@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Sa2web Quickstart and Practical Guide | Multilingual Sa2web Guide</title>
+  <title>Sa2web Quickstart and Practical Guide | 11 Languages</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sa2web Quickstart and Practical Guide is a multilingual hands-on book for deploying Sa2web, building enterprise cloud browser access, SaaS access control, inner site access, workspaces, permissions, audits, watermarking, and MCP / AI Agent browser workflows.">
-  <meta name="keywords" content="Sa2web, Sa2web guide, Sa2web tutorial, Sa2web quickstart, remote browser, cloud browser, browser bastion, enterprise browser, SaaS access control, inner site access, MCP browser, AI Agent browser access, 企业远程浏览器, 云浏览器, 浏览器堡垒, Sa2web 教程, Sa2web 快速入门, Sa2web मार्गदर्शिका, Sa2web त्वरित आरंभ, Sa2web hướng dẫn, Sa2web khởi đầu nhanh, Sa2web 가이드, Sa2web 빠른 시작, Sa2web ガイド, Sa2web クイックスタート">
+  <meta name="description" content="Deploy Sa2web, manage enterprise browser access and automate order lookups with AI agents. Read the second edition and try the exercises in 11 languages.">
   <meta name="author" content="Alex Mercer">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sa2web Quickstart and Practical Guide">
-  <meta property="og:description" content="Learn to deploy Sa2web, manage access to an order system and automate searches. Second edition in 11 languages.">
+  <meta property="og:description" content="Deploy Sa2web, manage enterprise browser access and automate order lookups with AI agents. Read the second edition and try the exercises in 11 languages.">
   <meta property="og:url" content="https://quickstart.sa2web.com/">
-  <meta property="og:image" content="en/images/cover.png">
+  <meta property="og:image" content="https://quickstart.sa2web.com/en/images/cover.png">
+  <meta property="og:image:alt" content="Cover of Sa2web Quickstart and Practical Guide, second edition">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:locale:alternate" content="hi_IN">
@@ -26,20 +26,21 @@
   <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sa2web Quickstart and Practical Guide">
-  <meta name="twitter:description" content="Deploy Sa2web and build controlled, auditable enterprise browser access for SaaS, inner sites, workspaces, and AI Agents.">
-  <meta name="twitter:image" content="en/images/cover.png">
-  <link rel="alternate" hreflang="en" href="en/">
-  <link rel="alternate" hreflang="zh-CN" href="zh/">
-  <link rel="alternate" hreflang="hi" href="hi/">
-  <link rel="alternate" hreflang="vi" href="vi/">
-  <link rel="alternate" hreflang="ko" href="ko/">
-  <link rel="alternate" hreflang="ja" href="ja/">
-  <link rel="alternate" hreflang="es" href="es/">
-  <link rel="alternate" hreflang="fr" href="fr/">
-  <link rel="alternate" hreflang="de" href="de/">
-  <link rel="alternate" hreflang="pt-PT" href="pt/">
-  <link rel="alternate" hreflang="ru" href="ru/">
-  <link rel="alternate" hreflang="x-default" href="en/">
+  <meta name="twitter:description" content="Deploy Sa2web, manage enterprise browser access and automate order lookups with AI agents. Read the second edition and try the exercises in 11 languages.">
+  <meta name="twitter:image" content="https://quickstart.sa2web.com/en/images/cover.png">
+  <meta name="twitter:image:alt" content="Cover of Sa2web Quickstart and Practical Guide, second edition">
+  <link rel="alternate" hreflang="en" href="https://quickstart.sa2web.com/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://quickstart.sa2web.com/zh/">
+  <link rel="alternate" hreflang="hi" href="https://quickstart.sa2web.com/hi/">
+  <link rel="alternate" hreflang="vi" href="https://quickstart.sa2web.com/vi/">
+  <link rel="alternate" hreflang="ko" href="https://quickstart.sa2web.com/ko/">
+  <link rel="alternate" hreflang="ja" href="https://quickstart.sa2web.com/ja/">
+  <link rel="alternate" hreflang="es" href="https://quickstart.sa2web.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://quickstart.sa2web.com/fr/">
+  <link rel="alternate" hreflang="de" href="https://quickstart.sa2web.com/de/">
+  <link rel="alternate" hreflang="pt-PT" href="https://quickstart.sa2web.com/pt/">
+  <link rel="alternate" hreflang="ru" href="https://quickstart.sa2web.com/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://quickstart.sa2web.com/">
   <link rel="canonical" href="https://quickstart.sa2web.com/">
   <link rel="icon" href="en/images/favicon.svg" type="image/svg+xml">
   <style>
@@ -55,6 +56,7 @@
       --border-hover: rgba(99, 102, 241, 0.4);
       --ink: #f8fafc;
       --muted: #94a3b8;
+      --link: #c7d2fe;
       --brand: #6366f1;
       --brand-hover: #4f46e5;
       --accent: #14b8a6;
@@ -74,6 +76,7 @@
         --border-hover: rgba(99, 102, 241, 0.3);
         --ink: #0f172a;
         --muted: #64748b;
+        --link: #4338ca;
         --shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.08);
         --glow: 0 0 25px rgba(99, 102, 241, 0.15);
       }
@@ -345,7 +348,7 @@
     /* Features Grid */
     .features {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
     }
 
@@ -369,11 +372,56 @@
       color: var(--ink);
     }
 
+    .subtitle a, .section-heading a, .chapter-groups a {
+      color: var(--link);
+      text-underline-offset: 0.2em;
+    }
+
     .feature span {
       display: block;
       color: var(--muted);
       font-size: 13px;
       line-height: 1.5;
+    }
+
+    /* Chapter directory */
+    .chapter-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .chapter-groups h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .chapter-groups ol {
+      padding-inline-start: 2em;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .chapter-groups li::marker {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chapter-groups a {
+      display: block;
+      padding: 8px 0;
+      text-decoration: none;
+    }
+
+    .chapter-groups a:hover, .chapter-groups a:focus-visible {
+      text-decoration: underline;
+    }
+
+    #automation-and-agents {
+      scroll-margin-top: 24px;
+    }
+
+    #automation-and-agents:target {
+      border-color: var(--accent);
     }
 
     /* Language Band */
@@ -464,6 +512,12 @@
     }
 
     /* Responsive */
+    @media (max-width: 1040px) {
+      .features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 900px) {
       .hero, .why-how-what, .language-band {
         grid-template-columns: 1fr;
@@ -474,6 +528,9 @@
     }
 
     @media (max-width: 640px) {
+      .features {
+        grid-template-columns: minmax(0, 1fr);
+      }
       header {
         flex-direction: column;
         align-items: flex-start;
@@ -497,24 +554,26 @@
       "bookEdition": "2",
       "name": "Sa2web Quickstart and Practical Guide",
       "url": "https://quickstart.sa2web.com/",
+      "image": "https://quickstart.sa2web.com/en/images/cover.png",
       "alternateName": "Sa2web 快速入门与实战指南",
       "author": {
         "@type": "Person",
         "name": "Alex Mercer"
       },
       "inLanguage": ["zh-CN", "en", "hi", "vi", "ko", "ja", "es", "fr", "de", "pt-PT", "ru"],
-      "description": "A practical guide to deploying a self-hosted browser system and managing access for staff, guests and AI agents.",
-      "sameAs": [
-        "https://github.com/sa2web/sa2web-quickstart-practical-guide",
-        "https://www.sa2web.com/"
-      ],
+      "description": "Deploy Sa2web, manage enterprise browser access and automate order lookups with AI agents. Read the second edition and try the exercises in 11 languages.",
+      "sameAs": "https://github.com/sa2web/sa2web-quickstart-practical-guide",
       "about": [
         "Sa2web",
         "remote browser",
         "cloud browser",
         "SaaS access control",
         "inner site access",
-        "MCP browser"
+        "Model Context Protocol (MCP)",
+        "browser automation",
+        "AI agents",
+        "knowledge bases",
+        "WebAgents"
       ]
     }
   </script>
@@ -527,12 +586,12 @@
         <span>Sa2web Guide</span>
       </a>
       <nav aria-label="Resources">
-        <a href="en/">English</a>
-        <a href="zh/">简体中文</a>
-        <a href="hi/">हिन्दी</a>
-        <a href="vi/">Tiếng Việt</a>
-        <a href="ko/">한국어</a>
-        <a href="ja/">日本語</a>
+        <a lang="en" href="en/">English</a>
+        <a lang="zh-CN" href="zh/">简体中文</a>
+        <a lang="hi" href="hi/">हिन्दी</a>
+        <a lang="vi" href="vi/">Tiếng Việt</a>
+        <a lang="ko" href="ko/">한국어</a>
+        <a lang="ja" href="ja/">日本語</a>
         <a lang="es" href="es/">Español</a>
         <a lang="fr" href="fr/">Français</a>
         <a lang="de" href="de/">Deutsch</a>
@@ -549,18 +608,18 @@
           <span class="eyebrow">Second edition · 11 languages</span>
           <h1 id="hero-title">Sa2web<br> Quickstart and Practical Guide</h1>
           <p class="subtitle">
-            Set up a self-hosted browser system, control access to an order site and automate searches with AI agents. Follow 23 chapters and try the exercises in your language.
+            Set up a self-hosted browser system, control access to an order site and automate searches with <a href="#automation-and-agents">AI agents</a>. Browse all <a href="#topics-title">23 chapters</a> and try the exercises in your language.
           </p>
           <div class="actions" aria-label="Primary reading actions">
             <a class="button primary" href="en/">
               Read in English
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-            <a class="button" href="zh/">阅读中文版</a>
-            <a class="button" href="hi/">हिन्दी में पढ़ें</a>
-            <a class="button" href="vi/">Đọc tiếng Việt</a>
-            <a class="button" href="ko/">한국어로 읽기</a>
-            <a class="button" href="ja/">日本語で読む</a>
+            <a class="button" lang="zh-CN" href="zh/">阅读中文版</a>
+            <a class="button" lang="hi" href="hi/">हिन्दी में पढ़ें</a>
+            <a class="button" lang="vi" href="vi/">Đọc tiếng Việt</a>
+            <a class="button" lang="ko" href="ko/">한국어로 읽기</a>
+            <a class="button" lang="ja" href="ja/">日本語で読む</a>
             <a class="button" lang="es" href="es/">Leer en español</a>
             <a class="button" lang="fr" href="fr/">Lire en français</a>
             <a class="button" lang="de" href="de/">Auf Deutsch lesen</a>
@@ -569,7 +628,7 @@
           </div>
         </div>
         <div class="cover" aria-hidden="true">
-          <img src="en/images/cover.png" alt="Sa2web Book Cover">
+          <img src="en/images/cover.png" alt="Sa2web Book Cover" width="1200" height="1600" fetchpriority="high">
         </div>
       </section>
 
@@ -585,7 +644,7 @@
           </article>
           <article class="card">
             <h3>How</h3>
-            <p>The book follows a practical rollout path: private deployment, machines and browser instances, SaaS sites, workspaces, collaboration links, group permissions, URL protection, watermarks, recording, replay, scripts, and MCP setup.</p>
+            <p>Deploy Sa2web, give a support team access to an order site and check who can use it. Then record a search, ask an AI agent to read the result and send a draft reply to a supervisor for review.</p>
           </article>
           <article class="card">
             <h3>What</h3>
@@ -624,71 +683,124 @@
           <div class="feature"><strong>Protected Sharing</strong><span>Collaboration links provide limited, expirable, password-protected access without exposing credentials.</span></div>
           <div class="feature"><strong>Data Protection</strong><span>URL protection, watermarks, copy controls, and sensitive content rules reduce leakage risk.</span></div>
           <div class="feature"><strong>Audit Replay</strong><span>Recording and replay turn key browser operations into evidence for audits and troubleshooting.</span></div>
-          <div class="feature"><strong>MCP Integration</strong><span>Codex, Claude Code, Cursor, and other AI clients can operate browsers within authorized scopes.</span></div>
+          <div class="feature"><strong>External Agents via MCP</strong><span>Connect Codex or OpenCode to Sa2web and limit which sites the agent can open.</span></div>
+          <div class="feature"><strong>Workflow Automation</strong><span>Record an order lookup once and replay it with a different order number.</span></div>
+          <div class="feature"><strong>Built-in AI Agent</strong><span>Ask the agent in the browser toolbar to read the current page and verify an order’s status.</span></div>
+          <div class="feature"><strong>Knowledge Base</strong><span>Find the return policy, draft a reply from the source and ask a supervisor to review it.</span></div>
+          <div class="feature"><strong>WebAgents</strong><span>Coordinate multiple agents to compare announcements across sites and check each source.</span></div>
         </div>
       </section>
 
       <section class="section" aria-labelledby="topics-title">
         <div class="section-heading">
-          <h2 id="topics-title">Covered Topics</h2>
-          <p>The guide covers the full path from first deployment to advanced access governance for real Sa2web usage scenarios.</p>
+          <h2 id="topics-title">Chapters and Appendices</h2>
+          <p>Open any chapter in English or <a href="#read-title">choose another language</a>. For workflows, the built-in AI agent and WebAgents, <a href="#automation-and-agents">jump to Part 5</a>.</p>
         </div>
-        <div class="features">
-          <div class="feature"><strong>Install and Deploy</strong><span>Docker, license, machines, browsers, certificates.</span></div>
-          <div class="feature"><strong>Cloud Browser</strong><span>Controlled remote browser environments for employees.</span></div>
-          <div class="feature"><strong>SaaS Access</strong><span>Unified site entries without handing out raw account secrets.</span></div>
-          <div class="feature"><strong>Workspaces</strong><span>Stable browser profiles for accounts, stores, customers, and regions.</span></div>
-          <div class="feature"><strong>Inner Sites</strong><span>Access internal systems through managed browser entries.</span></div>
-          <div class="feature"><strong>Permissions</strong><span>Users, admins, roles, groups, and resource authorization.</span></div>
-          <div class="feature"><strong>Audit and Protection</strong><span>URL protection, watermarking, copy controls, recording, and replay.</span></div>
-          <div class="feature"><strong>MCP and AI Agents</strong><span>Let Codex, Claude Code, Cursor, and other clients use controlled browser access.</span></div>
+        <div class="features chapter-groups">
+          <div class="feature">
+            <h3>Part 1 · Deployment and Business Access</h3>
+            <ol>
+              <li><a href="en/chapters/01-install-deploy.html">Deploy Sa2web and register a license</a></li>
+              <li><a href="en/chapters/02-cloud-browser.html">Connect Keeper and start a cloud browser</a></li>
+              <li><a href="en/chapters/03-saas-browser.html">Give support staff access to a SaaS order system</a></li>
+              <li><a href="en/chapters/04-collaboration.html">Share collaboration links with guests</a></li>
+              <li><a href="en/chapters/05-multi-account.html">Switch business accounts with workspaces</a></li>
+              <li><a href="en/chapters/06-inner-sites.html">Connect an internal site</a></li>
+              <li><a href="en/chapters/07-users-permissions.html">Manage users, roles and group permissions</a></li>
+            </ol>
+          </div>
+          <div class="feature">
+            <h3>Part 2 · Access Controls and Site Customization</h3>
+            <ol start="8">
+              <li><a href="en/chapters/08-target-url-protection.html">Protect destination URLs</a></li>
+              <li><a href="en/chapters/09-watermark.html">Configure and verify watermarks</a></li>
+              <li><a href="en/chapters/10-record-replay.html">Record and replay browser sessions</a></li>
+              <li><a href="en/chapters/11-mcp.html">Connect external AI agents through MCP</a></li>
+              <li><a href="en/chapters/12-sites-inner-sites-config.html">Configure public and internal sites</a></li>
+              <li><a href="en/chapters/13-site-customization.html">Debug scripts and publish plugins</a></li>
+            </ol>
+          </div>
+          <div class="feature">
+            <h3>Part 3 · Developer Reference and Authentication</h3>
+            <ol start="14">
+              <li><a href="en/chapters/14-script-api.html">Sa2web scripting API reference</a></li>
+              <li><a href="en/chapters/15-passkey.html">Sign in with a passkey and change devices</a></li>
+            </ol>
+          </div>
+          <div class="feature">
+            <h3>Part 4 · Networking, Data Protection and Teamwork</h3>
+            <ol start="16">
+              <li><a href="en/chapters/16-network.html">Verify isolated networks and proxy routing</a></li>
+              <li><a href="en/chapters/17-dlp.html">Prevent sensitive data leaks with DLP</a></li>
+              <li><a href="en/chapters/18-chat.html">Enable chat and device notifications</a></li>
+            </ol>
+          </div>
+          <div class="feature" id="automation-and-agents">
+            <h3>Part 5 · Automation and AI Agents</h3>
+            <ol start="19">
+              <li><a href="en/chapters/19-workflow.html">Record workflows and automate order lookups</a></li>
+              <li><a href="en/chapters/20-agent.html">Connect the AI gateway and use the built-in AI Agent</a></li>
+              <li><a href="en/chapters/21-knowledge.html">Draft replies from a knowledge base and request approval</a></li>
+              <li><a href="en/chapters/22-webagents.html">Compare sites with multiple AI agents in WebAgents</a></li>
+            </ol>
+          </div>
+          <div class="feature">
+            <h3>Part 6 · Operations and Appendices</h3>
+            <ol start="23">
+              <li><a href="en/chapters/23-operations.html">Monitor Sa2web, back up data and rehearse upgrades</a></li>
+            </ol>
+            <ol type="A">
+              <li><a href="en/chapters/a-troubleshooting.html">Troubleshooting</a></li>
+              <li><a href="en/chapters/b-glossary.html">Glossary</a></li>
+            </ol>
+          </div>
         </div>
       </section>
 
       <section class="section" aria-labelledby="read-title">
         <h2 class="visually-hidden" id="read-title">Choose a language</h2>
         <div class="language-band">
-          <article class="language-card">
+          <article class="language-card" lang="en">
             <div>
               <h3>English Version</h3>
-              <p>A practical English guide for Sa2web deployment, enterprise browser access governance, SaaS access, workspaces, audits, and MCP workflows.</p>
+              <p>Set up Sa2web, give support staff access to orders and automate searches with AI agents.</p>
             </div>
-            <a href="en/" aria-label="Open English Sa2web guide">Open English Book &rarr;</a>
+            <a href="en/">Open English Book &rarr;</a>
           </article>
-          <article class="language-card">
+          <article class="language-card" lang="zh-CN">
             <div>
               <h3>简体中文版</h3>
-              <p>从 Sa2web 是什么开始，按中文界面和中文读者习惯组织部署、配置、协作、安全和故障排查流程。</p>
+              <p>从部署 Sa2web 到给客服分配订单查询权限，跟着示例练习会话回放、工作流录制和 AI 智能体接入。</p>
             </div>
-            <a href="zh/" aria-label="Open Chinese Sa2web guide">进入中文版 &rarr;</a>
+            <a href="zh/">进入中文版 &rarr;</a>
           </article>
-          <article class="language-card">
+          <article class="language-card" lang="hi">
             <div>
               <h3>हिन्दी संस्करण</h3>
-              <p>Sa2web परिनियोजन, एंटरप्राइज ब्राउज़र एक्सेस गवर्नेंस, SaaS एक्सेस, वर्कस्पेस, ऑडिट और MCP वर्कफ़्लो के लिए हिन्दी मार्गदर्शिका।</p>
+              <p>Sa2web सेट अप करें, सहायता टीम को ऑर्डर देखने की अनुमति दें और एआई एजेंट से खोज को स्वचालित करें।</p>
             </div>
-            <a href="hi/" aria-label="Open Hindi Sa2web guide">हिन्दी पुस्तक खोलें &rarr;</a>
+            <a href="hi/">हिन्दी पुस्तक खोलें &rarr;</a>
           </article>
-          <article class="language-card">
+          <article class="language-card" lang="vi">
             <div>
               <h3>Phiên bản tiếng Việt</h3>
-              <p>Hướng dẫn tiếng Việt về triển khai Sa2web, quản trị truy cập trình duyệt doanh nghiệp, SaaS, workspace, kiểm toán và quy trình MCP.</p>
+              <p>Cài đặt Sa2web, phân quyền xem đơn hàng và tự động hóa việc tra cứu bằng tác nhân AI.</p>
             </div>
-            <a href="vi/" aria-label="Open Vietnamese Sa2web guide">Mở sách tiếng Việt &rarr;</a>
+            <a href="vi/">Mở sách tiếng Việt &rarr;</a>
           </article>
-          <article class="language-card">
+          <article class="language-card" lang="ko">
             <div>
               <h3>한국어판</h3>
-              <p>Sa2web 배포, 기업 브라우저 접근 거버넌스, SaaS 접근, 워크스페이스, 감사 및 MCP 워크플로를 위한 한국어 가이드입니다.</p>
+              <p>Sa2web을 설치하고 고객 지원팀에 주문 접근 권한을 부여한 뒤 AI 에이전트로 조회를 자동화하세요.</p>
             </div>
-            <a href="ko/" aria-label="Open Korean Sa2web guide">한국어 책 열기 &rarr;</a>
+            <a href="ko/">한국어 책 열기 &rarr;</a>
           </article>
-          <article class="language-card">
+          <article class="language-card" lang="ja">
             <div>
               <h3>日本語版</h3>
-              <p>Sa2web のデプロイ、企業ブラウザーアクセス管理、SaaS アクセス、ワークスペース、監査、MCP ワークフローを扱う日本語ガイドです。</p>
+              <p>Sa2web を導入し、注文へのアクセス権を設定して、AI エージェントで検索を自動化します。</p>
             </div>
-            <a href="ja/" aria-label="Open Japanese Sa2web guide">日本語版を開く &rarr;</a>
+            <a href="ja/">日本語版を開く &rarr;</a>
           </article>
           <article class="language-card" lang="es">
             <div>
